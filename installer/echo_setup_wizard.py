@@ -12,6 +12,7 @@ Can be run with `--check-only` to verify prerequisites non-interactively.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -79,10 +80,25 @@ def check_free_disk_gb(target_dir: Path) -> float:
     return usage.free / (1024 ** 3)
 
 
+def verify_download(path: Path, size: int | None, sha256: str | None) -> None:
+    """Delete `path` and raise when it isn't exactly the pinned file."""
+    if size is None and sha256 is None:
+        return
+    ok = size is None or path.stat().st_size == size
+    if ok and sha256 is not None:
+        with open(path, "rb") as f:
+            ok = hashlib.file_digest(f, "sha256").hexdigest() == sha256
+    if not ok:
+        path.unlink(missing_ok=True)
+        raise RuntimeError(f"{path.name} is not the expected file; it was deleted")
+
+
 def download_resumable(
     url: str,
     dest: Path,
     *,
+    size: int | None = None,
+    sha256: str | None = None,
     on_progress=None,
     cancel_event: threading.Event | None = None,
     chunk_bytes: int = 1024 * 512,
@@ -90,6 +106,7 @@ def download_resumable(
     """Download `url` to `dest` with `.part` staging and HTTP Range resume."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.is_file() and dest.stat().st_size > 0:
+        verify_download(dest, size, sha256)
         if on_progress:
             sz = dest.stat().st_size
             on_progress(sz, sz)
@@ -106,6 +123,7 @@ def download_resumable(
         resp = urllib.request.urlopen(req, timeout=30)
     except urllib.error.HTTPError as exc:
         if exc.code == 416 and existing > 0:
+            verify_download(part, size, sha256)
             os.replace(part, dest)
             return dest
         raise
@@ -131,6 +149,9 @@ def download_resumable(
                 done += len(buf)
                 if on_progress:
                     on_progress(done, total)
+    if size is not None and part.stat().st_size < size:
+        raise RuntimeError("Download stopped early; start again to resume")
+    verify_download(part, size, sha256)
     os.replace(part, dest)
     return dest
 
@@ -267,7 +288,8 @@ def run_gui(install_root: Path) -> int:
                         mb_t = total / (1024 * 1024)
                         root.after(0, lambda: (pbar.configure(value=pct), status_var.set(f"[{_i}/{_n}] {_name}: {mb_d:.1f} / {mb_t:.1f} MB ({pct:.0f}%)")))
 
-                    download_resumable(m["url"], dest, on_progress=prog, cancel_event=cancel_ev)
+                    download_resumable(m["url"], dest, size=m.get("size"), sha256=m.get("sha256"),
+                                       on_progress=prog, cancel_event=cancel_ev)
                 finished_ok[0] = True
                 root.after(0, lambda: (pbar.configure(value=100), status_var.set("Setup complete! Launching Echo…"), root.after(900, root.destroy)))
             except Exception as exc:

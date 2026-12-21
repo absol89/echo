@@ -68,7 +68,7 @@ class UserProfile:
                 if isinstance(cfg_path, (str, Path)) and str(cfg_path).strip():
                     self.config_dir = Path(cfg_path).parent
                 else:
-                    self.config_dir = Path.home() / ".config" / "freefall"
+                    self.config_dir = Path.home() / ".config" / "echo-eve"
 
     def load(self) -> ProfileFacts:
         data: dict = {}

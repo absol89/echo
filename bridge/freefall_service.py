@@ -139,7 +139,7 @@ class BrainJob:
 
 
 class FreefallService:
-    def __init__(self, on_event: OnEvent, mode: str = "drive"):
+    def __init__(self, on_event: OnEvent, mode: str = "dry-run"):
         self.on_event = on_event
         self.mode = mode
         self.brain: asyncio.subprocess.Process | None = None

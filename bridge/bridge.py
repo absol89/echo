@@ -52,7 +52,9 @@ if ENGINE != "freefall":
 PORT = int(os.environ.get("ECHO_BRIDGE_PORT", "8791"))
 # The Echo bar (and other programs of this PC's user) connect here only.
 LOCAL_PORT = int(os.environ.get("ECHO_LOCAL_PORT", "8792"))
-FREEFALL_CONFIG = Path.home() / ".config" / "freefall" / "config.toml"
+# Eve's branch keeps its own folder, so it never reads or changes a real Freefall's settings.
+os.environ.setdefault("ECHO_CONFIG_DIR", str(Path.home() / ".config" / "echo-eve"))
+FREEFALL_CONFIG = Path(os.environ["ECHO_CONFIG_DIR"]) / "config.toml"
 MODELS = {"haiku": "anthropic:claude-haiku-5-5", "luna": "openai:gpt-6-luna", "deepseek": "deepseek:deepseek-flash"}
 HERE = Path(__file__).resolve().parent
 APP_EXE = HERE.parent / "app" / "Echo.exe"
@@ -328,7 +330,7 @@ class Hub:
         self.loop: asyncio.AbstractEventLoop | None = None
         self.grab_lock = asyncio.Lock()
         self.grabber = Grabber()
-        self.ff = (FreefallService(self.on_ff_event, os.environ.get("ECHO_SERVICE_MODE", "drive"))
+        self.ff = (FreefallService(self.on_ff_event, os.environ.get("ECHO_SERVICE_MODE", "dry-run"))
                    if ENGINE == "freefall" else None)
         self.last_say = ""
         self._last_task_text: str = ""
@@ -628,8 +630,7 @@ class Hub:
         elif action == "stop_live" and self.ff is not None and self.ff.live:
             await self.set_live(False)
         elif action == "update_echo":
-            # "Update yourself", "any updates?": the same as the menu's update item,
-            # its progress shown under the cloud.
+            # "Update yourself": says that updates are off, the same as the menu's update item.
             hub = self
 
             class _Bar:
@@ -938,70 +939,12 @@ class Hub:
     def settings_msg(self) -> dict:
         fr = getattr(self, "first_run", None)
         return {"type": "settings", "model": current_model(), "keys": fr.saved_names() if fr is not None else [],
-                "update": getattr(self, "update_ver", "")}
-
-    async def watch_updates(self) -> None:
-        """Tell the bar when a newer Echo is on GitHub: shortly after start, then every 6 hours.
-        Nothing is downloaded until the user picks Install the update in the menu."""
-        import updater
-
-        await asyncio.sleep(float(os.environ.get("ECHO_UPDATE_FIRST_S", "20")))
-        log.info("Checking GitHub for a newer Echo (this is v%s)", updater.current())
-        while True:
-            try:
-                info = await asyncio.to_thread(updater.check)
-                if info["newer"] and info["latest"] != getattr(self, "update_ver", ""):
-                    self.update_ver = info["latest"]
-                    log.info("Echo v%s is available (this is v%s)", info["latest"], info["current"])
-                    await self.broadcast_local({"type": "update.available", "version": info["latest"]})
-            except Exception as exc:  # noqa: BLE001 - offline, rate limit: try again later
-                log.info("update check skipped: %s", exc)
-            await asyncio.sleep(6 * 3600)
+                "update": ""}
 
     async def update(self, c) -> None:
-        """Check for updates (Echo menu): the latest GitHub release, installed silently if newer."""
-        import updater
-
-        async def label(text: str) -> None:
-            await c.send({"type": "task.update", "id": "update", "state": "running", "label": text})
-
-        async def done(ok: bool, text: str) -> None:
-            await c.send({"type": "task.done", "id": "update", "ok": ok, "summary": text})
-
-        await label("Checking for updates")
-        try:
-            info = await asyncio.to_thread(updater.check)
-        except Exception as exc:  # noqa: BLE001
-            log.warning("update check failed: %s", exc)
-            await done(False, "Couldn't reach GitHub to check for updates.")
-            return
-        if not info["newer"]:
-            await done(True, f"Echo is up to date (v{info['current']}).")
-            return
-        if not updater.installed():
-            await done(True, f"Echo v{info['latest']} is out: github.com/{updater.REPO}/releases")
-            return
-        if self.busy:
-            await done(False, f"Echo v{info['latest']} is ready to install: finish the task first.")
-            return
-        loop = asyncio.get_running_loop()
-        last = [-1]
-
-        def prog(pct: int) -> None:
-            if pct // 5 != last[0]:
-                last[0] = pct // 5
-                asyncio.run_coroutine_threadsafe(label(f"Updating to v{info['latest']} · {pct}%"), loop)
-
-        try:
-            exe = await asyncio.to_thread(updater.download, info["url"], prog)
-        except Exception as exc:  # noqa: BLE001
-            log.warning("update download failed: %s", exc)
-            await done(False, "The update download stopped. Try again in a bit.")
-            return
-        log.info("Installing Echo v%s", info["latest"])
-        await done(True, f"Installing v{info['latest']}: Echo restarts by itself.")
-        await asyncio.sleep(1.0)
-        updater.run_installer(exe)
+        """Eve's branch never updates itself: new versions are reviewed and merged by hand."""
+        await c.send({"type": "task.done", "id": "update", "ok": True,
+                      "summary": "Updates are off in Eve's version of Echo. New versions are reviewed first."})
 
     async def broadcast_local(self, msg: dict) -> bool:
         local = [c for c in self.clients if c.local]
@@ -1034,7 +977,6 @@ async def main() -> None:
     ensure_config()  # before Freefall starts: it reads this file
     hub = Hub(load_token())
     hub.loop = asyncio.get_running_loop()
-    hub.update_watch = asyncio.create_task(hub.watch_updates())
     quit_event = asyncio.Event()
     hub.quit = quit_event.set
     tray = None

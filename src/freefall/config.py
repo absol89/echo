@@ -1,6 +1,6 @@
 """Typed configuration from TOML + environment + CLI overrides.
 
-Lookup order (later wins): defaults, ~/.config/freefall/config.toml,
+Lookup order (later wins): defaults, ~/.config/echo-eve/config.toml (or ECHO_CONFIG_DIR),
 ./freefall.toml, environment (FREEFALL_*), CLI flags. The
 working-directory file may not set keys, endpoints or safety settings
 (CWD_CONFIG_UNTRUSTED).
@@ -71,8 +71,10 @@ FREEFALL_ENVS = {
 # path that is a device or a runaway file cannot be pulled into memory.
 MAX_CONFIG_BYTES = 1024 * 1024
 CWD_CONFIG = Path("freefall.toml")
+# Eve's branch: its own folder, never a real Freefall's.
+USER_CONFIG_DIR = Path(os.environ.get("ECHO_CONFIG_DIR") or Path.home() / ".config" / "echo-eve")
 CONFIG_PATHS = [
-    Path.home() / ".config" / "freefall" / "config.toml",
+    USER_CONFIG_DIR / "config.toml",
     CWD_CONFIG,
 ]
 # A config file in the working directory can ride along with a cloned repo.

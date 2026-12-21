@@ -7,32 +7,38 @@
       "id": "echo_vision_1_q8",
       "name": "Echo Vision 1 Q8_0 (Best accuracy, >= 12 GB VRAM)",
       "dest_rel": "local-ai/models/echo-vision-1/echo-vision-1-Q8_0.gguf",
-      "url": "https://huggingface.co/deegoo/echo-vision-1/resolve/main/echo-vision-1-Q8_0.gguf",
+      "url": "https://huggingface.co/deegoo/echo-vision-1/resolve/7b1524389b9d0ffab5f8f18cc1c8c787c34d37ea/echo-vision-1-Q8_0.gguf",
       "approx_mb": 8305,
       "min_vram_gb": 12.0,
       "tier": "high_vram",
       "required": true,
-      "placeholder": false
+      "placeholder": false,
+      "size": 8707877536,
+      "sha256": "685cda1a659c6f23549180b27b4d866a6390e20bf887013a27886382a17e539b"
     },
     {
       "id": "echo_vision_1_q4",
       "name": "Echo Vision 1 Q4_K_M (Compact, < 12 GB VRAM)",
       "dest_rel": "local-ai/models/echo-vision-1/echo-vision-1-Q4_K_M.gguf",
-      "url": "https://huggingface.co/deegoo/echo-vision-1/resolve/main/echo-vision-1-Q4_K_M.gguf",
+      "url": "https://huggingface.co/deegoo/echo-vision-1/resolve/7b1524389b9d0ffab5f8f18cc1c8c787c34d37ea/echo-vision-1-Q4_K_M.gguf",
       "approx_mb": 4794,
       "max_vram_gb": 12.0,
       "tier": "standard_vram",
       "required": true,
-      "placeholder": false
+      "placeholder": false,
+      "size": 5026714400,
+      "sha256": "2fdd4778eeb6e6ab148c660eabd8aa41fb9dd29dd2d61c08babb11949f93b7a3"
     },
     {
       "id": "echo_vision_1_mmproj",
       "name": "Echo Vision 1 Vision Encoder (mmproj F16)",
       "dest_rel": "local-ai/models/echo-vision-1/echo-vision-1-mmproj-F16.gguf",
-      "url": "https://huggingface.co/deegoo/echo-vision-1/resolve/main/echo-vision-1-mmproj-F16.gguf",
+      "url": "https://huggingface.co/deegoo/echo-vision-1/resolve/7b1524389b9d0ffab5f8f18cc1c8c787c34d37ea/echo-vision-1-mmproj-F16.gguf",
       "approx_mb": 1044,
       "required": true,
-      "placeholder": false
+      "placeholder": false,
+      "size": 1095113184,
+      "sha256": "1453678cc4e4fe18de241952962e234f265cb8dda780773526103ab8ba82f421"
     },
     {
       "id": "parakeet_stt",

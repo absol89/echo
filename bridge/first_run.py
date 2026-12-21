@@ -124,7 +124,8 @@ class FirstRun:
                     self.state["total"] = max(total, _base + size)
 
                 dest = APP_ROOT / m["dest_rel"]
-                self.setup.download_resumable(m["url"], dest, on_progress=prog)
+                self.setup.download_resumable(m["url"], dest, size=m.get("size"), sha256=m.get("sha256"),
+                                             on_progress=prog)
                 base += dest.stat().st_size
             self.state.update(phase="ready", done=self.state["total"])
             log.info("first run: models downloaded")
