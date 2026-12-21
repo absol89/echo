@@ -330,7 +330,7 @@ class Hub:
         self.loop: asyncio.AbstractEventLoop | None = None
         self.grab_lock = asyncio.Lock()
         self.grabber = Grabber()
-        self.ff = (FreefallService(self.on_ff_event, os.environ.get("ECHO_SERVICE_MODE", "dry-run"))
+        self.ff = (FreefallService(self.on_ff_event, os.environ.get("ECHO_SERVICE_MODE", "drive"))
                    if ENGINE == "freefall" else None)
         self.last_say = ""
         self._last_task_text: str = ""

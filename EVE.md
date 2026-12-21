@@ -7,10 +7,20 @@ What is different here:
 - **No self-update.** `bridge/updater.py` is gone. The menu item and "update yourself" only say that updates are off.
 - **Pinned model.** `installer/models.json` downloads Echo Vision 1 from one fixed Hugging Face commit
   (`7b1524389b9d0ffab5f8f18cc1c8c787c34d37ea`), and each file's size and SHA-256 are checked before it is used.
-- **Plans only by default.** The client starts in `dry-run`. Set `ECHO_SERVICE_MODE=drive` to let it click and type.
 - **Its own settings folder.** `~/.config/echo-eve` (or `ECHO_CONFIG_DIR`), so a real Freefall's settings are left alone.
 
-Not pinned yet: the Kokoro voice files (GitHub publishes no hash for them) and the Parakeet speech model.
+The Kokoro voice files are checked the same way. The Parakeet speech model already had a fixed revision and hashes in
+`src/freefall/audio/local_speech.py`.
+
+## What stays as in Echo
+
+Echo controls the real mouse and keyboard when you talk to it. These protections stay on by default:
+
+- Risky steps ask first (`confirmations = true`).
+- Pressing Esc twice stops everything, and using the mouse or keyboard yourself takes over.
+- The contents of password fields are never read from the app.
+
+Set `ECHO_SERVICE_MODE=dry-run` to make it plan without clicking or typing.
 
 ## Taking changes from `main`
 
