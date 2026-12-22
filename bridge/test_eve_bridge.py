@@ -82,9 +82,10 @@ class EvePlanner(unittest.TestCase):
         self.assertIn("Turn on Live", hub.broadcast_local.await_args.args[0]["text"])
         hub.ff.send.assert_not_called()
 
-    def live_start(self, msg):
+    def live_start(self, msg, model="eve"):
         """What the hub does with one live.start from the bar."""
         bridge.ensure_config()
+        bridge.set_model(model)
 
         class Socket:
             remote_address = ("127.0.0.1", 1)
@@ -100,9 +101,61 @@ class EvePlanner(unittest.TestCase):
         return hub.set_live, client.send
 
     def test_the_bar_cannot_open_the_microphone_by_itself(self):
-        set_live, told = self.live_start({"auto": True})
-        set_live.assert_not_called()
-        self.assertFalse(told.await_args.args[0]["on"])
+        for model in bridge.MODELS:
+            with self.subTest(model=model):
+                set_live, told = self.live_start({"auto": True}, model)
+                set_live.assert_not_called()
+                self.assertFalse(told.await_args.args[0]["on"])
+
+    def test_the_bar_starts_live_only_from_its_menu(self):
+        bar = (Path(bridge.__file__).parents[1] / "clients/windows/src/bin/echo/bar.rs").read_text(encoding="utf-8")
+        self.assertEqual(bar.count("live.start"), 1)
+        menu = bar[bar.index("fn menu_choice("):]
+        self.assertIn('"live.start"', menu[menu.index("Act::Live =>"):menu.index("Act::Voice =>")])
+        self.assertNotIn("AUTO_LISTEN", bar)
+
+    def restarted(self, live, quiet):
+        """What a service sends its new session, and tells the bar, after a restart."""
+        import freefall_service
+
+        async def run():
+            events = []
+
+            async def on_event(ev):
+                events.append(ev["ev"])
+
+            service = freefall_service.FreefallService(on_event)
+            service.live, service.quiet = live, quiet
+            service.start = AsyncMock()
+            await service.restart()
+            self.assertFalse(service.live)
+            service.send = AsyncMock(return_value=True)
+            reader = asyncio.StreamReader()
+            reader.feed_data(b'{"ev": "ready"}\n')
+            reader.feed_eof()
+            errors = asyncio.StreamReader()
+            errors.feed_eof()
+            client = Mock(stdout=reader, stderr=errors, wait=AsyncMock(return_value=0), returncode=0, pid=1)
+            with (patch.object(freefall_service, "CLIENT", Path(__file__)),
+                  patch.object(freefall_service.asyncio, "create_subprocess_exec", AsyncMock(return_value=client))):
+                await service._run_client(Mock())
+                await asyncio.sleep(0)
+            return events, service.send
+
+        return asyncio.run(run())
+
+    def test_a_restart_never_turns_live_back_on(self):
+        events, sent = self.restarted(live=True, quiet=False)
+        sent.assert_not_called()
+        self.assertEqual(events, ["stopped", "live.ended_by_restart", "ready"])
+        events, sent = self.restarted(live=True, quiet=True)
+        sent.assert_not_called()
+        self.assertNotIn("live.ended_by_restart", events)
+
+    def test_the_bar_says_that_a_restart_ended_live(self):
+        hub = Mock(broadcast_local=AsyncMock())
+        asyncio.run(bridge.Hub.on_ff_event(hub, {"ev": "live.ended_by_restart"}))
+        self.assertIn("Live is off", hub.broadcast_local.await_args.args[0]["text"])
 
     def test_the_user_still_turns_live_on(self):
         set_live, _ = self.live_start({"source": "pc"})

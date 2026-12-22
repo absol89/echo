@@ -141,7 +141,6 @@ struct Bar {
     paused: bool,
     paused_detail: Option<String>,
     live: bool,
-    auto_live_sent: bool,
     getting_ready: Option<String>,
     voice: bool,
     recording: bool,
@@ -1497,16 +1496,9 @@ fn on_message(b: &mut Bar, v: &Value) {
                 b.paused = false;
                 b.paused_detail = None;
                 b.live = false;
-                b.auto_live_sent = false;
                 b.voice_level = 0.0;
                 b.recording = false;
                 b.waiting_ok = None;
-            }
-            if b.link_state == LinkState::Up {
-                if !b.auto_live_sent && std::env::var("ECHO_BAR_NO_AUTO_LISTEN").ok().as_deref() != Some("1") {
-                    b.auto_live_sent = true;
-                    send(b, json!({"type": "live.start", "speak": false, "auto": true}));
-                }
             }
         }
         "status" => {

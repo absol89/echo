@@ -53,7 +53,7 @@ struct Step {
 const STEPS: [Step; 4] = [
     Step {
         title: "Say it or type it",
-        body: "Tell Echo what you want done, in your own words. Or click the cloud and type it.",
+        body: "To talk, right-click the cloud and turn on Live conversation. Or click the cloud and type.",
     },
     Step {
         title: "Pick Echo's vision model",

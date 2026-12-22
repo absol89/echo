@@ -569,6 +569,8 @@ class Hub:
             await self.typed_done(ok=False)
             await self.broadcast({"type": "live.state", "on": False, "error": None})
             await self.publish_status()
+        elif kind == "live.ended_by_restart":
+            await self.broadcast_local({"type": "note", "text": "Echo restarted, so Live is off. Turn it on in the menu to keep talking."})
         elif kind == "error":
             await self.broadcast({"type": "error", "message": str(ev.get("message", ""))[:300]})
 
@@ -996,13 +998,9 @@ class Hub:
                         await c.send({"type": "error", "message": "Freefall is not ready yet"})
                 elif kind in ("live.start", "live.stop") and self.ff is not None:
                     phone = c if msg.get("source") == "phone" else None
-                    if kind == "live.start" and msg.get("auto") and current_model() == "eve":
-                        # Nobody asked: with Eve only the user opens the microphone.
+                    if kind == "live.start" and msg.get("auto"):
+                        # Upstream's bar asks this by itself when it connects. Only the user opens the microphone.
                         await c.send({"type": "live.state", "on": bool(self.ff.live and not self.ff.quiet), "error": None})
-                        continue
-                    # Bar auto-listen must not steal an already-running Live session.
-                    if kind == "live.start" and msg.get("auto") and self.ff.live and not self.ff.quiet:
-                        await c.send({"type": "live.state", "on": True, "error": None})
                         continue
                     if not await self.set_live(kind == "live.start", bool(msg.get("speak")), phone):
                         await c.send({"type": "error", "message": "Freefall is not ready yet"})

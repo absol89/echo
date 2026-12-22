@@ -152,7 +152,6 @@ class FreefallService:
         self.task_running = False
         self.live = False
         self.quiet = False  # Live is on only for a typed request: microphone closed, not shown in the bar
-        self.relive = False  # turn Live back on when the next session is up
         self._restarting = asyncio.Lock()
         self.voice = False  # voice commands: off until turned on
         self.recording = False
@@ -176,13 +175,14 @@ class FreefallService:
             self._runner.cancel()
 
     async def restart(self) -> None:
-        """A fresh brain and client (after a settings change). Live comes back on if it was on."""
+        """A fresh brain and client (after a settings change). Live stays off after it:
+        only the user opens the microphone."""
         async with self._restarting:
             await self._restart()
 
     async def _restart(self) -> None:
         working = self.live or self.task_running
-        self.relive = self.relive or (self.live and not self.quiet)
+        listening = self.live and not self.quiet
         await self.close()
         for p in (self.client, self.brain):
             if p is not None:
@@ -200,6 +200,8 @@ class FreefallService:
         self.task_running = self.live = self.recording = False
         if working:  # the runner was cancelled before it could say so
             await self.on_event({"ev": "stopped"})
+        if listening:
+            await self.on_event({"ev": "live.ended_by_restart"})
         await self.start()
 
     async def _run(self) -> None:
@@ -312,9 +314,6 @@ class FreefallService:
                 self.ready.set()
                 if self.voice:  # a fresh session after Esc twice keeps the choice
                     asyncio.create_task(self.send({"op": "voice", "on": True}))
-                if self.relive:
-                    self.relive = False
-                    asyncio.create_task(self.send({"op": "live", "on": True, "speak": False, "source": "pc"}))
             elif ev.get("ev") == "task":
                 self.task_running = ev.get("state") not in ("done", "stopped", "failed")
             elif ev.get("ev") == "live":
