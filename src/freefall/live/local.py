@@ -610,6 +610,14 @@ class LocalLiveBackend:
             await self._new_request(text)
             return
         await self._q.put(LiveEvent("user_said", text=text))
+        slow_s = getattr(self.interpreter, "hold_max_s", None)
+        if slow_s:
+            # Eve's chat provider can take a minute: a plain "stop" never waits for it, and nothing
+            # new happens on screen until the rest is understood.
+            if is_cancel_phrase(text):
+                await self._act_on({"do": "stop", "goal": "", "add": "", "say": ""}, text)
+                return
+            self.host.hold(True, slow_s)
         try:
             from . import voice
 
@@ -838,6 +846,8 @@ class LocalLiveBackend:
             elif result.get("error") == "stopped by the user":
                 self._busy = False
                 return
+            elif result.get("planner_stop"):
+                await self._say(summary)
             elif self._tries < RETRIES and not summary.startswith("Impossible"):
                 self._tries += 1
                 await self._call("operate", {"goal": f"{self._goal}\n(Last try stopped: {summary[:160]}. Continue from the current screen.)"})
@@ -890,17 +900,22 @@ def create(model: str, config, **kw) -> LocalLiveBackend:
     interpreter = None
     try:
         from ..providers import get_provider
+        from ..providers.eve import for_kind
         from . import voice
 
         provider = get_provider(getattr(config, "provider", "") or "anthropic:claude-haiku-5-5", config)
 
         async def interpreter(heard, state, confirm_open, question_open):
-            return await voice.interpret(provider, heard, state, confirm_open, question_open)
+            return await voice.interpret(for_kind(provider, "interpret"), heard, state, confirm_open, question_open)
+
+        interpreter.hold_max_s = getattr(provider, "hold_max_s", None)
     except Exception:
         interpreter = None
     early_start = config is None or (
         getattr(config, "early_start", "auto") != "off" and getattr(config, "stt_early", "auto") != "off"
     )
+    if getattr(interpreter, "hold_max_s", None):
+        early_start = False  # planning half a sentence would use up the user's chat limits
     backend = LocalLiveBackend(model, stt=http_stt, tts=http_tts, interpreter=interpreter, early_start=early_start)
     backend.pause_stt = getattr(config, "stt_early", "auto") != "off"
     return backend

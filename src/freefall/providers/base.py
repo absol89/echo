@@ -73,6 +73,12 @@ class ProviderError(RuntimeError):
         self.retry_after = retry_after
 
 
+
+class PlannerStop(ProviderError):
+    """Planning cannot go on and trying again right away will not help. The
+    message is one plain sentence for the user; the task stops with it."""
+
+
 # A model blip: the server was busy or failed, or the connection did. Planning
 # the same turn once more usually works (fix for "a single network error ends
 # the task"). Anything else (a refused key, a bad request, a missing model) is

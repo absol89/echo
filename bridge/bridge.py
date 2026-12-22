@@ -26,7 +26,7 @@ from websockets.datastructures import Headers
 from websockets.exceptions import ConnectionClosed
 from websockets.http11 import Request, Response
 
-from freefall_service import FreefallService
+from freefall_service import EVE_ENV, FreefallService
 from killswitch import EscTwice
 from local_model import LocalModel
 from screen import HEARTBEAT_S, Grabber
@@ -55,7 +55,7 @@ LOCAL_PORT = int(os.environ.get("ECHO_LOCAL_PORT", "8792"))
 # Eve's branch keeps its own folder, so it never reads or changes a real Freefall's settings.
 os.environ.setdefault("ECHO_CONFIG_DIR", str(Path.home() / ".config" / "echo-eve"))
 FREEFALL_CONFIG = Path(os.environ["ECHO_CONFIG_DIR"]) / "config.toml"
-MODELS = {"haiku": "anthropic:claude-haiku-5-5", "luna": "openai:gpt-6-luna", "deepseek": "deepseek:deepseek-flash"}
+MODELS = {"eve": "eve:planner", "haiku": "anthropic:claude-haiku-5-5", "luna": "openai:gpt-6-luna", "deepseek": "deepseek:deepseek-flash"}
 HERE = Path(__file__).resolve().parent
 APP_EXE = HERE.parent / "app" / "Echo.exe"
 TOKEN_FILE = HERE / "token.txt"
@@ -186,7 +186,7 @@ def current_model() -> str:
     try:
         text = FREEFALL_CONFIG.read_text(encoding="utf-8")
     except OSError:
-        return "haiku"
+        return "eve" if EVE_ENV else "haiku"
     for line in text.splitlines():
         if line.strip().startswith("provider") and "=" in line:
             value = line.split("=", 1)[1].strip().strip('"')
@@ -218,39 +218,73 @@ def ensure_config() -> None:
         if not FREEFALL_CONFIG.exists():
             FREEFALL_CONFIG.parent.mkdir(parents=True, exist_ok=True)
             FREEFALL_CONFIG.write_text(DEFAULT_CONFIG, encoding="utf-8")
+            _eve_default(DEFAULT_CONFIG)
             return
         text = FREEFALL_CONFIG.read_text(encoding="utf-8")
         if not _provider_line(text.splitlines()):
-            FREEFALL_CONFIG.write_text(_with_provider(text, MODELS["haiku"]), encoding="utf-8")
+            text = _with_provider(text, MODELS["haiku"])
+            FREEFALL_CONFIG.write_text(text, encoding="utf-8")
+        _eve_default(text)
     except OSError as exc:
         log.warning("could not write %s: %s", FREEFALL_CONFIG, exc)
 
 
-def _provider_line(lines: list[str]) -> int | None:
+EVE_MARK = "# Eve plans by default (set once; the Echo menu can change it)."
+
+
+def _eve_default(text: str) -> None:
+    """The first start from Eve makes Eve the planner, once: a later choice in Echo's menu stays."""
+    if EVE_ENV and EVE_MARK not in text:
+        FREEFALL_CONFIG.write_text(f"{EVE_MARK}\n" + _with_model(text, "eve"), encoding="utf-8")
+
+
+def _with_model(text: str, model: str) -> str:
+    """The planner line, and a click risk check that fits it: offline with Eve, so it needs no key and no chat."""
+    text = _with_provider(text, MODELS[model])
+    if model == "eve":
+        return _with_provider(text, "local", "decider")
+    lines = text.splitlines()
+    i = _provider_line(lines, "decider")
+    return _with_provider(text, "openai:gpt-6-luna", "decider") if i is not None and '"local"' in lines[i] else text
+
+
+def _provider_line(lines: list[str], name: str = "provider") -> int | None:
     """Index of the top-level `provider = ...` line (not one inside a [table])."""
     for i, ln in enumerate(lines):
         t = ln.strip()
         if t.startswith("["):
             return None
-        if t.startswith("provider") and t[len("provider"):].lstrip().startswith("="):
+        if t.startswith(name) and t[len(name):].lstrip().startswith("="):
             return i
     return None
 
 
-def _with_provider(text: str, value: str) -> str:
+def _with_provider(text: str, value: str, name: str = "provider") -> str:
     lines = text.splitlines()
-    i = _provider_line(lines)
+    i = _provider_line(lines, name)
     if i is not None:
-        lines[i] = f'provider = "{value}"'
+        lines[i] = f'{name} = "{value}"'
     else:
-        lines.insert(0, f'provider = "{value}"')  # before any [table], so it stays top-level
+        lines.insert(0, f'{name} = "{value}"')  # before any [table], so it stays top-level
     return "\n".join(lines) + "\n"
 
 
 def set_model(model: str) -> None:
     ensure_config()
     text = FREEFALL_CONFIG.read_text(encoding="utf-8")
-    FREEFALL_CONFIG.write_text(_with_provider(text, MODELS[model]), encoding="utf-8")
+    FREEFALL_CONFIG.write_text(_with_model(text, model), encoding="utf-8")
+
+
+def eve_blocker(live: bool) -> str | None:
+    """Why a typed task cannot start with Eve as the planner, in words for the user; None when it can."""
+    if current_model() != "eve":
+        return None
+    if not EVE_ENV:
+        return "Eve plans for Echo, but Echo was not started by Eve. Quit Echo and start it from Eve's settings."
+    if not live:
+        # Live also opens the microphone, so only the user turns it on.
+        return "Turn on Live conversation in Echo's menu first, then send this again. Live also listens to your microphone."
+    return None
 
 
 def tailscale_ip(wait_s: float = 30) -> str | None:
@@ -532,6 +566,9 @@ class Hub:
         """A task typed on the PC (tray menu); the phone sees it too."""
         if self.ff is None or self.busy:
             return
+        if (blocker := eve_blocker(self.ff.live)) is not None:
+            await self.broadcast_local({"type": "note", "text": blocker})
+            return
         tid = "pc-" + uuid.uuid4().hex[:8]
         self.task_id = tid
         if not await self.ff.send({"op": "task", "text": text}):
@@ -660,6 +697,9 @@ class Hub:
             await c.send({"type": "task.done", "id": tid, "ok": False,
                           "summary": f"Add your {prov} API key in the menu that just opened."})
             await c.send({"type": "key.needed", "name": need})
+            return
+        if (blocker := eve_blocker(bool(self.ff is not None and self.ff.live))) is not None:
+            await c.send({"type": "task.done", "id": tid, "ok": False, "summary": blocker})
             return
         if self._is_duplicate_task(text):
             log.info("Ignoring duplicate task.start %s (%r)", tid, text[:80])
@@ -912,6 +952,8 @@ class Hub:
             log.info("Quit from the Echo bar")
             restore_cursor()
             self.quit()
+        elif kind == "voice.talk" and self.ff is not None and (blocker := eve_blocker(self.ff.live)) is not None:
+            await c.send({"type": "note", "text": blocker})
         elif kind == "voice.talk" and self.ff is not None:
             await self.ff.send({"op": "talk"})
         elif kind == "settings.get":

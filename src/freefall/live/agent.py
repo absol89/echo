@@ -33,6 +33,8 @@ from ..capture.ring import shows_after
 from ..commands import POINTER, VERB_ALIASES, Command, Rejected, parse_line, quote
 from ..decide.base import Question
 from ..early_start import SpeculativeState, classify_command, final_confirms_partial, is_complete_clause
+from ..providers.base import PlannerStop
+from ..providers.eve import for_kind
 from ..types import Frame, ToolSpec
 from . import minicpm
 from .base import PER_MINUTE, LiveBackend, LiveEvent, Usage
@@ -1446,26 +1448,35 @@ class LiveAgent:
     # ---- Echo voice host (live/local.py calls these) ----
     HOLD_MAX_S = 10.0
 
-    def hold(self, on: bool) -> None:
+    def hold(self, on: bool, max_s: float | None = None) -> None:
         """Speech started (on) or was understood (off): no new action while held."""
         if self._hold_release is not None:
             self._hold_release.cancel()
             self._hold_release = None
         if on:
+            limit = max_s or self.HOLD_MAX_S
+            self._hold_until = asyncio.get_running_loop().time() + limit
             self.voice_free.clear()
             self.trace.append({"t": round(self.s.clock.now(), 3), "voice_hold": True})
             # Never held for good: a lost utterance lets go after HOLD_MAX_S.
-            self._hold_release = asyncio.get_running_loop().call_later(self.HOLD_MAX_S, self.voice_free.set)
+            self._hold_release = asyncio.get_running_loop().call_later(limit, self.voice_free.set)
         else:
             self.voice_free.set()
 
     async def wait_voice(self) -> None:
         if self.voice_free is not None and not self.voice_free.is_set():
-            try:
-                async with asyncio.timeout(self.HOLD_MAX_S + 1):
-                    await self.voice_free.wait()
-            except TimeoutError:
-                self.voice_free.set()
+            loop = asyncio.get_running_loop()
+            while not self.voice_free.is_set():
+                # A slow planner may extend the hold while a line already waits here.
+                left = getattr(self, "_hold_until", loop.time() + self.HOLD_MAX_S) + 1 - loop.time()
+                if left <= 0:
+                    self.voice_free.set()
+                    break
+                try:
+                    async with asyncio.timeout(left):
+                        await self.voice_free.wait()
+                except TimeoutError:
+                    pass
 
     def steer(self, text: str) -> None:
         """The user added to the running task ("and make it bigger")."""
@@ -2146,7 +2157,10 @@ class LiveAgent:
         ring = self.s.ring
         if self.operator.startswith("owl:"):
             if os.environ.get("ECHO_LOCAL_LOOP", "plan") == "plan":
-                return await self._operate_plan(goal, trace, result)
+                try:
+                    return await self._operate_plan(goal, trace, result)
+                except PlannerStop as exc:
+                    return {**result(str(exc)), "planner_stop": True}
             return await self._operate_owl(goal, trace, result)
         async with self._action_turn() as error:
             if error:
@@ -2206,7 +2220,7 @@ class LiveAgent:
 
         if hasattr(self.s, "label"):
             await self.s.label("Thinking", "Thinking…")
-        cloud = self._plan_cloud_provider()
+        cloud = for_kind(self._plan_cloud_provider(), "answer")
         if cloud is None:
             return {"ok": False, "error": "Cloud model unavailable"}
         t0 = time.monotonic()
@@ -2576,7 +2590,7 @@ class LiveAgent:
                             self.steer_notes.clear()
                         entry["names"] = len(names)
                         if use_cloud and cloud is None and cloud_mode != "never":
-                            cloud = self._plan_cloud_provider()
+                            cloud = for_kind(self._plan_cloud_provider(), "plan")
                             if auto and cloud is None:
                                 return result("Cloud planning needed but unavailable")
                             use_cloud = cloud is not None
@@ -3165,6 +3179,9 @@ class LiveAgent:
                                         self.steer_notes.clear()
                                     continue
                             return result(said or "Done", True)
+                    except PlannerStop as exc:
+                        entry["error"] = f"PlannerStop: {exc}"[:160]
+                        raise
                     except TimeoutError as exc:
                         entry["error"] = f"TimeoutError: {exc}"[:160]
                         timeout_retries = entry.get("timeout_retries", 0)
@@ -4207,6 +4224,14 @@ class LiveAgent:
                 "(a menu still open, the old name, no new item, blank/wrong page, still loading)."
             ),
         )
+        planner_check = getattr(self._plan_cloud_provider(), "check", None)
+        if planner_check is not None:
+            try:
+                p = await planner_check(q.instructions, images)
+            except PlannerStop:
+                return None
+            self.metrics.decisions += 1
+            return p
         try:
             async with asyncio.timeout(4):
                 answers = await self.decider.decide([q], images=images)

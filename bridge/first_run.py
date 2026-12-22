@@ -64,7 +64,9 @@ KEY_NAMES = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "DEEPSEEK_
 
 def has_key() -> bool:
     try:
-        from freefall_service import user_env
+        from freefall_service import EVE_ENV, user_env
+        if EVE_ENV:
+            return True  # Eve plans: no key needed
         return bool(user_env().get("ANTHROPIC_API_KEY"))
     except Exception:
         return bool(os.environ.get("ANTHROPIC_API_KEY"))
@@ -280,7 +282,7 @@ a{color:#f3a3c7;text-decoration:none}
 <div class="bar"><div class="fill" id="f"></div></div><div class="hint" id="g"></div></div>
 <div class="card" id="kc">
  <div id="plw"><label for="pl">Planner (the AI that decides each step)</label>
- <select id="pl"><option value="haiku">Claude Haiku 5.5 (Anthropic)</option><option value="luna">GPT-6 Luna (OpenAI)</option>
+ <select id="pl"><option value="eve">Eve (no API key)</option><option value="haiku">Claude Haiku 5.5 (Anthropic)</option><option value="luna">GPT-6 Luna (OpenAI)</option>
  <option value="deepseek">DeepSeek Flash</option></select><div class="gap"></div></div>
  <label for="pv">API key</label>
  <select id="pv"><option value="ANTHROPIC_API_KEY">Anthropic</option><option value="OPENAI_API_KEY">OpenAI</option>
@@ -317,7 +319,7 @@ async function tick(){try{S=await (await fetch(base+'state',{cache:'no-store'}))
 tick();
 $('pv').onchange=paint;
 $('pl').onchange=async()=>{const r=await (await fetch(base+'model',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:$('pl').value})})).json();
- const k=need[$('pl').value];if(!S.saved.includes(k)){$('pv').value=k;paint();$('kh').textContent=names[k]+' needs a key: paste it here.';}
+ const k=need[$('pl').value];if(k&&!S.saved.includes(k)){$('pv').value=k;paint();$('kh').textContent=names[k]+' needs a key: paste it here.';}
  else $('kh').innerHTML=r.ok?'<span class="ok">Planner switched.</span>':'Stop the task first, then switch.';};
 $('b').onclick=async()=>{const k=$('k').value.trim(),n=$('pv').value;
  const r=await (await fetch(base+'key',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,key:k})})).json();

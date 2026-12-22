@@ -33,6 +33,7 @@ VENDORS: dict[str, str] = {
     "llamacpp": "openai_compatible",  # Echo: llama.cpp llama-server, local GPU
     "chatgpt": "chatgpt",
     "codex": "chatgpt",
+    "eve": "eve",  # Echo: ParadigmEve plans with the user's own chat provider
     "fake": "fake",
 }
 

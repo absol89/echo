@@ -52,6 +52,7 @@ pub enum Act {
     /// The key typed in the menu is ready: the bar takes it with `take_key`.
     KeySave,
     Tour,
+    Eve,
 }
 
 /// A key typed into the menu, waiting for the bar to send it (env name, key).
@@ -63,7 +64,9 @@ pub fn take_key() -> Option<(&'static str, String)> {
 }
 
 /// The planner models, in menu order: (id the bridge uses, name shown, key it needs).
-pub const PLANNERS: [(&str, &str, Act); 3] = [
+/// Eve plans with the chat provider chosen there, so it names itself: no key.
+pub const PLANNERS: [(&str, &str, Act); 4] = [
+    ("eve", "Eve", Act::Eve),
     ("haiku", "Claude Haiku 5.5", Act::KeyAnthropic),
     ("luna", "GPT-6 Luna", Act::KeyOpenai),
     ("deepseek", "DeepSeek V4.1 Flash", Act::KeyDeepseek),
@@ -80,12 +83,30 @@ fn key_bit(a: Act) -> u8 {
     KEYS.iter().position(|k| k.0 == a).map(|i| 1u8 << i).unwrap_or(0)
 }
 
+/// Whether planner `i` still waits for its API key (`keys` = the saved ones).
+fn needs_key(i: usize, keys: u8) -> bool {
+    let bit = key_bit(PLANNERS[i].2);
+    bit != 0 && keys & bit == 0
+}
+
+/// The planner a menu row picks: its index in PLANNERS.
+pub fn planner(a: Act) -> Option<usize> {
+    let id = match a {
+        Act::Eve => "eve",
+        Act::Haiku => "haiku",
+        Act::Luna => "luna",
+        Act::Deep => "deepseek",
+        _ => return None,
+    };
+    PLANNERS.iter().position(|p| p.0 == id)
+}
+
 impl Act {
     pub fn from(n: usize) -> Option<Act> {
         use Act::*;
         [
             Stop, Live, Voice, Haiku, Luna, Deep, Autostart, Update, Hide, Quit, OpenPlanner, OpenKeys,
-            KeyAnthropic, KeyOpenai, KeyDeepseek, KeyGemini, KeySave, Tour,
+            KeyAnthropic, KeyOpenai, KeyDeepseek, KeyGemini, KeySave, Tour, Eve,
         ]
             .into_iter()
             .find(|a| *a as usize == n)
@@ -169,12 +190,10 @@ fn label(a: Act, s: &State) -> (&'static str, Option<&'static str>) {
         Act::Hide => ("Hide", None),
         Act::Quit => ("Quit Echo", None),
         Act::Tour => ("How to use Echo", None),
-        Act::OpenPlanner => ("Planner", Some(PLANNERS[(s.model as usize).min(2)].1)),
+        Act::OpenPlanner => ("Planner", Some(PLANNERS[(s.model as usize).min(PLANNERS.len() - 1)].1)),
         Act::OpenKeys => ("API keys", None),
         Act::KeySave => ("Save", None),
-        Act::Haiku => (PLANNERS[0].1, None),
-        Act::Luna => (PLANNERS[1].1, None),
-        Act::Deep => (PLANNERS[2].1, None),
+        Act::Eve | Act::Haiku | Act::Luna | Act::Deep => (PLANNERS[planner(a).unwrap_or(0)].1, None),
         Act::KeyAnthropic | Act::KeyOpenai | Act::KeyDeepseek | Act::KeyGemini => {
             let i = KEYS.iter().position(|k| k.0 == a).unwrap_or(0);
             (KEYS[i].1, Some(if s.keys & key_bit(a) != 0 { "Saved · change" } else { "Add key" }))
@@ -223,7 +242,7 @@ fn build(state: &State, open: Option<Act>, editing: Option<Act>) -> Vec<Row> {
         Row::Expand(Act::OpenPlanner),
     ]);
     if open == Some(Act::OpenPlanner) {
-        rows.extend([Row::Sub(Act::Haiku), Row::Sub(Act::Luna), Row::Sub(Act::Deep)]);
+        rows.extend([Row::Sub(Act::Eve), Row::Sub(Act::Haiku), Row::Sub(Act::Luna), Row::Sub(Act::Deep)]);
     }
     rows.push(Row::Expand(Act::OpenKeys));
     if open == Some(Act::OpenKeys) {
@@ -504,19 +523,13 @@ fn draw(m: &Menu, pen: &Pen) -> Result<Vec<(Hot, (f32, f32, f32, f32))>, String>
                 }
             }
             Row::Sub(a) => {
-                let pick = PLANNERS.iter().position(|pl| match a {
-                    Act::Haiku => pl.0 == "haiku",
-                    Act::Luna => pl.0 == "luna",
-                    Act::Deep => pl.0 == "deepseek",
-                    _ => false,
-                });
-                if let Some(j) = pick {
+                if let Some(j) = planner(*a) {
                     if j == m.state.model as usize {
                         // A lit dot for the chosen planner.
                         let (dx, dy) = (x + 16.0 * k, y + rh / 2.0);
                         pen.circle(dx, dy, 4.0 * k, accent(pen, &p, dx - 4.0 * k, dx + 4.0 * k));
                     }
-                    if m.state.keys & key_bit(PLANNERS[j].2) == 0 {
+                    if needs_key(j, m.state.keys) {
                         let ht = paint::text("needs a key", 11.5 * k, 400, rw, false)?;
                         pen.text(&ht, right - ht.width, y + (rh - ht.height) / 2.0, pen.solid(Rgba::hex(0xFFB088, 0.85)));
                     }
@@ -627,15 +640,11 @@ fn choose(hot: Hot) {
                 m.hover = None;
                 (true, true)
             }
-            Act::Haiku | Act::Luna | Act::Deep => {
-                m.state.model = match act {
-                    Act::Luna => 1,
-                    Act::Deep => 2,
-                    _ => 0,
-                };
+            Act::Eve | Act::Haiku | Act::Luna | Act::Deep => {
+                m.state.model = planner(act).unwrap_or(0) as u8;
                 // No key for it yet: open its key field right here.
                 let need = PLANNERS[m.state.model as usize].2;
-                if m.state.keys & key_bit(need) == 0 {
+                if needs_key(m.state.model as usize, m.state.keys) {
                     m.open = Some(Act::OpenKeys);
                     m.editing = Some(need);
                     m.rows = build(&m.state, m.open, m.editing);
@@ -843,5 +852,22 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: 
         }
         // SAFETY: default handling for everything else.
         _ => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn eve_plans_without_a_key_and_every_planner_has_a_row() {
+        assert_eq!(planner(Act::Eve), Some(0));
+        assert!(!needs_key(0, 0));
+        for act in [Act::Haiku, Act::Luna, Act::Deep] {
+            let i = planner(act).unwrap();
+            assert!(needs_key(i, 0) && !needs_key(i, key_bit(PLANNERS[i].2)));
+        }
+        assert_eq!(planner(Act::Tour), None);
+        assert_eq!(Act::from(Act::Eve as usize), Some(Act::Eve));
     }
 }

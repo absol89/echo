@@ -130,6 +130,7 @@ def _key_vendor(spec: str) -> str | None:
         "whisper-local",
         "chatgpt",
         "codex",
+        "eve",  # Echo: ParadigmEve plans with the account signed in there
         "parakeet",
         "canary",
         "whisper",

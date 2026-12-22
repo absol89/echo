@@ -4,6 +4,18 @@ This branch is Echo as ParadigmEve (Eve) uses it. It starts from `main`, which f
 
 What is different here:
 
+- **Eve plans.** Started by Eve, Echo asks Eve what to do next (`src/freefall/providers/eve.py`, `eve:planner`) and Eve
+  asks the chat provider chosen in its settings, so Echo needs no API key. Eve passes a `127.0.0.1` address and a token
+  for that run in `ECHO_EVE_URL` and `ECHO_EVE_TOKEN`; only Echo's brain keeps them. The provider only chooses steps:
+  Echo Vision finds the spot on the screen and Echo does the input. A provider that takes no pictures gets a description
+  that Echo Vision writes on this PC. A planner with your own API key can still be picked in Echo's menu.
+  - Each step takes seconds to minutes. `bridge/logs/bridge.log` shows provider, mode and time per step on lines with
+    `[eve-planner]`, never what was asked or seen.
+  - Typed tasks and push to talk need Live on, because the path without Live plans with pixel positions. Echo asks for
+    that and never opens the microphone by itself.
+  - The risk check before a click runs offline (`decider = "local"`). Whether a whole task is done is asked through Eve.
+  - Echo waits for the whole sentence before planning, and a spoken "stop" never waits for the planner.
+
 - **No self-update.** `bridge/updater.py` is gone. The menu item and "update yourself" only say that updates are off.
 - **Pinned model.** `installer/models.json` downloads Echo Vision 1 from one fixed Hugging Face commit
   (`7b1524389b9d0ffab5f8f18cc1c8c787c34d37ea`), and each file's size and SHA-256 are checked before it is used.

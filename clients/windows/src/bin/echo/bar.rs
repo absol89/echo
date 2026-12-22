@@ -1165,17 +1165,11 @@ fn menu_choice(b: &mut Bar, act: menu::Act) {
             }
         }
         Act::Voice => send(b, json!({"type": "voice.set", "on": !b.voice})),
-        Act::Haiku | Act::Luna | Act::Deep => {
-            let (model, name, need) = match act {
-                Act::Luna => menu::PLANNERS[1],
-                Act::Deep => menu::PLANNERS[2],
-                _ => menu::PLANNERS[0],
-            };
+        Act::Eve | Act::Haiku | Act::Luna | Act::Deep => {
+            let (model, name, _) = menu::PLANNERS[menu::planner(act).unwrap_or(0)];
             if model != b.model {
                 b.model = model.into();
                 send(b, json!({"type": "settings.set", "model": model}));
-                let bit = menu::KEYS.iter().position(|k| k.0 == need).map(|i| 1u8 << i).unwrap_or(0);
-                let _ = bit;
                 note(b, &format!("Planner: {name}"));
             }
         }
@@ -1923,7 +1917,7 @@ pub fn run(at_login: bool) -> Result<(), String> {
             b.visible = !at_login || place.visible;
             b.hotkey = hotkey;
             b.started = Some(Instant::now());
-            b.model = "haiku".into();
+            b.model = "eve".into();
             // The first start: the welcome tour, once.
             if b.visible && !store::home().join("tour-seen").exists() && std::env::var_os("ECHO_NO_TOUR").is_none() {
                 open_tour(b);

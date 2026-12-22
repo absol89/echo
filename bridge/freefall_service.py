@@ -32,6 +32,9 @@ BOOT = (
     "sys.argv[0] = 'freefall'; runpy.run_module('freefall.cli', run_name='__main__')"
 )
 
+# Eve's planner address and token for this run. Taken out of the environment here, so only the brain gets them.
+EVE_ENV = {name: os.environ.pop(name) for name in ("ECHO_EVE_URL", "ECHO_EVE_TOKEN") if name in os.environ}
+
 Event = dict
 OnEvent = Callable[[Event], Awaitable[None]]
 
@@ -217,7 +220,7 @@ class FreefallService:
 
     async def _start_brain(self, job: BrainJob) -> None:
         env = user_env()
-        env.update(FREEFALL_OWNER_TOKEN=self._token, PYTHONIOENCODING="utf-8")
+        env.update(FREEFALL_OWNER_TOKEN=self._token, PYTHONIOENCODING="utf-8", **EVE_ENV)
         # Voice commands: local Parakeet speech-to-text, loaded on first use
         # and freed after 5 idle minutes; Live mode may still be turned on.
         env.update(FREEFALL_STT=os.environ.get("ECHO_STT", "parakeet:v3"), FREEFALL_SPEECH_PRELOAD="0",
@@ -256,7 +259,9 @@ class FreefallService:
     async def _drain_brain(self, brain) -> None:
         assert brain is not None and brain.stdout is not None
         while line := await brain.stdout.readline():
-            log.debug("brain: %s", line.decode("utf-8", "replace").rstrip())
+            text = line.decode("utf-8", "replace").rstrip()
+            # Which provider planned a step and how long it took (never what was asked or seen).
+            log.log(logging.INFO if text.startswith("[eve-planner]") else logging.DEBUG, "brain: %s", text)
         if not self.closing and brain is self.brain and self.client and self.client.returncode is None:
             log.error("the Freefall brain exited (%s)", brain.returncode)
             await self.on_event({"ev": "error", "message": "the Freefall brain stopped"})

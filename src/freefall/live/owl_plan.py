@@ -297,7 +297,9 @@ async def next_cloud(
     ttft_limit = (
         float(first_token_timeout_s)
         if first_token_timeout_s is not None
-        else float(os.environ.get("ECHO_PLAN_TIMEOUT_S", "8.0"))
+        else float(getattr(provider, "first_token_timeout_s", None)
+                   if getattr(provider, "first_token_timeout_s", None) is not None
+                   else os.environ.get("ECHO_PLAN_TIMEOUT_S", "8.0"))
     )
     chunk_limit = max(ttft_limit * 2.5, 20.0)
     t_req = time.monotonic()
