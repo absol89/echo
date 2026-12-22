@@ -246,3 +246,13 @@ def test_live_with_eve_waits_for_the_whole_sentence():
 def test_eve_needs_no_key():
     from freefall.cli import _key_vendor, _vendor_has_key
     assert _key_vendor("eve:planner") is None and _vendor_has_key(Config(), "eve:planner")
+
+
+def test_a_retried_step_gives_eve_its_full_time(monkeypatch):
+    """1.0.4 limits a step after a timeout to 30 s; Eve answers in seconds to minutes and holds its own deadline."""
+    limits = []
+    real = asyncio.timeout
+    monkeypatch.setattr(asyncio, "timeout", lambda s: limits.append(s) or real(s))
+    p = provider(lambda _body: ok(PLAN)).for_kind("plan")
+    asyncio.run(owl_plan.next_cloud(owl_plan.Planner("open Notepad"), p, _frame(1), [], first_token_timeout_s=30.0))
+    assert 30.0 not in limits

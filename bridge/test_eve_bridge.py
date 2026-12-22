@@ -1,5 +1,6 @@
 """Offline tests: Eve as the planner in the bridge. No UI, network, or Echo processes."""
 import asyncio
+import json
 import tempfile
 import tomllib
 import unittest
@@ -50,7 +51,7 @@ class EvePlanner(unittest.TestCase):
 
     def run_task(self, live):
         bridge.ensure_config()
-        hub = Mock(busy=False, first_run=Mock(saved_names=Mock(return_value=[])))
+        hub = Mock(busy=False, first_run=Mock(saved_names=Mock(return_value=[]), vision_missing=Mock(return_value=False)))
         hub.ff.live = live
         hub.ff.send = AsyncMock(return_value=True)
         hub.set_live = AsyncMock()
@@ -80,6 +81,32 @@ class EvePlanner(unittest.TestCase):
         asyncio.run(bridge.Hub.start_local_task(hub, "open Notepad"))
         self.assertIn("Turn on Live", hub.broadcast_local.await_args.args[0]["text"])
         hub.ff.send.assert_not_called()
+
+    def live_start(self, msg):
+        """What the hub does with one live.start from the bar."""
+        bridge.ensure_config()
+
+        class Socket:
+            remote_address = ("127.0.0.1", 1)
+
+            async def __aiter__(self):
+                yield json.dumps({"type": "live.start", "speak": False, **msg})
+
+        hub = Mock(clients=set(), live_phone=None, set_live=AsyncMock(return_value=True))
+        hub.ff.live = hub.ff.quiet = False
+        client = Mock(send=AsyncMock(), local=True)
+        with patch.object(bridge, "Client", Mock(return_value=client)):
+            asyncio.run(bridge.Hub.handler(hub, Socket()))
+        return hub.set_live, client.send
+
+    def test_the_bar_cannot_open_the_microphone_by_itself(self):
+        set_live, told = self.live_start({"auto": True})
+        set_live.assert_not_called()
+        self.assertFalse(told.await_args.args[0]["on"])
+
+    def test_the_user_still_turns_live_on(self):
+        set_live, _ = self.live_start({"source": "pc"})
+        set_live.assert_awaited_once()
 
     def test_first_run_asks_for_no_key(self):
         import freefall_service

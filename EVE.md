@@ -16,6 +16,13 @@ What is different here:
   - The risk check before a click runs offline (`decider = "local"`). Whether a whole task is done is asked through Eve.
   - Echo waits for the whole sentence before planning, and a spoken "stop" never waits for the planner.
 
+- **Files and scripts ask first.** Lines that act without a click (`file.*`, `blender.run`, `photoshop.run`,
+  `aftereffects.run`, `premiere.timeline`) use the same question as risky clicks; only `file.list` runs by itself. Stopping
+  Echo also ends a running Blender or After Effects script. Photoshop itself finishes a script it has already started.
+- **Live waits for the user.** Upstream's bar turns Live, and so the microphone, on as soon as it connects. With Eve as the
+  planner the bridge ignores that; only the user turns Live on. If it was on, it comes back after a settings change
+  restarts Echo's brain.
+- **Vulkan only.** llama.cpp's CUDA build is neither downloaded nor used unless `ECHO_GPU_BACKEND=cuda` is set.
 - **No self-update.** `bridge/updater.py` is gone. The menu item and "update yourself" only say that updates are off.
 - **Pinned model.** `installer/models.json` downloads Echo Vision 1 from one fixed Hugging Face commit
   (`7b1524389b9d0ffab5f8f18cc1c8c787c34d37ea`), and each file's size and SHA-256 are checked before it is used.
