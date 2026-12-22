@@ -437,9 +437,12 @@ class Hub:
         elif kind == "label":
             lbl = str(ev.get("label", ""))
             detail = ev.get("detail")
-            if lbl == "Paused":
+            if lbl == "Paused" and detail == "over":
+                pass  # only the client's receipt: the task had already ended, nothing is paused
+            elif lbl == "Paused":
                 self.paused = True
-                shown_detail = str(detail or "Paused · say continue")
+                # A typed request keeps the microphone closed: there "say continue" cannot work, the button does.
+                shown_detail = "Paused" if self.ff is not None and self.ff.quiet else str(detail or "Paused · say continue")
                 await self.broadcast({
                     "type": "task.paused",
                     "paused": True,

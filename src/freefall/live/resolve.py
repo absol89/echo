@@ -288,7 +288,10 @@ def _token_credit(w: str, cw: set[str]) -> float:
 
 
 def score_candidate(target_words: list[str], roles: set[str] | None, c: dict) -> float:
-    cw = set(words(candidate_text(c)))
+    said = words(candidate_text(c))
+    cw = set(said)
+    if 0 < len(target_words) <= 3 and len(said) > 12 and c.get("role", "") in ("AXStaticText", "text", ""):
+        return 0.0  # a word somewhere in a paragraph is no button: "Cheapest" clicked a note on prices (2026-12-22)
     if not target_words:
         s = 0.6 if roles else 0.0
     else:

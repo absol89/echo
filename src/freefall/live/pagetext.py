@@ -5,6 +5,7 @@ screenshot by screenshot."""
 
 from __future__ import annotations
 
+import time
 import asyncio
 import re
 import subprocess
@@ -104,3 +105,29 @@ async def read_front(timeout_s: float = 8.0, limit: int | None = MAX_CHARS) -> t
     if text == "NO_TEXT":
         return title, "this window does not share its text; read it from the screen instead"
     return title, text
+
+
+# "Fetching results, 26%", "Checking prices from multiple sources...", "Cargando..."
+_LOADING = re.compile(r"^\W*(?:fetching|loading|checking|searching|finding|looking for|updating|refreshing|please wait|"
+                      r"cargando|buscando|comprobando|obteniendo|actualizando|espera)\b.{0,80}(?:\.\.\.|…|\d ?%)\W*$", re.I | re.M)
+
+
+async def read_settled(read=None, *, quiet_s: float = 0.7, sleep=asyncio.sleep, clock=time.monotonic) -> tuple[str, str]:
+    """The front page once it stopped changing. A list read right after a click is still the old one: Echo
+    answered 526 euros while the page was "Fetching results, 26%" and ended at 415 (2026-12-22).
+    A page that never rests is taken after 3 s, one that keeps saying it loads after 9 s, or when
+    nothing moved for 4 s (the word is just there)."""
+    read = read or (lambda: read_front(limit=None))
+    t0 = still = clock()
+    title, text = await read()
+    while True:
+        busy = bool(_LOADING.search(text))
+        await sleep(quiet_s)
+        title, new = await read()
+        now = clock()
+        if new != text:
+            text, still = new, now
+        elif not busy or now - still >= 4:
+            return title, text
+        if now - t0 >= (9 if _LOADING.search(text) else 3):
+            return title, text

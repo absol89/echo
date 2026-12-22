@@ -14,6 +14,11 @@ TASKS = {"ps_canvas_undo": "Photoshop", "vscode_fib_run": "VS Code", "pro_vscode
          "blender_red_cube": "Blender", "obs_video_specs": "OBS", "waa_calc_to_notepad": "Two apps",
          "waa20_paint_03": "Paint", "waa20_fe_02": "Move files", "sort": "Sort files", "explorer_undo_rename": "Explorer"}
 SHOW = sys.argv[1].split(",")
+# What each bar shown was asked to do, in three short lines.
+SAYS = {"ps_canvas_undo": "Draw a shape\nin Photoshop\nand save it", "vscode_fib_run": "Write and run\na program in\nVS Code",
+        "waa_calc_to_notepad": "Calculator sum\nsaved into\nNotepad", "sort": "Sort a messy\nfolder into\nsubfolders",
+        "waa20_fe_02": "Move files to\nanother folder", "waa20_paint_03": "Resize a canvas\nin Paint", "obs_video_specs": "Read the video\nsettings in OBS",
+        "explorer_undo_rename": "Rename a file\nand undo it", "blender_red_cube": "Make a red cube\nin Blender"}
 
 
 def read(logs):
@@ -51,7 +56,7 @@ def main():
     img = Image.new("RGB", (W, H), (255, 255, 255))
     d, F = ImageDraw.Draw(img), g.font
     d.text((pad, 50 * S), f"Echo is now {old / new:.1f}x faster", font=F(g.FONT_B, 76), fill=g.INK)
-    d.text((pad, 158 * S), "Average time to finish a task on Windows", font=F(g.FONT, 38), fill=g.SUB)
+    d.text((pad, 158 * S), "Time to finish the same task on the same PC, in seconds", font=F(g.FONT, 38), fill=g.SUB)
     x = pad
     for echo, label in ((False, "Old (1.0.3)"), (True, "New (1.0.4)")):
         if echo:
@@ -60,8 +65,8 @@ def main():
             d.rounded_rectangle([x, 236 * S, x + 34 * S, 270 * S], 8 * S, fill=g.GREYS[0])
         d.text((x + 48 * S, 230 * S), label, font=F(g.FONT_SB, 32), fill=g.INK)
         x += 290 * S
-    groups = [("Average", old, new)] + [(TASKS[t], middle(runs[t]["v103"]), middle(runs[t]["stream"])) for t in SHOW]
-    top, base = 390 * S, H - 150 * S
+    groups = [(f"Average of\n{len(fair)} tasks", old, new)] + [(SAYS[t], middle(runs[t]["v103"]), middle(runs[t]["stream"])) for t in SHOW]
+    top, base = 390 * S, H - 218 * S
     vmax = max(v for _, a, b in groups for v in (a, b))
     slot = (W - 2 * pad) / len(groups)
     bw = int(slot * 0.36)
@@ -78,8 +83,9 @@ def main():
                 d.rounded_rectangle([bx, by, bx + bw, base - 1], 10 * S, fill=g.GREYS[0])
                 d.rectangle([bx, base - 10 * S, bx + bw, base - 1], fill=g.GREYS[0])
             center(d, bx + bw / 2, by - 50 * S, f"{v:.0f} s", F(g.FONT_B if echo else g.FONT_SB, 34), g.INK if echo else g.SUB)
-        center(d, cx, base + 18 * S, label, F(g.FONT_B if i == 0 else g.FONT_SB, 34), g.INK)
-    center(d, W / 2, H - 62 * S, f"Average of {len(fair)} real tasks, middle of 3 runs, same PC and same AI models", F(g.FONT, 26), g.SUB)
+        for n, part in enumerate(label.split("\n")):
+            center(d, cx, base + (18 + 38 * n) * S, part, F(g.FONT_B if i == 0 else g.FONT_SB, 28), g.INK)
+    center(d, W / 2, H - 62 * S, "Each task run 3 times, middle result shown. Lower is better.", F(g.FONT, 26), g.SUB)
     img.resize((W // S, H // S), Image.LANCZOS).save(OUT, optimize=True)
 
 

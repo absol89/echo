@@ -251,6 +251,20 @@ impl State {
     }
 }
 
+/// Echo: nothing is written under the arrow while it thinks or works ("Clicking OK" was
+/// annoying, 2026-12-22). Only what the user has to act on shows there.
+pub fn pill_shows(state: State) -> bool {
+    matches!(state, State::Paused | State::Waiting | State::Error)
+}
+
+/// The band of colour behind the thinking dots: peach, pink, lilac and round again, once per 1.0.
+fn flow(pal: &Palette, u: f64) -> Rgba {
+    let at = u.rem_euclid(1.0) as f32 * 3.0;
+    let c = [pal.canopy_hi, pal.canopy, pal.canopy_deep];
+    let i = (at as usize).min(2);
+    c[i].mix(c[(i + 1) % 3], at - i as f32)
+}
+
 /// The pill's words for a label: never show a bare "Working" pill.
 /// Shows "Thinking…" while waiting on the model, the actual step when acting,
 /// "Paused - say continue" on takeover, or Done/Stopped/Waiting as appropriate.
@@ -494,6 +508,8 @@ pub struct Model {
     hide_at: Option<f64>,
     tilt: f64,
     scale: f64,
+    /// 0..1: how much of the thinking dots shows. It eases in and out, never pops.
+    aura: f64,
     k: f64,
 }
 
@@ -546,6 +562,7 @@ impl Model {
             hide_at: None,
             tilt: 0.0,
             scale: 1.0,
+            aura: 0.0,
             k,
         }
     }
@@ -751,6 +768,8 @@ impl Model {
 
     /// One frame step. Returns false once nothing is left to show.
     pub fn advance(&mut self, pointer: (f64, f64), t: f64, dt: f64) -> bool {
+        let glow = if self.state == State::Thinking { 1.0 } else { 0.0 };
+        self.aura += (glow - self.aura) * (1.0 - (-dt / 0.16).exp());
         if let Some(f) = self.flight {
             let (p, tilt, scale) = f.pose(t);
             self.tip = p;
@@ -799,6 +818,7 @@ impl Model {
     /// Something moves this frame (draw at 60 a second, else 30).
     pub fn busy(&self) -> bool {
         self.flight.is_some() || self.ripple.is_some() || self.burst.is_some() || self.bubble.is_some()
+            || self.aura > 0.01
     }
 }
 
@@ -1101,9 +1121,9 @@ fn render(pen: &Pen, m: &Model, pal: &Palette, origin: (f64, f64), t: f64, work:
                 ],
             ),
         );
-        if m.state == State::Thinking {
-            // The shimmer: a soft light band sweeping across every 1.1 s.
-            let phase = ((t % 1.1) / 1.1) as f32;
+        if m.aura > 0.01 {
+            // The shimmer: a soft light band sweeping across every 2.6 s, with the dots.
+            let phase = ((t % 2.6) / 2.6) as f32;
             let bx = x0 - 10.0 * k + 46.0 * k * phase;
             pen.fill(
                 &geo,
@@ -1112,8 +1132,8 @@ fn render(pen: &Pen, m: &Model, pal: &Palette, origin: (f64, f64), t: f64, work:
                     v(bx + 7.0 * k, y0 + 6.0 * k),
                     &[
                         (0.0, Rgba(1.0, 1.0, 1.0, 0.0)),
-                        (0.45, Rgba(1.0, 1.0, 1.0, 0.56)),
-                        (0.7, pal.sky.alpha(0.32)),
+                        (0.45, Rgba(1.0, 1.0, 1.0, 0.45 * m.aura as f32)),
+                        (0.7, pal.sky.alpha(0.26 * m.aura as f32)),
                         (1.0, Rgba(1.0, 1.0, 1.0, 0.0)),
                     ],
                 ),
@@ -1184,7 +1204,44 @@ fn render(pen: &Pen, m: &Model, pal: &Palette, origin: (f64, f64), t: f64, work:
         }
         pen.round_rect_line(bx, by, w, h, 14.0 * k, pal.hairline.alpha(o), 1.0);
         pen.text(&body, bx + pad_h, by + pad_v, pen.solid(pal.ink.alpha(o)));
-    } else if m.state != State::Idle && !m.text.is_empty() && CONFIRMS_OPEN.load(Ordering::Relaxed) == 0 {
+    } else if m.aura > 0.01 && CONFIRMS_OPEN.load(Ordering::Relaxed) == 0 {
+        // Echo: three still dots under the arrow, like three windows onto one moving band of
+        // colour, with a glint passing through (the user's pick, 2026-12-22). `cx` sits 3.2 points
+        // right of the arrow's own middle; 2.6 back from it they look centred under the arrow.
+        let o = m.aura as f32;
+        let (gap, r) = (11.0 * k, 3.3 * k);
+        let (w, h) = (2.0 * (gap + r), 2.0 * r);
+        let (gpx, gpy) = place_pill(gx - 2.6 * k, gy, w, h, 29.0 * k, 30.0 * k, edge_margin, work);
+        let (mx, my) = (gpx - origin.0 as f32 + w / 2.0, gpy - origin.1 as f32 + r + 3.0 * k * (1.0 - o));
+        let lead = flow(pal, t * 0.22);
+        pen.ellipse(
+            mx,
+            my,
+            25.0 * k,
+            13.0 * k,
+            pen.radial(v(mx, my), 25.0 * k, 13.0 * k, &[(0.0, lead.alpha(if pal.dark { 0.26 } else { 0.17 } * o)), (1.0, lead.alpha(0.0))]),
+        );
+        let stops: Vec<_> = (0..=12)
+            .map(|n| {
+                let u = n as f32 / 12.0;
+                (u, flow(pal, u as f64 * 1.1 - t * 0.42).alpha(o))
+            })
+            .collect();
+        let band = pen.linear(v(mx - 1.25 * w / 2.0, my - r), v(mx + 1.25 * w / 2.0, my + r), &stops);
+        let at = mx - 29.0 * k + 58.0 * k * ((t % 1.6) / 1.6) as f32;
+        let clear = Rgba(1.0, 1.0, 1.0, 0.0);
+        let glint = pen.linear(
+            v(at - 7.0 * k, my - r),
+            v(at + 7.0 * k, my + r),
+            &[(0.0, clear), (0.5, Rgba(1.0, 1.0, 1.0, if pal.dark { 0.72 } else { 0.42 } * o)), (1.0, clear)],
+        );
+        for i in 0..3 {
+            let x = mx + (i as f32 - 1.0) * gap;
+            let r = r * (1.0 + 0.07 * (t * 2.6 - i as f64 * 0.9).sin() as f32) * (0.6 + 0.4 * o);
+            pen.circle(x, my, r, band.clone());
+            pen.circle(x, my, r, glint.clone());
+        }
+    } else if pill_shows(m.state) && !m.text.is_empty() && CONFIRMS_OPEN.load(Ordering::Relaxed) == 0 {
         // The label pill under the body (flips above near taskbar; clamped to work area).
         // Clean text-only pill (no colored status dot in any state).
         let think_cycle = m.thinking_display(t);
@@ -2090,6 +2147,67 @@ mod tests {
             .unwrap();
             paint::save_png(&s, &dir.join(fname)).unwrap();
         }
+    }
+
+    /// Frames of thinking, then working, for looking at the motion:
+    /// `ECHO_GLOW=<folder> cargo test --lib glow_frames -- --ignored`
+    #[test]
+    #[ignore]
+    fn glow_frames() {
+        let _ = super::super::init();
+        let Ok(dir) = std::env::var("ECHO_GLOW") else { return };
+        let k = 3.0f64;
+        let mut m = Model::new(k);
+        m.appear((0.0, 0.0));
+        m.label("Working", None, 0.0, (0.0, 0.0));
+        for n in 0..420 {
+            let t = n as f64 / 60.0;
+            if n == 40 {
+                m.label("Thinking", None, t, (0.0, 0.0));
+            } else if n == 340 {
+                m.label("Working", Some("Clicking OK"), t, (0.0, 0.0));
+            }
+            m.advance((0.0, 0.0), t, 1.0 / 60.0);
+            let mut s = Surface::new_software(800, 400).unwrap();
+            s.draw(|pen| {
+                for (i, bg) in [0x1E1F26, 0xF4F5F8].into_iter().enumerate() {
+                    let x = 400.0 * i as f32;
+                    pen.round_rect(x, 0.0, 400.0, 400.0, 0.0, pen.solid(Rgba::hex(bg, 1.0)));
+                    let origin = (m.tip.0 + 13.0 * k - x as f64 - 200.0, m.tip.1 + 13.0 * k - 200.0);
+                    render(pen, &m, &Palette::new(i == 0), origin, t, WorkArea { left: -1.0e5, top: -1.0e5, right: 1.0e6, bottom: 1.0e6 })?;
+                }
+                Ok(())
+            })
+            .unwrap();
+            paint::save_png(&s, &std::path::Path::new(&dir).join(format!("g{n:03}.png"))).unwrap();
+        }
+    }
+
+    #[test]
+    fn the_thinking_dots_ease_in_and_out() {
+        let mut m = Model::new(1.0);
+        m.appear((0.0, 0.0));
+        m.label("Thinking", None, 0.0, (0.0, 0.0));
+        let mut last = 0.0;
+        for n in 0..120 {
+            m.advance((0.0, 0.0), n as f64 / 60.0, 1.0 / 60.0);
+            assert!(m.aura >= last && m.aura - last < 0.11, "it pops: {last} -> {}", m.aura);
+            last = m.aura;
+        }
+        assert!(last > 0.98 && m.busy());
+        m.label("Working", None, 2.0, (0.0, 0.0));
+        for n in 120..260 {
+            m.advance((0.0, 0.0), n as f64 / 60.0, 1.0 / 60.0);
+        }
+        assert!(m.aura < 0.01);
+    }
+
+    #[test]
+    fn no_step_text_under_the_arrow() {
+        for s in [State::Idle, State::Thinking, State::Working, State::Done] {
+            assert!(!pill_shows(s), "{s:?}");
+        }
+        assert!(pill_shows(State::Paused) && pill_shows(State::Waiting));
     }
 
     #[test]

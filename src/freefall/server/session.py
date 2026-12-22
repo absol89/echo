@@ -1123,14 +1123,23 @@ class Session:
                 if d["confirm_id"] != getattr(self, "cmd_id", None):
                     self.resolve(d["confirm_id"], d["approved"] is True)
             case "computer.input.nack":
-                scope = d.get("scope")
+                # The Windows client writes "user-input" (clients/protocol NackScope). It was compared with
+                # "user_input", so a takeover ended the task and "continue" had nothing to go on with (2026-12-22).
+                scope = str(d.get("scope") or "").replace("-", "_")
                 if scope == "user_input" and self.live is not None and hasattr(self.live, "can_pause"):
                     if self.live.can_pause():
                         await self.pause_on_takeover()
                     elif self.live.active_paused_task() is not None:
                         self.live.note_user_activity()
                     else:
-                        await self.stop()
+                        # Nothing was running (it had just finished): stop what is left, and never
+                        # leave "Paused" on screen for a task that is over.
+                        await self.stop(notify=False)
+                        # The client waits for this "Paused" before it runs new commands; "over" tells the bar not to show it.
+                        await self.emit("computer.label.updated", label="Paused", detail="over")
+                        self.status = "Paused"
+                        await self.label("Listening")
+                        await self.publish_tasks()
                 else:
                     if self.live is not None and hasattr(self.live, "clear_paused"):
                         self.live.clear_paused()
