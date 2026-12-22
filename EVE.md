@@ -15,6 +15,10 @@ What is different here:
     that and never opens the microphone by itself.
   - The risk check before a click runs offline (`decider = "local"`). Whether a whole task is done is asked through Eve.
   - Echo waits for the whole sentence before planning, and a spoken "stop" never waits for the planner.
+  - Page text goes to the provider without a question: when the planner writes `read`, and once per request by Echo itself
+    when the answer has a figure from a web page it has not read since its last action. At most about 7,000 characters each.
+  - Eve takes at most 60,000 characters per request, so "continue" after a takeover passes on at most about 12,000
+    characters of the steps before the pause.
 
 - **Files and scripts ask first.** Lines that act without a click (`file.*`, `blender.run`, `photoshop.run`,
   `aftereffects.run`, `premiere.timeline`) use the same question as risky clicks; only `file.list` runs by itself. Stopping

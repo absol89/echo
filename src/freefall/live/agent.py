@@ -710,6 +710,21 @@ _CHANGES = re.compile(r"\b(?:set|change|turn|make|create|save|delete|remove|send
 _STOP = frozenset("the and that this with from your have about there their which would could into page also".split())
 
 
+def steps_before_pause(history: list[str], room: int = 12_000) -> str:
+    """The last 6 steps before a pause, newest first in line for the room: each can hold a whole page of
+    text, or the summary of an earlier pause, and Eve refuses a request over 60,000 characters."""
+    kept: list[str] = []
+    for step in reversed(history[-6:]):
+        if room <= 0:
+            break
+        cut = step[:room]
+        room -= len(cut)
+        if len(cut) < len(step):
+            cut += " [cut]" + ("\n>>>" if "<<<" in step else "")  # page text stays marked as data
+        kept.append(cut)
+    return " | ".join(reversed(kept)) or "(none yet)"
+
+
 def _answer_in_read(request: str, summary: str, texts: list[str]) -> bool:
     """True when a question was answered from page text Echo read and every
     number in the answer (or most of its words) is in that text."""
@@ -2581,7 +2596,7 @@ class LiveAgent:
             resumed_from = self._resume_context
             self._resume_context = None
             if resumed_from is not None:
-                prev_steps = " | ".join(resumed_from.history[-6:]) if resumed_from.history else "(none yet)"
+                prev_steps = steps_before_pause(resumed_from.history)
                 planner.history.append(
                     f"[Resumed after user takeover. Previous steps before pause: {prev_steps}. "
                     f"Look closely at the CURRENT screen — the user may have changed it — and finish the goal.]"
