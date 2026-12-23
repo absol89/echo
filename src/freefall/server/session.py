@@ -264,6 +264,7 @@ def failure_note(result, message: str) -> str:
 
 # How long stop waits for cancelled Live tools to send their "stopped" reply.
 LIVE_TOOL_STOP_WAIT_S = 2.0
+WATCH_AGAIN_S = 0.3  # keep_planning: the pause before the client reports the user's input again
 
 # Longest push to talk transcribed (24 kHz PCM16 in the buffer); also DeepSeek's cap.
 MAX_TALK_S = 120
@@ -335,6 +336,7 @@ class Session:
         self._spec_instant = False
         self._spec_done_ok = False
         self._speech_last_voiced_t: float | None = None
+        self._watch_again: asyncio.Task | None = None  # keep_planning
         self.warming = None  # the chosen provider getting ready (warm_provider)
         self.display = 0
         self.live = None
@@ -1127,7 +1129,10 @@ class Session:
                 # "user_input", so a takeover ended the task and "continue" had nothing to go on with (2026-12-22).
                 scope = str(d.get("scope") or "").replace("-", "_")
                 if scope == "user_input" and self.live is not None and hasattr(self.live, "can_pause"):
-                    if self.live.can_pause():
+                    waits = getattr(self.live, "planner_waits", None)
+                    if waits is not None and waits() and not d.get("cmd_ids"):
+                        await self.keep_planning()
+                    elif self.live.can_pause():
                         await self.pause_on_takeover()
                     elif self.live.active_paused_task() is not None:
                         self.live.note_user_activity()
@@ -2059,6 +2064,23 @@ class Session:
         self.job = asyncio.create_task(run())
         return self.job
 
+    async def keep_planning(self) -> None:
+        """The user used the PC while Eve's planner was still thinking, which can take a minute. Nothing is
+        being clicked or typed, so there is nothing to take over: keep the request, let its answer wait."""
+        self.live.user_works()
+        # The client drops commands until it reads "Paused"; "over" keeps the bar from showing a pause.
+        await self.emit("computer.label.updated", label="Paused", detail="over")
+        self.status = "Paused"
+        if self._watch_again is None or self._watch_again.done():
+            self._watch_again = asyncio.create_task(self._watch_user_again())
+
+    async def _watch_user_again(self) -> None:
+        """Have the client report the user's input again, a little later: a moving mouse reports all the time."""
+        await asyncio.sleep(WATCH_AGAIN_S)
+        if self.live is not None and self.live.planner_waits():
+            await self.emit("live.activity", who="agent", active=True)
+            await self.label("Thinking")
+
     async def pause_on_takeover(self) -> bool:
         """Pause the running live task on user mouse/keyboard takeover without
         discarding the goal or planner history."""
@@ -2066,6 +2088,7 @@ class Session:
             await self.stop()
             return False
         pt = self.live.pause_task("user_input")
+        print("[eve-planner] paused: the mouse or keyboard was used while Echo was acting", file=sys.stderr, flush=True)
         await self.stop(notify=False, clear_paused=False)
         await self.emit("computer.label.updated", label="Paused", detail="Paused · say continue")
         self.status = "Paused"
@@ -2131,6 +2154,8 @@ class Session:
             if self.capture:
                 cleanup.callback(self.capture.stop)
             cleanup.push_async_callback(self.live_stop, notify=False)
+            if self._watch_again:
+                self._watch_again.cancel()
             if self.warming and not self.warming.done():
                 self.warming.cancel()  # a half-started app-server is closed by shared_client
                 with suppress(asyncio.CancelledError):

@@ -10,6 +10,7 @@ on this PC and only that text is sent.
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import copy
 import json
@@ -101,7 +102,13 @@ class EveProvider:
             raise PlannerStop(LIVE_FIRST)
         system = "\n\n".join(m.content for m in messages if m.role == "system")
         text = "\n\n".join(m.content for m in messages if m.role != "system")
-        result = await self._ask(self.kind, system, text, images)
+        started = time.monotonic()
+        try:
+            result = await self._ask(self.kind, system, text, images)
+        except asyncio.CancelledError:
+            print(f"{LOG_PREFIX} {self.kind} cancelled by Echo after {round((time.monotonic() - started) * 1000)} ms",
+                  file=sys.stderr, flush=True)
+            raise
         self.timing.mark_token()
         yield Delta(as_text(self.kind, result), 0)
         self.timing.mark_done()
