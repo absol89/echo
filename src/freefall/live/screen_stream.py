@@ -140,6 +140,24 @@ def checks_first():
         _checks_waiting -= 1
 
 
+SLOW_IMAGE_S = 1.5       # an 8 GB card needs 4 to 9 s for one screenshot, a recent one about 1.2 s
+MAX_PATIENCE_S = 25.0
+_image_s: float | None = None  # how long the local model last needed for a new screenshot
+
+
+def note_image_time(seconds: float, *, at_least: bool = False) -> None:
+    global _image_s
+    _image_s = max(_image_s or 0.0, seconds) if at_least else seconds
+
+
+def patience(limit: float) -> float:
+    """`limit` on a fast card; on a slow one long enough for the answer to arrive. With fixed
+    limits a GTX 1070 started 59 looks and finished none (2026-12-23)."""
+    if _image_s is None or _image_s < SLOW_IMAGE_S:
+        return limit
+    return max(limit, min(MAX_PATIENCE_S, 2.5 * _image_s))
+
+
 class ClickPrewarm:
     """One cancellable read of the latest screen, only while a cloud plan is pending.
 
@@ -158,6 +176,23 @@ class ClickPrewarm:
         self._inflight_sig: bytes | None = None
         self._inflight_frame = None
         self._inflight_started: float = 0.0
+        self._cut_short = 0
+
+    def costly(self) -> bool:
+        """True when a read under way must finish: on a slow card, cancelling at every screen
+        change means that no read ever ends."""
+        return bool(
+            (_image_s is not None and _image_s >= SLOW_IMAGE_S)
+            or self._cut_short >= 2
+            or (self._inflight_started and time.monotonic() - self._inflight_started >= SLOW_IMAGE_S)
+        )
+
+    def release(self) -> None:
+        """Stop reading ahead, but let a costly read finish: the next click can use it."""
+        if self.costly():
+            self.stop_watcher()
+        else:
+            self.stop()
 
     def _body(self, frame):
         from PIL import Image
@@ -202,7 +237,7 @@ class ClickPrewarm:
             read is None
             or read.done()
             or inf is None
-            or (time.monotonic() - self._inflight_started) < min_elapsed
+            or (not self.costly() and (time.monotonic() - self._inflight_started) < min_elapsed)
         ):
             return None
         if (inf.width, inf.height) != (frame.width, frame.height):
@@ -213,7 +248,7 @@ class ClickPrewarm:
         if not _visually_same(self._inflight_sig, sig):
             return None
         try:
-            await asyncio.wait({read}, timeout=max_wait)
+            await asyncio.wait({read}, timeout=MAX_PATIENCE_S if self.costly() else max_wait)
         except Exception:
             return None
         return self.matching_warm_frame(frame)
@@ -244,7 +279,7 @@ class ClickPrewarm:
             self.read is not None
             and not self.read.done()
             and sig is not None
-            and _visually_same(self._inflight_sig, sig)
+            and (self.costly() or _visually_same(self._inflight_sig, sig))
         )
         if self.watcher is not None:
             self.watcher.cancel()
@@ -273,7 +308,11 @@ class ClickPrewarm:
             same_as_last = last_sig is not None and _visually_same(last_sig, sig)
             if not same_as_last:
                 if self.read is not None and not self.read.done():
+                    if self.costly():
+                        await asyncio.wait({self.read})
+                        continue
                     self.read.cancel()
+                    self._cut_short += 1
                 last_sig = sig
                 self._inflight_sig = sig
                 self._inflight_frame = frame
@@ -294,9 +333,12 @@ class ClickPrewarm:
                 if not _visually_same(sig, newest_sig):
                     return
             async with httpx.AsyncClient(base_url=self.url, transport=self.transport,
-                                         trust_env=False, timeout=8) as client:
+                                         trust_env=False, timeout=httpx.Timeout(30, connect=5)) as client:
+                sent = time.monotonic()
                 response = await client.post("/chat/completions", json=payload)
                 response.raise_for_status()
+                note_image_time(time.monotonic() - sent)
+                self._cut_short = 0
                 if self.read is asyncio.current_task():
                     self._warm_frame = frame
                     self._warm_sig = sig

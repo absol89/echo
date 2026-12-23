@@ -4701,10 +4701,14 @@ class LiveAgent:
                 return await stream.check(after, description, timeout=timeout or 3.0)
             except Exception:
                 pass
+        limit = screen_stream.patience(timeout or 30)
         try:
-            async with asyncio.timeout(timeout or 30):
+            async with asyncio.timeout(limit):
                 async with minicpm.client(getattr(self.resolver, "grounder", None), self.operator) as client:
                     return await minicpm.check(client, before, after, description)
+        except TimeoutError:
+            screen_stream.note_image_time(limit, at_least=True)
+            return "unavailable"
         except Exception:
             # A verifier outage must never turn sent input into a retry.
             return "unavailable"

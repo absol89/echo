@@ -198,3 +198,60 @@ def test_file_dialog_barrier_and_unified_hwnd_sync():
         assert ring.newest().meta["window"] == "save-as-hwnd"
 
     asyncio.run(asyncio.wait_for(run(), 3))
+
+
+@pytest.fixture
+def unknown_speed(monkeypatch):
+    from freefall.live import screen_stream
+
+    monkeypatch.setattr(screen_stream, "_image_s", None)
+    return screen_stream
+
+
+def test_slow_card_finishes_its_reads_while_the_screen_keeps_changing(monkeypatch, unknown_speed):
+    monkeypatch.setenv("ECHO_GROUND_STREAM", "1")
+    monkeypatch.setattr(unknown_speed, "SLOW_IMAGE_S", 0.15)
+
+    async def run():
+        ring, finished = FrameRing(), []
+
+        async def handler(request):
+            await asyncio.sleep(0.3)
+            finished.append(True)
+            return httpx.Response(200, json={"choices": [{"message": {"content": "5"}}]})
+
+        g = SwoopGrounder("minicpm:http://local/v1", transport=httpx.MockTransport(handler), zoom=False)
+        push(ring, "red")
+        with warm_clicks(g, ring, {}):
+            for n in range(20):
+                await asyncio.sleep(0.1)
+                push(ring, ("green", "blue", "white", "black")[n % 4])
+        assert len(finished) >= 2
+        assert g.warmer.costly()
+        g.warmer.stop()
+
+    asyncio.run(asyncio.wait_for(run(), 15))
+
+
+def test_look_ahead_timeout_keeps_a_costly_read(unknown_speed):
+    async def run():
+        g = SwoopGrounder("minicpm:http://local/v1", zoom=False)
+        for seconds, kept in ((4.2, True), (0.3, False)):
+            unknown_speed.note_image_time(seconds)
+            read = g.warmer.read = asyncio.create_task(asyncio.sleep(30))
+            g.warmer.release()
+            await asyncio.sleep(0)
+            assert read.cancelled() is not kept
+            read.cancel()
+
+    asyncio.run(run())
+
+
+def test_patience_changes_only_on_a_slow_card(unknown_speed):
+    assert unknown_speed.patience(2.5) == 2.5
+    unknown_speed.note_image_time(1.2)
+    assert unknown_speed.patience(2.5) == 2.5
+    unknown_speed.note_image_time(4.2)
+    assert unknown_speed.patience(2.5) == pytest.approx(10.5)
+    unknown_speed.note_image_time(60)
+    assert unknown_speed.patience(2.5) == unknown_speed.MAX_PATIENCE_S
