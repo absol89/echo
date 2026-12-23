@@ -1197,6 +1197,7 @@ class LiveAgent:
     closed = heard_stop = False
     voice_free: asyncio.Event | None = None
     _planned_on: tuple | None = None  # the window in front when a slow planner was asked
+    _planned_changes = 0  # ring.changes at that moment
     _user_quiet_at: float | None = None
     steer_notes: list[str] | None = None
     _goal_extensions: list[str] | None = None
@@ -1420,7 +1421,8 @@ class LiveAgent:
 
     async def _user_rests(self, lines: list[str]) -> str | None:
         """Before a planned step: wait until the user rests. A reason to look again when they left another
-        window in front, else None. From here on, using the PC is a takeover again."""
+        window in front, or changed this one and the step starts with keys, which go wherever the cursor is
+        now. Else None. From here on, using the PC is a takeover again."""
         if self._planned_on is None:
             return None
         worked = self._user_quiet_at is not None
@@ -1429,6 +1431,9 @@ class LiveAgent:
         front, self._planned_on, self._user_quiet_at = self._planned_on, None, None
         if worked and front != foreground(self.s) and not (lines and line_verb(lines[0]) == "open"):
             return "the user worked in another window meanwhile, so nothing ran: look at the CURRENT screen"
+        first = next((v for v in map(line_verb, lines) if v in POINTER | {"open", "press", "type", "hold"}), "")
+        if worked and first in ("press", "type", "hold") and self.s.ring.changes != self._planned_changes:
+            return "the user worked in this window meanwhile, so nothing ran: look at the CURRENT screen"
         return None
 
     def active_paused_task(self, *, now: float | None = None) -> PausedTask | None:
@@ -2943,6 +2948,7 @@ class LiveAgent:
                         # Only Eve's planner holds its own deadline: it can think for a minute while the user works on.
                         slow = use_cloud and getattr(cloud, "first_token_timeout_s", None) == 0
                         self._planned_on, self._user_quiet_at = foreground(self.s) if slow else None, None
+                        self._planned_changes = ring.changes
                         t_llm = time.monotonic()
                         entry["pre_ms"] = round((t_llm - started) * 1000)
                         stream_exec_used = False

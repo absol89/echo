@@ -16,7 +16,8 @@ What is different here:
   - The risk check before a click runs offline (`decider = "local"`). Whether a whole task is done is asked through Eve.
   - Echo waits for the whole sentence before planning, and a spoken "stop" never waits for the planner.
   - Using the PC while the planner thinks keeps the request: its answer waits until the mouse and keyboard have rested
-    for 2 seconds, and Echo looks again if another window is in front by then. Input while Echo acts still pauses it.
+    for 2 seconds, and Echo looks again if another window is in front by then, or if this
+    window changed and the step starts with keys. Input while Echo acts still pauses it.
   - Page text goes to the provider without a question: when the planner writes `read`, and once per request by Echo itself
     when the answer has a figure from a web page it has not read since its last action. At most about 7,000 characters each.
   - Eve takes at most 60,000 characters per request, so "continue" after a takeover passes on at most about 12,000

@@ -110,6 +110,31 @@ def test_another_window_in_front_means_a_new_look_and_nothing_runs_before():
     assert len(r.seen) == 2 and "another window" in r.seen[1]["text"]
 
 
+@pytest.mark.parametrize("first", ["press delete", 'type "hello"'])
+def test_keys_never_follow_the_user_into_a_place_the_planner_did_not_see(first):
+    async def during(session, agent, _turn):
+        await session.receive(nack())
+        agent.s.ring.push(_frame("blue", seq_t=1.0))  # same window, but the user typed or clicked in it
+
+    r = run(during, answers=({"lines": [first], "end": None, "text": ""}, PRESS))
+    assert [line for _, line in r.ran] == ["press escape"]
+    assert len(r.seen) == 2 and "this window meanwhile" in r.seen[1]["text"]
+
+
+@pytest.mark.parametrize(("lines", "looks_again"), [
+    (['click @"Save"', 'type "a"'], False), (['open "notepad"'], False), (['remember "x"', "press tab"], True), (['remember "x"'], False),
+])
+def test_only_keys_without_a_place_of_their_own_need_a_new_look(lines, looks_again):
+    async def go():
+        agent, _, ring = _make_agent(None)
+        agent._planned_on, agent._planned_changes = live_agent.foreground(agent.s), ring.changes
+        agent.user_works()
+        ring.push(_frame("blue", seq_t=1.0))
+        return await agent._user_rests(lines)
+
+    assert bool(asyncio.run(go())) is looks_again
+
+
 def test_input_while_a_line_runs_is_still_a_takeover():
     async def nothing(*_):
         pass
