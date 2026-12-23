@@ -15,9 +15,9 @@ from .crop import pixel
 def client(grounder, operator):
     # The click LoRA lives on the grounder server. Some setups share the operator URL.
     if getattr(grounder, "kind", None) == "minicpm":
-        return httpx.AsyncClient(base_url=grounder.url, transport=grounder.transport, timeout=10, trust_env=False)
+        return httpx.AsyncClient(base_url=grounder.url, transport=grounder.transport, timeout=httpx.Timeout(30, connect=5), trust_env=False)
     if operator.startswith("owl:"):
-        return httpx.AsyncClient(base_url=operator.removeprefix("owl:"), timeout=10, trust_env=False)
+        return httpx.AsyncClient(base_url=operator.removeprefix("owl:"), timeout=httpx.Timeout(30, connect=5), trust_env=False)
     raise ValueError("MiniCPM server unavailable")
 
 

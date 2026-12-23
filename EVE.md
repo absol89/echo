@@ -18,6 +18,10 @@ What is different here:
   - Using the PC while the planner thinks keeps the request: its answer waits until the mouse and keyboard have rested
     for 2 seconds, and Echo looks again if another window is in front by then, or if this
     window changed and the step starts with keys. Input while Echo acts still pauses it.
+  - On a graphics card that needs more than 1.5 seconds for a new screenshot, a look at the screen that has started runs
+    to its end, and step checks wait longer, up to 25 seconds. On a faster card those
+    limits stay short. On every card one request to the local model may take 30 seconds (it was 8 or 10) and finding a
+    click target 40 (it was 15), so a model server that hangs is noticed later.
   - Page text goes to the provider without a question: when the planner writes `read`, and once per request by Echo itself
     when the answer has a figure from a web page it has not read since its last action. At most about 7,000 characters each.
   - Eve takes at most 60,000 characters per request, so "continue" after a takeover passes on at most about 12,000

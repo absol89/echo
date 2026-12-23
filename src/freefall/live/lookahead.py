@@ -92,7 +92,7 @@ class PlannerLookahead:
         if self._prewarm_active:
             warmer = self._warmer()
             if warmer is not None:
-                warmer.stop()
+                warmer.release()
             self._prewarm_active = False
 
     def cancel(self) -> None:

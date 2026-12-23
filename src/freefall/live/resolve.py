@@ -597,7 +597,7 @@ class SwoopGrounder:
             self.warmer.stop()
         self.calls += 1
         try:
-            async with httpx.AsyncClient(base_url=self.url, timeout=8,
+            async with httpx.AsyncClient(base_url=self.url, timeout=httpx.Timeout(30, connect=5),
                                          transport=self.transport, trust_env=False) as client:
                 if self.kind == "minicpm":
                     return await swoop.minicpm_locate(
@@ -1056,7 +1056,7 @@ class Resolver:
             self._ground_cache.move_to_end(key)
             return self._ground_cache[key]
         try:
-            async with asyncio.timeout(15):
+            async with asyncio.timeout(40):
                 pt = await self.grounder.locate(target, frame)
         except asyncio.CancelledError:
             raise

@@ -24,7 +24,7 @@ from io import BytesIO
 import httpx
 from PIL import Image, ImageChops
 
-from . import swoop
+from . import screen_stream, swoop
 
 STREAM_SLOT = 2           # clicks and checks use slots 0 and 1 (swoop.minicpm_request)
 MAX_FRAMES = 12
@@ -124,6 +124,7 @@ class OmniStream:
     async def check(self, after, description: str, *, timeout: float = 3.0) -> str:
         """Echo's step check through the stream: has `description` happened on
         screen? It has seen the frames before and after. "yes" or "no"."""
+        timeout = screen_stream.patience(timeout)
         async with asyncio.timeout(timeout):  # the wait for the feeder counts too
             await self.feed(after)
             if self.last_seq is None or self.last_seq < after.seq:
