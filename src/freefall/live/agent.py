@@ -539,6 +539,7 @@ REF_VERBS = POINTER | {"point"}
 RAW_TOLERANCE_PX = 16
 
 
+USER_QUIET_S = 2.0  # how long the mouse and keyboard must rest before a planned step runs
 PAUSED_TASK_TTL_S = 600.0  # Paused tasks expire after 10 minutes.
 
 # Echo (user, 2026-12-21: "continue" sometimes did not resume): fillers and
@@ -1195,6 +1196,8 @@ class LiveAgent:
     _need_frame_after = None
     closed = heard_stop = False
     voice_free: asyncio.Event | None = None
+    _planned_on: tuple | None = None  # the window in front when a slow planner was asked
+    _user_quiet_at: float | None = None
     steer_notes: list[str] | None = None
     _goal_extensions: list[str] | None = None
     recipe: Recipe | None = None
@@ -1406,6 +1409,27 @@ class LiveAgent:
         if getattr(self.backend, "_busy", None) is False:
             return False  # it already answered: a mouse move now must not say "Paused" (2026-12-22)
         return bool((self._active_goal or self.user_text) and (self.job_open or self.tasks))
+
+    def planner_waits(self) -> bool:
+        """True while Eve's planner thinks, or its answer waits, and nothing has been done with it yet."""
+        return self._planned_on is not None and self.can_pause()
+
+    def user_works(self) -> None:
+        """The user used the PC while only the planner was busy: its answer waits until they rest."""
+        self._user_quiet_at = time.monotonic() + USER_QUIET_S
+
+    async def _user_rests(self, lines: list[str]) -> str | None:
+        """Before a planned step: wait until the user rests. A reason to look again when they left another
+        window in front, else None. From here on, using the PC is a takeover again."""
+        if self._planned_on is None:
+            return None
+        worked = self._user_quiet_at is not None
+        while self._user_quiet_at is not None and (left := self._user_quiet_at - time.monotonic()) > 0:
+            await asyncio.sleep(left)
+        front, self._planned_on, self._user_quiet_at = self._planned_on, None, None
+        if worked and front != foreground(self.s) and not (lines and line_verb(lines[0]) == "open"):
+            return "the user worked in another window meanwhile, so nothing ran: look at the CURRENT screen"
+        return None
 
     def active_paused_task(self, *, now: float | None = None) -> PausedTask | None:
         """Return the paused task if it exists and has not expired (10 min TTL)."""
@@ -2916,6 +2940,9 @@ class LiveAgent:
                             t_w = time.monotonic()
                             await stream.frame_for_plan(plan_after)  # wait for a read after the last actions
                             entry["warm_wait_ms"] = round((time.monotonic() - t_w) * 1000)
+                        # Only Eve's planner holds its own deadline: it can think for a minute while the user works on.
+                        slow = use_cloud and getattr(cloud, "first_token_timeout_s", None) == 0
+                        self._planned_on, self._user_quiet_at = foreground(self.s) if slow else None, None
                         t_llm = time.monotonic()
                         entry["pre_ms"] = round((t_llm - started) * 1000)
                         stream_exec_used = False
@@ -3973,6 +4000,8 @@ class LiveAgent:
         """Run a planner batch; after an open line, wait for the new window's
         frame before the rest, so @targets are looked up in it, not in the
         window that was in front before."""
+        if why := await self._user_rests(lines):
+            return {"ok": True, "done": [], "replan": True, "replan_note": why}
         # Execute any agent-controlled on-screen note lines and file.* lines (Echo's
         # safe file tool, live/files.py) directly, without OS input.
         _direct = re.compile(r"^\s*(?:note\.(?:show|update|hide)|premiere\.timeline|file\.(?:mkdir|write|copy|move|rename|list)|(?:blender|photoshop|aftereffects)\.run|remember|read|plan|check)\b", re.I)
@@ -4264,6 +4293,7 @@ class LiveAgent:
         self, lines, grounded: tuple = (), operator=None, *, undo_app=None, source=None, on_last_dispatched=None
     ) -> dict:
         """Shared executor under act_lock and live_turn. Grounded points expire with this batch."""
+        self._planned_on = None  # acting: using the PC is a takeover
         job = self.job_id
         recipe = self.recipe
         done: list[str] = []

@@ -15,6 +15,8 @@ What is different here:
     that and never opens the microphone by itself.
   - The risk check before a click runs offline (`decider = "local"`). Whether a whole task is done is asked through Eve.
   - Echo waits for the whole sentence before planning, and a spoken "stop" never waits for the planner.
+  - Using the PC while the planner thinks keeps the request: its answer waits until the mouse and keyboard have rested
+    for 2 seconds, and Echo looks again if another window is in front by then. Input while Echo acts still pauses it.
   - Page text goes to the provider without a question: when the planner writes `read`, and once per request by Echo itself
     when the answer has a figure from a web page it has not read since its last action. At most about 7,000 characters each.
   - Eve takes at most 60,000 characters per request, so "continue" after a takeover passes on at most about 12,000
@@ -43,7 +45,7 @@ The Kokoro voice files are checked the same way. The Parakeet speech model alrea
 Echo controls the real mouse and keyboard when you talk to it. These protections stay on by default:
 
 - Risky steps ask first (`confirmations = true`).
-- Pressing Esc twice stops everything, and using the mouse or keyboard yourself takes over.
+- Pressing Esc twice stops everything, and using the mouse or keyboard yourself while it acts takes over.
 - The contents of password fields are never read from the app.
 
 Set `ECHO_SERVICE_MODE=dry-run` to make it plan without clicking or typing.
