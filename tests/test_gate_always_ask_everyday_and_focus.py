@@ -1,5 +1,6 @@
-"""Review of the always-ask rule (credentials, signatures and payments
-always ask): fewer false asks, Tab inside a typed line, and failed reads.
+"""The always-ask rule (credentials, signatures and payments always ask):
+everyday lines do not ask, Tab inside a typed line asks, and so do failed
+reads.
 
 1. Everyday lines do not ask. A review's 83 everyday lines (26 asked) and
    ours (tests/gate_replay_cases.py) run unasked with confirmations off, and
@@ -44,8 +45,21 @@ def _host(request, monkeypatch):
     as_brain_host(monkeypatch, platform or "macos")
 
 
+_runner: asyncio.Runner | None = None
+
+
+@pytest.fixture(autouse=True)
+def _one_loop_per_test():
+    """Every run() in a test shares one event loop: each loop opens a socket
+    pair, two loopback TCP ports on Windows (tests/loopback_pairs.py)."""
+    global _runner
+    with asyncio.Runner() as _runner:
+        yield
+    _runner = None
+
+
 def run(coro):
-    return asyncio.run(coro)
+    return _runner.run(coro)
 
 
 def gate(platform, confirmations=False, asked=None, answer=True, score=0):
@@ -124,7 +138,7 @@ def test_replay_never_less_strict_than_main(replay_now):
     assert looser == [], looser[:20]
 
 
-# What asked on this change's earlier head and no longer does: the
+# What asked on the earlier recorded gate (column old_head) and no longer does: the
 # everyday lines, the weak names on their own, and links named for a
 # settings page (System Settings' Login Items, a "Payment methods" link).
 WEAK = {w for ws in WEAK_NAMES.values() for w in ws}
@@ -392,7 +406,7 @@ def test_reader_session_return_with_no_named_focus_asks(monkeypatch):
 
 # ------------------------------------------- the brain: Tab and Return
 def test_login_with_tab_in_one_typed_line_asks(monkeypatch):
-    """review scenario S4: the table has Email and a password field; the model
+    """The table has Email and a password field; the model
     clicks Email, then types the email, a Tab, the password and Return in
     one line. The brain names only Email, and the client checks focus once
     before it types. The line asks, and goes out with `confirmed` after a yes."""
@@ -420,7 +434,7 @@ def test_login_with_tab_in_one_typed_line_asks(monkeypatch):
 
 @pytest.mark.parametrize("key", ["return", "space"])
 def test_return_after_a_refused_password_field_asks(monkeypatch, key):
-    """review finding 4: the client refused `type "hunter2"` into a
+    """The client refused `type "hunter2"` into a
     password field the brain could not name, the user said yes, and the
     Return after it went out unasked. Now it asks too."""
     monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", '{"risk": 0, "step_done": 1.0}')

@@ -198,6 +198,7 @@ GENERIC_UI_WORDS = frozenset({
 WINDOWS_ROLES = {
     "button": "AXButton",
     "field": "AXTextField",
+    "password": "AXSecureTextField",
     "combobox": "AXComboBox",
     "link": "AXLink",
     "tab": "AXTab",

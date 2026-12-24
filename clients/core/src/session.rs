@@ -110,6 +110,49 @@ fn another_freefall(error: String) -> String {
 /// Drains the user's input since the last call (the OS monitor).
 pub type UserMonitor = Box<dyn FnMut() -> Vec<UserEvent>>;
 
+/// A key name as the planner reads it: Return or Space, under any alias.
+fn submit_key(key: &str) -> Option<&'static str> {
+    match key {
+        "return" | "enter" | "ret" | "↩" => Some("return"),
+        "space" | "spacebar" => Some("space"),
+        _ => None,
+    }
+}
+
+/// Lines whose keys go into the focused field: typing, Return with any
+/// modifiers (Ctrl+Return can submit a form), Space with Shift at most
+/// (Ctrl+Space and Win+Space are shortcuts), pressed or held.
+fn into_focused_field(line: &Line) -> bool {
+    match line {
+        Line::Type { .. } => true,
+        Line::Press { keys } => {
+            keys.iter().any(|k| submit_key(k) == Some("return"))
+                || (keys.iter().any(|k| submit_key(k) == Some("space"))
+                    && keys.iter().all(|k| submit_key(k) == Some("space") || k == "shift"))
+        }
+        Line::Hold { key } => submit_key(key).is_some(),
+        _ => false,
+    }
+}
+
+/// Typed text that leaves the field (Tab, backtab, Escape or another control
+/// character but a line break) and then types or presses more.
+fn leaves_field_then_types(line: &Line) -> bool {
+    let Line::Type { text } = line else {
+        return false;
+    };
+    let breaks = ['\n', '\r'];
+    match text
+        .char_indices()
+        .find(|(_, ch)| ch.is_control() && !breaks.contains(ch))
+    {
+        Some((i, ch)) => text[i + ch.len_utf8()..]
+            .chars()
+            .any(|c| breaks.contains(&c) || !c.is_control()),
+        None => false,
+    }
+}
+
 // Echo: settled frames arrive every 30 ms, so 16 lasted under a second while a
 // line waited for focus (2 s): its frame was gone ("no_frame_mapping").
 const KEEP_FRAMES: usize = 128;
@@ -339,6 +382,14 @@ pub struct Client<T: Transport> {
     /// Echo: confirmations settled so far: (confirm_id, approved, by), by is
     /// "pc", "timeout", "phone" or "stop" (for the Echo bridge's confirm.resolved).
     pub confirms: Vec<(String, bool, String)>,
+    /// The last pixel click this client posted, with the frame it was in:
+    /// a password field under it has focus for the `type` after it.
+    clicked: Option<((i64, i64), Mapping)>,
+    /// The last element line acted on a password field (`focus #N`,
+    /// `press #N`, a confirmed `type #N`).
+    secure_focus: bool,
+    /// Echo: the last line typed into a password field with the user's yes.
+    secure_typed: bool,
     /// Local-only notes (never sent to the brain or a model).
     pub log: Vec<String>,
     pub said: Vec<String>,
@@ -426,6 +477,9 @@ impl<T: Transport> Client<T> {
             pending: Vec::new(),
             action_points: None,
             confirms: Vec::new(),
+            clicked: None,
+            secure_focus: false,
+            secure_typed: false,
             log: Vec::new(),
             said: Vec::new(),
             labels: Vec::new(),
@@ -1633,6 +1687,30 @@ impl<T: Transport> Client<T> {
             let planned: Vec<String> = events.iter().map(ToString::to_string).collect();
             return Ok(json!({ "via": "dry-run", "planned": planned }));
         }
+        // Fail closed: typing into a password field needs the user's yes on
+        // this very line, whatever the brain could name. Nothing is typed;
+        // the brain asks and sends the line again with `confirmed`.
+        // Return submits the field and Space presses what has focus, so they
+        // need the yes too. Text that leaves the field with Tab and goes on
+        // lands in a field this read never saw: it needs one as well (Echo,
+        // Drive: only where the last read had a password field; it types rows
+        // of tables that way).
+        let tabs_on = leaves_field_then_types(&line)
+            && (self.cfg.mode != Mode::Drive || self.secure.as_ref().is_some_and(|s| !s.is_empty()));
+        // Echo, Drive: one yes per sign-in. Return as the very next line after
+        // a password the user said yes to sends that password, and asks no more.
+        let sends_it = std::mem::take(&mut self.secure_typed)
+            && matches!(&line, Line::Press { keys } if keys.len() == 1 && submit_key(&keys[0]) == Some("return"));
+        if self.cfg.mode == Mode::Drive {
+            if !sends_it && (tabs_on || (into_focused_field(&line) && self.types_into_secure())) {
+                if c.confirmed != Some(true) {
+                    return Err(privacy::SECURE_FIELD.into());
+                }
+                self.secure_typed = matches!(line, Line::Type { .. });
+            }
+        } else if c.confirmed != Some(true) && (tabs_on || (into_focused_field(&line) && self.types_into_secure())) {
+            return Err(privacy::SECURE_FIELD.into());
+        }
         let own = self.own_cursor();
         self.acted = true;
         if own && let Line::Type { text } = &line {
@@ -1677,6 +1755,10 @@ impl<T: Transport> Client<T> {
                         }));
                     }
                 }
+                if let Line::Click { x, y, .. } | Line::Double { x, y } = line {
+                    self.clicked = Some(((x, y), mapping));
+                    self.secure_focus = false;
+                }
                 Ok(json!({ "via": via }))
             }
             Err(e) => {
@@ -1701,6 +1783,46 @@ impl<T: Transport> Client<T> {
                     return Err(format!("stale_target: {e}"));
                 }
                 Err(e)
+            }
+        }
+    }
+
+    /// Whether keys would land in a password field of the bound target: the
+    /// last element line focused one, it has keyboard focus, or the last
+    /// click landed in one. Reads roles, frames and focus only (no value).
+    /// Fails closed: a read that fails (a timeout, a dead bus) or no frame
+    /// to read it for counts as a password field. Without a target nothing
+    /// is read (no other app's tree): Background needs a target, and this
+    /// client refuses Drive, so it counts as one too.
+    /// Echo, Drive: the program itself says what has the keyboard, which is
+    /// quick and follows a Tab. When it says nothing (a program that draws
+    /// its own fields), the name the brain has decides.
+    fn types_into_secure(&mut self) -> bool {
+        if self.cfg.mode == Mode::Drive {
+            return match self.table_target().and_then(|t| self.b.ax.focus(t)) {
+                Some(f) => f.role == privacy::SECURE_ROLE,
+                None => self.secure_focus,
+            };
+        }
+        if self.secure_focus {
+            return true;
+        }
+        let Some(target) = self.binding() else {
+            return true;
+        };
+        let (clicked, m) = match self.clicked {
+            Some((p, m)) => (Some(p), m),
+            None => match self.frames.back() {
+                Some((_, m, _)) => (None, *m),
+                None => return true,
+            },
+        };
+        match self.b.ax.tree(target, m.region, m.frame) {
+            Ok(tree) => privacy::types_into_secure(&tree, target, clicked),
+            Err(e) => {
+                self.log
+                    .push(format!("focus read failed, counted as a password field: {e}"));
+                true
             }
         }
     }
@@ -2081,6 +2203,14 @@ impl<T: Transport> Client<T> {
         // action (or Press on a text field, which focuses) is refused
         // recoverably so the planner can use coordinates or ask for Drive.
         // Dry-run above already planned it without posting anything.
+        // A password row: every element line on it would focus it (`type #N`
+        // focuses it before the keys), so in Background it is refused here,
+        // before the `secure_field` check, whether or not the line carries the
+        // yes: the user is never asked for a line that cannot run.
+        let secure_row = current.role == privacy::SECURE_ROLE;
+        if self.cfg.mode == Mode::Background && secure_row {
+            return Err(privacy::SECURE_BACKGROUND_FOCUS.into());
+        }
         if self.cfg.mode == Mode::Background
             && (matches!(action, AxAction::Focus)
                 || (matches!(action, AxAction::Press)
@@ -2109,7 +2239,28 @@ impl<T: Transport> Client<T> {
             std::thread::sleep(o.fly_to(x, y));
         }
         self.acted = true;
+        // Focus moves to this element (or stays where it was if acting fails).
+        self.clicked = None;
+        let secure = current.role == privacy::SECURE_ROLE;
+        if secure && let AxAction::Insert(text) = &action {
+            // Never typed into without the user's yes on this line. With it:
+            // AX focus, then the keys (a password field's value is never read
+            // or set through accessibility).
+            if c.confirmed != Some(true) {
+                return Err(privacy::SECURE_FIELD.into());
+            }
+            self.b.ax.act(target, &current, &AxAction::Focus)?;
+            self.secure_focus = true;
+            self.secure_typed = self.cfg.mode == Mode::Drive;
+            let events = plan::plan(&Line::Type { text: text.clone() }, &m)?;
+            let via = self.b.input.post(&events, self.cfg.mode, Some(target)).inspect_err(|_| {
+                let _ = self.b.input.release_all();
+            })?;
+            return Ok(json!({ "via": via, "element": read_back }));
+        }
         let via = self.b.ax.act(target, &current, &action)?;
+        self.secure_focus = secure;
+        self.secure_typed = false;
         Ok(json!({ "via": via, "element": read_back }))
     }
 

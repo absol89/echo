@@ -24,6 +24,7 @@ use windows::Win32::UI::Accessibility::{
     IUIAutomationSelectionItemPattern, IUIAutomationTogglePattern, IUIAutomationValuePattern, TreeScope_Descendants,
     TreeScope_Subtree, UIA_RangeValuePatternId, UIA_AutomationIdPropertyId,
     UIA_BoundingRectanglePropertyId, UIA_ClassNamePropertyId, UIA_ControlTypePropertyId, UIA_ExpandCollapsePatternId,
+    UIA_HasKeyboardFocusPropertyId, UIA_NativeWindowHandlePropertyId,
     UIA_HelpTextPropertyId, UIA_InvokePatternId, UIA_IsDialogPropertyId, UIA_IsEnabledPropertyId,
     UIA_IsOffscreenPropertyId, UIA_IsPasswordPropertyId, UIA_IsSelectionItemPatternAvailablePropertyId,
     UIA_IsTogglePatternAvailablePropertyId, UIA_LegacyIAccessiblePatternId, UIA_NamePropertyId, UIA_PROPERTY_ID,
@@ -61,6 +62,8 @@ const _: () = {
     assert!(UIA_FullDescriptionPropertyId.0 == property::FULL_DESCRIPTION);
     assert!(UIA_IsSelectionItemPatternAvailablePropertyId.0 == property::HAS_SELECTION_ITEM);
     assert!(UIA_SelectionItemIsSelectedPropertyId.0 == property::IS_SELECTED);
+    assert!(UIA_HasKeyboardFocusPropertyId.0 == property::HAS_KEYBOARD_FOCUS);
+    assert!(UIA_NativeWindowHandlePropertyId.0 == property::NATIVE_WINDOW_HANDLE);
 };
 
 /// Bounds of one read, so a huge app cannot stall the session.
@@ -149,6 +152,8 @@ impl WinAx {
                 help_text: e.CachedHelpText().map(|s| s.to_string()).unwrap_or_default(),
                 is_enabled: e.CachedIsEnabled().map(|b| b.as_bool()).unwrap_or(false),
                 is_password,
+                has_keyboard_focus: e.CachedHasKeyboardFocus().map(|b| b.as_bool()).unwrap_or(false),
+                native_window: e.CachedNativeWindowHandle().map(|h| h.0 as isize).unwrap_or(0),
                 process_id: e.CachedProcessId().unwrap_or(0) as u32,
                 class_name: e.CachedClassName().map(|s| s.to_string()).unwrap_or_default(),
                 is_dialog: cached_bool(e, property::IS_DIALOG),
@@ -671,6 +676,13 @@ impl Accessibility for WinAx {
             behind |= h == front;
             above.push(e.rect);
             self.last.push(e);
+        }
+        // Keys in Background go to the target's focus window even while
+        // another app is in front (UIA then reports no keyboard focus).
+        if let Ok(h) = super::input::focus_window(target) {
+            for e in &mut self.last {
+                uia::mark_focus_window(e, h.0 as isize);
+            }
         }
         let start = probe::memo_start_time();
         Ok(self.last.iter().map(|e| uia::to_ax(e, &start)).collect())

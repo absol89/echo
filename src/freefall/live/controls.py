@@ -98,7 +98,8 @@ def labelled(table: list[dict] | None, name: str) -> dict | None:
     """The nameless field that the label `name` ("to:", "Password") stands before. A click on such words is meant for the
     field: many pages do not tie the two, and what was typed next went nowhere (2026-12-22). None when a control has the name."""
     said = [c for c in table or [] if fold(name).rstrip(" *") in names(c)]
-    return find_field(table, name) if said and all(role(c) in _LABELS for c in said) else None
+    # A password box is listed by its place only: a click finds it by the words beside it, and a form fill never does.
+    return find_field(table, name, (*_TAKES_TEXT, "password")) if said and all(role(c) in _LABELS for c in said) else None
 
 
 _KIND_SAID = re.compile(r"^(?:number box|slider|spinbutton|spinner|field)\s+|\s+(?:slider|spinner|box|field)$", re.I)
