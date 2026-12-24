@@ -577,7 +577,7 @@ class LocalLiveBackend:
                 if mode == "instant" and ok:
                     await self._say("Done.")
                 elif mode == "instant":
-                    await self._say("I couldn't confirm the first action.")
+                    await self._say("I couldn't confirm the first action.", failed=True)
                 elif mode == "operate" and ok:
                     self._summary = summary if summary and summary != "Done" else ""
                     await self._call("done", {"summary": self._summary or text})
@@ -599,11 +599,11 @@ class LocalLiveBackend:
                             await done_ev.wait()
                     except TimeoutError:
                         await self._cancel_speculative()
-                        await self._say("I couldn't confirm the first action.")
+                        await self._say("I couldn't confirm the first action.", failed=True)
                         return
                 if not self._spec_ok:
                     self._clear_spec()
-                    await self._say("I couldn't confirm the first action.")
+                    await self._say("I couldn't confirm the first action.", failed=True)
                     return
                 ran = "; ".join(spec.ran_lines) if (spec and spec.ran_lines) else clause
                 self._clear_spec()
@@ -751,7 +751,7 @@ class LocalLiveBackend:
             host.stop_task()
             host.hold(False)
             self._busy = False
-            self._end("the user stopped it")
+            self._end("", finished=False)
             await self._say(move.get("say") or "Okay, stopped.", done=False)
             return
         if do in ("approve", "deny"):
@@ -780,9 +780,9 @@ class LocalLiveBackend:
             recent.begin(shown)
             self.host.request_started()
 
-    def _end(self, result: str) -> None:
+    def _end(self, result: str, finished: bool = True) -> None:
         if (recent := self._recent()) is not None:
-            recent.end(result, **self.host.request_end())
+            recent.end(result, finished=finished, **self.host.request_end())
 
     def _drop(self) -> None:
         if (recent := self._recent()) is not None:
@@ -987,11 +987,11 @@ class LocalLiveBackend:
             await self._q.put(LiveEvent("turn_complete"))
             return
 
-    async def _say(self, text: str, done: bool = True) -> None:
-        """Speak; done=False for a remark while the task goes on."""
+    async def _say(self, text: str, done: bool = True, failed: bool = False) -> None:
+        """Speak; done=False for a remark while the task goes on, failed=True when the request was not carried out."""
         if done:
             self._busy = False
-            self._end(getattr(self, "_summary", "") if text == "Done." else text)
+            self._end(getattr(self, "_summary", "") if text == "Done." else text, finished=not failed)
         await self._q.put(LiveEvent("transcript_out", text=text))
         if (said := getattr(self.host, "said_on_screen", None)) is not None:
             said(text)
@@ -1080,12 +1080,12 @@ class LocalLiveBackend:
                 self._busy = False
                 return
             elif result.get("planner_stop"):
-                await self._say(summary)
+                await self._say(summary, failed=True)
             elif self._tries < RETRIES and not summary.startswith("Impossible"):
                 self._tries += 1
                 await self._call("operate", {"goal": f"{self._goal}\n(Last try stopped: {summary[:160]}. Continue from the current screen.)"})
             else:
-                await self._say(f"I couldn't finish that: {summary[:200].rstrip('.') or 'it did not work'}.")
+                await self._say(f"I couldn't finish that: {summary[:200].rstrip('.') or 'it did not work'}.", failed=True)
         elif phase == "done":
             if result.get("ok") and not result.get("unverified"):
                 said = getattr(self, "_summary", "").strip()
@@ -1093,7 +1093,7 @@ class LocalLiveBackend:
                 # day." was followed by "Done." (2026-12-23).
                 await self._say("Done." if result.get("cards") else said if said and result.get("talk") else _short_done_reply(said, self._goal))
             elif result.get("ok"):
-                await self._say(self._not_seen() or "I couldn't confirm whether it worked.")
+                await self._say(self._not_seen() or "I couldn't confirm whether it worked.", failed=True)
             elif self._tries < (POPUP_RETRIES if result.get("popup") else RETRIES):
                 self._tries += 1
                 prev = f" You previously reported: {self._summary[:160]}." if getattr(self, "_summary", "") else ""
@@ -1112,7 +1112,7 @@ class LocalLiveBackend:
                     },
                 )
             else:
-                await self._say(self._not_seen() or "I tried, but the screen does not show it done.")
+                await self._say(self._not_seen() or "I tried, but the screen does not show it done.", failed=True)
 
     def _not_seen(self) -> str:
         """What was done and found, when the check of the screen did not see it. 2026-12-23: ten seats were green and saved, and all
