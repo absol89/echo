@@ -1621,6 +1621,15 @@ fn on_message(b: &mut Bar, v: &Value) {
                 ask_key(b, k.0);
             }
         }
+        // Echo's answer, when its card could not be shown: here it is the only place, so a bar that
+        // was put away comes back, and the words stay as long as on the card.
+        "note" if v["answer"] == true => {
+            if !b.visible {
+                show(b, true);
+            }
+            let text = s("text");
+            note_for(b, &text, (14.0 + 0.1 * text.chars().count() as f32).min(40.0));
+        }
         "note" => note(b, &s("text")),
         "update.progress" => {
             let phase = match s("phase").as_str() {

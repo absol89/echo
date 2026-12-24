@@ -293,6 +293,22 @@ def test_early_transcript_is_used_and_dropped_when_speech_resumes():
     assert heard == ["full"]
 
 
+def test_the_words_are_shown_before_a_slow_or_missing_voice():
+    async def run():
+        b = LocalLiveBackend()
+        await b.connect("", [ToolSpec("operate", "", {})])
+
+        async def tts(text):
+            assert [b._q.get_nowait().kind for _ in range(b._q.qsize())] == ["transcript_out", "turn_complete"]
+            raise ModuleNotFoundError("piper")
+
+        b.tts = tts
+        await b._say("Notepad is not open.")
+        assert [b._q.get_nowait().kind for _ in range(b._q.qsize())] == ["error"]
+
+    asyncio.run(run())
+
+
 def test_a_bare_done_is_shown_but_never_spoken():
     async def run():
         b = LocalLiveBackend()

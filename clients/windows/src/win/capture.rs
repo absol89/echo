@@ -560,7 +560,8 @@ impl Capture for WinCapture {
             // Full screen: the monitor, cropped to the plan's region.
             let (img, rect) = self.monitor_stream(display)?;
             let mut img = frame::crop(img, [rect[0] as f64, rect[1] as f64], plan.region)?;
-            let hide = plan.hidden_after_grab(probe::password_manager_windows);
+            let mut hide = plan.hidden_after_grab(probe::password_manager_windows);
+            hide.extend(crate::unhidden::rects()); // Echo's own cards, where Windows does not keep them out
             black_out(&mut img.data, img.width, img.height, 4, plan.region, &hide);
             return self.encode(img, None, (display, plan.region));
         };

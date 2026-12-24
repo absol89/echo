@@ -4,8 +4,9 @@
 //! X that shows by its top right corner on hover, or by itself after a while.
 //!
 //! Each card is its own layered window, never activated and left out of
-//! screen capture. Echo's own clicks go through it: it only takes the mouse
-//! while the user's pointer is on it and Echo is not acting.
+//! screen capture, by Windows or else by Echo itself (unhidden.rs). Echo's own
+//! clicks go through it: it only takes the mouse while the user's pointer is
+//! on it and Echo is not acting.
 use std::cell::RefCell;
 
 use serde_json::Value;
@@ -21,6 +22,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 
 use super::*;
+use crate::unhidden;
 
 const CARD_CLASS: PCWSTR = w!("EchoCard");
 /// The card of Echo's own last answer: "make it bigger" can mean this one too.
@@ -442,8 +444,7 @@ impl Card {
             match Surface::new(w, h) {
                 Ok(s) => self.window = Some((hwnd, s)),
                 Err(e) => {
-                    // SAFETY: this thread's own window.
-                    unsafe { _ = DestroyWindow(hwnd) };
+                    destroy(hwnd);
                     return Err(e);
                 }
             }
@@ -455,6 +456,7 @@ impl Card {
         }
         let (left, top) = ((at.x - out).round(), (at.y - out).round());
         let Some((hwnd, mut surface)) = self.window.take() else { return Ok(()) };
+        unhidden::moved(hwnd.0 as isize, [left as f64, top as f64, w as f64, h as f64]);
         let drawn = surface
             .draw(|pen| {
                 self.draw(pen, (left, top), t);
@@ -492,10 +494,7 @@ impl Card {
 impl Drop for Card {
     fn drop(&mut self) {
         if let Some((hwnd, _)) = self.window.take() {
-            // SAFETY: created by this thread, removed exactly once.
-            unsafe {
-                let _ = DestroyWindow(hwnd);
-            }
+            destroy(hwnd);
         }
     }
 }
@@ -579,10 +578,22 @@ fn window(w: i32, h: i32) -> Result<HWND, String> {
         if !show_overlay_in_capture()
             && let Err(e) = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE)
         {
-            let _ = DestroyWindow(hwnd);
-            return Err(format!("not kept out of pictures ({e})"));
+            // Windows 10 refuses this for some layered windows. The user sees the
+            // words all the same, and Echo's pictures are black there (2026-12-24:
+            // the answer was never shown, and it looked as if nothing had happened).
+            unhidden::add(hwnd.0 as isize);
+            static TOLD: Once = Once::new();
+            TOLD.call_once(|| eprintln!("card: Windows does not keep it out of pictures ({e}): shown, and covered there"));
         }
         Ok(hwnd)
+    }
+}
+
+fn destroy(hwnd: HWND) {
+    unhidden::gone(hwnd.0 as isize);
+    // SAFETY: created by this thread, removed exactly once.
+    unsafe {
+        let _ = DestroyWindow(hwnd);
     }
 }
 
@@ -656,7 +667,9 @@ impl Cross {
             draw_x(pen, c, c, Self::R * k, k, self.over);
             Ok(())
         })?;
-        surface.present(*hwnd, (self.at.0 - c).round() as i32, (self.at.1 - c).round() as i32, 1.)?;
+        let (x, y) = ((self.at.0 - c).round() as i32, (self.at.1 - c).round() as i32);
+        unhidden::moved(hwnd.0 as isize, [x, y, side, side].map(f64::from));
+        surface.present(*hwnd, x, y, 1.)?;
         if fresh {
             // SAFETY: this thread's own window: it takes the mouse, unlike the drawing.
             unsafe {
@@ -675,10 +688,7 @@ impl Cross {
         if let Some((hwnd, _)) = self.window.take() {
             CROSS.set(0);
             PRESSED.with_borrow_mut(|p| p.retain(|h| *h != hwnd.0 as isize));
-            // SAFETY: created by this thread, removed exactly once.
-            unsafe {
-                let _ = DestroyWindow(hwnd);
-            }
+            destroy(hwnd);
         }
     }
 }
@@ -1195,8 +1205,7 @@ impl Cards {
                         }
                         // All of it new the next time: Windows can be short of something for a moment.
                         if let Some((hwnd, _)) = c.window.take() {
-                            // SAFETY: this thread's own window, removed once.
-                            unsafe { _ = DestroyWindow(hwnd) };
+                            destroy(hwnd);
                         }
                         c.dirty = true;
                         c.again = now + 0.3 * c.failed as f64;
@@ -1262,6 +1271,37 @@ mod tests {
     fn put(cards: &mut Cards, args: Value, now: f64) {
         let at = args["x"].as_f64().zip(args["y"].as_f64()).map(|(x, y)| (x as f32, y as f32));
         cards.put(&args, AREA, at, None, now + 600., false, now);
+    }
+
+    /// Run by hand on the PC in question: which windows Windows keeps out of pictures.
+    /// `cargo test -p freefall-windows --lib what_windows_keeps_out -- --ignored --nocapture`
+    #[test]
+    #[ignore = "shows what this Windows does, checks nothing"]
+    fn what_windows_keeps_out_of_pictures() {
+        use windows::Win32::UI::WindowsAndMessaging::GetWindowDisplayAffinity;
+        let _ = super::super::super::init();
+        let make = |ex| {
+            // SAFETY: a small hidden window of this thread, destroyed below.
+            unsafe { CreateWindowExW(ex, w!("STATIC"), w!("Echo probe"), WS_POPUP, 0, 0, 40, 40, None, None, None, None) }.unwrap()
+        };
+        let keep = |h| unsafe { SetWindowDisplayAffinity(h, WDA_EXCLUDEFROMCAPTURE) };
+        let now = |h| {
+            let mut a = 0u32;
+            // SAFETY: valid out pointer.
+            unsafe { GetWindowDisplayAffinity(h, &mut a) }.map(|_| a)
+        };
+        let plain = WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
+        let s = Surface::new(40, 40).unwrap();
+        let h = make(plain | WS_EX_LAYERED);
+        println!("layered, before it is drawn: {:?}", keep(h));
+        println!("layered, draw: {:?}, then: {:?}, now {:?}", s.present(h, 0, 0, 1.), keep(h), now(h));
+        // SAFETY: this thread's own windows.
+        unsafe { _ = DestroyWindow(h) };
+        let h = make(plain);
+        println!("plain: {:?}, now {:?}", keep(h), now(h));
+        unsafe { SetWindowLongPtrW(h, GWL_EXSTYLE, (plain | WS_EX_LAYERED).0 as isize) };
+        println!("plain made layered: now {:?}, draw: {:?}, now {:?}", now(h), s.present(h, 0, 0, 1.), now(h));
+        unsafe { _ = DestroyWindow(h) };
     }
 
     #[test]

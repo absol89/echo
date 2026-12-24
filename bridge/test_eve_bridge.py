@@ -213,7 +213,7 @@ class EvePlanner(unittest.TestCase):
             await bridge.Hub.on_ff_event(hub, {"ev": "answer.lost"})
 
         asyncio.run(events())
-        self.assertEqual(hub.broadcast_local.await_args.args[0], {"type": "note", "text": "Notepad is not open."})
+        self.assertEqual(hub.broadcast_local.await_args.args[0], {"type": "note", "text": "Notepad is not open.", "answer": True})
 
     def test_with_live_on_the_key_changes_nothing(self):
         hub, sent = self.hub(live=True)

@@ -203,9 +203,11 @@ fn raw_window(h: HWND) -> RawWindow {
         }
         let class = class_name(h);
         let ex = GetWindowLongPtrW(h, GWL_EXSTYLE) as u32;
-        let click_through_overlay = if class == "EchoCompanion" {
+        let click_through_overlay = if class == "EchoCompanion" || class == "EchoCard" {
             // Echo's Drop overlay is always click-through, even in opt-in
-            // ECHO_SHOW_OVERLAY_IN_CAPTURE=1 demo recording mode.
+            // ECHO_SHOW_OVERLAY_IN_CAPTURE=1 demo recording mode. So are its
+            // cards while Echo acts, also where Windows does not keep them out
+            // of pictures (unhidden.rs): Echo's click under one is not "covered".
             true
         } else if (ex & WS_EX_LAYERED.0 != 0) && (ex & WS_EX_TRANSPARENT.0 != 0) {
             let mut affinity = 0u32;

@@ -574,7 +574,7 @@ class Hub:
                 self._live_idle = asyncio.create_task(idle())
         elif kind == "answer.lost":  # Windows could not draw the card with Echo's words: the bar has them
             if words := getattr(self, "_last_words", ""):
-                await self.broadcast_local({"type": "note", "text": words})
+                await self.broadcast_local({"type": "note", "text": words, "answer": True})
         elif kind == "say":
             self._last_words = str(ev.get("text", ""))[:300]
             self.last_say = str(ev.get("text", ""))[:300]

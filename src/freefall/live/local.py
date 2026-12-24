@@ -1146,6 +1146,8 @@ class LocalLiveBackend:
         await self._q.put(LiveEvent("transcript_out", text=text))
         if (said := getattr(self.host, "said_on_screen", None)) is not None:
             said(text)
+        # The words are shown when the turn ends. Before the voice: it can take seconds, be missing or fail.
+        await self._q.put(LiveEvent("turn_complete"))
         # A bare "Done." is never spoken ("that's annoying", 2026-12-23): the check by the arrow is enough.
         bare = text.strip().rstrip(".!").lower() in ("done", "all done", "hecho", "listo")
         if self.tts is not None and not bare and not getattr(self, "_muted", False):
@@ -1155,7 +1157,6 @@ class LocalLiveBackend:
                     await self._q.put(LiveEvent("audio_out", audio=pcm[i : i + 9600]))
             except Exception as exc:
                 await self._q.put(LiveEvent("error", text=f"local voice: {type(exc).__name__}"))
-        await self._q.put(LiveEvent("turn_complete"))
 
     async def send_tool_result(self, call_id: str, name: str, result: dict) -> None:
         if call_id not in self._phase:

@@ -78,6 +78,9 @@ What is different here:
   password, card or signature field, and a button that pays. A password you gave in the request asks once too, and the Return
   right after it does not. A plain "Sign in" button opens a sign-in page without a question. The program itself says which
   field is a password field; Echo lists it by its place only and refuses to type there without your yes.
+- **Echo's answers are always shown.** Windows 10 can refuse to keep Echo's text cards out of screenshots. They are shown all
+  the same, and Echo's own pictures are black where a card is, so its words never go to the provider that way. If a card
+  cannot be shown at all, Echo's bar comes up with the words. A voice that is slow or missing never holds them up.
 - **Password managers are black.** The windows of 1Password, Bitwarden, KeePass, KeePassXC, Dashlane, LastPass, Proton Pass,
   Credential Manager and the Windows password prompt are black in every picture, and the names inside them are left out of
   the list of controls. A password manager that is a browser extension is not covered.
