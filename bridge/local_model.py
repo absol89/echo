@@ -206,9 +206,7 @@ class LocalModel:
             self._start(False)
 
     def _lora_off_by_default(self, proc: subprocess.Popen) -> None:
-        for _ in range(240):
-            if proc.poll() is not None:
-                return
+        while proc.poll() is None:  # loading can take minutes on a busy PC
             if self.healthy():
                 try:
                     req = urllib.request.Request(f"http://127.0.0.1:{PORT}/lora-adapters", method="POST",

@@ -51,7 +51,7 @@ class EvePlanner(unittest.TestCase):
 
     def run_task(self, live):
         bridge.ensure_config()
-        hub = Mock(busy=False, first_run=Mock(saved_names=Mock(return_value=[]), vision_missing=Mock(return_value=False)))
+        hub = Mock(busy=False, planner=None, when_planner_up=Mock(return_value=False), first_run=Mock(saved_names=Mock(return_value=[]), vision_missing=Mock(return_value=False)))
         hub.ff.live = live
         hub.ff.send = AsyncMock(return_value=True)
         hub.set_live = AsyncMock()
@@ -93,7 +93,7 @@ class EvePlanner(unittest.TestCase):
             async def __aiter__(self):
                 yield json.dumps({"type": "live.start", "speak": False, **msg})
 
-        hub = Mock(clients=set(), live_phone=None, set_live=AsyncMock(return_value=True))
+        hub = Mock(clients=set(), bar_left=None, live_phone=None, set_live=AsyncMock(return_value=True))
         hub.ff.live = hub.ff.quiet = False
         client = Mock(send=AsyncMock(), local=True)
         with patch.object(bridge, "Client", Mock(return_value=client)):
@@ -151,6 +151,97 @@ class EvePlanner(unittest.TestCase):
         events, sent = self.restarted(live=True, quiet=True)
         sent.assert_not_called()
         self.assertNotIn("live.ended_by_restart", events)
+
+    def session_answer(self, *events, before=""):
+        """What the service keeps of the question at start, and what the bar hears, after these client events."""
+        import freefall_service
+
+        async def run():
+            heard = []
+
+            async def on_event(ev):
+                heard.append(ev)
+
+            service = freefall_service.FreefallService(on_event)
+            service.session_ok = before
+            reader = asyncio.StreamReader()
+            for ev in events:
+                reader.feed_data(json.dumps(ev).encode() + b"\n")
+            reader.feed_eof()
+            errors = asyncio.StreamReader()
+            errors.feed_eof()
+            client = Mock(stdout=reader, stderr=errors, wait=AsyncMock(return_value=0), returncode=0, pid=1)
+            with (patch.object(freefall_service, "CLIENT", Path(__file__)),
+                  patch.object(freefall_service.asyncio, "create_subprocess_exec", AsyncMock(return_value=client))):
+                await service._run_client(Mock())
+                await asyncio.sleep(0)
+            return service.session_ok, heard
+
+        return asyncio.run(run())
+
+    def test_the_answer_at_start_is_kept_and_the_bar_hears_nothing_of_it(self):
+        def said(approved, by, id_="session-ok-1"):
+            return {"ev": "confirm.resolved", "confirm_id": id_, "approved": approved, "by": by}
+
+        asked = {"ev": "confirm", "confirm_id": "session-ok-1", "summary": "q"}
+        self.assertEqual(self.session_answer(asked, said(True, "pc")), ("yes", []))
+        self.assertEqual(self.session_answer(asked, said(False, "pc")), ("no", []))
+        self.assertEqual(self.session_answer(asked, said(False, "timeout")), ("no", []))
+        self.assertEqual(self.session_answer(asked, said(False, "stop")), ("", []))  # Esc twice: asked again
+        for by in ("phone", "voice", "policy", None):
+            self.assertEqual(self.session_answer(said(True, by))[0], "")
+        kept, heard = self.session_answer(said(True, "pc", "other"))
+        self.assertEqual((kept, len(heard)), ("", 1))
+
+    def test_opening_echo_again_asks_again(self):
+        import freefall_service
+
+        async def run(before):
+            service = freefall_service.FreefallService(AsyncMock())
+            service.session_ok, service.restart = before, AsyncMock()
+            await service.ask_again()
+            return service.session_ok, service.restart.await_count
+
+        self.assertEqual(asyncio.run(run("yes")), ("", 1))
+        self.assertEqual(asyncio.run(run("no")), ("", 1))
+        self.assertEqual(asyncio.run(run("")), ("", 0))
+
+    def test_only_a_bar_that_was_gone_counts_as_a_new_start(self):
+        class Socket:
+            remote_address = ("127.0.0.1", 1)
+
+            async def __aiter__(self):
+                return
+                yield
+
+        async def run(gone_s, local=True):
+            hub = Mock(clients=set(), live_other=None, bar_left=None if gone_s is None else bridge.time.monotonic() - gone_s)
+            hub.ff.ask_again = AsyncMock()
+            with patch.object(bridge, "Client", Mock(return_value=Mock(local=local))):
+                await bridge.Hub.handler(hub, Socket())
+            await asyncio.sleep(0)
+            return hub.ff.ask_again.await_count, hub.bar_left is not None
+
+        self.assertEqual(asyncio.run(run(None)), (0, True))  # Echo just started
+        self.assertEqual(asyncio.run(run(1)), (0, True))  # the link broke for a moment
+        self.assertEqual(asyncio.run(run(30)), (1, True))
+        self.assertEqual(asyncio.run(run(30, local=False))[0], 0)  # a phone
+
+    def test_every_new_brain_gets_the_answer_from_here_only(self):
+        import freefall_service
+
+        async def run(kept):
+            service = freefall_service.FreefallService(AsyncMock())
+            service.session_ok = kept
+            start = AsyncMock(side_effect=OSError)
+            with (patch.object(freefall_service, "user_env", lambda: {"ECHO_SESSION_OK": "yes"}),
+                  patch.object(freefall_service.asyncio, "create_subprocess_exec", start)):
+                with self.assertRaises(OSError):
+                    await service._start_brain(Mock())
+            return start.await_args.kwargs["env"]["ECHO_SESSION_OK"]
+
+        for kept in ("", "no", "yes"):
+            self.assertEqual(asyncio.run(run(kept)), kept)
 
     def test_the_bar_says_that_a_restart_ended_live(self):
         hub = Mock(broadcast_local=AsyncMock())

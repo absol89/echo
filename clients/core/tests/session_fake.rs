@@ -1475,6 +1475,59 @@ fn the_first_answer_wins_and_the_dialog_closes() {
     assert_eq!(c.confirms, [("k1".to_string(), true, "phone".to_string())]);
 }
 
+// ------------------------------- Eve's branch: the question when Echo starts
+#[test]
+fn only_its_own_pill_answers_the_question_at_start() {
+    let (mut c, mut brain, f) = confirm_session(vec![None]);
+    brain.say(
+        "confirm.request",
+        json!({"confirm_id": "session-ok-1", "summary": "May Echo", "countdown_s": 120}),
+    );
+    c.pump(T).unwrap();
+    // It comes as its own kind of question and stays longer than the others.
+    assert_eq!(*f.at_start.borrow(), ["May Echo"]);
+    assert_eq!(f.asked.borrow()[0].1, 120.0);
+    for by in ["phone", "voice", "pc"] {
+        assert!(!c.answer_confirm("session-ok-1", true, by).unwrap());
+    }
+    // The end of a task leaves it on the screen; another question is not kept.
+    f.script.borrow_mut().push(None);
+    ask(&mut brain, &mut c, "k1");
+    assert_eq!(c.pending_confirms(), ["session-ok-1", "k1"]);
+    brain.say("computer.label.updated", json!({"label": "Listening"}));
+    c.pump(T).unwrap();
+    assert_eq!(c.pending_confirms(), ["session-ok-1"]);
+    assert_eq!(
+        brain.expect("confirm.reply"),
+        json!({"confirm_id": "k1", "approved": false})
+    );
+    assert!(brain.idle());
+}
+
+#[test]
+fn a_click_on_the_question_at_start_goes_to_the_brain() {
+    use freefall_client_core::safety::ConfirmAnswer::*;
+    let (mut c, mut brain, _f) = confirm_session(vec![Some(Approved)]);
+    ask(&mut brain, &mut c, "session-ok-1");
+    c.pump(Duration::from_millis(10)).unwrap();
+    assert_eq!(
+        brain.expect("confirm.reply"),
+        json!({"confirm_id": "session-ok-1", "approved": true})
+    );
+    assert_eq!(c.confirms, [("session-ok-1".to_string(), true, "pc".to_string())]);
+}
+
+#[test]
+fn esc_twice_closes_the_question_at_start_without_a_yes() {
+    let (mut c, mut brain, f) = confirm_session(vec![None]);
+    ask(&mut brain, &mut c, "session-ok-1");
+    c.on_user_event(esc(1.0)).unwrap();
+    c.on_user_event(esc(1.1)).unwrap();
+    c.pump(Duration::from_millis(10)).unwrap();
+    assert_eq!(*f.closed.borrow(), 1);
+    assert_eq!(c.confirms, [("session-ok-1".to_string(), false, "stop".to_string())]);
+}
+
 #[test]
 fn esc_twice_answers_every_open_question_no() {
     let (mut c, mut brain, f) = confirm_session(vec![None]);

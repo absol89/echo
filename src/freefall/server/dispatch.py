@@ -26,6 +26,7 @@ from ..safety.gate import (
     CLOSE_REASON, MODIFIER_KEYS, SYSTEM_REASON, SafetyGate, Verdict, _strong_categories, _unside, always_ask_target, presses_return,
 )
 from ..tasks.routines import Recording
+from . import session_ok
 
 
 def target(cmd, frame):
@@ -245,6 +246,10 @@ _DROPS = re.compile(r"(?:do ?n[o'’]?t save|close without saving|discard(?: (?:
                     r"nicht speichern|verwerfen|ne pas enregistrer|n[aã]o (?:salvar|guardar))(?: \(\w\))?", re.I)
 _SAID_DROP = re.compile(r"without saving|do ?n[o'’]?t (?:need to )?save|not? sav|discard|throw (?:it|them) away|sin guardar|no (?:lo |la |los )?guard|descart|"
                         r"ohne (?:zu )?speichern|nicht speichern|sans enregistrer|sem (?:salvar|guardar)", re.I)
+# The names of what closes a program, a window or a tab, in a menu or on a button of its own.
+_QUITS = re.compile(r"(?:exit|quit(?: [\w .-]{1,30})?|close (?:(?:this |the |all )?(?:window|tab|program|app)s?|all)|cerrar ventana|salir|beenden|fenster schlie(?:ß|ss)en|"
+                    r"quitter|fermer la fen[eê]tre|esci|sair|avsluta|st[aä]ng f[oö]nster|avslutt|lukk vindu|afslut|luk vindue)(?:\s*(?:\t|\().*)?", re.I)
+_X = re.compile(r"close|cerrar|schlie(?:ß|ss)en|fermer|chiudi|fechar|st[aä]ng|lukk|luk", re.I)
 _SIGN_IN = re.compile(r"(?:sign|log)[ -]?in|iniciar sesi[oó]n|anmelden|einloggen|se connecter|entrar|fazer login", re.I)
 
 
@@ -362,7 +367,21 @@ class WireGate(SafetyGate):
         v = await super().assess(cmd, frame, context, **kw)
         under, targets = kw.get("under", ""), kw.get("targets", ())
         v = self._relaxed_by_target(cmd, self._aimed_at(cmd, v, under, targets), targets)
-        return self._as_chosen(cmd, self._relaxed_in_editors(cmd, v), under, targets)
+        return self._closes_by_click(cmd, self._as_chosen(cmd, self._relaxed_in_editors(cmd, v), under, targets), frame, targets)
+
+    def _closes_by_click(self, cmd, v, frame, targets):
+        """Eve's branch: without the user's yes for this session, closing a program asks however it is done: also by its
+        own X, or by Exit in a menu. The Close of a banner or a dialog on a page does not."""
+        if not self.echo_windows or session_ok.granted() or v is None or v.action != "allow" or cmd.verb not in ("click", "double"):
+            return v
+        els, aim = self._elements(cmd, targets), getattr(self.s, "aimed_name", "")
+        names = [n.replace("&", "").strip() for el in els for n in element_names(el)]
+        quits = next((n for n in (*names, aim) if _QUITS.fullmatch(n)), "")
+        for el in els:
+            corner = frame is not None and el.get("x", 0) + el.get("w", 0) >= frame.width - 6 and el.get("y", 99) <= 6
+            if not quits and (el.get("id") == "Close" or corner) and any(_X.fullmatch(n.replace("&", "").strip()) for n in element_names(el)):
+                quits = "Close"
+        return Verdict("confirm", f"{CLOSE_REASON}: {quits}", v.risk, v.decision_ms, v.backend) if quits else v
 
     def _leaves_field(self, cmd, targets, app, screen=()):
         """Echo types rows of a table and forms with Tab in between. That asks where the page has a password, card or
@@ -389,7 +408,8 @@ class WireGate(SafetyGate):
         reason, keys = v.reason or "", self.keys_down(cmd)
         if reason.startswith(CLOSE_REASON):
             # Alt+F4 with nothing open is Windows' own "Shut down".
-            why = "" if "f4" in keys and self._front_title() == "Program Manager" else "closes a tab, window or app"
+            # Eve's branch: only with the user's yes for this session (session_ok.py), else it asks each time.
+            why = "" if "f4" in keys and self._front_title() == "Program Manager" or not session_ok.granted() else "closes a tab, window or app"
         elif reason.startswith(SYSTEM_REASON):
             why = "locks the PC" if "l" in keys else ""  # Run can start anything
         else:
@@ -554,6 +574,10 @@ class WireGate(SafetyGate):
 
     async def ask(self, cmd, verdict):
         s = self.s
+        if self.echo_windows and (verdict.reason or "").startswith(CLOSE_REASON) and not verdict.force and asks_first(s.cfg) == "risky":
+            # The question for the whole session may still be on the screen: its yes answers this one too.
+            if session_ok.is_open() and await session_ok.allowed() and self._front_title() != "Program Manager":
+                return True
         # A floor on the target names what the line lands on: `press space
         # (button "Delete selected")`, `press #2 (button "OK" in dialog ...)`.
         target = (

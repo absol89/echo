@@ -523,7 +523,8 @@ def test_held_no_value_changes_the_site_of_an_address():
     from urllib.parse import urlsplit
 
     seen = 0
-    for f in sorted(DRAFTS.glob("*.json")):
+    # The maps Echo ships (the drafts folder of upstream's makers is not in the repository).
+    for f in sorted(uimap.SHIPPED_MAPS.glob("*.json")):
         m = uimap.load(f) if not f.name.startswith("_") else None
         for name, p in ((m or {}).get("programs") or {}).items():
             for raw in p["lines"]:

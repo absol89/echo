@@ -10,6 +10,21 @@ from freefall_service import BrainJob
 
 
 class Controls(unittest.TestCase):
+    def test_a_spoken_request_says_that_the_model_is_loading(self):
+        import bridge
+
+        async def run():
+            hub = Mock(bar_left=None, live_working=True, busy=False, paused=False, told_loading=False, ff=Mock(live=True), broadcast=AsyncMock())
+            hub.broadcast_local = AsyncMock()
+            for detail in ("Echo's screen model is still loading. Your request starts after that.", "Thinking…", "Opening Notepad"):
+                await bridge.Hub.on_ff_event(hub, {"ev": "label", "label": "Thinking", "detail": detail})
+            return [c.args[0]["label"] for c in hub.broadcast_local.await_args_list]
+
+        said = asyncio.run(run())
+        self.assertEqual(len(said), 2)
+        self.assertIn("still loading", said[0])
+        self.assertEqual(said[1], "Working")
+
     @unittest.skipUnless(sys.platform == "win32", "Windows job objects")
     def test_client_death_kills_brain(self):
         job = BrainJob()
@@ -42,7 +57,7 @@ class Controls(unittest.TestCase):
                             {"type": "live.undo", "steps": 3}, {"type": "live.undo", "steps": True}):
                     yield json.dumps(msg)
 
-            hub = Mock(clients=set(), live_other=None)
+            hub = Mock(bar_left=None, clients=set(), live_other=None)
             hub.ff.live = True
             hub.ff.send = AsyncMock(return_value=True)
             client = Mock(send=AsyncMock())
@@ -64,7 +79,7 @@ class Controls(unittest.TestCase):
         self.assertIn("task.pause", bridge.FEATURES)
 
         async def run():
-            hub = Mock(clients=set(), live_other=None, task_id="t-1", busy=True, paused=False, last_say="")
+            hub = Mock(bar_left=None, end_live_task=AsyncMock(), typed_done=AsyncMock(), clients=set(), live_other=None, task_id="t-1", busy=True, paused=False, last_say="")
             hub.broadcast = AsyncMock()
             hub.publish_status = AsyncMock()
             hub._schedule_pause_expiry = lambda tid, ttl_s=600.0: bridge.Hub._schedule_pause_expiry(hub, tid, ttl_s)
@@ -114,7 +129,7 @@ class Controls(unittest.TestCase):
         self.assertIn("Tokyo", bridge._short_done_summary("Tokyo is the capital of Japan.", "What is the capital of Japan?"))
 
         async def run():
-            hub = Mock(clients=set(), live_other=None, task_id=None, busy=False, last_say="")
+            hub = Mock(bar_left=None, planner=None, first_run=None, start_typed=AsyncMock(return_value=False), when_planner_up=Mock(return_value=False), clients=set(), live_other=None, task_id=None, busy=False, last_say="")
             hub._last_task_text = ""
             hub._last_task_t = 0.0
             hub._last_task_ok = False

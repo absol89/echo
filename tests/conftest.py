@@ -205,3 +205,25 @@ def _media_off(monkeypatch):
     """Echo's player and volume commands reach Windows itself: no test may change this PC's volume or
     playback. test_media.py turns them on with a fake in their place."""
     monkeypatch.setenv("ECHO_MEDIA", "0")
+
+
+@pytest.fixture(autouse=True)
+def _allowed_for_this_session():
+    """Eve's branch asks once at start whether Echo may read files and close programs (server/session_ok.py). The tests
+    run as after a yes, so upstream's own tests of both hold. test_eve_session_ok.py has the rest."""
+    from freefall.server import session_ok
+
+    session_ok.answer(True)
+    session_ok._asking = None
+    yield
+    session_ok.answer(True)
+    session_ok._asking = None
+
+
+@pytest.fixture(autouse=True)
+def _no_model_known_to_be_up(monkeypatch):
+    """What one test learned about a model server, and where it said so, is not true in the next."""
+    from freefall.live import vision_ready
+
+    monkeypatch.setattr(vision_ready, "_up", {})
+    monkeypatch.setattr(vision_ready, "say", None)

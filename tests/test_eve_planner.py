@@ -44,6 +44,8 @@ def provider(answer, seen=None, vision=None):
     def describe(request):
         if vision is None:
             raise AssertionError("no description expected")
+        if request.url.path == "/health":  # the model is loaded (test_eve_model_loading.py has the rest)
+            return httpx.Response(200)
         return vision(request)
 
     return eve.EveProvider(grounder="minicpm:http://127.0.0.1:8081/v1", transport=httpx.MockTransport(handle),
@@ -120,7 +122,9 @@ def test_logs_why_a_description_failed(vision, reason, capsys):
 def test_says_when_the_description_takes_too_long(monkeypatch, capsys):
     monkeypatch.setattr(eve, "DESCRIBE_LIMIT_S", 0.05)
 
-    async def slow(_request):
+    async def slow(request):
+        if request.url.path == "/health":
+            return httpx.Response(200)
         await asyncio.sleep(5)
 
     p = provider(text_only)

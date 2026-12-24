@@ -210,6 +210,18 @@ def writes(line: str) -> list[str]:
     return list(dict.fromkeys(n for n in names if n in HELPERS and n not in LOOKS))
 
 
+def reads(line: str) -> bool:
+    """Whether a python.run line may look at files: it names a helper, or it cannot be read as Python."""
+    from .pybox import HELPERS
+
+    m = VERB.match(line)
+    code = unpack(_PATHS.sub(lambda k: k[1] + re.sub(r"\\+", "/", k[2]) + k[1], "".join(_ARG.findall(m[2])[:1]))) if m else ""
+    try:
+        return any(isinstance(n, ast.Name) and n.id in HELPERS for n in ast.walk(ast.parse(code)))
+    except (SyntaxError, ValueError, RecursionError, MemoryError):
+        return True
+
+
 def run(line: str) -> str:
     """Do one python.run or file.read line. Returns what the planner reads; raises FileToolError."""
     m = VERB.match(line)

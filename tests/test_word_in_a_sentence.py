@@ -128,6 +128,8 @@ def test_our_own_click_model_gets_every_picture_painted_over():
     def handle(req):
         if req.url.path.endswith("/lora-adapters"):
             return httpx.Response(200, json=[])
+        if req.url.path == "/health":
+            return httpx.Response(200)
         sent.append(json.loads(req.content))
         return httpx.Response(200, json={"choices": [{"message": {"content": says.pop(0)}}]})
 

@@ -159,6 +159,9 @@ class FreefallService:
         self.voice = False  # voice commands: off until turned on
         self.recording = False
         self._token = ""
+        # The user's answer to the question at start (freefall/server/session_ok.py): "yes", "no", or "" when there is none
+        # yet. In memory only. Every new brain gets it, so Esc twice or a setting does not ask again.
+        self.session_ok = ""
         self._runner: asyncio.Task | None = None
         self.local_planner: Callable[[], bool] = lambda: False  # the planner runs on this PC (bridge.py sets it)
         self.planner_env: Callable[[], dict] = lambda: {}  # it finds the clicks too: how it is asked (first_run.PlannerSetup.brain_env)
@@ -184,6 +187,12 @@ class FreefallService:
         only the user opens the microphone."""
         async with self._restarting:
             await self._restart()
+
+    async def ask_again(self) -> None:
+        """Echo was closed and opened again while this service went on: what was allowed before is over."""
+        if self.session_ok:
+            self.session_ok = ""
+            await self.restart()
 
     async def _restart(self) -> None:
         working = self.live or self.task_running
@@ -239,6 +248,7 @@ class FreefallService:
     async def _start_brain(self, job: BrainJob) -> None:
         env = user_env()
         env.update(FREEFALL_OWNER_TOKEN=self._token, PYTHONIOENCODING="utf-8", **EVE_ENV)
+        env["ECHO_SESSION_OK"] = self.session_ok  # always set here: nothing outside Echo answers it
         own_eyes = self.planner_env()
         for name, value in own_eyes.items():
             env.setdefault(name, value)
@@ -323,6 +333,11 @@ class FreefallService:
             try:
                 ev = json.loads(text)
             except ValueError:
+                continue
+            if str(ev.get("confirm_id", "")).startswith("session-ok-"):  # its pill is all there is to show
+                if ev.get("ev") == "confirm.resolved" and ev.get("by") in ("pc", "timeout"):
+                    self.session_ok = "yes" if ev.get("approved") is True and ev["by"] == "pc" else "no"
+                    log.info("files and closing programs for this session: %s", self.session_ok)
                 continue
             if ev.get("ev") == "ready":
                 self.ready.set()

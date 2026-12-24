@@ -268,6 +268,29 @@ fn windows_path(inner: &str) -> Option<String> {
     Some(out)
 }
 
+/// `open "Documents\poster\neon.png"`: there is no new line in the name of a
+/// file, so its backslashes stay (two at the start of a network folder).
+fn open_path(rest: &str) -> Option<String> {
+    let s = strip(rest);
+    if !quoted(s) || !s.contains('\\') {
+        return None;
+    }
+    let inner = &s[1..s.len() - 1];
+    let (mut out, inner) = if inner.starts_with(r"\\") {
+        (String::from(r"\\"), inner.trim_start_matches('\\'))
+    } else {
+        (String::new(), inner)
+    };
+    let mut before = false;
+    for c in inner.chars() {
+        if !(c == '\\' && before) {
+            out.push(c);
+        }
+        before = c == '\\';
+    }
+    Some(out)
+}
+
 /// True when `text` opens a quote that never closes (a cut-off line).
 fn unterminated_quote(text: &str) -> bool {
     let s: Vec<char> = strip(text).chars().collect();
@@ -578,6 +601,7 @@ pub fn parse_line(
             ));
         }
         if verb == "open" {
+            let t = if is_printable(&t) { t.clone() } else { open_path(&rest).unwrap_or_else(|| t.clone()) };
             if !(!strip(&t).is_empty() && len(&t) <= MAX_OPEN_CHARS && is_printable(&t)) {
                 return bad(format!(
                     "open needs an app, folder or link (1-{MAX_OPEN_CHARS} printable chars)"

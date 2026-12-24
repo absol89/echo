@@ -74,6 +74,9 @@ struct Layout {
 }
 
 struct Texts {
+    /// The question at start (Eve's branch): no means "asks each time".
+    at_start: bool,
+    widest_meta: &'static str,
     summary: Text,
     deny: Text,
     allow: Text,
@@ -102,9 +105,11 @@ thread_local! {
 }
 
 /// The words after the summary: when it answers no by itself.
-fn countdown_text(remaining: f64, paused: bool) -> String {
+fn countdown_text(remaining: f64, paused: bool, at_start: bool) -> String {
     if paused {
         "paused".into()
+    } else if at_start {
+        format!("closes in {} s", remaining.max(0.0).ceil() as u64)
     } else {
         format!("denies in {} s", remaining.max(0.0).ceil() as u64)
     }
@@ -115,9 +120,9 @@ fn inside(r: Rect, x: f32, y: f32) -> bool {
 }
 
 fn layout(texts: &Texts, k: f32) -> Result<Layout, String> {
-    let meta_w = paint::text("denies in 10 s", 12.0 * k, 400, 200.0 * k, false)?.width;
+    let meta_w = paint::text(texts.widest_meta, 12.0 * k, 400, 200.0 * k, false)?.width;
     let m = MARGIN * k;
-    let h = HEIGHT * k;
+    let h = (HEIGHT * k).max(texts.summary.height + 20.0 * k);
     let ring = (m + 8.0 * k + 13.0 * k, m + h / 2.0);
     let summary_x = ring.0 + 13.0 * k + 10.0 * k;
     let meta_x = summary_x + texts.summary.width + 8.0 * k;
@@ -146,9 +151,10 @@ fn layout(texts: &Texts, k: f32) -> Result<Layout, String> {
 fn draw(pen: &Pen, d: &Dialog) -> Result<(), String> {
     let (l, p, k) = (&d.layout, &d.palette, d.layout.k);
     let (x, y, w, h) = l.pill;
-    pen.shadow(x, y, w, h, h / 2.0, k);
-    pen.round_rect(x, y, w, h, h / 2.0, pen.solid(p.surface));
-    pen.round_rect_line(x, y, w, h, h / 2.0, p.hairline, 1.0);
+    let r = (h / 2.0).min(HEIGHT * k / 2.0);
+    pen.shadow(x, y, w, h, r, k);
+    pen.round_rect(x, y, w, h, r, pen.solid(p.surface));
+    pen.round_rect_line(x, y, w, h, r, p.hairline, 1.0);
     // The countdown ring with the seconds left in it.
     let frac = if d.total > 0.0 {
         (d.remaining / d.total) as f32
@@ -176,7 +182,7 @@ fn draw(pen: &Pen, d: &Dialog) -> Result<(), String> {
         pen.solid(p.ink),
     );
     pen.text(&d.texts.summary, l.summary.0, l.summary.1, pen.solid(p.ink));
-    let meta = paint::text(&countdown_text(d.remaining, d.paused), 12.0 * k, 400, 200.0 * k, false)?;
+    let meta = paint::text(&countdown_text(d.remaining, d.paused, d.texts.at_start), 12.0 * k, 400, 200.0 * k, false)?;
     let meta_color = if d.paused { p.hold_deep } else { p.ink2 };
     pen.text(&meta, l.meta_x, y + (h - meta.height) / 2.0, pen.solid(meta_color));
     pen.line(
@@ -410,18 +416,22 @@ fn register() -> Result<(), String> {
     }
 }
 
-fn texts(summary: &str, k: f32) -> Result<Texts, String> {
+fn texts(summary: &str, k: f32, at_start: bool) -> Result<Texts, String> {
     let shown: String = summary.chars().take(240).collect();
     Ok(Texts {
-        summary: paint::text(&shown, 13.5 * k, 600, 420.0 * k, false)?,
-        deny: paint::text("Deny", 13.0 * k, 600, 120.0 * k, false)?,
+        at_start,
+        widest_meta: if at_start { "closes in 100 s" } else { "denies in 10 s" },
+        summary: paint::text(&shown, 13.5 * k, 600, 420.0 * k, at_start)?,
+        deny: paint::text(if at_start { "Ask each time" } else { "Deny" }, 13.0 * k, 600, 120.0 * k, false)?,
         allow: paint::text("Allow", 13.0 * k, 600, 120.0 * k, false)?,
     })
 }
 
 /// Where the window goes: centred on the companion's label pill if it
 /// shows, else at the bottom centre of the work area; always on screen.
-fn place(w: i32, h: i32, k: f32) -> (i32, i32) {
+/// The question at start goes to the top of the screen: another question or
+/// the companion's label may come at the bottom while it is still there.
+fn place(w: i32, h: i32, k: f32, at_start: bool) -> (i32, i32) {
     let mut work = RECT::default();
     // SAFETY: reads the work area into a local.
     unsafe {
@@ -434,6 +444,7 @@ fn place(w: i32, h: i32, k: f32) -> (i32, i32) {
     }
     let spot = PILL_SPOT.lock().ok().and_then(|s| *s);
     let (x, y) = match spot {
+        _ if at_start => (work.left + (work.right - work.left - w) / 2, work.top + (8.0 * k) as i32),
         Some((cx, cy)) => (cx - w / 2, cy - h / 2),
         None => (
             work.left + (work.right - work.left - w) / 2,
@@ -447,19 +458,23 @@ fn place(w: i32, h: i32, k: f32) -> (i32, i32) {
 }
 
 /// Build the window and run its message loop until it is answered or closed.
-fn run(summary: String, seconds: f64, shared: Arc<Mutex<Shared>>) -> Result<(), String> {
+fn run(summary: String, seconds: f64, at_start: bool, shared: Arc<Mutex<Shared>>) -> Result<(), String> {
     register()?;
     let k = paint::scale();
-    let texts = texts(&summary, k)?;
+    let texts = texts(&summary, k, at_start)?;
     let layout = layout(&texts, k)?;
     let (w, h) = (layout.w, layout.h);
     let surface = Surface::new(w, h)?;
-    let at = place(w, h, k);
+    let at = place(w, h, k, at_start);
     // SAFETY: Win32 window creation and a message loop on this thread; every
     // handle created here is destroyed before the thread ends.
     unsafe {
         let instance = GetModuleHandleW(None).map_err(|e| format!("confirm: {e}"))?;
-        let title = HSTRING::from(format!("Echo wants to: {summary}"));
+        let title = HSTRING::from(if at_start {
+            summary.clone()
+        } else {
+            format!("Echo wants to: {summary}")
+        });
         let hwnd = CreateWindowExW(
             WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
             CLASS,
@@ -477,7 +492,8 @@ fn run(summary: String, seconds: f64, shared: Arc<Mutex<Shared>>) -> Result<(), 
         .map_err(|e| format!("confirm: could not create the pill ({e})"))?;
         // Never in the frames the model sees (Windows 10 2004 and later).
         let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
-        CONFIRMS_OPEN.fetch_add(1, Ordering::Relaxed);
+        // The question at start leaves the companion's label and the cards as they are.
+        CONFIRMS_OPEN.fetch_add(usize::from(!at_start), Ordering::Relaxed);
         SURFACE.with(|s| *s.borrow_mut() = Some(surface));
         DIALOG.with(|d| {
             *d.borrow_mut() = Some(Dialog {
@@ -518,7 +534,7 @@ fn run(summary: String, seconds: f64, shared: Arc<Mutex<Shared>>) -> Result<(), 
             let _ = TranslateMessage(&msg);
             DispatchMessageW(&msg);
         }
-        CONFIRMS_OPEN.fetch_sub(1, Ordering::Relaxed);
+        CONFIRMS_OPEN.fetch_sub(usize::from(!at_start), Ordering::Relaxed);
         DIALOG.with(|d| d.borrow_mut().take());
         SURFACE.with(|s| s.borrow_mut().take());
     }
@@ -571,13 +587,21 @@ impl Drop for WinPending {
 
 impl Confirmer for WinConfirmer {
     fn ask(&mut self, summary: &str, seconds: f64) -> Result<Box<dyn PendingConfirm>, String> {
+        open(summary, seconds, false)
+    }
+    fn ask_session(&mut self, summary: &str, seconds: f64) -> Result<Box<dyn PendingConfirm>, String> {
+        open(summary, seconds, true)
+    }
+}
+
+fn open(summary: &str, seconds: f64, at_start: bool) -> Result<Box<dyn PendingConfirm>, String> {
         let shared = Arc::new(Mutex::new(Shared::default()));
         let (summary, s2) = (summary.to_string(), shared.clone());
         std::thread::Builder::new()
             .name("echo-confirm".into())
             .spawn(move || {
                 let _ = super::init();
-                if let Err(e) = run(summary, seconds, s2.clone()) {
+                if let Err(e) = run(summary, seconds, at_start, s2.clone()) {
                     eprintln!("{e}");
                     if let Ok(mut s) = s2.lock() {
                         s.answer.get_or_insert(ConfirmAnswer::Denied);
@@ -586,7 +610,6 @@ impl Confirmer for WinConfirmer {
             })
             .map_err(|e| format!("confirm: no pill thread ({e})"))?;
         Ok(Box::new(WinPending { shared }))
-    }
 }
 
 #[cfg(test)]
@@ -595,15 +618,34 @@ mod tests {
 
     #[test]
     fn the_countdown_says_when_it_denies_and_when_it_is_paused() {
-        assert_eq!(countdown_text(9.2, false), "denies in 10 s");
-        assert_eq!(countdown_text(-1.0, false), "denies in 0 s");
-        assert_eq!(countdown_text(4.0, true), "paused");
+        assert_eq!(countdown_text(9.2, false, false), "denies in 10 s");
+        assert_eq!(countdown_text(-1.0, false, false), "denies in 0 s");
+        assert_eq!(countdown_text(4.0, true, false), "paused");
+        assert_eq!(countdown_text(99.5, false, true), "closes in 100 s");
+    }
+
+    /// Eve's branch: the question at start is long: all of it is there to
+    /// read, inside the pill, and its "no" says what it means.
+    #[test]
+    fn the_question_at_start_shows_all_its_words() {
+        let _ = super::super::init();
+        let q = "For this session, may Echo read files in your folders and close programs without asking each time? \
+                 What it reads goes to your chosen AI provider.";
+        let one = texts("Press return in Notepad", 1.0, false).unwrap();
+        let t = texts(q, 1.0, true).unwrap();
+        assert!(t.summary.height > 1.5 * one.summary.height);
+        let l = layout(&t, 1.0).unwrap();
+        let (px, py, pw, ph) = l.pill;
+        assert!(t.summary.height < ph);
+        assert!(l.summary.1 >= py && l.summary.1 + t.summary.height <= py + ph);
+        assert!(l.deny.0 + l.deny.2 <= l.allow.0 && l.allow.0 + l.allow.2 <= px + pw);
+        assert!(t.deny.width < l.deny.2);
     }
 
     #[test]
     fn the_buttons_sit_inside_the_pill_and_apart() {
         let _ = super::super::init();
-        let t = texts("Press return in Notepad", 1.0).unwrap();
+        let t = texts("Press return in Notepad", 1.0, false).unwrap();
         let l = layout(&t, 1.0).unwrap();
         let (px, _, pw, _) = l.pill;
         assert!(l.deny.0 + l.deny.2 <= l.allow.0);
@@ -617,7 +659,7 @@ mod tests {
         let _ = super::super::init();
         let k = 2.0;
         for (dark, hover) in [(false, None), (false, Some(Button::Allow)), (true, None)] {
-            let t = texts("Press return to send the message", k).unwrap();
+            let t = texts("Press return to send the message", k, false).unwrap();
             let l = layout(&t, k).unwrap();
             let (w, h) = (l.w, l.h);
             let d = Dialog {
@@ -667,7 +709,7 @@ mod tests {
         let dir = std::path::PathBuf::from(std::env::var("ECHO_SNAPSHOTS").unwrap());
         let k = paint::scale();
         for (dark, hover) in [(false, None), (false, Some(Button::Allow)), (true, None)] {
-            let t = texts("Press return to send the message in WhatsApp", k).unwrap();
+            let t = texts("Press return to send the message in WhatsApp", k, false).unwrap();
             let l = layout(&t, k).unwrap();
             let (w, h) = (l.w, l.h);
             let d = Dialog {
@@ -777,7 +819,7 @@ mod tests {
             let summary = summary.to_string();
             std::thread::spawn(move || {
                 let _ = super::super::init();
-                run(summary, 20.0, s2)
+                run(summary, 20.0, false, s2)
             });
             let at = buttons(&shared);
             std::thread::sleep(std::time::Duration::from_millis(300));

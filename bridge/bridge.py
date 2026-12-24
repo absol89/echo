@@ -394,6 +394,8 @@ class Hub:
         self.wmcp = agent.WindowsMCP() if ENGINE != "freefall" else None
         self.client_api = agent.make_client() if ENGINE != "freefall" else None
         self.quit = lambda: None  # main() sets it: Quit from the bar
+        self.told_loading = False  # the pill of a spoken request says that the model is loading
+        self.bar_left: float | None = None  # when the last bar went away
         self.task: asyncio.Task | None = None
         self.task_id: str | None = None
         self.pending: dict[str, asyncio.Future] = {}
@@ -538,6 +540,13 @@ class Hub:
                         self.live_working = True
                         await self.broadcast_local({"type": "task.update", "id": "live", "state": "running",
                                                     "label": "Working"})
+                if self.live_working and not self.busy:
+                    # A spoken request during loading: its pill says what it waits for (live/vision_ready.py).
+                    loading = "still loading" in str(detail or "")
+                    if loading or self.told_loading:
+                        self.told_loading = loading
+                        await self.broadcast_local({"type": "task.update", "id": "live", "state": "running",
+                                                    "label": str(detail) if loading else "Working"})
                 if self.busy or was_paused:
                     shown = str(detail).strip() if detail else (lbl if lbl != "Working" else "")
                     await self.broadcast({
@@ -1176,6 +1185,11 @@ class Hub:
     # --- connection -------------------------------------------------------
     async def handler(self, ws: ServerConnection) -> None:
         c = Client(ws)
+        # The bar was gone for a while (it crashed, or was ended): for the user this is a new start of Echo.
+        if c.local and self.ff is not None and self.bar_left is not None and time.monotonic() - self.bar_left > 10:
+            asyncio.get_running_loop().create_task(self.ff.ask_again())
+        if c.local:
+            self.bar_left = None
         self.clients.add(c)
         log.info("Client connected from %s", c.addr)
         try:
@@ -1261,6 +1275,8 @@ class Hub:
         finally:
             self.stop_stream(c)
             self.clients.discard(c)
+            if c.local and not any(o.local for o in self.clients):
+                self.bar_left = time.monotonic()
             if c is self.live_other:  # its microphone is gone: Live ends
                 self.live_other = None
                 if self.ff is not None and self.ff.live:

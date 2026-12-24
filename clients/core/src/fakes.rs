@@ -410,6 +410,8 @@ pub struct FakeConfirmer {
     pub script: Rc<RefCell<Vec<Option<crate::safety::ConfirmAnswer>>>>,
     pub asked: Rc<RefCell<Vec<(String, f64)>>>,
     pub closed: Rc<RefCell<u32>>,
+    /// Which of `asked` came as the question at start.
+    pub at_start: Rc<RefCell<Vec<String>>>,
 }
 
 struct FakePending {
@@ -427,6 +429,10 @@ impl crate::safety::PendingConfirm for FakePending {
 }
 
 impl crate::safety::Confirmer for FakeConfirmer {
+    fn ask_session(&mut self, summary: &str, seconds: f64) -> Result<Box<dyn crate::safety::PendingConfirm>, String> {
+        self.at_start.borrow_mut().push(summary.to_string());
+        self.ask(summary, seconds)
+    }
     fn ask(&mut self, summary: &str, seconds: f64) -> Result<Box<dyn crate::safety::PendingConfirm>, String> {
         self.asked.borrow_mut().push((summary.to_string(), seconds));
         let mut script = self.script.borrow_mut();

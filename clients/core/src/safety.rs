@@ -191,6 +191,23 @@ impl InputArbiter {
 pub trait Confirmer {
     /// Show `summary` with a countdown of `seconds`; running out answers no.
     fn ask(&mut self, summary: &str, seconds: f64) -> Result<Box<dyn PendingConfirm>, String>;
+    /// Eve's branch: the question at start ([`SESSION_OK_ID`]). It may stay
+    /// for minutes, so it must not be in the way of another question.
+    fn ask_session(&mut self, summary: &str, seconds: f64) -> Result<Box<dyn PendingConfirm>, String> {
+        self.ask(summary, seconds)
+    }
+}
+
+/// Eve's branch: how the id of the one question at start begins: may Echo
+/// read files and close programs in this session
+/// (freefall/server/session_ok.py). Only its own pill says yes to it: no
+/// voice, no other client. The end of a task does not take it away.
+pub const SESSION_OK_ID: &str = "session-ok-";
+/// How long it stays.
+pub const SESSION_OK_LIMIT_S: f64 = 120.0;
+
+pub fn is_session_ok(confirm_id: &str) -> bool {
+    confirm_id.starts_with(SESSION_OK_ID)
 }
 
 /// How a question on screen was settled.

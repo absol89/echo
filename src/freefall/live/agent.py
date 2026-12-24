@@ -694,6 +694,23 @@ def _script_summary(line: str) -> str:
     return f"Run a script to {said}" + (": " + ", ".join(names[:4]) + (f" and {len(names) - 4} more" if len(names) > 4 else "") if names else "")
 
 
+READS_FILES = re.compile(r"\s*file\.(?:read|find)\b", re.I)
+
+
+def _read_summary(line: str) -> str:
+    """The question before Echo looks into files: which ones, and where what it reads goes."""
+    words = [" ".join(re.sub(r"\\+", r"\\", a).split()) for a in re.findall(r'"((?:[^"\\]|\\.)*)"', line)]
+    if line.strip().lower().startswith("python."):
+        words = [w for _, w in re.findall(r"""(['"])([^'"\n]*[./\\][^'"\n]*)\1""", line.partition(" ")[2][1:])]
+        what = "Read files with a script"
+    elif line.strip().lower().startswith("file.find"):
+        what = "Look for files"
+    else:
+        what = "Read"
+    named = ", ".join(f'"{w[:80]}"' for w in words[:3]) + (" and more" if len(words) > 3 else "")
+    return f"Send to your AI provider: {what[0].lower()}{what[1:]} {named}".rstrip()
+
+
 def _direct_line_summary(line: str) -> str:
     """What a file, script or timeline line will do, for the confirmation: `Move "Desktop\\a.txt" to "Documents"`."""
     verb, _, rest = line.strip().partition(" ")
@@ -3400,6 +3417,9 @@ class LiveAgent:
         ring = self.s.ring
         if self.operator.startswith("owl:"):
             if os.environ.get("ECHO_LOCAL_LOOP", "plan") == "plan":
+                from . import vision_ready
+
+                vision_ready.say = lambda text: self.s.label("Thinking", text)
                 try:
                     return await self._operate_plan(goal, trace, result)
                 except PlannerStop as exc:
@@ -3643,9 +3663,11 @@ class LiveAgent:
                       plan_after = ring.seq
               at_start = resumed_from is None and not planner.history and (self.speculative is None or self.speculative.is_final)
               if at_start:
+                  from ..server import session_ok
                   from .files import named_look
 
-                  if line := await asyncio.to_thread(named_look, goal):
+                  line = await asyncio.to_thread(named_look, goal)
+                  if line and (not READS_FILES.match(line) or session_ok.granted()):  # else the planner asks for it, and Echo asks the user
                       ok, msg = await self._exec_file_line(line)
                       if ok:
                           planner.note([f"{line}  -> {len(msg)} characters"], "its answer stands just above: use it")
@@ -5191,15 +5213,19 @@ class LiveAgent:
 
     async def _file_line_allowed(self, line: str) -> bool:
         """These lines act without a click, so the safety gate never sees them: whatever makes or
-        changes something asks the user first. What only looks (a folder, a file, a public page, this PC,
-        a calculation) runs by itself."""
+        changes something asks the user first. What looks into files asks unless the user allowed it for this
+        session (server/session_ok.py). A folder's list, a public page, this PC and a calculation run by themselves."""
         from . import pyrun
-
-        if LOOKS_ONLY.match(line) or not getattr(self.s, "confirmations", True):
-            return True
-        if re.match(r"\s*python\.run\b", line, re.I) and not pyrun.writes(line):
-            return True
+        from ..server import session_ok
         from ..server.dispatch import ask_user
+
+        if not getattr(self.s, "confirmations", True):
+            return True
+        script = re.match(r"\s*python\.run\b", line, re.I)
+        if READS_FILES.match(line) or script and not pyrun.writes(line) and pyrun.reads(line):
+            return await session_ok.allowed() or await ask_user(self.s, _read_summary(line), "reads files for the AI provider")
+        if LOOKS_ONLY.match(line) or script and not pyrun.writes(line):
+            return True
 
         return await ask_user(self.s, _direct_line_summary(line), "changes files or an app without clicks")
 

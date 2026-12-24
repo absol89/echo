@@ -34,7 +34,7 @@ from ..commands import POINTER, Command, parse_line
 from ..elements import ElementStore, ElementTable
 from ..providers.base import Message
 from ..types import Frame
-from . import bar, beside, nextup, stay
+from . import bar, beside, nextup, stay, vision_ready
 from .crop import covered, covering
 from .mentions import mend, only_mentions, only_said, repeated
 from .pending import same_patch
@@ -1318,6 +1318,8 @@ class Resolver:
             self._ground_cache.move_to_end(key)
             return self._ground_cache[key]
         try:
+            if isinstance(self.grounder, SwoopGrounder) and self.grounder.kind != "planner":  # the planner looks meanwhile
+                await vision_ready.until_loaded(getattr(self.grounder, "url", ""), getattr(self.grounder, "transport", None))
             async with asyncio.timeout(40):
                 pt = await self.grounder.locate(target, frame)
                 pt = self._stay_in_page(target, frame, pt)

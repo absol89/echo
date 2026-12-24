@@ -727,7 +727,7 @@ mod tests {
             ..Default::default()
         };
         let f = focus_info(&pw);
-        assert_eq!((f.role.as_str(), f.title.as_str()), ("field", ""));
+        assert_eq!((f.role.as_str(), f.title.as_str()), ("password", ""));
         let long = UiaElement {
             control_type: control::BUTTON,
             name: "x".repeat(500),

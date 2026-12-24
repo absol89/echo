@@ -1030,7 +1030,10 @@ impl<T: Transport> Client<T> {
                     // nothing stays held; the brain forgets its holds here too.
                     // A cancelled tool may have been awaiting a confirmation.
                     // Retire that dialog before a replacement request can run.
-                    while let Some((id, mut dialog)) = self.pending.pop() {
+                    let (at_start, over): (Vec<_>, Vec<_>) =
+                        self.pending.drain(..).partition(|(id, _)| safety::is_session_ok(id));
+                    self.pending = at_start;
+                    for (id, mut dialog) in over.into_iter().rev() {
                         dialog.close();
                         self.settle_confirm(&id, false, "stop")?;
                     }
@@ -1050,14 +1053,19 @@ impl<T: Transport> Client<T> {
                 self.queue.extend(c.cmds.iter().cloned());
                 self.run_queue()?;
             }
-            BrainEvent::ConfirmRequest(r) if self.awaiting_pause => {
+            BrainEvent::ConfirmRequest(r) if self.awaiting_pause && !safety::is_session_ok(&r.confirm_id) => {
                 self.settle_confirm(&r.confirm_id, false, "stop")?;
             }
             BrainEvent::ConfirmRequest(r) if self.confirmer.is_some() && !self.stopped => {
                 // Echo: ask the user on screen; the reply goes out from
                 // poll_confirms once they answer (or the countdown ends).
-                let wait = safety::confirm_wait(r.countdown_s, safety::CONFIRM_LIMIT_S);
-                let asked = self.confirmer.as_mut().map(|c| c.ask(&r.summary, wait));
+                let asked = if safety::is_session_ok(&r.confirm_id) {
+                    let wait = safety::confirm_wait(r.countdown_s, safety::SESSION_OK_LIMIT_S);
+                    self.confirmer.as_mut().map(|c| c.ask_session(&r.summary, wait))
+                } else {
+                    let wait = safety::confirm_wait(r.countdown_s, safety::CONFIRM_LIMIT_S);
+                    self.confirmer.as_mut().map(|c| c.ask(&r.summary, wait))
+                };
                 match asked {
                     Some(Ok(p)) => {
                         self.log.push(format!("confirm asked: {}", r.summary));
@@ -1077,7 +1085,9 @@ impl<T: Transport> Client<T> {
                 }
             }
             BrainEvent::ConfirmRequest(r) => {
-                let approved = self.cfg.confirm == ConfirmPolicy::Approve && !self.stopped;
+                let approved = self.cfg.confirm == ConfirmPolicy::Approve
+                    && !self.stopped
+                    && !safety::is_session_ok(&r.confirm_id);
                 // The summary is the line asked about: a typed value prints as its length.
                 self.log
                     .push(without_typed_text(&format!("confirm {:?}: {}", approved, r.summary)));
@@ -1909,6 +1919,10 @@ impl<T: Transport> Client<T> {
     /// wins: one already settled returns false and changes nothing; an open
     /// one is taken off the screen and answered.
     pub fn answer_confirm(&mut self, confirm_id: &str, approved: bool, by: &str) -> Result<bool, String> {
+        // Eve's branch: the question at start is answered on its own pill only.
+        if safety::is_session_ok(confirm_id) {
+            return Ok(false);
+        }
         let Some(i) = self.pending.iter().position(|(id, _)| id == confirm_id) else {
             return Ok(false);
         };
@@ -2331,7 +2345,7 @@ impl<T: Transport> Client<T> {
             return Ok(Decision::Ignore);
         }
         // Let the user reach and answer a confirmation dialog.
-        let deciding = (self.thinking || self.live_work) && self.pending.is_empty();
+        let deciding = (self.thinking || self.live_work) && self.pending.iter().all(|(id, _)| safety::is_session_ok(id));
         let acting = !self.queue.is_empty() || !self.b.input.held().is_empty();
         let busy = interrupts && (deciding || acting);
         let d = self.arbiter.observe(e, busy);

@@ -182,6 +182,7 @@ class EveProvider:
         return text or "Eve could not plan this step."
 
     async def _describe(self, frames: list[Frame]) -> tuple[str, int]:
+        from ..live import vision_ready
         from ..live.minicpm import image
         from ..live.owl_agent import post_when_ready
         from ..live.screen_stream import checks_first
@@ -198,6 +199,7 @@ class EveProvider:
         try:
             # Reading the screen ahead for the next click would share the graphics card with this.
             with checks_first():
+                await vision_ready.until_loaded(self.vision, self.vision_transport)
                 async with (asyncio.timeout(DESCRIBE_LIMIT_S),
                             httpx.AsyncClient(base_url=self.vision, timeout=DESCRIBE_LIMIT_S, trust_env=False,
                                               transport=self.vision_transport) as client):
@@ -210,6 +212,9 @@ class EveProvider:
                         if not said:
                             raise ValueError("empty description")
                         parts.append(said[:4000])
+        except vision_ready.NotLoaded as exc:
+            failed("not loaded")
+            raise PlannerStop(str(exc)) from exc
         except (TimeoutError, httpx.TimeoutException) as exc:
             failed("timeout")
             raise PlannerStop("Echo Vision took too long to describe the screen, so Echo stopped. Close other programs "
@@ -218,6 +223,7 @@ class EveProvider:
             failed(f"HTTP {exc.response.status_code}")
             raise PlannerStop("Echo Vision could not describe the screen, so Echo stopped.") from exc
         except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
+            vision_ready.forget(self.vision)
             failed("empty description" if str(exc) == "empty description" else type(exc).__name__)
             raise PlannerStop("Echo Vision could not describe the screen, so Echo stopped.") from exc
         names = ["The screen now"] if len(parts) == 1 else ["The first screenshot", "The second screenshot"]
