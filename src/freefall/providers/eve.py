@@ -28,6 +28,9 @@ URL_ENV, TOKEN_ENV = "ECHO_EVE_URL", "ECHO_EVE_TOKEN"
 LOG_PREFIX = "[eve-planner]"
 # Longer than Eve's own limits, so Eve's clear message arrives before this gives up.
 TIMEOUT_S = 480.0
+# A GTX 1070 writes about 4 tokens a second: 200 tokens and one screenshot take about a minute.
+DESCRIBE_LIMIT_S = 120.0
+DESCRIBE_TOKENS = 200
 _URL = re.compile(r"http://127\.0\.0\.1:\d{1,5}/v1/echo/plan")
 _LOCAL = re.compile(r"http://127\.0\.0\.1:\d{1,5}/v1/?")
 RESTART = "Quit Echo and start it again from Eve's settings."
@@ -35,7 +38,8 @@ LIVE_FIRST = "Turn Live on first, then ask again."
 DESCRIBE = (
     "Describe this Windows screen for someone who cannot see it and must choose the next step. Name the app or page in "
     "front, any dialog or popup with its exact text and buttons, the focused field, the important visible text and values, "
-    "and whether something is still loading. Copy visible labels exactly. Do not suggest what to do. At most 200 words."
+    "and whether something is still loading. Copy visible labels exactly. Do not suggest what to do. Most "
+    "important first, at most 100 words."
 )
 
 _connection: tuple[str, str] | None = None
@@ -180,23 +184,41 @@ class EveProvider:
     async def _describe(self, frames: list[Frame]) -> tuple[str, int]:
         from ..live.minicpm import image
         from ..live.owl_agent import post_when_ready
+        from ..live.screen_stream import checks_first
 
         started = time.monotonic()
         if not _LOCAL.fullmatch(self.vision):
             raise PlannerStop("This provider needs Echo Vision to describe the screen, but Echo Vision is not set up.")
         parts = []
+
+        def failed(reason: str) -> None:
+            print(f"{LOG_PREFIX} describe failed: {reason} after {round((time.monotonic() - started) * 1000)} ms "
+                  f"screenshots={len(frames)}", file=sys.stderr, flush=True)
+
         try:
-            async with httpx.AsyncClient(base_url=self.vision, timeout=60, trust_env=False,
-                                         transport=self.vision_transport) as client:
-                for frame in frames:
-                    reply = await post_when_ready(client, "/chat/completions", {
-                        "messages": [{"role": "user", "content": [image(frame), {"type": "text", "text": DESCRIBE}]}],
-                        "max_tokens": 450, "temperature": 0, "chat_template_kwargs": {"enable_thinking": False}})
-                    said = str(reply.json()["choices"][0]["message"].get("content") or "").strip()
-                    if not said:
-                        raise ValueError("empty description")
-                    parts.append(said[:4000])
+            # Reading the screen ahead for the next click would share the graphics card with this.
+            with checks_first():
+                async with (asyncio.timeout(DESCRIBE_LIMIT_S),
+                            httpx.AsyncClient(base_url=self.vision, timeout=DESCRIBE_LIMIT_S, trust_env=False,
+                                              transport=self.vision_transport) as client):
+                    for frame in frames:
+                        reply = await post_when_ready(client, "/chat/completions", {
+                            "messages": [{"role": "user", "content": [image(frame), {"type": "text", "text": DESCRIBE}]}],
+                            "max_tokens": DESCRIBE_TOKENS, "temperature": 0,
+                            "chat_template_kwargs": {"enable_thinking": False}})
+                        said = str(reply.json()["choices"][0]["message"].get("content") or "").strip()
+                        if not said:
+                            raise ValueError("empty description")
+                        parts.append(said[:4000])
+        except (TimeoutError, httpx.TimeoutException) as exc:
+            failed("timeout")
+            raise PlannerStop("Echo Vision took too long to describe the screen, so Echo stopped. Close other programs "
+                              "that use the graphics card, or choose an AI that takes screenshots in Eve's Echo settings.") from exc
+        except httpx.HTTPStatusError as exc:
+            failed(f"HTTP {exc.response.status_code}")
+            raise PlannerStop("Echo Vision could not describe the screen, so Echo stopped.") from exc
         except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
+            failed("empty description" if str(exc) == "empty description" else type(exc).__name__)
             raise PlannerStop("Echo Vision could not describe the screen, so Echo stopped.") from exc
         names = ["The screen now"] if len(parts) == 1 else ["The first screenshot", "The second screenshot"]
         body = "\n\n".join(f"{n}, described by Echo Vision:\n{p}" for n, p in zip(names, parts, strict=False))

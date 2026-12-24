@@ -14,7 +14,7 @@ from test_live_plan_recovery import _frame, _make_agent
 from test_live_voice import Host
 
 from freefall.config import Config
-from freefall.live import owl_plan, voice
+from freefall.live import owl_plan, screen_stream, voice
 from freefall.live.local import LocalLiveBackend, create
 from freefall.providers import eve, get_provider
 from freefall.providers.base import PlannerStop
@@ -99,6 +99,49 @@ def test_never_guesses_without_a_description():
                  lambda _r: httpx.Response(500)).for_kind("plan")
     with pytest.raises(PlannerStop, match="could not describe the screen"):
         ask(p, images=[_frame()])
+
+
+def text_only(body):
+    if body["images"]:
+        return httpx.Response(409, json={"error": "text_mode_required"})
+    return ok(PLAN, images=False, mode="text")
+
+
+@pytest.mark.parametrize(("vision", "reason"), [
+    (lambda _r: httpx.Response(500), "HTTP 500"),
+    (lambda _r: httpx.Response(200, json={"choices": [{"message": {"content": " "}}]}), "empty description"),
+])
+def test_logs_why_a_description_failed(vision, reason, capsys):
+    with pytest.raises(PlannerStop):
+        ask(provider(text_only, [], vision).for_kind("plan"), images=[_frame()])
+    assert f"[eve-planner] describe failed: {reason} after " in capsys.readouterr().err
+
+
+def test_says_when_the_description_takes_too_long(monkeypatch, capsys):
+    monkeypatch.setattr(eve, "DESCRIBE_LIMIT_S", 0.05)
+
+    async def slow(_request):
+        await asyncio.sleep(5)
+
+    p = provider(text_only)
+    p.vision_transport = httpx.MockTransport(slow)
+    with pytest.raises(PlannerStop, match="took too long to describe the screen"):
+        ask(p.for_kind("plan"), images=[_frame()])
+    assert "describe failed: timeout after " in capsys.readouterr().err
+    assert screen_stream._checks_waiting == 0
+
+
+def test_no_screen_is_read_ahead_while_the_screen_is_described():
+    paused = []
+
+    def look(request):
+        paused.append(screen_stream._checks_waiting)
+        body = json.loads(request.content)
+        assert body["max_tokens"] == 200 and "at most 100 words" in body["messages"][0]["content"][1]["text"]
+        return described(request)
+
+    ask(provider(text_only, [], look).for_kind("plan"), images=[_frame()])
+    assert paused == [1] and screen_stream._checks_waiting == 0
 
 
 @pytest.mark.parametrize(("reply", "message"), [

@@ -322,6 +322,13 @@ class Client:
             pass
 
 
+def paused_words(detail: object, quiet: bool) -> str:
+    """What the bar says about a pause. This detail only comes with a takeover: say what caused it."""
+    if detail == "Paused · say continue":
+        return "Paused: you used the mouse or keyboard · " + ("press play" if quiet else "say continue")
+    return "Paused" if quiet else str(detail or "Paused · say continue")
+
+
 class Hub:
     def __init__(self, token: str):
         self.token = token
@@ -442,7 +449,7 @@ class Hub:
             elif lbl == "Paused":
                 self.paused = True
                 # A typed request keeps the microphone closed: there "say continue" cannot work, the button does.
-                shown_detail = "Paused" if self.ff is not None and self.ff.quiet else str(detail or "Paused · say continue")
+                shown_detail = paused_words(detail, self.ff is not None and self.ff.quiet)
                 await self.broadcast({
                     "type": "task.paused",
                     "paused": True,

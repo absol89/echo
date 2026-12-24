@@ -98,6 +98,14 @@ class Controls(unittest.TestCase):
 
         asyncio.run(run())
 
+    def test_the_bar_says_why_echo_paused(self):
+        import bridge
+
+        takeover = "Paused · say continue"
+        self.assertEqual(bridge.paused_words(takeover, False), "Paused: you used the mouse or keyboard · say continue")
+        self.assertEqual(bridge.paused_words(takeover, True), "Paused: you used the mouse or keyboard · press play")
+        self.assertEqual(bridge.paused_words(None, False), "Paused · say continue")
+
     def test_duplicate_task_start_and_short_done_summary(self):
         import bridge
 
