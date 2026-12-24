@@ -1994,3 +1994,107 @@ fn keys_planned_before_the_user_clicked_elsewhere_are_planned_again() {
     finish(&mut c, 4);
     assert!(c.results[3].ok);
 }
+
+/// The texts typed so far.
+fn typed(h: &FakeHandles) -> Vec<String> {
+    let posted = h.posted.borrow();
+    let text = |e: &PlannedEvent| match e {
+        PlannedEvent::Unicode { text } => Some(text.clone()),
+        _ => None,
+    };
+    posted.iter().filter_map(|(_, e)| text(e)).collect()
+}
+
+/// `type "while dragging"`, cut short after two characters by a mouse press.
+fn cut_typing(c: &mut Client<MemTransport>, brain: &mut Brain, h: &FakeHandles) {
+    *h.touch.borrow_mut() = Some(f64::NEG_INFINITY);
+    *h.place.borrow_mut() = (1, 2);
+    *h.cut_after.borrow_mut() = Some((2, "interrupted: user input while typing"));
+    let line = on_new_frame(c, brain, "c1", "type \"while dragging\"");
+    brain.say("computer.commands", json!({"cmds": [line]}));
+    c.pump(T).unwrap();
+    assert_eq!(typed(h), ["wh"]);
+    assert!(c.results.is_empty(), "the line is not over");
+    assert!(c.log.iter().any(|l| l.starts_with("typing cut short after 2 of 14 characters: interrupted")));
+}
+
+#[test]
+fn a_line_cut_short_by_the_mouse_goes_on_after_the_drag() {
+    let (mut c, mut brain, h) = shared_session();
+    cut_typing(&mut c, &mut brain, &h);
+    c.on_user_event(user(UserEventKind::MouseDown)).unwrap();
+    *h.user_busy.borrow_mut() = true;
+    for _ in 0..5 {
+        c.pump(Duration::from_millis(20)).unwrap();
+    }
+    assert_eq!(typed(&h), ["wh"], "not during the drag");
+    *h.user_busy.borrow_mut() = false;
+    // Cut once more, then finished.
+    *h.cut_after.borrow_mut() = Some((3, "interrupted: user input while typing"));
+    finish(&mut c, 1);
+    assert!(c.results[0].ok, "{:?}", c.results);
+    assert_eq!(typed(&h), ["wh", "ile", " dragging"]);
+    assert!(!c.log.iter().any(|l| l.contains("dragging")), "no text in the log");
+}
+
+#[test]
+fn a_line_cut_short_never_goes_on_where_the_user_clicked() {
+    let (mut c, mut brain, h) = shared_session();
+    cut_typing(&mut c, &mut brain, &h);
+    *h.place.borrow_mut() = (3, 4); // another window came to the front
+    finish(&mut c, 1);
+    let why = "stale_target: typed 2 of 14 characters, then another window or field got the keyboard";
+    assert_eq!(c.results[0].error.as_deref(), Some(why));
+    assert_eq!(typed(&h), ["wh"]);
+
+    // The same window, but the press was in its text.
+    let (mut c, mut brain, h) = shared_session();
+    cut_typing(&mut c, &mut brain, &h);
+    *h.touch.borrow_mut() = Some(freefall_client_core::safety::clock());
+    finish(&mut c, 1);
+    let why = "stale_target: typed 2 of 14 characters, then the user clicked or typed in that window";
+    assert_eq!(c.results[0].error.as_deref(), Some(why));
+    assert_eq!(typed(&h), ["wh"]);
+}
+
+#[test]
+fn esc_twice_ends_a_line_cut_short() {
+    let (mut c, mut brain, h) = shared_session();
+    cut_typing(&mut c, &mut brain, &h);
+    for _ in 0..2 {
+        c.on_user_event(user(UserEventKind::KeyDown { escape: true })).unwrap();
+    }
+    assert!(c.stopped());
+    for _ in 0..5 {
+        c.pump(Duration::from_millis(20)).ok();
+    }
+    assert_eq!(typed(&h), ["wh"]);
+}
+
+#[test]
+fn a_press_in_another_window_does_not_make_typing_stale_when_the_window_is_the_same() {
+    let (mut c, mut brain, h) = shared_session();
+    *h.touch.borrow_mut() = Some(f64::NEG_INFINITY);
+    let line = on_new_frame(&mut c, &mut brain, "c1", "type \"hello\"");
+    c.on_user_event(user(UserEventKind::MouseDown)).unwrap();
+    // No window came with the line: it cannot be checked, so any press counts.
+    brain.say("computer.commands", json!({"cmds": [line]}));
+    finish(&mut c, 1);
+    assert_eq!(c.results[0].error.as_deref(), Some("stale_target"));
+    assert!(typed(&h).is_empty());
+
+    *h.stamp.borrow_mut() = Some("notepad".into());
+    let mut line = on_new_frame(&mut c, &mut brain, "c2", "type \"hello\"");
+    line["window"] = json!("notepad");
+    c.on_user_event(user(UserEventKind::MouseDown)).unwrap();
+    brain.say("computer.commands", json!({"cmds": [line.clone()]}));
+    finish(&mut c, 2);
+    assert!(c.results[1].ok, "{:?}", c.results);
+    assert_eq!(typed(&h), ["hello"]);
+    // The press was in that window.
+    *h.touch.borrow_mut() = Some(freefall_client_core::safety::clock());
+    line["cmd_id"] = json!("c3");
+    brain.say("computer.commands", json!({"cmds": [line]}));
+    finish(&mut c, 3);
+    assert_eq!(c.results[2].error.as_deref(), Some("stale_target"));
+}

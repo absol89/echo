@@ -23,6 +23,8 @@ pub struct FakeCapture {
     pub grabs: Rc<RefCell<u32>>,
     /// Echo: the changed_rect each next grab reports (then None).
     pub changes: Rc<RefCell<std::collections::VecDeque<Vec<i64>>>>,
+    /// Echo: `window_stamp`, the window in front.
+    pub stamp: Rc<RefCell<Option<String>>>,
 }
 
 impl FakeCapture {
@@ -39,6 +41,7 @@ impl FakeCapture {
             owner: None,
             grabs: Rc::new(RefCell::new(0)),
             changes: Rc::default(),
+            stamp: Rc::default(),
         }
     }
 }
@@ -50,6 +53,9 @@ impl Default for FakeCapture {
 }
 
 impl Capture for FakeCapture {
+    fn window_stamp(&self) -> Option<String> {
+        self.stamp.borrow().clone()
+    }
     fn displays(&self) -> Vec<DisplayInfo> {
         vec![self.display.clone()]
     }
@@ -129,9 +135,24 @@ pub struct FakeInput {
     pub nudge: Rc<RefCell<(f64, f64)>>,
     /// Echo: the user holds a mouse button or a modifier.
     pub user_busy: Rc<RefCell<bool>>,
+    /// Echo: `last_touch`, `typing_place`, and after how many characters (and
+    /// why) the next typed text is cut short.
+    pub touch: Rc<RefCell<Option<f64>>>,
+    pub place: Rc<RefCell<crate::backend::TypingPlace>>,
+    pub cut_after: Rc<RefCell<Option<(usize, &'static str)>>>,
+    pub was_cut: Option<crate::backend::TypingCut>,
 }
 
 impl Input for FakeInput {
+    fn last_touch(&self) -> Option<f64> {
+        *self.touch.borrow()
+    }
+    fn typing_place(&self) -> Option<crate::backend::TypingPlace> {
+        Some(*self.place.borrow())
+    }
+    fn typing_cut(&mut self) -> Option<crate::backend::TypingCut> {
+        self.was_cut.take()
+    }
     fn pointer(&self) -> Option<(f64, f64)> {
         *self.pointer.borrow()
     }
@@ -155,6 +176,17 @@ impl Input for FakeInput {
             !mode.posts_nothing(),
             "dry-run and guide must never reach an input backend"
         );
+        if let [PlannedEvent::Unicode { text }] = events
+            && let Some((typed, why)) = self.cut_after.take()
+        {
+            let text = text.chars().take(typed).collect();
+            self.posted.borrow_mut().push((mode, PlannedEvent::Unicode { text }));
+            self.was_cut = Some(crate::backend::TypingCut {
+                typed,
+                place: self.typing_place(),
+            });
+            return Err(why.into());
+        }
         let cut = self.fail_after.borrow_mut().take();
         for e in events.iter().take(cut.unwrap_or(usize::MAX)) {
             self.posted.borrow_mut().push((mode, e.clone()));
@@ -237,6 +269,7 @@ impl ProcessProbe for FakeProbe {
 
 /// Handles to inspect the fakes after they are boxed into `Backends`.
 pub struct FakeHandles {
+    pub stamp: Rc<RefCell<Option<String>>>,
     pub grabs: Rc<RefCell<u32>>,
     pub changes: Rc<RefCell<std::collections::VecDeque<Vec<i64>>>>,
     pub tree: Rc<RefCell<Vec<AxNode>>>,
@@ -256,6 +289,10 @@ pub struct FakeHandles {
     pub pointer: Rc<RefCell<Option<(f64, f64)>>>,
     pub nudge: Rc<RefCell<(f64, f64)>>,
     pub user_busy: Rc<RefCell<bool>>,
+    /// Echo: the fake's `last_touch`, `typing_place` and cut-short typing.
+    pub touch: Rc<RefCell<Option<f64>>>,
+    pub place: Rc<RefCell<crate::backend::TypingPlace>>,
+    pub cut_after: Rc<RefCell<Option<(usize, &'static str)>>>,
     /// Echo: the fake probe's front app.
     pub front: Rc<RefCell<Option<TargetBinding>>>,
 }
@@ -279,6 +316,7 @@ pub fn backends(target: Option<TargetBinding>) -> (Backends, FakeHandles) {
     let handles = FakeHandles {
         grabs: capture.grabs.clone(),
         changes: capture.changes.clone(),
+        stamp: capture.stamp.clone(),
         tree: ax.tree.clone(),
         acted: ax.acted.clone(),
         ax_reads: ax.reads.clone(),
@@ -293,6 +331,9 @@ pub fn backends(target: Option<TargetBinding>) -> (Backends, FakeHandles) {
         pointer: input.pointer.clone(),
         nudge: input.nudge.clone(),
         user_busy: input.user_busy.clone(),
+        touch: input.touch.clone(),
+        place: input.place.clone(),
+        cut_after: input.cut_after.clone(),
         front: probe.front.clone(),
     };
     (

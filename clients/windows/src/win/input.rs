@@ -8,7 +8,7 @@
 
 use std::time::Duration;
 
-use freefall_client_core::backend::Input;
+use freefall_client_core::backend::{Input, TypingCut, TypingPlace};
 use freefall_client_core::plan::{Held, PlannedEvent};
 use freefall_client_core::privacy::TargetBinding;
 use freefall_client_core::protocol::Mode;
@@ -96,6 +96,8 @@ pub struct WinInput {
     held: Held,
     /// The layout the keys in `held` went down with (public #1561).
     held_layout: keys::HeldLayout<HKL>,
+    /// How far a lone text got, when the last `drive` failed.
+    cut: Option<TypingCut>,
 }
 
 fn err(what: &'static str) -> impl Fn(windows::core::Error) -> String {
@@ -461,8 +463,23 @@ fn try_fast_paste(events: &[PlannedEvent]) -> Option<Result<&'static str, String
     Some(Ok("hid-events"))
 }
 
+/// The window in front and its control that has the keyboard.
+fn typing_place() -> Option<TypingPlace> {
+    let mut gui = GUITHREADINFO {
+        cbSize: size_of::<GUITHREADINFO>() as u32,
+        ..Default::default()
+    };
+    // SAFETY: plain reads into a valid struct; thread 0 is the one in front.
+    let front = unsafe {
+        GetGUIThreadInfo(0, &mut gui).ok()?;
+        GetForegroundWindow()
+    };
+    (!front.is_invalid()).then_some((front.0 as isize, gui.hwndFocus.0 as isize))
+}
+
 impl WinInput {
     fn drive(&mut self, events: &[PlannedEvent], target: Option<TargetBinding>) -> Result<&'static str, String> {
+        self.cut = None;
         // SAFETY: GetAsyncKeyState only reads key state.
         keys::modifier_guard(
             &|vk| unsafe { GetAsyncKeyState(vk as i32) } < 0,
@@ -515,6 +532,8 @@ impl WinInput {
         let front = || unsafe { GetForegroundWindow() }.0 as isize;
         let on_target = |w: isize| target.is_none_or(|t| owned_by(HWND(w as *mut _), t));
         let mut watch = keys::TypingWatch::new(&user_input, &modifiers, &front, &on_target);
+        // Each pause follows one character.
+        let mut typed = TypingCut { typed: 0, place: None };
         let driven = keys::drive(
             events,
             screen,
@@ -524,10 +543,17 @@ impl WinInput {
             &mut |ms| std::thread::sleep(Duration::from_millis(ms)),
             &mut |ms, held| {
                 std::thread::sleep(Duration::from_millis(ms));
-                watch.check(held)
+                typed.typed += 1;
+                let place = typing_place();
+                watch.check(held)?;
+                if typed.typed == 1 {
+                    typed.place = place;
+                }
+                Ok(())
             },
         );
         self.held_layout.after_batch(&self.held, layout);
+        self.cut = (driven.is_err() && matches!(events, [PlannedEvent::Unicode { .. }])).then_some(typed);
         driven?;
         Ok("hid-events")
     }
@@ -563,6 +589,18 @@ impl Input for WinInput {
         // SAFETY: GetAsyncKeyState only reads key state.
         let down = |vk: u16| unsafe { GetAsyncKeyState(vk as i32) } < 0;
         keys::user_busy(&down, &self.held)
+    }
+
+    fn last_touch(&self) -> Option<f64> {
+        monitor::last_touch()
+    }
+
+    fn typing_place(&self) -> Option<TypingPlace> {
+        typing_place()
+    }
+
+    fn typing_cut(&mut self) -> Option<TypingCut> {
+        self.cut.take()
     }
 
     /// Echo: tagged like all of Echo's input, so the hooks do not take it for the user.

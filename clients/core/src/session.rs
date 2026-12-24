@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 use serde::Serialize;
 use serde_json::{Value, json};
 
-use crate::backend::{AxAction, Backends};
+use crate::backend::{AxAction, Backends, TypingPlace};
 use crate::lines::{self, Line};
 use crate::media::{self, MediaKind};
 use crate::owner;
@@ -131,6 +131,36 @@ const MOUSE_GAP_S: f64 = 0.35;
 /// goes on. The brain gives up on a line after 30 s.
 const USER_GAP_POLL: Duration = Duration::from_millis(40);
 const USER_GAP_MAX: Duration = Duration::from_secs(25);
+/// Typing one character takes about this long, and the brain waits 30 s for a
+/// line: a long text waits less for a gap.
+const TYPE_CHAR: Duration = Duration::from_millis(17);
+
+/// A failed `post` that only says the user was busy: not a failure, the line
+/// goes on or is planned again.
+fn by_the_user(error: &str) -> bool {
+    ["interrupted: user input", "off_target_window: another window", "bad_command: release Shift"]
+        .iter()
+        .any(|e| error.starts_with(e))
+}
+
+/// The error for a line typed only in part. The brain reads the numbers
+/// (`typed_part` in live/agent.py).
+fn typed_part(typed: usize, total: usize, why: &str) -> String {
+    format!("stale_target: typed {typed} of {total} characters, then {why}")
+}
+
+/// Echo, own cursor: a `type` line the user's input cut short. The rest is
+/// typed in the next gap, if the same field still has the keyboard and the
+/// user changed nothing there.
+struct HalfTyped {
+    cmd_id: String,
+    /// Characters out so far, of all.
+    typed: usize,
+    total: usize,
+    place: TypingPlace,
+    /// When the line's first character went out (`safety::clock`).
+    since: f64,
+}
 /// Echo, own cursor: the pointer stays this long after a click. Some apps ask
 /// where it is when they handle the click, not where the click was.
 const CLICK_REST: Duration = Duration::from_millis(60);
@@ -203,6 +233,8 @@ pub struct Client<T: Transport> {
     press_floor: f64,
     /// Since when the front command waits for a gap in the user's input.
     gap_since: Option<Instant>,
+    /// Echo, own cursor: the front line in the queue is half typed.
+    half: Option<HalfTyped>,
     /// Where the user had the pointer, while a `move` or a held button keeps
     /// it elsewhere. Their next real move makes it theirs again.
     home: Option<(f64, f64)>,
@@ -288,6 +320,7 @@ impl<T: Transport> Client<T> {
             last_press: f64::NEG_INFINITY,
             press_floor: f64::NEG_INFINITY,
             gap_since: None,
+            half: None,
             home: None,
             queue: VecDeque::new(),
             wake: None,
@@ -496,6 +529,7 @@ impl<T: Transport> Client<T> {
         self.queue.clear();
         self.wake = None;
         self.gap_since = None;
+        self.half = None;
         self.release_input();
         self.send(ev::LIVE_CANCEL_TURN, &json!({}))
     }
@@ -790,6 +824,7 @@ impl<T: Transport> Client<T> {
                     self.queue.clear();
                     self.wake = None;
                     self.gap_since = None;
+                    self.half = None;
                     self.release_input();
                 }
                 self.labels.push(l.label.clone());
@@ -951,20 +986,33 @@ impl<T: Transport> Client<T> {
             self.wake = None;
             let result = if self.waits_for_gap(&c) {
                 let now = Instant::now();
-                if now - *self.gap_since.get_or_insert(now) < USER_GAP_MAX {
+                if now - *self.gap_since.get_or_insert(now) < self.gap_max(&c) {
                     self.wake = Some(now + USER_GAP_POLL);
                     break;
                 }
                 self.log.push(format!("no gap in the user's input: {} not run", c.cmd_id));
+                let half = self.half.take().filter(|h| h.cmd_id == c.cmd_id);
                 CommandResult {
                     cmd_id: c.cmd_id.clone(),
                     ok: false,
                     at: self.now(),
-                    error: Some("stale_target".into()),
+                    error: Some(half.map_or("stale_target".into(), |h| {
+                        typed_part(h.typed, h.total, "the user went on using the mouse or keyboard")
+                    })),
                     observed: None,
                 }
             } else {
-                self.execute(&c)
+                let began = *self.gap_since.get_or_insert_with(Instant::now);
+                let result = self.execute(&c);
+                if self.half.is_some() && !result.ok && result.error.as_deref() == Some("stale_target") {
+                    // The user's input cut the typing short: the rest waits
+                    // its turn like any line, still within this line's time.
+                    self.gap_since = Some(began);
+                    self.wake = Some(Instant::now() + USER_GAP_POLL);
+                    break;
+                }
+                self.half = None;
+                result
             };
             self.gap_since = None;
             self.finished.push(result);
@@ -993,14 +1041,83 @@ impl<T: Transport> Client<T> {
                 || now - self.last_mouse < MOUSE_GAP_S)
     }
 
-    /// Echo, own cursor: the user pressed a key or a button after the picture
-    /// this typed line was planned on, so the keys could land elsewhere.
-    fn typing_is_stale(&self, line: &Line, seq: u32) -> bool {
+    /// How long this line may wait for a gap.
+    fn gap_max(&self, c: &WireCommand) -> Duration {
+        let chars = match lines::parse(&c.line) {
+            Ok(Line::Type { text }) => text.chars().count(),
+            _ => 0,
+        };
+        let done = self.half.as_ref().map_or(0, |h| h.typed);
+        USER_GAP_MAX.saturating_sub(TYPE_CHAR * chars.saturating_sub(done) as u32)
+    }
+
+    /// Echo, own cursor: types `text` where the keyboard is, from where the
+    /// line was cut short if it was. `Err` with `self.half` set: cut short
+    /// again, and the rest may go out in the next gap.
+    fn type_text(&mut self, c: &WireCommand, text: &str, target: Option<TargetBinding>) -> Result<Value, String> {
+        let text = text.replace("\r\n", "\n");
+        let total = text.chars().count();
+        let half = self.half.take().filter(|h| h.cmd_id == c.cmd_id);
+        if let Some(h) = &half {
+            let why = if self.b.input.last_touch().is_none_or(|t| t >= h.since) {
+                Some("the user clicked or typed in that window")
+            } else if self.b.input.typing_place() != Some(h.place) {
+                Some("another window or field got the keyboard")
+            } else {
+                None
+            };
+            if let Some(why) = why {
+                self.log.push(format!("typing not finished: {} of {total} characters: {why}", h.typed));
+                return Err(typed_part(h.typed, total, why));
+            }
+        }
+        let from = half.as_ref().map_or(0, |h| h.typed);
+        let since = half.map_or_else(safety::clock, |h| h.since);
+        let rest = text.chars().skip(from).collect();
+        let error = match self
+            .b
+            .input
+            .post(&[plan::PlannedEvent::Unicode { text: rest }], self.cfg.mode, target)
+        {
+            Ok(via) => {
+                if from > 0 {
+                    self.log.push(format!("typing finished: the last {} of {total} characters", total - from));
+                }
+                return Ok(json!({ "via": via }));
+            }
+            Err(e) => e,
+        };
+        self.release_input();
+        let cut = self.b.input.typing_cut();
+        let typed = from + cut.as_ref().map_or(0, |cut| cut.typed);
+        self.log.push(format!("typing cut short after {typed} of {total} characters: {error}"));
+        if !by_the_user(&error) {
+            return Err(error);
+        }
+        if typed == 0 {
+            return Err(format!("stale_target: {error}"));
+        }
+        let Some(place) = cut.and_then(|cut| cut.place) else {
+            return Err(typed_part(typed, total, "the user clicked or typed"));
+        };
+        self.half = Some(HalfTyped { cmd_id: c.cmd_id.clone(), typed, total, place, since });
+        Err("stale_target".into()) // not sent: `run_queue` keeps the line
+    }
+
+    /// Echo, own cursor: after the picture this typed line was planned on, the
+    /// user did something in the window it goes to, so the keys could land
+    /// elsewhere. Without word from the backend, any key or button counts. (A
+    /// window that came to the front since is `WireCommand::window`'s to find.)
+    fn typing_is_stale(&self, line: &Line, seq: u32, window_checked: bool) -> bool {
+        let press = match self.b.input.last_touch() {
+            Some(t) if window_checked => t,
+            _ => self.last_press,
+        };
         let seen = self.frame_times.iter().find(|(s, _)| *s == seq).map_or(f64::INFINITY, |(_, t)| *t);
         self.own_cursor()
             && matches!(line, Line::Type { .. } | Line::Press { .. } | Line::Hold { .. })
             && self.b.input.held().is_empty()
-            && self.last_press > seen.max(self.press_floor)
+            && press > seen.max(self.press_floor)
     }
 
     /// Echo, own cursor: after a posted line, the pointer goes back to where
@@ -1297,6 +1414,11 @@ impl<T: Transport> Client<T> {
         }
         let target = self.binding();
         safety::check_mode(self.cfg.mode, c.mode, self.cfg.drive_consent, target.is_some())?;
+        if let Line::Type { text } = &line
+            && self.half.as_ref().is_some_and(|h| h.cmd_id == c.cmd_id)
+        {
+            return self.type_text(c, text, target);
+        }
         if !matches!(line, Line::Release { .. })
             && let Some(expected) = &c.window
             && (expected.is_empty() || self.b.capture.window_stamp().as_ref() != Some(expected))
@@ -1321,7 +1443,7 @@ impl<T: Transport> Client<T> {
         let (_, mapping, windows) = self.frames.iter().find(|(s, ..)| *s == seq).ok_or("no_frame_mapping")?;
         let mapping = *mapping;
         let mut events = plan::plan(&line, &mapping)?;
-        if self.typing_is_stale(&line, seq) {
+        if self.typing_is_stale(&line, seq, c.window.is_some()) {
             return Err("stale_target".into());
         }
         if self.own_cursor()
@@ -1353,6 +1475,9 @@ impl<T: Transport> Client<T> {
             return Ok(json!({ "via": "dry-run", "planned": planned }));
         }
         let own = self.own_cursor();
+        if own && let Line::Type { text } = &line {
+            return self.type_text(c, text, target);
+        }
         let end = events.iter().rev().find_map(|e| match e {
             plan::PlannedEvent::MouseMove { x, y } => Some((*x, *y)),
             _ => None,
@@ -1411,11 +1536,7 @@ impl<T: Transport> Client<T> {
                         hint,
                     });
                 }
-                if own
-                    && (e.starts_with("interrupted: user input")
-                        || e.starts_with("off_target_window: another window")
-                        || e.starts_with("bad_command: release Shift"))
-                {
+                if own && by_the_user(&e) {
                     // Not a failure: the brain looks at the screen again and goes on.
                     return Err(format!("stale_target: {e}"));
                 }
@@ -1740,6 +1861,7 @@ impl<T: Transport> Client<T> {
         self.go_home();
         self.wake = None;
         self.gap_since = None;
+        self.half = None;
         let cmd_ids: Vec<String> = self.queue.drain(..).map(|c| c.cmd_id).collect();
         let at = self.now();
         self.finished.extend(cmd_ids.iter().map(|id| CommandResult {

@@ -193,6 +193,33 @@ def test_stale_target_and_stale_step_replan_with_fresh_frame(monkeypatch):
     assert "already refused" not in cloud.prompts[2]
 
 
+def test_a_half_typed_line_tells_the_planner_how_much_went_out(monkeypatch):
+    """The user's click cut the typing short and the client could not go on in that field."""
+    monkeypatch.setenv("ECHO_PLAN_CLOUD", "always")
+    monkeypatch.setenv("ECHO_PLAN_STREAM", "0")
+    monkeypatch.setenv("ECHO_STEP_CHECK", "off")
+    sent_lines: list[str] = []
+
+    async def live_act(lines):
+        sent_lines.append(lines[0])
+        ring.push(_frame("gray" if len(sent_lines) % 2 else "white", seq_t=len(sent_lines) + 1.0))
+        if len(sent_lines) == 1:
+            return [f"{lines[0]} (error: stale_target: typed 2 of 14 characters, "
+                    "then the user went on using the mouse or keyboard)"]
+        return [f"{lines[0]} (ok)"]
+
+    agent, _, ring = _make_agent(live_act, cands=[])
+    cloud = _ScriptedCloud(['type "while dragging"', 'type "ile dragging"', 'done "Typed it"'])
+    agent._plan_cloud_provider = lambda: cloud
+
+    out = asyncio.run(agent.tool_operate("type while dragging"))
+    assert out["ok"] is True, out
+    assert sent_lines == ['type "while dragging"', 'type "ile dragging"']
+    assert "typed only the first 2 of 14 characters" in cloud.prompts[1]
+    assert "Never leave it twice or half done." in cloud.prompts[1]
+    assert "nothing ran" not in cloud.prompts[1]
+
+
 def test_stale_step_waits_for_fresh_frame_before_next_plan(monkeypatch):
     """When _need_frame_after is set (STALE_STEP), _operate_plan waits for a
     newer frame before calling the planner again so the next command can run."""

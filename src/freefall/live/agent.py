@@ -856,6 +856,20 @@ def refusal_hint(error: str) -> str:
     return "Inspect the screen and try a different target or approach."
 
 
+_TYPED_PART = re.compile(r"stale_target: typed (\d+) of (\d+) characters, then ([^()]*)\)?$")
+
+
+def typed_part(error: str) -> str | None:
+    """What the planner reads when the user's input cut a `type` line short and the client could not
+    safely finish it. The client's words are in clients/core/src/session.rs, `typed_part`."""
+    if not (m := _TYPED_PART.search(error)):
+        return None
+    done, total, why = m.groups()
+    return (f"typed only the first {done} of {total} characters, then {why}. Look where they are now. In the right "
+            "field: click after them and type only the rest. Elsewhere: type the text in the right field. "
+            "Never leave it twice or half done.")
+
+
 def same_input(previous, line, frame):
     """saadkamal/opensky app/controls/guard.js: allow five grid units of click jitter."""
     if previous == line:
@@ -3403,7 +3417,10 @@ class LiveAgent:
                                         # 2026-12-21: 20 steps in one Photoshop dialog, a new name each time.
                                         hint = (f"NOT found so far: {', '.join(lost[-6:])}. Stop looking for names here: "
                                                 "use the keyboard (Tab between fields, then type), a menu, or another way.")
-                                planner.note_refused(sent, refused_line, f"{err_text[:160]}. {hint}")
+                                if part := typed_part(err_text):
+                                    planner.note([*sent, refused_line[:120]], part)
+                                else:
+                                    planner.note_refused(sent, refused_line, f"{err_text[:160]}. {hint}")
                                 if end == "done" and said:
                                     planner.history.append(
                                         f"held done summary: {said[:200]} "

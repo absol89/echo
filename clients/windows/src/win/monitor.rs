@@ -9,13 +9,17 @@ use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
 use freefall_client_core::safety::{EVENT_TAG, UserEvent, UserEventKind};
-use windows::Win32::Foundation::{HINSTANCE, LPARAM, LRESULT, WPARAM};
+use windows::Win32::Foundation::{HINSTANCE, LPARAM, LRESULT, POINT, RECT, WPARAM};
+use windows::Win32::Graphics::Gdi::ScreenToClient;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Threading::GetCurrentThreadId;
 use windows::Win32::UI::WindowsAndMessaging::{
-    CallNextHookEx, DispatchMessageW, GetMessageW, HC_ACTION, KBDLLHOOKSTRUCT, MSG, MSLLHOOKSTRUCT, PostThreadMessageW,
-    SetWindowsHookExW, TranslateMessage, UnhookWindowsHookEx, WH_KEYBOARD_LL, WH_MOUSE_LL, WM_QUIT,
+    CallNextHookEx, DispatchMessageW, GA_ROOT, GetAncestor, GetClientRect, GetForegroundWindow, GetMessageW, HC_ACTION,
+    KBDLLHOOKSTRUCT, MSG, MSLLHOOKSTRUCT, PostThreadMessageW, SetWindowsHookExW, TranslateMessage, UnhookWindowsHookEx,
+    WH_KEYBOARD_LL, WH_MOUSE_LL, WM_QUIT, WindowFromPoint,
 };
+
+use super::probe;
 
 use crate::hooks::{self, Pumped};
 
@@ -45,6 +49,39 @@ pub fn user_input_count() -> u64 {
     USER_INPUT.load(Ordering::SeqCst)
 }
 
+/// When the user last pressed something that can change the text in front or
+/// where the next character goes (`hooks::key_touches_text`), as f64 bits.
+static TOUCH: AtomicU64 = AtomicU64::new(f64::NEG_INFINITY.to_bits());
+
+/// On `safety::clock`; None once the hooks are lost.
+pub fn last_touch() -> Option<f64> {
+    (!LOST.load(Ordering::SeqCst)).then(|| f64::from_bits(TOUCH.load(Ordering::SeqCst)))
+}
+
+/// Before the press reaches any window, so the window in front is still the
+/// one it was pressed in or away from.
+fn press_touches_text(at: POINT) -> bool {
+    // SAFETY: plain queries; a window that is gone meanwhile reads as none.
+    unsafe {
+        let front = GetForegroundWindow();
+        let root = GetAncestor(WindowFromPoint(at), GA_ROOT);
+        let (mut client, mut p) = (RECT::default(), at);
+        let in_client = !ScreenToClient(front, &mut p).as_bool()
+            || GetClientRect(front, &mut client).is_err()
+            || ((0..client.right).contains(&p.x) && (0..client.bottom).contains(&p.y));
+        hooks::press_touches_text(root == front, in_client, probe::pid_of(root) == probe::pid_of(front))
+    }
+}
+
+fn touched(e: Option<&UserEvent>, touches: impl Fn() -> bool) {
+    if let Some(e) = e
+        && hooks::counts_as_user_input(e)
+        && touches()
+    {
+        TOUCH.store(e.t.to_bits(), Ordering::SeqCst);
+    }
+}
+
 fn forward(e: Option<UserEvent>) {
     if let Some(e) = &e
         && hooks::counts_as_user_input(e)
@@ -63,7 +100,9 @@ unsafe extern "system" fn keyboard(code: i32, wparam: WPARAM, lparam: LPARAM) ->
     if code == HC_ACTION as i32 {
         // SAFETY: for HC_ACTION, lparam points to a KBDLLHOOKSTRUCT.
         let k = unsafe { &*(lparam.0 as *const KBDLLHOOKSTRUCT) };
-        forward(hooks::keyboard(wparam.0 as u32, k.vkCode, k.dwExtraInfo, now()));
+        let e = hooks::keyboard(wparam.0 as u32, k.vkCode, k.dwExtraInfo, now());
+        touched(e.as_ref(), || hooks::key_touches_text(k.vkCode));
+        forward(e);
     }
     // SAFETY: always pass the event on; the monitor never swallows input.
     unsafe { CallNextHookEx(None, code, wparam, lparam) }
@@ -79,6 +118,7 @@ unsafe extern "system" fn mouse(code: i32, wparam: WPARAM, lparam: LPARAM) -> LR
                 && !TRAVEL.lock().is_ok_and(|mut tr| tr.counts((m.pt.x, m.pt.y), e.tag == EVENT_TAG, e.t))
         });
         if !bump {
+            touched(e.as_ref(), || press_touches_text(m.pt));
             forward(e);
         }
     }

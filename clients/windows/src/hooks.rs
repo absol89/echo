@@ -123,6 +123,21 @@ pub fn counts_as_user_input(e: &UserEvent) -> bool {
         )
 }
 
+/// Whether a user's key can change the text in front or where the next one
+/// goes: every key but Shift and Ctrl on their own (Alt opens a menu bar).
+pub fn key_touches_text(vk: u32) -> bool {
+    !matches!(vk, 0x10 | 0x11 | 0xA0..=0xA3)
+}
+
+/// Whether a mouse press can: one inside the window in front moves the caret
+/// or the focus. One on that window's frame (moving, resizing it) or in
+/// another program's window does not, though that may bring the other window
+/// forward. Another window of the same program counts: a menu or a list of
+/// suggestions is one.
+pub fn press_touches_text(front: bool, in_client: bool, same_program: bool) -> bool {
+    if front { in_client } else { same_program }
+}
+
 /// KBDLLHOOKSTRUCT fields to an event. `extra` is dwExtraInfo.
 pub fn keyboard(wparam: u32, vk: u32, extra: usize, t: f64) -> Option<UserEvent> {
     let kind = match wparam {
@@ -247,6 +262,16 @@ mod tests {
         assert_eq!(c.key(VK_SPACE, true, true, false, 3.0), Press);
         assert_eq!(c.key(VK_SPACE, true, false, false, 6.0), Pass);
         assert_eq!(c.key(VK_SPACE, false, false, false, 6.1), Pass);
+    }
+
+    #[test]
+    fn only_input_in_the_window_in_front_touches_its_text() {
+        assert!(key_touches_text(0x41) && key_touches_text(0x1B) && key_touches_text(0xA4) && key_touches_text(0x5B));
+        assert!(!key_touches_text(0xA0) && !key_touches_text(0xA2));
+        assert!(press_touches_text(true, true, true), "in the text");
+        assert!(!press_touches_text(true, false, true), "the title bar: moving the window");
+        assert!(press_touches_text(false, true, true), "a menu of the same program");
+        assert!(!press_touches_text(false, true, false), "another program");
     }
 
     #[test]

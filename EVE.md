@@ -15,8 +15,11 @@ What is different here:
     that and never opens the microphone by itself.
   - The risk check before a click runs offline (`decider = "local"`). Whether a whole task is done is asked through Eve.
   - Echo waits for the whole sentence before planning, and a spoken "stop" never waits for the planner.
-  - Using the PC never pauses a request. If another window is in front when a step is ready, or a key or button was
-    pressed since the picture that a typed step was planned on, Echo looks again and goes on.
+  - Using the PC never pauses a request. If another window is in front when a step is ready, or you typed or clicked in the
+    window since the picture that a typed step was planned on, Echo looks again and goes on.
+  - A key or mouse press stops Echo's typing at once. It types the rest when you are done, if the same field still has the
+    keyboard and you did not type or click in that window. Otherwise it looks again, knowing how many characters went out.
+    The log says how many, never the text.
   - On a graphics card that needs more than 1.5 seconds for a new screenshot, a look at the screen that has started runs
     to its end, and step checks wait longer, up to 25 seconds. On a faster card those
     limits stay short. On every card one request to the local model may take 30 seconds (it was 8 or 10) and finding a
