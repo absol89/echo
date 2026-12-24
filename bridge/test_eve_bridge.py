@@ -324,7 +324,8 @@ class EvePlanner(unittest.TestCase):
         asked = {"ev": "confirm", "confirm_id": "session-ok-1", "summary": "q"}
         self.assertEqual(self.session_answer(asked, said(True, "pc")), ("yes", []))
         self.assertEqual(self.session_answer(asked, said(False, "pc")), ("no", []))
-        self.assertEqual(self.session_answer(asked, said(False, "timeout")), ("no", []))
+        self.assertEqual(self.session_answer(asked, said(False, "timeout")), ("", []))  # nobody answered: no yes, and asked again
+        self.assertEqual(self.session_answer(asked, said(True, "timeout"))[0], "")
         self.assertEqual(self.session_answer(asked, said(False, "stop")), ("", []))  # Esc twice: asked again
         for by in ("phone", "voice", "policy", None):
             self.assertEqual(self.session_answer(said(True, by))[0], "")

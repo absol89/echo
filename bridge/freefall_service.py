@@ -341,8 +341,9 @@ class FreefallService:
             except ValueError:
                 continue
             if str(ev.get("confirm_id", "")).startswith("session-ok-"):  # its pill is all there is to show
-                if ev.get("ev") == "confirm.resolved" and ev.get("by") in ("pc", "timeout"):
-                    self.session_ok = "yes" if ev.get("approved") is True and ev["by"] == "pc" else "no"
+                # Only a click is an answer. After a timeout the brain asks again when a request needs it.
+                if ev.get("ev") == "confirm.resolved" and ev.get("by") == "pc":
+                    self.session_ok = "yes" if ev.get("approved") is True else "no"
                     log.info("files and closing programs for this session: %s", self.session_ok)
                 continue
             if ev.get("ev") == "ready":

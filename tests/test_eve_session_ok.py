@@ -14,6 +14,7 @@ from freefall.commands import parse_line
 from freefall.config import Config
 from freefall.decide.fake import FakeDecider
 from freefall.live.agent import LiveAgent
+from freefall.safety.gate import CLOSE_REASON, Verdict
 from freefall.server import session_ok
 from freefall.server.dispatch import WireGate
 from freefall.server.session import Session
@@ -33,6 +34,9 @@ class Asked:
         vars(self).update(kw)
 
     async def label(self, *a):
+        pass
+
+    async def emit(self, *a, **kw):
         pass
 
     async def request(self, key, kind, timeout, **data):
@@ -213,6 +217,41 @@ def test_a_new_brain_gets_the_answer_and_does_not_pass_it_on(value, granted):
     out = subprocess.run([sys.executable, "-c", code], env={**os.environ, session_ok.ENV: value, "PYTHONPATH": str(ROOT / "src")},
                          capture_output=True, text=True, check=True).stdout.split()
     assert out == [str(granted), str(value not in ("yes", "no")), "False"]
+
+
+def test_a_question_nobody_answered_comes_back_once_when_a_request_needs_it():
+    s = Asked(None, each=False)
+    start(s)
+    assert len(s.at_start) == 1 and not session_ok.granted()
+    assert asyncio.run(allowed(s, LOOKS[0])) and len(s.at_start) == 1, "what reads no file does not bring it back"
+    assert asyncio.run(allowed(s, READS[0])) is False, "no answer is never a yes"
+    assert len(s.at_start) == 2 and len(s.others) == 1
+    assert asyncio.run(allowed(s, READS[0])) is False and len(s.at_start) == 2 and len(s.others) == 2
+
+
+def test_a_yes_to_the_question_that_came_back_counts_for_the_session():
+    s = Asked(None)
+    start(s)
+    s.said = True
+    assert asyncio.run(allowed(s, READS[0])) and asyncio.run(allowed(s, READS[1]))
+    assert session_ok.granted() and len(s.at_start) == 2 and s.others == []
+
+
+def test_after_a_no_the_question_does_not_come_back():
+    s = Asked(False)
+    start(s)
+    assert asyncio.run(allowed(s, READS[0])) is False and len(s.at_start) == 1 and len(s.others) == 1
+
+
+def test_closing_a_program_brings_it_back_too():
+    s = Asked(None, each=False, state={}, cfg=Config(decider="fake", ask_first="risky"))
+    start(s)
+    gate = SimpleNamespace(s=s, echo_windows=True, held=set(), _front_title=lambda: "Notepad")
+    ask = lambda: WireGate.ask(gate, parse_line("press alt+f4"), Verdict("confirm", CLOSE_REASON + ": alt+f4"))
+    assert asyncio.run(ask()) is False and len(s.at_start) == 2 and len(s.others) == 1
+    session_ok.answer(None)
+    s.said = True
+    assert asyncio.run(ask()) is True and len(s.others) == 1
 
 
 def test_client_brain_and_bridge_name_the_question_alike():

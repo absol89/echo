@@ -267,11 +267,14 @@ SPREADSHEET_TITLE = re.compile(r" - (?:Google Sheets|Hojas de c[aá]lculo de Goo
 
 CONFIRM_S = 60  # how long a question counts down (clients/core/src/safety.rs CONFIRM_LIMIT_S)
 CONFIRM_EXTRA_S = 60  # the brain waits this much longer: the countdown stands still while the pointer is on the question
+KEEP_ASKING = 10  # how often a step that no change on the screen can spoil is asked about before it counts as refused
 
 
-async def ask_user(s, what: str, reason: str = "", risk=None, held: str = "") -> bool:
-    """Ask the user on their PC, by click or by voice, and wait. No answer in time is a no."""
-    key = uuid.uuid4().hex
+async def ask_user(s, what: str, reason: str = "", risk=None, held: str = "", keep: bool = False) -> bool:
+    """Ask the user on their PC, by click or by voice, and wait. Only their own yes returns True.
+
+    No answer in time refuses the step. With `keep` the same step is asked about again first, up to KEEP_ASKING times, so
+    that nothing is planned anew while the user is away (2026-12-24). Only for a line that does not depend on the screen."""
     await s.label("Waiting for you")
     # Echo: why it asked, for the step recorder (2026-12-21: a Save-dialog path asked
     # and nothing said why).
@@ -281,20 +284,25 @@ async def ask_user(s, what: str, reason: str = "", risk=None, held: str = "") ->
         _rec.note_confirm(what, reason, risk)
     except Exception:  # noqa: BLE001 - recording only
         pass
-    s.open_confirm = (key, what)  # Echo: a spoken yes/no answers it (live/voice.py)
-    try:
-        approved = await s.request(
-            key,
-            "confirm.request",
-            CONFIRM_S + CONFIRM_EXTRA_S,
-            confirm_id=key,
-            cmd_id=getattr(s, "cmd_id", None) or "",
-            summary=what + held,
-            countdown_s=CONFIRM_S,
-        )
-    finally:
-        s.open_confirm = None
-    if approved is None:  # it is over: a click on a question still on the screen would reach nobody
+    approved = None
+    for _ in range(KEEP_ASKING if keep else 1):
+        key = uuid.uuid4().hex
+        s.open_confirm = (key, what)  # Echo: a spoken yes/no answers it (live/voice.py)
+        try:
+            approved = await s.request(
+                key,
+                "confirm.request",
+                CONFIRM_S + CONFIRM_EXTRA_S,
+                confirm_id=key,
+                cmd_id=getattr(s, "cmd_id", None) or "",
+                summary=what + held,
+                countdown_s=CONFIRM_S,
+            )
+        finally:
+            s.open_confirm = None
+        if approved is not None:
+            break
+        # A question still on the screen is over: a click on it would reach nobody.
         await s.emit("confirm.voice", confirm_id=key, approved=False)
     await s.label("Working")
     return approved is True
@@ -582,7 +590,8 @@ class WireGate(SafetyGate):
         s = self.s
         if self.echo_windows and (verdict.reason or "").startswith(CLOSE_REASON) and not verdict.force and asks_first(s.cfg) == "risky":
             # The question for the whole session may still be on the screen: its yes answers this one too.
-            if session_ok.is_open() and await session_ok.allowed() and self._front_title() != "Program Manager":
+            # Nobody answered it: it is asked again here, once.
+            if await session_ok.allowed(s) and self._front_title() != "Program Manager":
                 return True
         # A floor on the target names what the line lands on: `press space
         # (button "Delete selected")`, `press #2 (button "OK" in dialog ...)`.

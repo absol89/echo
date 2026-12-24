@@ -61,7 +61,8 @@ What is different here:
   a window running as administrator has focus.
 - **One question when Echo starts.** May Echo read files and close programs until it is closed? It says that what it reads
   goes to the chosen provider. Only your own click on that question counts, the answer is never saved, and the question does
-  not take the keyboard. After "Ask each time", or no answer for 2 minutes, Echo asks at every such step.
+  not take the keyboard. After "Ask each time" Echo asks at every such step. If nobody answers for
+  2 minutes, that is no yes: the question comes back once, when a request first needs it, and after that Echo asks each time.
   - It covers `file.read`, `file.find`, scripts that only look but can read files, and closing programs.
   - Echo never asks for: the text of web pages and the window it works in, `file.list` (names only), public pages with
     `web.read`, `pc.info`, and scripts that only calculate.
@@ -69,7 +70,9 @@ What is different here:
     scripts that write, closing something with unsaved work, and shutting down.
 - **Files and scripts ask first.** Lines that act without a click (`file.*`, `python.run`, `blender.run`, `photoshop.run`,
   `aftereffects.run`, `premiere.timeline`) use the same question as risky clicks, whatever the menu's "Ask me before" says.
-  Every such question stays 60 seconds, longer while the mouse is on it. No answer counts as no.
+  Every question stays 60 seconds, longer while the mouse is on it, and only your own yes counts. Without an answer a click
+  or key is not done. A line of this kind stays as it is and is asked about again, for up to 10 minutes, and the bar says
+  "Waiting for your OK". Then it is refused.
   What only looks runs by itself: `file.list`, `web.read` and `pc.info`. `file.read`, `file.find` and a `python.run` that
   calls none of the helpers that write but can read files follow the answer to the question at the start. The box refuses to write a file outside those helpers. `file.read` and `web.read` give what
   they read to the chosen provider. `web.read` opens at most 8 public pages. Stopping Echo also ends a running Blender or

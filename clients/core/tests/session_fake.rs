@@ -1446,7 +1446,12 @@ fn a_confirmation_answered_on_screen_goes_to_the_brain() {
         ask(&mut brain, &mut c, id);
         c.pump(Duration::from_millis(10)).unwrap();
         let r = brain.expect("confirm.reply");
-        assert_eq!(r, json!({"confirm_id": id, "approved": want}));
+        // No answer in time is no yes, and the brain can tell it from a no.
+        assert_eq!(r, if by == "timeout" {
+            json!({"confirm_id": id, "approved": want, "by": by})
+        } else {
+            json!({"confirm_id": id, "approved": want})
+        });
         assert_eq!(c.confirms.last().unwrap(), &(id.to_string(), want, by.to_string()));
     }
     // Eve's branch: it stays the 60 s that the brain asks for.

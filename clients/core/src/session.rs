@@ -1139,6 +1139,7 @@ impl<T: Transport> Client<T> {
                     &ConfirmReply {
                         confirm_id: r.confirm_id.clone(),
                         approved,
+                        by: None,
                     },
                 )?;
             }
@@ -2328,6 +2329,7 @@ impl<T: Transport> Client<T> {
             &ConfirmReply {
                 confirm_id: confirm_id.to_string(),
                 approved,
+                by: (by == "timeout").then(|| by.to_string()),
             },
         )
     }

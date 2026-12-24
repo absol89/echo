@@ -152,6 +152,7 @@ fn client_payloads_fit_the_spec() {
         &ConfirmReply {
             confirm_id: "c".into(),
             approved: false,
+            by: None,
         },
     );
     keys_fit(

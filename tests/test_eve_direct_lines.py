@@ -84,7 +84,7 @@ def test_a_line_that_changes_something_runs_only_after_a_yes(home, monkeypatch, 
 
     monkeypatch.setattr(a, "_exec_file_line", execute)
     out = run(a, line, r'file.mkdir "Desktop\\After"')
-    assert ran == [] and len(a.s.asked) == 1
+    assert ran == [] and len(a.s.asked) == (1 if answer is False else 10)  # nobody answered: the same step is asked about again
     assert out["ok"] is False and "denied" in out["error"] and a.denials == 1 and a.s.open_confirm is None
 
     a.s.answer = True

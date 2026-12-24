@@ -1132,7 +1132,9 @@ class Session:
                         self.resolve(current, r)
             case "confirm.reply":
                 if d["confirm_id"] != getattr(self, "cmd_id", None):
-                    self.resolve(d["confirm_id"], d["approved"] is True)
+                    # None: nobody answered in time. That is no yes either, but no "no" of the user's.
+                    said = d["approved"] is True
+                    self.resolve(d["confirm_id"], None if not said and d.get("by") == "timeout" else said)
             case "computer.input.nack":
                 from ..live import steplog
 

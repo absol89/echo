@@ -5275,11 +5275,12 @@ class LiveAgent:
             return True
         script = re.match(r"\s*python\.run\b", line, re.I)
         if READS_FILES.match(line) or script and not pyrun.writes(line) and pyrun.reads(line):
-            return await session_ok.allowed() or await ask_user(self.s, _read_summary(line), "reads files for the AI provider")
+            return await session_ok.allowed(self.s) or await ask_user(
+                self.s, _read_summary(line), "reads files for the AI provider", keep=True)
         if LOOKS_ONLY.match(line) or script and not pyrun.writes(line):
             return True
 
-        return await ask_user(self.s, _direct_line_summary(line), "changes files or an app without clicks")
+        return await ask_user(self.s, _direct_line_summary(line), "changes files or an app without clicks", keep=True)
 
     async def _exec_file_line(self, line: str) -> tuple[bool, str]:
         """A planner `file.*` line: folders and files in the user's own folders, never
