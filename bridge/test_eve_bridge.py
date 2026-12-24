@@ -146,10 +146,18 @@ class EvePlanner(unittest.TestCase):
     def test_the_speech_service_runs_again_after_it_ended(self):
         import local_model
 
+        def started(*_a, stdout, **_k):
+            stdout.close()  # a real process has its own handle; Windows deletes no folder with an open file
+            return Mock(poll=Mock(return_value=None))
+
+        def blocked(*_a, stdout, **_k):
+            stdout.close()
+            raise OSError("blocked")
+
         model = local_model.LocalModel()
         with tempfile.TemporaryDirectory() as d, patch.object(local_model, "ROOT", Path(d)), \
                 patch.object(local_model, "STT_PY", Path(__file__)), patch.object(local_model, "STT_SCRIPT", Path(__file__)), \
-                patch.object(local_model.subprocess, "Popen", side_effect=lambda *a, **k: Mock(poll=Mock(return_value=None))) as popen:
+                patch.object(local_model.subprocess, "Popen", side_effect=started) as popen:
             model.off_since = 1.0
             self.assertTrue(model.start_speech() and model.start_speech())
             self.assertEqual((popen.call_count, model.off_since), (1, None))
@@ -159,7 +167,7 @@ class EvePlanner(unittest.TestCase):
             model.stt.poll.return_value = 1  # it ended by itself
             self.assertTrue(model.start_speech())
             self.assertEqual(popen.call_count, 3)
-            popen.side_effect = OSError("blocked")
+            popen.side_effect = blocked
             model.stop()
             self.assertFalse(model.start_speech())
 

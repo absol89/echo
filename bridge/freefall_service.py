@@ -20,7 +20,6 @@ from typing import Awaitable, Callable
 
 log = logging.getLogger("echo.freefall")
 CARD_LOST = "card not shown (answer)"  # clients/windows/src/win/overlay/cards.rs
-CARD_LOST = "card not shown (answer)"  # clients/windows/src/win/overlay/cards.rs
 
 ROOT = Path(__file__).resolve().parent.parent
 BRAIN_PY = Path(r"C:\Program Files\Freefall\brain\python\python.exe")
