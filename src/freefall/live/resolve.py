@@ -42,7 +42,7 @@ from .screen_stream import ClickPrewarm
 
 log = logging.getLogger("freefall.live.resolve")
 
-TEXT_ROLES = {"AXTextField", "AXTextArea", "AXSearchField", "AXComboBox"}
+TEXT_ROLES = {"AXTextField", "AXTextArea", "AXSearchField", "AXComboBox", "AXSecureTextField"}
 BUTTON_ROLES = {
     "AXButton",
     "AXMenuButton",
@@ -64,6 +64,7 @@ ROLE_WORDS: dict[str, set[str]] = {
     "cuadro": TEXT_ROLES,
     "button": BUTTON_ROLES,
     "boton": BUTTON_ROLES,
+    "password": {"AXSecureTextField"},
     "link": {"AXLink"},
     "enlace": {"AXLink"},
     "checkbox": {"AXCheckBox"},

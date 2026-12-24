@@ -22,7 +22,9 @@ from ..elements import _clean_text
 from ..platforms import resolve_platform
 from ..act.keys import normalize_key
 from ..config import asks_first
-from ..safety.gate import CLOSE_REASON, MODIFIER_KEYS, SYSTEM_REASON, SafetyGate, Verdict, _unside, presses_return
+from ..safety.gate import (
+    CLOSE_REASON, MODIFIER_KEYS, SYSTEM_REASON, SafetyGate, Verdict, _strong_categories, _unside, always_ask_target, presses_return,
+)
 from ..tasks.routines import Recording
 
 
@@ -331,10 +333,8 @@ class WireGate(SafetyGate):
         return v
 
     async def assess(self, cmd, frame=None, context="", **kw):
-        # Echo (Windows sessions only): typing a password the user gave in
-        # their own request ("log in, the password is ...") is what they
-        # asked for, so it does not ask again. Only a line that types nothing
-        # but such placeholders, each with a value the user gave.
+        # Eve's branch: a password is never typed without a yes, also one the
+        # user gave in the request ("log in, the password is ...").
         if self.echo_windows and cmd.verb in ("type", "insert"):
             from ..live import secrets
 
@@ -342,7 +342,7 @@ class WireGate(SafetyGate):
             names = secrets.PLACEHOLDER.findall(text)
             if names and not secrets.PLACEHOLDER.sub("", text).strip() and all(n in secrets.STORE for n in names):
                 self._login_t = time.monotonic()
-                return Verdict("allow", "types the password the user gave")
+                return Verdict("confirm", "always asks: credentials: types the password you gave", force=True)
         # ...and then pressing Enter to submit that login, within 30 s, is
         # part of the same request (clicks reach the gate as coordinates, so
         # the planner submits logins with Enter).
@@ -354,15 +354,30 @@ class WireGate(SafetyGate):
         if (self.echo_windows and cmd.verb == "press" and cmd.args.get("keys") == ["return"]
                 and time.monotonic() - recent < 120):
             return Verdict("allow", "submits the login the user asked for")
+        if self.echo_windows:
+            # Echo clicks many things that Windows does not list, found in the
+            # picture. Such a click is judged by the name it was written with
+            # (`_aimed_at`), not asked about each time.
+            kw["blind"] = ""
         v = await super().assess(cmd, frame, context, **kw)
         under, targets = kw.get("under", ""), kw.get("targets", ())
         v = self._relaxed_by_target(cmd, self._aimed_at(cmd, v, under, targets), targets)
         return self._as_chosen(cmd, self._relaxed_in_editors(cmd, v), under, targets)
 
+    def _leaves_field(self, cmd, targets, app, screen=()):
+        """Echo types rows of a table and forms with Tab in between. That asks where the page has a password, card or
+        payment on it."""
+        why = super()._leaves_field(cmd, targets, app, screen)
+        if why and self.echo_windows and not _strong_categories([*screen, *self._elements(cmd, targets)]) & {"credentials", "payment"}:
+            return ""
+        return why
+
     def _as_chosen(self, cmd, v, under="", targets=()):
         """Echo (user, 2026-12-23: "closing a tab or an app is not risky at all"): closing, locking and opening a sign-in
         page do not ask unless the menu says so. What is lost for good does: an app's own "Don't save", if the user did not say it."""
         if not self.echo_windows or v is None or v.action == "deny" or asks_first(self.s.cfg) != "risky":
+            return v
+        if v.force and not v.reason.startswith("always asks: credentials"):
             return v
         names = [n.replace("&", "").strip() for el in self._elements(cmd, targets) for n in element_names(el)]
         if v.action == "allow":
@@ -380,6 +395,8 @@ class WireGate(SafetyGate):
         else:
             said = bool(names) and all(_DROPS.fullmatch(n) for n in names) and _SAID_DROP.search(getattr(getattr(self.s, "live", None), "request_text", "") or "")
             why = "the user said not to save" if said else "opens a sign-in" if cmd.verb in ("click", "move") and " in dialog " not in reason and names and all(_SIGN_IN.fullmatch(n) for n in names) else ""
+        if v.force and why != "opens a sign-in":
+            return v
         return Verdict("allow", why, v.risk, v.decision_ms, v.backend) if why else v
 
     def _relaxed_by_target(self, cmd, v, targets):
@@ -422,6 +439,9 @@ class WireGate(SafetyGate):
             return Verdict("confirm", f'target shows "{shows}"', v.risk, v.decision_ms, v.backend)
         if v.action != "allow":
             return v
+        # "Pay now" found in the picture. A click that only opens a sign-in or goes into a field is no deed.
+        if not self._elements(cmd, targets) and (why := always_ask_target({"role": "button", "title": name})) and not why.startswith("credentials"):
+            return Verdict("confirm", f'always asks: {why.split(":", 1)[0]}: "{name}"', v.risk, v.decision_ms, v.backend, force=True)
         there = self._elements(cmd, targets)
         els = [e for e in there if speaks(e)]  # an icon without a name of its own is not judged by one
         if there and not els and (_ICON_AIM.search(name) or len(name.split()) <= 3) and deed(name):  # also "paper plane" alone
@@ -542,6 +562,10 @@ class WireGate(SafetyGate):
             else (verdict.reason if verdict.reason.startswith("the focused element") else "")
         )
         what = f"{cmd.raw} ({target})" if target else describe_command(cmd)
+        # Credentials, a signature or a payment: say which, it asks even with
+        # confirmations off.
+        if verdict.force and verdict.reason != target:
+            what += f" ({verdict.reason})"
         held = " (held: " + ", ".join(sorted(self.held)) + ")" if self.held else ""
         return await ask_user(s, what, verdict.reason or "", getattr(verdict, "risk", None), held)
 
@@ -693,6 +717,10 @@ class WireSink(Executor):
                 # The line took the gate's fast path: no click or keys at the
                 # element's centre if AX focus fails (ax_focus_failed).
                 item["ax_only"] = True
+        if cmd.args.get("confirmed"):
+            # The user said yes to this line: the client types into a
+            # password field only then.
+            item["confirmed"] = True
         decided = s.clock.now()
         await s.label("Working")
         if problem := await self.live_problem(cmd):
@@ -1152,6 +1180,9 @@ class SessionBrain(Brain):
         self.executor.pending_line = lines if hasattr(lines, "check") else None
         self.gate.never_ask = getattr(lines, "never_ask", False)
         self.task = "Direct commands"
+        # The gate names what a pixel click lands on from this table (a
+        # password field, a Pay button), as in a model turn.
+        self.table, self._table_for = table, frame.seq
         # Keys an earlier act holds down turn these lines into chords, as in a turn.
         self._planned_held = set(self.gate.held)
         with self.acting():
@@ -1170,6 +1201,7 @@ class SessionBrain(Brain):
                             self.table = table
                         else:
                             self.table = await self.elements.wait_for(newest.seq, frame.width, frame.height)
+                        self._table_for = newest.seq
                     elif self.elements:
                         self.table = self.elements.for_frame(frame.width, frame.height)
                     # Echo: the app keys go to, read as a planner turn reads

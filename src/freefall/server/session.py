@@ -2024,6 +2024,8 @@ class Session:
         [(name, how, role)...]; None when this client cannot. A field may carry (choice, its centre) as well."""
         if "ax.fill" not in self.capabilities:
             return None
+        if not await self._may_fill(fields):
+            return [(f[0], "refused", "") for f in fields]
         key = "ax_" + uuid.uuid4().hex
         reply = await self.request(key, "ax.query", 6.0, query_id=key, fill=[
             {"name": n, "text": t, **({"choice": True} if more[:1] == [True] else {}), **({"at": list(more[1])} if len(more) > 1 else {})}
@@ -2032,6 +2034,25 @@ class Session:
         if not isinstance(got, list):
             return None
         return [(str(f.get("name")), str(f.get("how")), str(f.get("role"))) for f in got if isinstance(f, dict)]
+
+    async def _may_fill(self, fields) -> bool:
+        """Eve's branch: filling a form goes past the safety gate, so card, signature and sign-in fields ask here.
+        The same words for the same field ask once: a fill is sent again to see whether the page kept it."""
+        from ..safety.gate import always_ask_target
+        from .dispatch import ask_user
+
+        els = [{"role": "field", "title": str(f[0])} for f in fields]
+        asks = [(f[0], f[1]) for f, el in zip(fields, els) if always_ask_target(el, els)]
+        seen = getattr(self, "_fill_yes", (0.0, frozenset()))
+        said = seen[1] if time.monotonic() - seen[0] < 120 else frozenset()
+        if all(a in said for a in asks):
+            return True
+        names = ", ".join(f'"{n}"' for n, _ in asks)
+        if not await ask_user(self, f"Fill in {names}", "always asks: credentials, a signature or a payment"):
+            self._fill_yes = (0.0, frozenset())
+            return False
+        self._fill_yes = (time.monotonic(), said | frozenset(asks))
+        return True
 
     async def refresh_guard(self):
         """Fetch window rects for the client's newest frame size; the guard

@@ -5540,6 +5540,14 @@ class LiveAgent:
             return {"ok": True, "done": [], "replan": True, "replan_note": "paste needs text in quotes and does not work in a terminal"}
         if "{{" in text:
             return {"ok": True, "done": [], "replan": True, "replan_note": "passwords are typed, not pasted"}
+        from ..safety.gate import always_ask_target
+        from ..server.dispatch import ask_user
+
+        if focus and always_ask_target({"role": "field", "title": focus}) and not await ask_user(
+                self.s, f'Paste into "{focus}"', "always asks: credentials, a signature or a payment"):
+            why = f"paste into {focus[:60]} (denied: the user did not allow it; do not do it another way)"
+            self.denials = getattr(self, "denials", 0) + 1
+            return {"ok": False, "done": [why], "error": why}
         old = await asyncio.to_thread(_clipboard, text)
         if old is False:
             return {"ok": True, "done": [], "replan": True, "replan_note": "the clipboard is busy: type it instead"}

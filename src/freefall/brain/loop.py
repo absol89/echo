@@ -34,6 +34,7 @@ from ..commands import (
     Command,
     LineParser,
     Rejected,
+    command_element,
     coordinate_space,
     element_name,
     element_describe,
@@ -51,12 +52,15 @@ from ..safety.gate import (
     CHORD_MODIFIERS,
     FOCUS_KEYS,
     MODIFIER_KEYS,
+    SECURE_FIELD,
     TEXT_VERBS,
     SafetyGate,
     Verdict,
     _tab_then_press,
+    always_ask_target,
     has_line_break,
     leaves_field_at,
+    presses_focus,
 )
 from ..safety.acting import acting
 from ..safety.killswitch import KillSwitch
@@ -128,7 +132,22 @@ BACKGROUND_OPENED = (
 # Roles that keep keyboard focus once clicked or pressed (Return there
 # submits the field's form or does nothing; it presses no button).
 # "field" and "combobox": the roles the Rust clients (Windows, Linux) report.
-TEXT_ROLES = {"AXTextField", "AXTextArea", "AXSearchField", "AXComboBox", "field", "combobox"}
+TEXT_ROLES = {"AXTextField", "AXTextArea", "AXSearchField", "AXComboBox", "AXSecureTextField", "field", "combobox"}
+# A client refused a line with `secure_field`: the focus is a password field,
+# or the client could not read it (it fails closed).
+SECURE_FOCUS_REASON = "always asks: credentials: the focused field is a password field, or could not be read"
+
+
+def _flagged(cmd: Command, verdict: Verdict) -> Command:
+    """The line as it goes to the client: `ax_only` after the fast path,
+    `confirmed` after the user said yes (a client types into a password
+    field only with it)."""
+    extra = {}
+    if verdict.fast:
+        extra["ax_only"] = True
+    if verdict.confirmed:
+        extra["confirmed"] = True
+    return replace(cmd, args={**cmd.args, **extra}) if extra else cmd
 
 # Echo: keys that move the text caret along the line (with or without
 # modifiers: word, line, document and selection moves). In a focused text
@@ -562,6 +581,11 @@ class Brain:
         self._hold_points: dict[int, tuple[int, int] | None] = {}  # id(hold mouse line) -> where it presses
         self._held_at: tuple[int, int] | None = None  # where the held mouse button went down
         self._focus_moved_t = 0.0  # monotonic time the last focus-moving line ran
+        # The frame this turn's element table should be for (_table_blind).
+        self._table_for: int | None = None
+        # A client refused typing into a password field the brain could not
+        # name: Space and Return there ask until a line moves focus away.
+        self._secure_focus = False
         self._releasing = False  # letting go of a held mouse button as a run ends: the stop checks let it through
         self._moving_back = False  # the let-go move back is out and has not finished
         self.decider = decider
@@ -1090,6 +1114,7 @@ class Brain:
         v, a = cmd.verb, cmd.args
         held = frozenset(self._planned_held)
         app, focus_before = self._plan_app, self._focus
+        screen = list(self.table.elements.values()) if self.table is not None else []
         out: list[dict | None] = []
         focus_key = (v == "press" and bool(set(a["keys"]) & FOCUS_KEYS)) or (v == "hold" and a.get("key") in FOCUS_KEYS)
         if v in ("click", "double") and "x" in a:
@@ -1104,7 +1129,20 @@ class Brain:
             out.append(self._hit(*self._pointer_at))
         elif focus_key or (v == "type" and any(c in a["text"] for c in " \n\r")):
             out += self._focused()
+        elif v == "type":
+            # One word typed into a password, sign-in, signature or card
+            # field always asks (SafetyGate.always_ask), so that field is
+            # the target even without a space to press anything.
+            out += [f for f in self._focused() if always_ask_target(f, screen, weak=True)]
         targets = [e for e in out if e]
+        blind = ""
+        if self.reads_tables():
+            # This session reads the screen: a read that failed is no reason
+            # to act (SafetyGate.assess `blind`).
+            if v in ("click", "double", "drag") or (v in ("hold", "release") and a.get("key") in ("mouse", "all")):
+                blind = self._table_blind()
+            elif (focus_key or (v == "type" and any(c in a["text"] for c in " \n\r"))) and not targets:
+                blind = "the focused element is unknown"  # as the gate words it
         # Planned state after this line.
         if v in ("move", "click", "double", "scroll") and "x" in a:
             self._pointer_at = (a["x"], a["y"])
@@ -1154,7 +1192,31 @@ class Brain:
             hit = None
         if not keeps_app(cmd, hit, focus_before, held, self.clicks_keep_app()):
             self._plan_app = None
-        return {"targets": targets, "held": held, "app": app}
+        return {"targets": targets, "held": held, "app": app, "screen": screen, "blind": blind}
+
+    def _secure_focus_asks(self, cmd: Command, v: Verdict) -> Verdict:
+        """Space or Return into a password field the client found (it
+        refused typing there) asks, whatever the confirmations setting."""
+        if self._secure_focus and v.action != "deny" and not v.force and presses_focus(cmd):
+            if command_element(cmd) is None:
+                why = SECURE_FOCUS_REASON
+                return Verdict("confirm", why, v.risk, v.decision_ms, v.backend, force=True)
+        return v
+
+    def reads_tables(self) -> bool:
+        """This session reads element tables from the client (it has sent
+        one), so a frame without one is a failed read."""
+        # A store that does not count its tables reads them (fail closed).
+        return self.elements is not None and getattr(self.elements, "received", 1) > 0
+
+    def _table_blind(self) -> str:
+        """Why this turn's table cannot name what a pixel line lands on, or
+        "": none fits the frame, or it was read for an older frame."""
+        if self.table is None:
+            return "the element table for this frame could not be read"
+        if self._table_for is not None and self.table.frame_seq < self._table_for:
+            return "the element table is older than the frame, so what the line lands on is unknown"
+        return ""
 
     async def _let_go_before_exit(self, why: str) -> None:
         """A run is ending (done, early done, max turns, timeout, an
@@ -1604,7 +1666,7 @@ class Brain:
                 timing.extra["focus_waited"] = focus.get("role", "")
                 context = f"Task: {self.task}\nRecent: {'; '.join(self.confirmed[-4:])}"
                 verdict = await self.gate.assess(cmd, frame, context, **dict(plan, targets=[focus]))
-            verdict = await self._finalize(cmd, verdict)
+            verdict = await self._finalize(cmd, self._secure_focus_asks(cmd, verdict))
         timing.extra["verdict"] = verdict.action
         if verdict.reason:
             # Echo: why a line asked or was refused, in the run log (the
@@ -1651,9 +1713,31 @@ class Brain:
         if refocus_error:
             res = ExecResult(cmd, error=refocus_error)
         else:
-            res = await self.executor.execute(
-                replace(cmd, args={**cmd.args, "ax_only": True}) if verdict.fast else cmd, frame
-            )
+            res = await self.executor.execute(_flagged(cmd, verdict), frame)
+        if res.error and res.error.startswith(SECURE_FIELD) and not verdict.confirmed:
+            # The client found a password field the brain could not name (it
+            # refuses to type there without a yes, and posted nothing). Ask
+            # the user, whatever the confirmations setting, then send the
+            # line again with the yes.
+            self.print(f"  {cmd.raw}: the client says the focused field is or may be a password field, asking first")
+            self._log("secure_field_ask", line=cmd.raw)
+            self._secure_focus = True  # Space and Return there ask too
+            verdict = await self._finalize(cmd, Verdict("confirm", SECURE_FOCUS_REASON, force=True))
+            timing.extra["verdict"] = verdict.action
+            if verdict.action == "deny":
+                res = ExecResult(cmd, error=f"denied: {verdict.reason}")
+            elif self._stopping():
+                self._skip_stopped(cmd, timing, held)
+                return
+            elif refocus_error := await self._refocus(cmd):  # the question took time
+                res = ExecResult(cmd, error=refocus_error)
+            elif self._stopping():
+                self._skip_stopped(cmd, timing, held)
+                return
+            elif refocus_error := await self._still_in_front(cmd):
+                res = ExecResult(cmd, error=refocus_error)
+            else:
+                res = await self.executor.execute(_flagged(cmd, verdict), frame)
         timing.extra["exec_ms"] = round((time.perf_counter() - _t_exec) * 1000)
         if res.error == STOPPED_BEFORE_SEND:
             self._skip_stopped(cmd, timing, held)  # the sink saw the stop before it posted
@@ -1685,7 +1769,7 @@ class Brain:
             elif refocus_error := await self._still_in_front(cmd):
                 res = ExecResult(cmd, error=refocus_error)
             else:
-                res = await self.executor.execute(cmd, frame)
+                res = await self.executor.execute(_flagged(cmd, verdict), frame)
                 if res.error == STOPPED_BEFORE_SEND:
                     self._skip_stopped(cmd, timing, held)
                     return
@@ -1694,6 +1778,9 @@ class Brain:
             self._carried_focus = None
         if moves_focus(cmd):
             self._note_focus_moved()
+            if res.error is None and not (cmd.verb in ("type", "el_type") and leaves_field_at(cmd.args["text"]) < 0):
+                # Focus may have left the password field (or Return sent it).
+                self._secure_focus = False
         if res.error is None:
             await self._retarget(cmd)
         if mouse and res.error is None:
@@ -1952,6 +2039,7 @@ class Brain:
         # after the frame); none when the client sends no tables or its newest
         # one is for another frame size.
         self.table = await self.elements.wait_for(frame.seq, frame.width, frame.height) if self.elements else None
+        self._table_for = frame.seq
         # A new turn: lines that move focus have run, and client_focus() reads
         # their time against the client's reports instead.
         self._client_stale = False
