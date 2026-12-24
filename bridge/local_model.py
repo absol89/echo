@@ -122,6 +122,13 @@ STT_PY = ROOT.parent / "brain" / "python" / "python.exe"
 STT_SCRIPT = ROOT / "stt_server.py"
 
 
+def voice_installed() -> bool:
+    """Echo can read its answers aloud (stt_server.py checks the files again before it uses them)."""
+    supertonic = Path(os.environ.get("ECHO_VOICE_DIR", "").strip() or ROOT / "voices" / "supertonic-3")
+    return ((supertonic / "onnx" / "vector_estimator.onnx").is_file()
+            or (ROOT / "voices" / "kokoro" / "kokoro-v1.0.onnx").is_file())
+
+
 class LocalModel:
     def __init__(self) -> None:
         self.proc: subprocess.Popen | None = None
@@ -135,6 +142,7 @@ class LocalModel:
         # "vision": it runs while Echo works. With a planner on this PC that finds the clicks itself (bridge.py sets it):
         # "planner": never, "demand": only when a click has to be found by sight (`want`).
         self.mode = lambda: "vision"
+        self.speaks = lambda: True  # "Speak answers" (bridge.py sets it)
         self.asked = -1e9
 
     @property
@@ -168,6 +176,7 @@ class LocalModel:
             return
         logf = open(ROOT / "stt-server.log", "ab")
         self.stt = subprocess.Popen([str(STT_PY), "-I", str(STT_SCRIPT)], stdout=logf, stderr=subprocess.STDOUT,
+                                    env=dict(os.environ, ECHO_SPEAK="1" if self.speaks() else "0"),
                                     creationflags=NOWIN, cwd=str(ROOT))
         log.info("Local speech starting (pid %s)", self.stt.pid)
 

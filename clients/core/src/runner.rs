@@ -491,6 +491,14 @@ fn run_live<T: Transport>(
 pub const HOTKEY_DOWN: u32 = 1 << 31;
 /// A shorter press of the talk key is a tap.
 const TAP: Duration = Duration::from_millis(350);
+/// The room and the sound card are this much behind the end of Echo's voice.
+const VOICE_TAIL: Duration = Duration::from_millis(400);
+
+/// How long PCM16 mono at 24 kHz plays.
+fn voice_time(pcm: &[u8]) -> Duration {
+    Duration::from_micros(pcm.len() as u64 * 1_000_000 / 48_000)
+}
+
 /// Push to talk ends by itself after this long, should a release be missed.
 const TALK_LONGEST: Duration = Duration::from_secs(60);
 const TALK_SILENCE_MS: u64 = 1200;
@@ -549,6 +557,19 @@ impl Talk {
     }
 }
 
+/// Echo is silent at once: what is playing, and what waits to be played.
+fn hush<T: Transport>(
+    c: &mut Client<T>,
+    mic: &mut Option<Box<dyn crate::backend::Microphone>>,
+    until: &mut Instant,
+) {
+    c.voice_out.clear();
+    if let Some(m) = mic.as_mut() {
+        m.flush_voice();
+    }
+    *until = (*until).min(Instant::now());
+}
+
 /// Echo: `--serve`, the Echo service's one long session (as the macOS app
 /// keeps one). Requests, one JSON object per stdin line:
 ///   {"op":"task","text":"..."}   start a task (one at a time)
@@ -564,6 +585,8 @@ impl Talk {
 ///   goes to Live, which the service opens for it without a microphone.
 ///   {"op":"live","on":true,"source":"phone"}  Live with another client's microphone:
 ///   {"op":"audio","pcm":"<hex>"}  its PCM16 24 kHz mono audio, as it comes
+///   with "speak":true,"voice":"pc" there, this PC plays the agent's voice
+///   {"op":"hush"}                silent now, and until Live starts again
 /// Live with speak on also emits {"ev":"voice_out","pcm":"<hex>"} (the agent's
 /// voice) and {"ev":"interrupted"} when the user talks over it.
 /// Events, one JSON object per stdout line, `ev` naming it: ready, task
@@ -601,6 +624,7 @@ fn run_serve<T: Transport>(
     let mut live = false;
     let mut mic_open = false;
     let mut local_voice = false;
+    let mut voice_until = Instant::now(); // until then the speakers play Echo's voice
     let mut phone_audio = false; // Live hears another client, not this PC's microphone
     let mut seen_confirms = c.confirms.len();
     let mut last_frame: Option<Instant> = None;
@@ -637,12 +661,20 @@ fn run_serve<T: Transport>(
                         task = Some(Value::Null); // its id comes with task.updated
                     }
                 }
-                "stop" => match &task {
-                    Some(id) if !id.is_null() => c.dismiss_task(&id.clone())?,
-                    // Echo: a spoken task has no task id; the brain stops Live's work.
-                    _ if live => c.dismiss_task(&json!("live"))?,
-                    _ => emit(json!({"ev": "error", "message": "no task running"})),
-                },
+                "stop" => {
+                    hush(c, &mut mic, &mut voice_until);
+                    match &task {
+                        Some(id) if !id.is_null() => c.dismiss_task(&id.clone())?,
+                        // Echo: a spoken task has no task id; the brain stops Live's work.
+                        _ if live => c.dismiss_task(&json!("live"))?,
+                        _ => emit(json!({"ev": "error", "message": "no task running"})),
+                    }
+                }
+                // "Speak answers" was turned off: silent at once.
+                "hush" => {
+                    local_voice = false;
+                    hush(c, &mut mic, &mut voice_until);
+                }
                 "confirm" => {
                     let id = req["confirm_id"].as_str().unwrap_or_default();
                     if !c.answer_confirm(id, req["approved"] == json!(true), "phone")? {
@@ -655,7 +687,8 @@ fn run_serve<T: Transport>(
                     paused = false;
                     idle_since = None;
                     phone_audio = req["source"] == json!("phone");
-                    local_voice = !phone_audio && req["speak"] == json!(true);
+                    // "voice": "pc": this PC speaks although its microphone stays closed (push to talk, typed requests).
+                    local_voice = req["speak"] == json!(true) && (!phone_audio || req["voice"] == json!("pc"));
                     c.start_live(
                         req["provider"].as_str().or(a.live_provider.as_deref()),
                         req["speak"] == json!(true),
@@ -672,6 +705,7 @@ fn run_serve<T: Transport>(
                 }
                 "live" if req["on"] == json!(false) && live => {
                     local_voice = false;
+                    // Without its microphone it ends by itself some time after the answer, which is heard to its end.
                     if mic_open && let Some(m) = mic.as_mut() {
                         m.flush_voice();
                     }
@@ -680,9 +714,7 @@ fn run_serve<T: Transport>(
                 "live" => {}
                 "live.cancel_turn" | "live.undo" if !live => emit(json!({"ev":"error","message":"live is off"})),
                 "live.cancel_turn" => {
-                    if mic_open && let Some(m) = mic.as_mut() {
-                        m.flush_voice();
-                    }
+                    hush(c, &mut mic, &mut voice_until);
                     c.cancel_live_turn()?;
                 }
                 "live.undo" => match req.get("steps").map_or(Some(1), Value::as_u64) {
@@ -717,6 +749,7 @@ fn run_serve<T: Transport>(
                     if let Some(t) = talk.as_mut().filter(|t| t.open) {
                         t.end = !t.hold; // the button again: that was all
                     } else {
+                        hush(c, &mut mic, &mut voice_until); // the user has the word
                         match mic.as_mut().map(|m| m.start()) {
                             Some(Ok(())) => {
                                 talk = Some(Talk::new(req["hold"] == json!(true), Instant::now()));
@@ -778,10 +811,7 @@ fn run_serve<T: Transport>(
             ),
             Some(BrainEvent::LiveActivity(a)) => {
                 if a.interrupted == Some(true) {
-                    c.voice_out.clear();
-                    if mic_open && let Some(m) = mic.as_mut() {
-                        m.flush_voice();
-                    }
+                    hush(c, &mut mic, &mut voice_until);
                     emit(json!({"ev": "interrupted"}));
                 }
             }
@@ -825,10 +855,14 @@ fn run_serve<T: Transport>(
             _ => {}
         }
         while let Some(pcm) = c.voice_out.pop_front() {
-            if live && phone_audio {
+            if local_voice && (mic_open || phone_audio) {
+                // Never into the microphone that is open for a request.
+                if !talk.as_ref().is_some_and(|t| t.open) && let Some(m) = mic.as_mut() {
+                    m.play_voice(&pcm);
+                    voice_until = voice_until.max(Instant::now()) + voice_time(&pcm);
+                }
+            } else if live && phone_audio {
                 emit(json!({"ev": "voice_out", "pcm": hex_string(&pcm)}));
-            } else if local_voice && mic_open && let Some(m) = mic.as_mut() {
-                m.play_voice(&pcm);
             }
         }
         for (id, approved, by) in c.confirms[seen_confirms..].to_vec() {
@@ -836,7 +870,10 @@ fn run_serve<T: Transport>(
         }
         seen_confirms = c.confirms.len();
         if mic_open && let Some(m) = mic.as_mut() {
-            let pcm = m.read();
+            let mut pcm = m.read();
+            if Instant::now() < voice_until + VOICE_TAIL {
+                pcm.fill(0); // what Echo says itself is never a request, nor a yes to its own question
+            }
             if !pcm.is_empty() && last_level_at.elapsed() >= Duration::from_millis(65) {
                 let n = pcm.len() / 2;
                 let sum: f64 = pcm
@@ -1096,6 +1133,12 @@ mod tests {
         click.hear(2000.0, now + s(1));
         click.hear(5.0, now + s(2));
         assert!(!click.over(now + s(3)) && click.over(now + s(4)) && click.said());
+    }
+
+    #[test]
+    fn a_second_of_voice_takes_a_second() {
+        assert_eq!(voice_time(&[0; 48_000]), Duration::from_secs(1));
+        assert_eq!(voice_time(&[0; 9600]), Duration::from_millis(200));
     }
 
     #[test]

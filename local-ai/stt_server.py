@@ -1,11 +1,14 @@
 """Echo: on-device speech-to-text & text-to-speech for local Live (no cloud).
 
 POST /transcribe?rate=16000 with raw mono PCM16LE -> {"text": "..."}.
-POST /speak with UTF-8 text -> raw mono PCM16LE at 24 kHz:
-  - English: Kokoro-82M ONNX (Apache-2.0, local CPU via onnxruntime, misaki[en]
+POST /speak with UTF-8 text -> raw mono PCM16LE at 24 kHz, sent while it is made:
+  - Supertonic 3 (freefall/audio/local_voice.py), in the language of the text, when its files are there.
+    A language it does not speak: 204, and Echo stays silent.
+  - Without those files, English: Kokoro-82M ONNX (Apache-2.0, local CPU via onnxruntime, misaki[en]
     dictionary G2P with fallback=None to avoid GPL espeak-ng), falling back to
     Piper only if Kokoro weights are missing or an OOV token cannot be phonemized.
   - Spanish: Piper (es_ES-davefx-medium.onnx) — never Windows SAPI.
+  - No voice at all: 204.
 Uses Freefall's own Parakeet v3 (ONNX, CPU, hash-checked install,
 ~0.2 s for a 5 s request on a Ryzen 5 7600). Listens on 127.0.0.1 only.
 Run with freefall-src\\.venv\\Scripts\\python.exe (it has onnx-asr).
@@ -25,6 +28,7 @@ from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "freefall-src" / "src"))
 from freefall.audio import local_speech as ls  # noqa: E402
+from freefall.audio import local_voice as lv  # noqa: E402
 
 PORT = 8793
 MAX_BYTES = 16_000 * 2 * 60  # one minute at 16 kHz
@@ -47,7 +51,12 @@ except OSError:
     sys.exit(f"speech server already running on {PORT}")
 MODEL = ls.Model("parakeet:v3")
 LOCK = threading.Lock()
+VOICE_LOCK = threading.Lock()  # its own: hearing the user never waits until Echo has spoken
 VOICES = Path(__file__).resolve().parent / "voices"
+SUPERTONIC = lv.folder() or VOICES / "supertonic-3"
+VOICE_NAME = os.environ.get("ECHO_VOICE", "")  # F1 to F5 or M1 to M5
+VOICE = (lv.Voice(SUPERTONIC, VOICE_NAME, os.environ.get("ECHO_VOICE_LANG", ""))
+         if lv.installed(SUPERTONIC, VOICE_NAME) else None)
 KOKORO_DIR = VOICES / "kokoro"
 KOKORO_VOICE = os.environ.get("ECHO_KOKORO_VOICE", "af_heart")
 KOKORO_SPEED = float(os.environ.get("ECHO_KOKORO_SPEED", "1.05"))
@@ -136,6 +145,19 @@ def voice(lang: str):
     return _voices[lang]
 
 
+def spoken(text: str):
+    """The voice in parts, each as soon as it is made. Nothing: no voice here for this text."""
+    if VOICE is not None:
+        yield from VOICE.speak(text)
+        return
+    try:
+        with VOICE_LOCK:
+            pcm = speak(text)
+    except (ImportError, OSError):  # neither Kokoro nor Piper is installed
+        return
+    yield pcm
+
+
 def speak(text: str) -> bytes:
     from freefall.live.base import resample_pcm16
 
@@ -151,7 +173,7 @@ def speak(text: str) -> bytes:
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        engine = "kokoro" if _kokoro is not None else "piper"
+        engine = "supertonic" if VOICE is not None else "kokoro" if _kokoro is not None else "piper"
         self._send(200, {"status": "ok", "tts": engine})
 
     def do_POST(self):
@@ -160,14 +182,19 @@ class Handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length") or 0)
             if not 0 < n <= 4000:
                 return self._send(400, {"error": "bad length"})
-            text = self.rfile.read(n).decode("utf-8", "replace").strip()
-            with LOCK:
-                pcm = speak(text)
-            self.send_response(200)
+            text = self.rfile.read(n).decode("utf-8", "ignore").strip()
+            parts = spoken(text)
+            first = next(parts, b"")
+            self.send_response(200 if first else 204)
             self.send_header("Content-Type", "application/octet-stream")
-            self.send_header("Content-Length", str(len(pcm)))
+            self.send_header("Connection", "close")  # its length is not known yet
             self.end_headers()
-            self.wfile.write(pcm)
+            try:
+                self.wfile.write(first)
+                for pcm in parts:
+                    self.wfile.write(pcm)
+            except ConnectionError:
+                pass  # nobody listens any more: the rest is not made
             return
         if url.path != "/transcribe":
             return self._send(404, {"error": "not found"})
@@ -198,6 +225,10 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def _preload():
+    if VOICE is not None:
+        if os.environ.get("ECHO_SPEAK") != "0":  # turned off in Echo's menu: 0.5 GB of memory for nothing
+            VOICE.load()
+        return
     _load_kokoro()
     try:
         voice("en")

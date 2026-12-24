@@ -16,7 +16,9 @@ Echo is released under the **MIT License** (see [`LICENSE`](LICENSE)). Licence t
 | **Qwen4-35B-A3B** (optional, experimental) | Qwen ([`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B)), made smaller by Ora Computing ([`oracomputing/Qwen4-35B-A3B-Ora-GGUF`](https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF)) | **Apache-2.0** | Local planner for use without an API key. Not in the installer: downloaded from Hugging Face only if you pick it. |
 | **sonora** | [`dignifiedquire/sonora`](https://github.com/dignifiedquire/sonora) (a Rust port of WebRTC audio processing) | **BSD-3-Clause** | Echo cancellation: takes the sound the PC plays out of the microphone. |
 | **onnx-asr / Parakeet v3** | NVIDIA (`nvidia/parakeet-tdt-0.6b-v3`) & [`istupakov/onnx-asr`](https://github.com/istupakov/onnx-asr) | **CC-BY-4.0** (model) / **MIT** (wrapper) | On-device CPU speech-to-text. |
-| **Kokoro-82M & kokoro-onnx** | Hexgrad (`hexgrad/Kokoro-82M`) & [`thewh1teagle/kokoro-onnx`](https://github.com/thewh1teagle/kokoro-onnx) | **Apache-2.0** (weights) / **MIT** (ONNX runtime wrapper) | Natural local English neural TTS on CPU (`onnxruntime`). |
+| **Supertonic 3** (voice files) | Supertone Inc. ([`Supertone/supertonic-3`](https://huggingface.co/Supertone/supertonic-3), revision `724fb5ab`), unchanged | **BigScience Open RAIL-M** ([text](licenses/Supertonic-3.txt), [notice and rules for use](licenses/Supertonic-3-NOTICE.txt)) | Echo's voice in 31 languages, on the CPU. Not in this repository or in Echo's package: a separate download. |
+| **supertonic** (Python package 1.3.1) | [`supertone-inc/supertonic-py`](https://github.com/supertone-inc/supertonic-py) | **MIT** ([text](licenses/supertonic-MIT.txt)) | Runs the Supertonic 3 voice with ONNX Runtime. |
+| **Kokoro-82M & kokoro-onnx** | Hexgrad (`hexgrad/Kokoro-82M`) & [`thewh1teagle/kokoro-onnx`](https://github.com/thewh1teagle/kokoro-onnx) | **Apache-2.0** (weights) / **MIT** (ONNX runtime wrapper) | English voice of the original Echo. Used only where it is installed and Supertonic 3 is not; ParadigmEve does not install it. |
 | **Misaki (`misaki[en]`)** | Hexgrad (`hexgrad/misaki`) | **Apache-2.0** | English dictionary G2P (`fallback=None`), avoiding GPL `espeak-ng` for English speech synthesis. |
 | **ONNX Runtime** | Microsoft (`microsoft/onnxruntime`) | **MIT** | Local CPU inference engine for STT & TTS. |
 | **Inno Setup** | Jordan Russell / Martijn Laan | **Inno Setup License** | Windows per-user installer builder (`EchoSetup.exe`). |
@@ -24,7 +26,8 @@ Echo is released under the **MIT License** (see [`LICENSE`](LICENSE)). Licence t
 ### Optional External Fallback Notice (GPL-3.0 Boundary)
 
 - **Zero GPL-licensed code is vendored in this repository or in `EchoSetup.exe`.**
-- English speech synthesis uses **Kokoro-82M (`Apache-2.0`) + `misaki[en]` dictionary G2P (`fallback=None`)**, which requires **no** `espeak-ng` dependency.
+- Echo's voice is **Supertonic 3**. Its Python package needs no `espeak-ng` and no other GPL component. The model's licence is not an open source licence in the strict sense: it sets rules for use, such as not imitating a person without consent and saying that the voice is made by a computer.
+- Without Supertonic 3, English speech synthesis can use **Kokoro-82M (`Apache-2.0`) + `misaki[en]` dictionary G2P (`fallback=None`)**, which requires **no** `espeak-ng` dependency.
 - If a user optionally installs **Piper** (`piper-tts` / `piper-phonemize`, which uses `espeak-ng` under **GPL-3.0**) or enables an `espeak-ng` G2P fallback for additional languages (such as Spanish), those components are installed and run strictly as separate, unmodified external packages under their own licenses (GPL-3.0 for `espeak-ng`, MIT for Piper).
 
 ---

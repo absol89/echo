@@ -28,7 +28,7 @@ from websockets.http11 import Request, Response
 
 from freefall_service import EVE_ENV, FreefallService
 from killswitch import EscTwice
-from local_model import LocalModel
+from local_model import LocalModel, voice_installed
 from screen import HEARTBEAT_S, Grabber
 
 VERSION = "1"
@@ -281,6 +281,24 @@ def set_ask_first(value: str) -> None:
     FREEFALL_CONFIG.write_text(_with_provider(text, value, "ask_first"), encoding="utf-8")
 
 
+def speak_answers() -> bool:
+    """Echo reads its answers aloud: a voice is installed, and "Speak answers" is not turned off in the menu."""
+    if not voice_installed():
+        return False
+    try:
+        lines = FREEFALL_CONFIG.read_text(encoding="utf-8-sig").splitlines()
+    except OSError:
+        return True
+    i = _provider_line(lines, "speak_answers")
+    return i is None or lines[i].split("=", 1)[1].split("#")[0].strip().strip("\"'") != "off"
+
+
+def set_speak_answers(on: bool) -> None:
+    ensure_config()
+    text = FREEFALL_CONFIG.read_text(encoding="utf-8-sig")
+    FREEFALL_CONFIG.write_text(_with_provider(text, "on" if on else "off", "speak_answers"), encoding="utf-8")
+
+
 def planner_lines() -> dict:
     """The planner and the decider in the config file ("" = no such line)."""
     lines = FREEFALL_CONFIG.read_text(encoding="utf-8").splitlines()
@@ -413,6 +431,7 @@ class Hub:
         # Echo: the local computer-use model (Holo4) runs only around Live.
         self.local_model = LocalModel()
         self.local_model.mode = self.sight
+        self.local_model.speaks = speak_answers
         if self.ff is not None:
             self.ff.local_planner = lambda: current_model() in ("local", "eve")  # their risk check needs no cloud
             self.ff.planner_env = lambda: self.planner.brain_env(self.own_planner()) if self.planner is not None else {}
@@ -637,7 +656,7 @@ class Hub:
                 self._last_task_ok = True
                 self._last_task_t = time.monotonic()
                 await self.typed_done(summary=text[:300])
-                self._quiet_hold(180.0 if text.rstrip().endswith("?") else 20.0)  # time to answer it
+                self._quiet_hold(180.0 if text.rstrip().endswith("?") else 20.0 + len(text[:700]) / 14)  # time to hear and to answer it
             if role == "agent" and text.rstrip().endswith(("?", "\uff1f")):
                 ask_msg: dict = {"type": "ask", "id": tid, "text": text[:300]}
                 choices = ev.get("choices")
@@ -714,15 +733,18 @@ class Hub:
 
     async def open_quiet(self) -> bool:
         """The brain of Live without its microphone, for a typed request or one said while holding the talk key.
-        True when it is on, also when it, or Live itself, already was."""
+        True when it is on, also when it, or Live itself, already was. The answer is heard on this PC's speakers."""
         ff = self.ff
+        speak = speak_answers()
+        if speak:
+            await asyncio.to_thread(self.local_model.start_speech)  # it has the voice too
         if ff.live:
             return True
         try:
             if not ff.quiet:
                 ff.quiet = True
                 await asyncio.to_thread(self.local_model.start, False)
-                if not await ff.send({"op": "live", "on": True, "speak": False, "source": "phone"}):
+                if not await ff.send({"op": "live", "on": True, "speak": speak, "source": "phone", "voice": "pc"}):
                     ff.quiet = False
                     return False
             for _ in range(160):
@@ -985,6 +1007,7 @@ class Hub:
             self.ff.quiet = False
             self.live_other = other
             await asyncio.to_thread(self.local_model.live_changed, True)
+            speak = speak if other is not None else speak_answers()  # the menu decides for this PC
             return await self.ff.send({"op": "live", "on": True, "speak": speak,
                                        "source": "phone" if other is not None else "pc"})
         await self._planner_done(False)  # it was still waiting for the planner
@@ -1395,6 +1418,8 @@ class Hub:
             if (ask := str(msg.get("ask_first", ""))) in ("risky", "more"):
                 set_ask_first(ask)  # read anew before each step: nothing to restart
                 log.info("Asks before: %s", ask)
+            if isinstance(msg.get("speak"), bool):
+                await self.set_speak(msg["speak"])
             model = str(msg.get("model", ""))
             if model in MODELS and model != current_model() and self.ff is not None:
                 if self.busy or self.live_working or (self.ff.live and not self.ff.quiet):
@@ -1407,6 +1432,19 @@ class Hub:
                 log.info("Model set to %s from the Echo bar; restarting Freefall", MODELS[model])
                 await self.ff.restart()
             await self.broadcast_local(self.settings_msg())
+
+    async def set_speak(self, on: bool) -> None:
+        """"Speak answers" in the menu. Off is silent at once; on counts from the next request."""
+        await asyncio.to_thread(set_speak_answers, on)
+        log.info("Speak answers: %s", "on" if on else "off")
+        if self.ff is None or not self.ff.live:
+            return
+        if not on:
+            await self.ff.send({"op": "hush"})
+        elif not self.ff.quiet:
+            await self.broadcast_local({"type": "note", "text": "Echo speaks when Live starts again"})
+        elif not (self.live_working or self.busy or getattr(self, "paused", False)):
+            await self.ff.send({"op": "live", "on": False})  # the next request opens it with its voice
 
     async def end_live_task(self) -> None:
         """A spoken (Live) task finished: the bar drops its Stop pill."""
@@ -1422,6 +1460,7 @@ class Hub:
     def settings_msg(self) -> dict:
         fr = getattr(self, "first_run", None)
         return {"type": "settings", "model": current_model(), "ask_first": ask_first(),
+                "speak": speak_answers() if voice_installed() else None,
                 "keys": fr.saved_names() if fr is not None else [], "update": ""}
 
     async def update(self, c) -> None:
@@ -1484,6 +1523,7 @@ async def main() -> None:
         importlib.reload(lm)
         hub.local_model = lm.LocalModel()
         hub.local_model.mode = hub.sight
+        hub.local_model.speaks = speak_answers
         if hub.model_wanted():  # Live was already on: nothing else starts it (2026-12-21)
             await asyncio.to_thread(hub.local_model.start)
         if hub.ff is not None:

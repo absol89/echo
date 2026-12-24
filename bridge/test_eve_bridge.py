@@ -1,6 +1,7 @@
 """Offline tests: Eve as the planner in the bridge. No UI, network, or Echo processes."""
 import asyncio
 import json
+import os
 import tempfile
 import tomllib
 import unittest
@@ -74,7 +75,7 @@ class EvePlanner(unittest.TestCase):
             setattr(hub, name, getattr(bridge.Hub, name).__get__(hub))
         return hub, sent
 
-    QUIET = {"op": "live", "on": True, "speak": False, "source": "phone"}  # "phone": this PC's microphone stays closed
+    QUIET = {"op": "live", "on": True, "speak": False, "source": "phone", "voice": "pc"}  # "phone": this PC's microphone stays closed
 
     def assert_microphone_closed(self, hub, sent):
         hub.set_live.assert_not_called()  # the only way to Live with the PC's microphone
@@ -135,6 +136,41 @@ class EvePlanner(unittest.TestCase):
         hub, sent = self.hub()
         asyncio.run(hub.start_local_task("open Notepad"))
         hub.local_model.start_speech.assert_not_called()  # typed: no need
+
+    def voice(self, files: str):
+        """A folder of settings and voices, with one file of a voice in it."""
+        import local_model
+
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        for p in (patch.object(local_model, "ROOT", Path(d.name)), patch.dict(os.environ, {"ECHO_VOICE_DIR": ""}),
+                  patch.object(bridge, "FREEFALL_CONFIG", Path(d.name) / "config.toml")):
+            p.start()
+            self.addCleanup(p.stop)
+        if files:
+            path = Path(d.name) / "voices" / files
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"x")
+
+    def test_answers_are_spoken_when_a_voice_is_there_until_the_menu_says_no(self):
+        self.voice("")
+        self.assertFalse(bridge.speak_answers())
+        self.assertIsNone(bridge.Hub.settings_msg(Mock(first_run=None))["speak"])
+        self.voice("supertonic-3/onnx/vector_estimator.onnx")
+        self.assertTrue(bridge.speak_answers())
+        hub, sent = self.hub()
+        asyncio.run(hub.start_local_task("open Notepad"))
+        self.assertEqual(sent[0], {**self.QUIET, "speak": True})
+        hub.local_model.start_speech.assert_called_once_with()  # the voice is in the speech service
+        self.assert_microphone_closed(hub, sent)
+        hub.set_speak = bridge.Hub.set_speak.__get__(hub)
+        asyncio.run(hub.set_speak(False))
+        self.assertEqual(sent[-1], {"op": "hush"})
+        self.assertFalse(bridge.speak_answers())
+        self.assertIs(bridge.Hub.settings_msg(Mock(first_run=None))["speak"], False)
+        self.assertEqual(bridge.ask_first(), "risky")  # the other settings are as they were
+        asyncio.run(hub.set_speak(True))
+        self.assertTrue(bridge.speak_answers())
 
     def test_push_to_talk_says_when_speech_cannot_run(self):
         hub, sent = self.hub()

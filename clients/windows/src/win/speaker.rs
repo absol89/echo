@@ -14,6 +14,9 @@ use windows::Win32::System::Com::{CLSCTX_ALL, COINIT_MULTITHREADED, CoCreateInst
 
 use super::mic::RATE;
 
+/// The voice is made faster than it plays; an answer is at most about 45 s long.
+const QUEUE_S: usize = 90;
+
 #[derive(Default)]
 struct Queue {
     pcm: VecDeque<u8>,
@@ -24,7 +27,7 @@ struct Queue {
 impl Queue {
     fn push(&mut self, pcm: &[u8]) {
         // Bound latency and memory even if the device stalls.
-        if pcm.len() % 2 == 0 && self.pcm.len() + pcm.len() <= RATE as usize * 2 * 15 {
+        if pcm.len() % 2 == 0 && self.pcm.len() + pcm.len() <= RATE as usize * 2 * QUEUE_S {
             self.pcm.extend(pcm);
         }
     }
@@ -59,6 +62,11 @@ impl Speaker {
             })
             .ok()?;
         Some(Self { queue, worker })
+    }
+
+    /// False: the sound device went away.
+    pub fn alive(&self) -> bool {
+        !self.worker.is_finished()
     }
 
     pub fn play(&self, pcm: &[u8]) {

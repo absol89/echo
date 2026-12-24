@@ -1,0 +1,42 @@
+Echo's voice: Supertonic 3
+==========================
+
+These files are the text to speech model Supertonic 3 by Supertone Inc.
+
+  Source:    https://huggingface.co/Supertone/supertonic-3
+  Revision:  724fb5abbf5502583fb520898d45929e62f02c0b
+  Changes:   none. Every file is as Supertone published it.
+
+They are here because Supertone has ended the project, so that Echo and
+ParadigmEve can still get them. Supertone Inc. does not endorse, support or
+take part in Echo or ParadigmEve. "Supertonic" only names the model.
+
+Licence
+-------
+BigScience Open RAIL-M License, dated August 18, 2022. The whole text is in the
+file LICENSE beside this notice (licenses/Supertonic-3.txt in Echo's source).
+You get these files, and you may use them and pass them on, under that licence.
+
+Rules for use
+-------------
+The model is subject to paragraph 5 of the licence. Whoever uses it must keep
+to the use restrictions in Attachment A, and whoever passes it on must bind the
+next user to them too. This is a condition of getting it from us. Among other
+things, you may not use the model:
+
+  - to break the law, or to exploit or harm minors;
+  - to spread false or personal information that is meant to harm someone;
+  - to put speech anywhere for others without saying clearly that a machine
+    made it;
+  - to defame or harass anyone, or to imitate a person without their consent;
+  - for automated decisions that harm someone's legal rights, or to
+    discriminate against people;
+  - to give medical advice or to interpret medical results;
+  - for the administration of justice, law enforcement, immigration or asylum
+    processes.
+
+This list is a summary. Attachment A of the licence is what counts.
+
+The voice is made by a computer. It is not a recording of a person.
+
+The files come "as is", without warranty of any kind (paragraphs 9 and 10).

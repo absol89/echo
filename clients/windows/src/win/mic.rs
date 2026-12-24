@@ -80,7 +80,7 @@ impl Microphone for WinMic {
     }
 
     fn play_voice(&mut self, pcm: &[u8]) {
-        if self.speaker.is_none() {
+        if self.speaker.as_ref().is_none_or(|s| !s.alive()) {
             self.speaker = super::speaker::Speaker::start();
         }
         if let Some(s) = &self.speaker {

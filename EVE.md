@@ -110,7 +110,29 @@ What is different here:
   24 GB download that starts only when the user picks it.
 - **Its own settings folder.** `~/.config/echo-eve` (or `ECHO_CONFIG_DIR`), so a real Freefall's settings are left alone.
 
-The Kokoro voice files are checked the same way. The Parakeet speech model already had a fixed revision and hashes in
+## Echo's voice
+
+Echo reads its answers aloud with Supertonic 3, on this PC, in the language of the answer. The words come first: they are on
+the screen before the voice starts, and they stay when there is no voice.
+
+- **On by default once the voice is installed.** "Speak answers" in Echo's menu turns it off, and it is then silent at once.
+  Anyone near the speakers hears the answers. "Be quiet" silences Echo until "speak again" or until Echo restarts.
+- **Languages.** Arabic, Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek,
+  Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Polish, Portuguese, Romanian, Russian, Slovak,
+  Slovenian, Spanish, Swedish, Turkish, Ukrainian and Vietnamese. In any other language, such as Maltese or Chinese, Echo
+  stays silent. It tells the language from the words; Eve's language (`ECHO_VOICE_LANG`) decides where they do not.
+- **It never hears itself.** Holding the talk key ends what it was saying. While Live is on, the microphone's sound is not used
+  as long as Echo speaks, so its own words are never a request or a yes. To interrupt it then, press Stop or Esc twice.
+- **Where the files come from.** Release `voice-supertonic-3` of this repository, unchanged from Supertone's revision
+  `724fb5abbf5502583fb520898d45929e62f02c0b`. Eve downloads them with fixed sizes and SHA-256 values
+  (`src/freefall/audio/local_voice.py` lists them) into `local-ai/voices/supertonic-3`, or `ECHO_VOICE_DIR`. Nothing is
+  downloaded by Echo itself. The voice is `F1`; `ECHO_VOICE` picks another.
+- **Licence.** BigScience Open RAIL-M, with rules for use that go to every user: `licenses/Supertonic-3-NOTICE.txt`.
+- **Systems.** The engine needs only numpy, ONNX Runtime and the `supertonic` package, which run on Windows, macOS and Linux.
+  Echo's bar, and so the switch and the sound, exist on Windows only for now.
+
+`installer/models.json` still lists the Kokoro voice of the original Echo for its own installer. Eve does not install it.
+The Parakeet speech model already had a fixed revision and hashes in
 `src/freefall/audio/local_speech.py`.
 
 ## What stays as in Echo
