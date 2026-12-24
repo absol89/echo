@@ -206,6 +206,7 @@ APPS: dict[str, list[str]] = {
         "Resize or canvas size: click @\"Resize and skew\", pick Pixels, untick Maintain aspect ratio when both sizes are given, type Horizontal and Vertical, click @\"OK\".",
         "Open a picture: ctrl+o, alt+n, full path, click @\"Open\". Save: ctrl+s; as a new picture: File > \"Save as\", alt+n, full path, click @\"Save\".",
         "Write text: click @\"Text\", drag a box on the canvas, type, then click outside the box.",
+        "Fill colours the area under the click: aim at its empty part, @\"empty white part of the box Tilda\"; on a letter only that letter changes.",
     ],
     "notepad": [
         "It reopens the last tabs: press ctrl+n for an empty one before typing, never overwrite what is there.",

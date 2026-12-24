@@ -1,0 +1,737 @@
+{
+ "format": 1,
+ "app": "telegram",
+  "sends_with_enter": true,
+ "name": "Telegram Desktop",
+ "seen_version": null,
+ "docs_version": "source and texts of the development version, wiki of 28 Nov 2026, read 2026-12-22",
+ "note": "For Telegram Desktop (telegram.org), not the browser version. Shortcuts are the defaults; the user can change them. Nothing here sends, posts, calls or invites.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "field Search|Buscar",
+    "button Main menu|Menú principal"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "chat": {
+   "kind": "page",
+   "mark": [
+    "field Write a message...|Escribe un mensaje…",
+    "button Add attachment|Añadir adjunto"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "channel_post": {
+   "kind": "page",
+   "mark": [
+    "field Broadcast a message...|Difunde un mensaje…",
+    "button Add attachment|Añadir adjunto"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "menu": {
+   "kind": "menu",
+   "mark": [
+    "item Contacts|Contactos",
+    "item Settings|Ajustes",
+    "item New Group|Nuevo grupo"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "contacts": {
+   "kind": "dialog",
+   "mark": [
+    "window Contacts|Contactos",
+    "field Search|Buscar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "page",
+   "mark": [
+    "item Chat Settings|Ajustes de chats",
+    "item Privacy and Security|Privacidad y seguridad",
+    "item Advanced|Avanzados"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button Main menu",
+    "item Contacts"
+   ],
+   "key": "ctrl+j",
+   "to": "contacts",
+   "names": {
+    "en": [
+     "Main menu",
+     "Contacts"
+    ],
+    "es": [
+     "Menú principal",
+     "Contactos"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Main menu"
+   ],
+   "to": "menu",
+   "names": {
+    "en": [
+     "Main menu"
+    ],
+    "es": [
+     "Menú principal"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "menu",
+   "how": [
+    "item Settings"
+   ],
+   "to": "settings",
+   "names": {
+    "en": [
+     "Settings"
+    ],
+    "es": [
+     "Ajustes"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "menu",
+   "how": [
+    "item Contacts"
+   ],
+   "to": "contacts",
+   "names": {
+    "en": [
+     "Contacts"
+    ],
+    "es": [
+     "Contactos"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "A message box that says Broadcast a message... belongs to a channel: everything written there goes to all its subscribers.",
+   "screen": "channel_post",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A normal chat or group has Write a message... in its message box.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Enter sends by default; a setting in Chat Settings can change that to ctrl+enter, and then enter only makes a new line.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/telegramdesktop/tdesktop/blob/dev/Telegram/Resources/langs/lang.strings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+f searches inside the open chat, not in the list of chats.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/telegramdesktop/tdesktop/wiki/Keyboard-Shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Chats, people and public channels are found with the Search box above the list of chats.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "tab moves to the search box when no chat text is being written; escape leaves the search.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+j opens the contacts, where typing a name narrows the list.",
+   "screen": "contacts",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/telegramdesktop/tdesktop/wiki/Keyboard-Shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+0 opens Saved Messages, the user's own notes: nobody else sees what is there.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+9 opens the archived chats; a chat missing from the list may be there.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 to ctrl+8 open the chat folders by their order; without folders they open the pinned chats.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/telegramdesktop/tdesktop/wiki/Keyboard-Shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+pagedown or alt+down goes to the next chat, ctrl+pageup or alt+up to the one before.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Going through chats with the arrow shortcuts opens each one, so its messages can become read.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The up arrow in an empty message box starts editing the user's last message instead of moving.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+up picks an older message to answer, ctrl+down a newer one; escape cancels the answer.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Double-clicking a message answers it; a quoted bar above the message box shows which one.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+r in the message box starts a voice recording; elsewhere it marks the chat as read. Avoid it.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/telegramdesktop/tdesktop/wiki/Keyboard-Shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+l locks Telegram, and only the user's passcode opens it again: never press it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/telegramdesktop/tdesktop/wiki/Keyboard-Shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+w and alt+f4 only close the window, the app keeps running in the tray; ctrl+q quits it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/telegramdesktop/tdesktop/wiki/Keyboard-Shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+o attaches a file to the open chat; a preview window comes first, and its Send button sends.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/telegramdesktop/tdesktop/wiki/Keyboard-Shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+v pastes as plain text without colours and links from elsewhere.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/telegramdesktop/tdesktop/wiki/Keyboard-Shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "On selected text: ctrl+b bold, ctrl+i italic, ctrl+u underline, ctrl+shift+x strikethrough, ctrl+shift+m monospace.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+k makes the selected text a link, ctrl+shift+p hides it as a spoiler and ctrl+shift+n removes all formatting.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+s puts the text being written away and brings it back; if a draft seems lost, try it once more.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/telegramdesktop/tdesktop/wiki/Keyboard-Shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The delete key on a selected message starts deleting it; Delete for everyone removes it for all people in the chat.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sending without sound or at a set time is in the menu of a right click on the send button.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/telegramdesktop/tdesktop/blob/dev/Telegram/Resources/langs/lang.strings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+click on a chat in the list opens it in its own window; alt+click shows only a quick look at it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/telegramdesktop/tdesktop/wiki/Keyboard-Shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In a group, from: in the search box of the chat limits the hits to one person.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tags: a click on a #word shows all messages with it, so notes in Saved Messages can be sorted with tags.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A link t.me/NAME?text=TEXT opens exactly that user name and puts the text in the box without sending.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "t.me/+NUMBER with the full international number opens the chat of that phone number.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two people can have the same shown name, but a user name with @ belongs to one account only.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export chat history is in the menu of an open chat; whole-account export is in Settings, Advanced.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings, Advanced holds the download path and a switch that asks where to save each file.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_saved_messages": {
+   "args": [],
+   "needs": {
+    "app": "telegram"
+   },
+   "lines": [
+    "press ctrl+0",
+    "wait 2"
+   ],
+   "after": {
+    "see_any": [
+     "Saved Messages",
+     "Mensajes guardados"
+    ]
+   },
+   "changes": "none",
+   "note": "Opens only; nothing is written.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_archive": {
+   "args": [],
+   "needs": {
+    "app": "telegram"
+   },
+   "lines": [
+    "press ctrl+9",
+    "wait 2"
+   ],
+   "after": {
+    "see_any": [
+     "Archived chats",
+     "Chats archivados"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_contacts": {
+   "args": [],
+   "needs": {
+    "app": "telegram"
+   },
+   "lines": [
+    "press ctrl+j",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "contacts"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_contact": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "telegram"
+   },
+   "lines": [
+    "press ctrl+j",
+    "wait 2",
+    "type \"{name}\"",
+    "wait for \"{name}\" 5"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "note": "Stops at the list: read all rows and pick the exact person.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_in_open_chat": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "telegram"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "press enter",
+    "wait 2"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "note": "Looks only in the chat that is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "next_chat": {
+   "args": [],
+   "needs": {
+    "app": "telegram"
+   },
+   "lines": [
+    "press ctrl+pagedown",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "telegram"
+   },
+   "changes": "none",
+   "note": "Opening a chat can mark its messages as read.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "previous_chat": {
+   "args": [],
+   "needs": {
+    "app": "telegram"
+   },
+   "lines": [
+    "press ctrl+pageup",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "telegram"
+   },
+   "changes": "none",
+   "note": "Opening a chat can mark its messages as read.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_settings": {
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Main menu\"",
+    "wait for \"Settings\" 5",
+    "click @\"Settings\"",
+    "wait for \"Chat Settings\" 5"
+   ],
+   "after": {
+    "screen": "settings"
+   },
+   "changes": "none",
+   "note": "English names; in Spanish: Menú principal, Ajustes, Ajustes de chats.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "first_chat": {
+   "args": [],
+   "needs": {
+    "app": "telegram"
+   },
+   "lines": [
+    "press ctrl+alt+home",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "telegram"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Write a message to one person and leave it for the user to send",
+   "needs": "the person's name, better the @user name, and the text",
+   "steps": [
+    {
+     "do": "Click the Search box above the chats and write the name",
+     "check": "matching chats and people show"
+    },
+    {
+     "do": "Read all rows; if two people, a group or a channel fit too, ask the user",
+     "check": "exactly one row is the right one"
+    },
+    {
+     "do": "Open it",
+     "check": "its name is at the top of the chat"
+    },
+    {
+     "do": "Click the name at the top and compare the @user name or number with what the user said",
+     "check": "it is the same account"
+    },
+    {
+     "do": "Close the profile and read the message box",
+     "check": "it says Write a message, not Broadcast a message"
+    },
+    {
+     "do": "Write the text with shift+enter for new lines",
+     "check": "the whole text is in the box, nothing was sent"
+    },
+    {
+     "do": "Stop and ask the user: name the person, read the text back",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Taking the first hit: search also shows strangers, channels and groups with the same name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Open the chat of an exact user name or number with a draft",
+   "needs": "the @user name without @, or the full international number",
+   "steps": [
+    {
+     "do": "Open https://t.me/NAME?text=TEXT in the browser, with spaces as %20",
+     "check": "a page with that account's name shows"
+    },
+    {
+     "do": "Compare the name and picture with what the user said",
+     "check": "it is the right person"
+    },
+    {
+     "do": "Let the page open Telegram Desktop",
+     "check": "the chat is open in the app"
+    },
+    {
+     "do": "Read the message box",
+     "check": "the text is there, not sent"
+    },
+    {
+     "do": "Stop and ask the user",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Beginning the text with @, which would start a bot search in the box.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare a post for the user's channel",
+   "needs": "the channel's name and the text",
+   "steps": [
+    {
+     "do": "Open the channel from the list of chats",
+     "check": "its name is at the top and the box says Broadcast a message"
+    },
+    {
+     "do": "Compare the name with the one the user said",
+     "check": "it is the same channel"
+    },
+    {
+     "do": "Write the text and formatting",
+     "check": "the text is complete in the box"
+    },
+    {
+     "do": "Stop and ask the user: a post goes to all subscribers at once",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Trying the text out in the channel first. Use Saved Messages for a trial, also only after a yes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Attach a file to a chat",
+   "needs": "the right chat open, and the full path of the file",
+   "steps": [
+    {
+     "do": "Check the name at the top of the chat",
+     "check": "it is the right one"
+    },
+    {
+     "do": "Press ctrl+o",
+     "check": "a Windows file window opens"
+    },
+    {
+     "do": "Press alt+n, write the full path and click Open",
+     "check": "a preview with the file shows"
+    },
+    {
+     "do": "Choose whether a picture goes as a picture or as a file",
+     "check": "the preview shows the choice"
+    },
+    {
+     "do": "Stop and ask the user: the button in the preview sends at once",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Pressing enter in the preview to confirm it: that sends.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find an old message",
+   "needs": "a word from it and the chat it was in",
+   "steps": [
+    {
+     "do": "Open the chat",
+     "check": "its name is at the top"
+    },
+    {
+     "do": "Press ctrl+f, write the word and press enter",
+     "check": "the hits show with their number"
+    },
+    {
+     "do": "In a group add from: and the person if there are many hits",
+     "check": "fewer hits are left"
+    },
+    {
+     "do": "Go through the hits",
+     "check": "the message with its date is on screen"
+    }
+   ],
+   "usual_mistake": "Using the box above the chat list when the chat is known: it searches everything and shows too much.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a note for the user into Saved Messages",
+   "needs": "the text of the note",
+   "steps": [
+    {
+     "do": "Press ctrl+0",
+     "check": "Saved Messages is at the top of the chat"
+    },
+    {
+     "do": "Write the note, with a #word for finding it again",
+     "check": "the text is in the box"
+    },
+    {
+     "do": "Stop and ask the user before it is sent there",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Writing in a chat that only looks like it: the top of the chat must say Saved Messages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a file that someone sent",
+   "needs": "the chat and the file's name",
+   "steps": [
+    {
+     "do": "Open the chat and find the file with ctrl+f or in the chat's profile under Files",
+     "check": "the file shows"
+    },
+    {
+     "do": "Right-click it and choose Save As...",
+     "check": "a Windows save window opens"
+    },
+    {
+     "do": "Write a new name with a full path",
+     "check": "the name is not in use yet"
+    },
+    {
+     "do": "Save",
+     "check": "the file is in that folder"
+    }
+   ],
+   "usual_mistake": "Opening a program or script that a stranger sent. Save only what the user asked for and never run it.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

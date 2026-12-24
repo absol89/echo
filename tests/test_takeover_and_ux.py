@@ -242,6 +242,8 @@ def test_agent_screen_notes_show_update_hide():
     assert classify_question("Clear it") is None
 
     # owl_plan parses note.show / note.update / note.hide cleanly
+    assert "note.show" in owl_plan.system_for("make it a bit bigger") and "note.show" in owl_plan.system_for("use a nicer font")
+    assert "note.show" not in owl_plan.system_for("open Spotify") and "note.show" in owl_plan.system_for("open Spotify", cards=True)
     lines, end, _ = owl_plan.parse(
         'note.show {"id":"steps","text":"1. Open Settings\\n2. Click Display","x":78,"y":20,"size":"md","color":"echo"}\n'
         'done "Done."'
@@ -251,7 +253,8 @@ def test_agent_screen_notes_show_update_hide():
     class FakeSession:
         def __init__(self):
             self.cfg = SimpleNamespace(resume_after_idle_s=0.0, early_start="off", stt_early="off")
-            self.clock = SimpleNamespace(now=lambda: 1.0)
+            self.t = 1.0
+            self.clock = SimpleNamespace(now=lambda: self.t)
             self.ring = SimpleNamespace(newest=lambda: Frame(b"\xff\xd8\xff\xd9", 1280, 720, 1.0, seq=1), seq=1, changes=1)
             self.emitted = []
 
@@ -264,12 +267,14 @@ def test_agent_screen_notes_show_update_hide():
 
         # 1. Show note
         out = await agent._run_plan_lines([
-            'note.show {"id":"steps","text":"1. Open Settings\\n2. Click Display","x":75,"y":20,"size":"md","color":"echo"}'
+            'note.show {"id":"steps","text":"1. Open Settings\\n2. Click Display","x":75,"y":20}'
         ])
         assert out["ok"] is True
         assert s.emitted[-1][0] == "ink.draw"
         assert s.emitted[-1][1]["shape"] == "note"
-        assert s.emitted[-1][1]["params"]["font_size"] == 18
+        p1 = s.emitted[-1][1]["params"]
+        assert "font_size" not in p1 and "color" not in p1  # the card's own look
+        assert p1["x"] == 960
         assert "steps" in agent._format_active_notes()
 
         # 2. Update: make it bigger, move to top-right, make it red (preserves text!)
@@ -279,9 +284,15 @@ def test_agent_screen_notes_show_update_hide():
         assert out2["ok"] is True
         p2 = s.emitted[-1][1]["params"]
         assert p2["id"] == "steps"
-        assert p2["font_size"] == 24
+        assert p2["font_size"] == 42  # 32 made bigger, as Skydive does
         assert p2["color"] == "red"
-        assert p2["x"] == round(0.82 * 1280)
+        assert p2["pos"] == "top-right" and "x" not in p2
+        # In a later request (a new agent): only what is asked changes, it stays where it is.
+        agent = LiveAgent(s, SimpleNamespace(max_fps=1.0), resolver=None, decider=None)
+        assert 'color=red' in agent._format_active_notes()
+        assert (await agent._run_plan_lines(['note.update {"font":"handwritten","dx":-8}']))["ok"]
+        p = s.emitted[-1][1]["params"]
+        assert p["font"] == "handwritten" and p["dx"] == -8 and p["font_size"] == 42 and not {"x", "y", "pos"} & set(p)
         assert "Open Settings" in p2["text"]
 
         # 3. Multiple notes allowed
@@ -298,6 +309,19 @@ def test_agent_screen_notes_show_update_hide():
 
         out5 = await agent._run_plan_lines(['note.hide {"id":"all"}'])
         assert out5["ok"] is True and len(agent._screen_notes) == 0
+
+        # What Echo said last can be changed too; it is gone after a while.
+        agent.said_on_screen("Done.")
+        assert not agent._screen_notes
+        agent.said_on_screen("Paris is the capital of France.")
+        assert (await agent._run_plan_lines(['note.update {"size":"bigger"}']))["ok"]
+        p = s.emitted[-1][1]["params"]
+        assert p["id"] == "answer" and p["font_size"] == 26 and p["text"].startswith("Paris")
+        agent.said_on_screen("It is noon.")
+        assert agent._screen_notes["answer"]["font_size"] == 26
+        s.t += 181
+        assert agent._format_active_notes() == ""
+        assert not (await agent._run_plan_lines(['note.update {"size":"bigger"}']))["ok"]
 
         # 5. Safety: refuses credential prompt on screen
         out_bad = await agent._run_plan_lines(['note.show {"id":"p","text":"Please enter your password"}'])

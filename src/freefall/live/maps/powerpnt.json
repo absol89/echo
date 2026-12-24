@@ -1,0 +1,1359 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "powerpnt",
+ "name": "Microsoft PowerPoint",
+ "seen_version": null,
+ "docs_version": "PowerPoint for Microsoft 365, 2019 and 2016 on Windows; names of menus from guides for 2016 and 2013",
+ "status": "unverified",
+ "from": "docs",
+ "note": "Shortcuts are for the US keyboard layout. Names under the ribbon tabs come from university guides for PowerPoint 2016 and 2013 and can differ a little today.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window PowerPoint",
+    "tab Transitions|Transiciones",
+    "tab Animations|Animaciones"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "design_tab": {
+   "kind": "page",
+   "mark": [
+    "window PowerPoint",
+    "button Slide Size",
+    "button More|Variants"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "transitions_tab": {
+   "kind": "page",
+   "mark": [
+    "window PowerPoint",
+    "button Apply To All",
+    "field Duration"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "animations_tab": {
+   "kind": "page",
+   "mark": [
+    "window PowerPoint",
+    "button Add Animation",
+    "button Animation Pane"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "slide_show_tab": {
+   "kind": "page",
+   "mark": [
+    "window PowerPoint",
+    "button From Beginning",
+    "button From Current Slide"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "view_tab": {
+   "kind": "page",
+   "mark": [
+    "window PowerPoint",
+    "button Slide Master",
+    "button Slide Sorter"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "slide_master": {
+   "kind": "page",
+   "mark": [
+    "window PowerPoint",
+    "tab Slide Master",
+    "button Close Master View"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "header_footer": {
+   "kind": "dialog",
+   "mark": [
+    "window Header and Footer",
+    "button Apply to All"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "slide_size": {
+   "kind": "dialog",
+   "mark": [
+    "window Slide Size",
+    "list Slides sized for",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_picture": {
+   "kind": "dialog",
+   "mark": [
+    "window Insert Picture",
+    "button Insert"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "replace": {
+   "kind": "dialog",
+   "mark": [
+    "window Replace|Reemplazar",
+    "button Close"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as": {
+   "kind": "dialog",
+   "mark": [
+    "window Save As|Guardar como",
+    "list Save as type"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "tab Design"
+   ],
+   "to": "design_tab",
+   "names": {
+    "en": [
+     "Design"
+    ],
+    "es": [
+     "Diseño"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Transitions"
+   ],
+   "to": "transitions_tab",
+   "names": {
+    "en": [
+     "Transitions"
+    ],
+    "es": [
+     "Transiciones"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Animations"
+   ],
+   "to": "animations_tab",
+   "names": {
+    "en": [
+     "Animations"
+    ],
+    "es": [
+     "Animaciones"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Slide Show"
+   ],
+   "to": "slide_show_tab",
+   "names": {
+    "en": [
+     "Slide Show"
+    ],
+    "es": [
+     "Presentación con diapositivas"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab View"
+   ],
+   "to": "view_tab",
+   "names": {
+    "en": [
+     "View"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab View",
+    "button Slide Master"
+   ],
+   "to": "slide_master",
+   "names": {
+    "en": [
+     "View",
+     "Slide Master"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "slide_master",
+   "how": [
+    "button Close Master View"
+   ],
+   "to": "main",
+   "names": {
+    "en": [
+     "Close Master View"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Insert",
+    "button Header & Footer"
+   ],
+   "to": "header_footer",
+   "names": {
+    "en": [
+     "Insert",
+     "Header & Footer"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Design",
+    "button Slide Size",
+    "item Custom Slide Size"
+   ],
+   "to": "slide_size",
+   "names": {
+    "en": [
+     "Design",
+     "Slide Size",
+     "Custom Slide Size"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Insert",
+    "button Pictures"
+   ],
+   "to": "insert_picture",
+   "names": {
+    "en": [
+     "Insert",
+     "Pictures"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "to": "replace",
+   "key": "ctrl+h",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "ui_language": "en",
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "A new deck from text is quicker without the screen: Echo's python script tool save_pptx makes slides from headings and lists, in four looks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Echo reads the text and tables of a .pptx from the file, but not the speaker notes; the old .ppt has to be opened in PowerPoint.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing an existing deck, its master, animations, transitions or notes is work for PowerPoint itself; Echo's file tools only make new decks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click on a box selects its text or the box itself. Escape goes from the text to the whole box, enter from the box into its text.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "delete with the whole box selected removes the box, with the cursor in the text only a letter. Check the frame first.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "tab goes to the next object once one is selected, which reaches things that are hard to click.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+enter jumps to the next title or text box of the layout; after the last one it makes a new slide.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+f10 opens the Selection pane with every object of the slide; names can be changed there with f2.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The selection is lost when another slide is shown, so select again after changing slides.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+m adds a slide after the current one, in English and Spanish. Its layout can be changed on Home, Layout.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+d copies the selected slide, ctrl+d the selected object.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+up and ctrl+down move the selected slide in the thumbnails, with shift to the start or the end. The thumbnails must be active.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "f6 goes round the panes of the editing view. Use it when a key acts in the wrong place.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "page down and page up change the slide in the editing view.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Titles and text belong into the boxes of the layout: only they follow the master, the outline and a change of layout.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Home, Layout changes the arrangement of the current slide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One change for all slides, such as font, colour or logo, belongs into View, Slide Master, on the big slide at the top.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The smaller slides under the master are layouts: a change there only touches slides that use this layout.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Leave the master with Slide Master, Close Master View, or later edits land in the master and appear on every slide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text formatted by hand on a slide keeps its look when the master changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Things that cannot be selected on a slide usually sit on the master or the layout; change them in View, Slide Master.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slide numbers, date and footer: Insert, Header & Footer, tick them, then Apply to All. Apply alone changes only this slide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Don't show on title slide in the Header and Footer box keeps number and footer off the first slide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The footer text is typed in the Header & Footer box, not into the footer area of the master.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slides have footers but no headers; only notes pages and handouts can have a header.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/office/vba/api/powerpoint.headersfooters",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Design, Slide Size, Custom Slide Size sets size and direction for all slides at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Design holds the themes, with Variants for other colours; a theme swaps the masters for the whole deck.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click an empty part of a slide, Format Background, for a colour or a picture behind it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+c copies the look of an object and ctrl+shift+v puts it on another one.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+g groups the selected objects and ctrl+shift+g takes the group apart, in English and Spanish.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+] brings an object one step forward and ctrl+shift+[ back; on other keyboard layouts these keys differ.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Align and Distribute need several selected objects; they are under Align on the format tab and set even spaces.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A text box grows with its text, a shape does not: long text runs out of a shape.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pull a picture by its corner, not by its side, or it gets distorted. Crop is on the picture's format tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Big photos make a deck heavy even when they look small; Compress Pictures on the picture's format tab helps.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+right turns a line into a sub-point and alt+shift+left makes it a main point again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "tab in the last cell of a table adds a row; ctrl+tab puts a tab into the cell.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Transitions belong to slides and play when the slide appears; animations belong to objects on a slide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A transition counts only for the selected slides until Apply To All is pressed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slides that move on by themselves: Transitions, the timing for advancing, then Apply To All. Untick Use Timings on Slide Show to stop it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Choosing another effect in the animation gallery replaces the old one; Add Animation adds a second effect.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Animation Pane lists the effects in the order they play; drag them there, or pick one to change its start and time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The number beside an object in the Animations tab is the order of its effect, not a slide number.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f5 starts the show at the first slide, shift+f5 at the current one, escape ends it. The show covers the whole screen.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In a show: a number and enter jumps to that slide, b makes the screen black and w white, the same key brings it back.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+f5 starts the show in Presenter View; f5 and shift+f5 start the plain show.",
+   "safe_unverified": false,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A hidden slide stays in the file and in the thumbnails and is only skipped in the show; h shows it when it comes next.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slides from another deck: Home, the arrow at New Slide, Reuse Slides, then pick the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PDF: ctrl+shift+s (or f12), choose PDF in Save as type, give a new name and Save. The deck stays as it is.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Printing with notes or several slides on a page is a choice on the print page (handouts, notes pages, outline), not on the slides.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/office/vba/api/powerpoint.printoptions.outputtype",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Spanish PowerPoint: bold ctrl+n, italic ctrl+k, select all ctrl+e. New slide is ctrl+m and grouping ctrl+g as in English.",
+   "lang": "es",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hide a slide from the show: right-click its thumbnail and choose Hide Slide.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/powerpoint/hide-or-show-a-slide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Speaker notes go in the pane under the slide; if it is missing, click Notes at the bottom of the window.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-ie/office/add-speaker-notes-to-your-slides-26985155-35f5-45ba-812b-e1bd3c48928e",
+   "documented": "2026-12-23"
+  }
+ ],
+ "programs": {
+  "duplicate_slide": {
+   "does": "Copies the current slide.",
+   "args": [],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "press ctrl+shift+d",
+    "wait 1"
+   ],
+   "after": {
+    "app": "powerpnt"
+   },
+   "changes": "document",
+   "note": "Weak check: compare the number of slides in the status bar before and after.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_deck_as": {
+   "does": "Saves the presentation under a new name.",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"Save As\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 20"
+   ],
+   "after": {
+    "file": "{path}",
+    "window": "{name}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .pptx; name: the file name for the title. Stops at the question if the name is taken.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_deck_as_es": {
+   "does": "The same for PowerPoint and Windows in Spanish.",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"Guardar como\" 10",
+    "press alt+m",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Guardar\"",
+    "wait gone \"Nombre\" 20"
+   ],
+   "after": {
+    "file": "{path}",
+    "window": "{name}",
+    "gone": "Confirmar Guardar como"
+   },
+   "changes": "file",
+   "ui_language": "es",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as_pdf": {
+   "does": "Saves the presentation as a new PDF.",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"Save As\" 10",
+    "fill \"Save as type\" \"PDF\"",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 60"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .pdf.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "replace_everywhere": {
+   "does": "Replaces a text on all slides.",
+   "args": [
+    "old",
+    "new"
+   ],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "press ctrl+h",
+    "wait for \"Replace with\" 5",
+    "fill \"Find what\" \"{old}\" \"Replace with\" \"{new}\"",
+    "click @\"Replace All\"",
+    "wait 2",
+    "press escape",
+    "press escape"
+   ],
+   "after": {
+    "see": "{new}",
+    "gone": "Replace with"
+   },
+   "changes": "document",
+   "note": "The first escape closes the message with the number of replacements, the second the window.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_footer_all": {
+   "does": "Puts a footer text on all slides.",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "click @\"Insert\"",
+    "click @\"Header & Footer\"",
+    "wait for \"Header and Footer\" 5",
+    "click @\"Footer\"",
+    "type \"{text}\"",
+    "click @\"Apply to All\"",
+    "wait gone \"Header and Footer\" 5"
+   ],
+   "after": {
+    "see": "{text}",
+    "gone": "Header and Footer"
+   },
+   "changes": "document",
+   "note": "If Footer was ticked before, the click unticks it: look at the tick first. The cursor must be in the text box under it.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_header_footer": {
+   "does": "Opens the box for slide numbers, date and footer.",
+   "args": [],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "click @\"Insert\"",
+    "click @\"Header & Footer\"",
+    "wait for \"Header and Footer\" 5"
+   ],
+   "after": {
+    "window": "Header and Footer"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_slide_master": {
+   "does": "Opens the master, where a change counts for all slides.",
+   "args": [],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "click @\"View\"",
+    "click @\"Slide Master\"",
+    "wait for \"Close Master View\" 5"
+   ],
+   "after": {
+    "see": "Close Master View"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "close_slide_master": {
+   "does": "Goes back from the master to the slides.",
+   "args": [],
+   "needs": {
+    "see": "Close Master View"
+   },
+   "lines": [
+    "click @\"Slide Master\"",
+    "click @\"Close Master View\"",
+    "wait gone \"Close Master View\" 5"
+   ],
+   "after": {
+    "gone": "Close Master View"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_picture": {
+   "does": "Puts a picture from this PC on the current slide.",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "press escape",
+    "click @\"Insert\"",
+    "click @\"Pictures\"",
+    "wait for \"Insert Picture\" 10",
+    "type \"{path}\"",
+    "press enter",
+    "wait gone \"File name\" 15"
+   ],
+   "after": {
+    "see": "Picture Format",
+    "gone": "File name"
+   },
+   "changes": "document",
+   "note": "Newer versions first show a list: choose This Device there. The picture is then selected; move it afterwards.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_custom_slide_size": {
+   "does": "Opens the box for the size and direction of the slides.",
+   "args": [],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "click @\"Design\"",
+    "click @\"Slide Size\"",
+    "click @\"Custom Slide Size\"",
+    "wait for \"Slides sized for\" 5"
+   ],
+   "after": {
+    "see": "Slides sized for"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "transition_to_all": {
+   "does": "Gives all slides the transition of the current one.",
+   "args": [],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "click @\"Transitions\"",
+    "click @\"Apply To All\"",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "transitions_tab"
+   },
+   "changes": "document",
+   "note": "Weak check: go to another slide and see that the same transition is marked.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_animation_pane": {
+   "does": "Shows the list of effects of the slide.",
+   "args": [],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "click @\"Animations\"",
+    "click @\"Animation Pane\"",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "animations_tab"
+   },
+   "changes": "none",
+   "note": "A second click closes the pane.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_selection_pane": {
+   "does": "Shows the list of all objects on the slide.",
+   "args": [],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "press alt+f10",
+    "wait for \"Selection\" 5"
+   ],
+   "after": {
+    "see": [
+     "Selection",
+     "Show All",
+     "Hide All"
+    ]
+   },
+   "changes": "none",
+   "note": "alt+f10 is the same in Spanish; the names differ.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "copy_before_edit": {
+   "does": "Makes a copy of a presentation before something risky is done to it.",
+   "args": [
+    "path",
+    "copy"
+   ],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "file.copy \"{path}\" \"{copy}\"",
+    "wait 1"
+   ],
+   "after": {
+    "file": "{copy}"
+   },
+   "changes": "file",
+   "note": "copy: the full path of the new file. Copies the saved state on disk, not unsaved work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "read_deck": {
+   "does": "Reads the text of a .pptx from the file, slide by slide.",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "powerpnt"
+   },
+   "lines": [
+    "file.read \"{path}\"",
+    "wait 1"
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "none",
+   "note": "Not the speaker notes, not .ppt.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Give all slides the same font, colours and logo",
+   "needs": "the font, the colours, the logo file",
+   "steps": [
+    {
+     "do": "Save a copy under a new name",
+     "check": "the title shows the new name"
+    },
+    {
+     "do": "Choose View, Slide Master and select the big slide at the top",
+     "check": "the tab Slide Master is there and the top slide is marked"
+    },
+    {
+     "do": "Change the font and colour of title and text there",
+     "check": "the layouts below change with it"
+    },
+    {
+     "do": "Insert the logo, make it small and place it in a corner",
+     "check": "it appears on all layouts below"
+    },
+    {
+     "do": "Choose Close Master View",
+     "check": "the slides are back and show the logo"
+    },
+    {
+     "do": "Go through the slides",
+     "check": "no slide keeps an old font; clear manual formats where one does"
+    }
+   ],
+   "usual_mistake": "Working on a small layout instead of the big master: only some slides then change.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Number the slides but not the title slide",
+   "needs": "nothing",
+   "steps": [
+    {
+     "do": "Choose Insert, Header & Footer",
+     "check": "the box is open on its Slide part"
+    },
+    {
+     "do": "Tick the slide number",
+     "check": "the small preview marks where it will stand"
+    },
+    {
+     "do": "Tick the choice not to show it on the title slide",
+     "check": "both ticks are set"
+    },
+    {
+     "do": "Press Apply to All",
+     "check": "the box is closed"
+    },
+    {
+     "do": "Look at slides 1, 2 and the last one",
+     "check": "no number on the first, right numbers on the others"
+    }
+   ],
+   "usual_mistake": "Typing numbers into text boxes, or pressing Apply, which changes only one slide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn a list of points into a clean slide",
+   "needs": "the title and at most a handful of points",
+   "steps": [
+    {
+     "do": "Add a slide with ctrl+m",
+     "check": "an empty slide is behind the current one"
+    },
+    {
+     "do": "Choose a layout with title and content on Home, Layout",
+     "check": "a title box and a text box are there"
+    },
+    {
+     "do": "Write the title into the title box",
+     "check": "it shows in the title's font"
+    },
+    {
+     "do": "Write one point per line into the text box",
+     "check": "every line has a bullet"
+    },
+    {
+     "do": "Make sub-points with alt+shift+right",
+     "check": "they are indented"
+    },
+    {
+     "do": "Look at the lower edge",
+     "check": "the text stays inside its box, or is split over two slides"
+    }
+   ],
+   "usual_mistake": "Adding free text boxes: they do not follow the master and are missing in the outline.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a table readable or turn numbers into a chart",
+   "needs": "the numbers with their names",
+   "steps": [
+    {
+     "do": "Decide what the slide shall say in one sentence",
+     "check": "that sentence is the title"
+    },
+    {
+     "do": "Choose Insert, Chart for a comparison, or Table for few exact values",
+     "check": "the object is on the slide"
+    },
+    {
+     "do": "Fill in the numbers with their names",
+     "check": "the placeholder values are gone"
+    },
+    {
+     "do": "Take out grid lines and series that are not needed",
+     "check": "only the wanted numbers are left"
+    },
+    {
+     "do": "Compare two values with the source",
+     "check": "they are the same"
+    }
+   ],
+   "usual_mistake": "Leaving the example data in the chart's sheet: extra columns stay in the chart.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Let points appear one after the other",
+   "needs": "the slide and the order",
+   "steps": [
+    {
+     "do": "Click into the text box with the points",
+     "check": "the cursor is in the text"
+    },
+    {
+     "do": "Choose the tab Animations and a quiet effect such as Appear or Fade",
+     "check": "numbers stand beside the points"
+    },
+    {
+     "do": "Open the Animation Pane",
+     "check": "the points are listed in the right order"
+    },
+    {
+     "do": "Set the start to on click for each point",
+     "check": "every point has its own number"
+    },
+    {
+     "do": "Start the slide with shift+f5 and press space for each point",
+     "check": "they come one by one; escape ends it"
+    }
+   ],
+   "usual_mistake": "Picking a second effect from the gallery: it replaces the first; use Add Animation for that.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a show that runs by itself, for example at a stand",
+   "needs": "seconds for each slide",
+   "steps": [
+    {
+     "do": "Save a copy under a new name",
+     "check": "the title shows the new name"
+    },
+    {
+     "do": "Choose Transitions and set the time after which a slide moves on, and take the tick off mouse click if wanted",
+     "check": "the time is shown"
+    },
+    {
+     "do": "Press Apply To All",
+     "check": "other slides show the same time"
+    },
+    {
+     "do": "Open the settings of the show on the tab Slide Show and choose to loop until escape",
+     "check": "the choice is ticked"
+    },
+    {
+     "do": "Check that Use Timings is ticked",
+     "check": "it is"
+    },
+    {
+     "do": "Start with f5 and wait past the last slide",
+     "check": "it begins again; escape ends it"
+    }
+   ],
+   "usual_mistake": "Forgetting Apply To All: the show stops at the second slide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring slides from another presentation in",
+   "needs": "both files and which slides",
+   "steps": [
+    {
+     "do": "Go to the slide after which they belong",
+     "check": "its thumbnail is marked"
+    },
+    {
+     "do": "Choose Home, the arrow at New Slide, Reuse Slides, and pick the other file",
+     "check": "its slides are listed at the side"
+    },
+    {
+     "do": "Click the wanted slides one after the other",
+     "check": "each one appears after the marked slide"
+    },
+    {
+     "do": "Look at fonts and colours",
+     "check": "they fit the deck, or the user is fine with the difference"
+    },
+    {
+     "do": "Save under a new name",
+     "check": "the other file is unchanged"
+    }
+   ],
+   "usual_mistake": "Not looking at the new slides afterwards: fonts and colours can differ from the rest.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a poster or a slide in a paper size",
+   "needs": "width, height and direction",
+   "steps": [
+    {
+     "do": "Start with an empty presentation and the layout Blank",
+     "check": "one empty slide is there"
+    },
+    {
+     "do": "Choose Design, Slide Size, Custom Slide Size",
+     "check": "the box is open"
+    },
+    {
+     "do": "Set Slides sized for to Custom and type width, height and direction",
+     "check": "the numbers are in the boxes"
+    },
+    {
+     "do": "Confirm",
+     "check": "the slide has the new shape"
+    },
+    {
+     "do": "Place text and pictures with the guides from View",
+     "check": "nothing touches the edge"
+    },
+    {
+     "do": "Save as .pptx and then as PDF under a new name",
+     "check": "both files exist"
+    }
+   ],
+   "usual_mistake": "Taking the ready-made A sizes of the list: they are smaller than the real paper.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a presentation as PDF for handing out",
+   "needs": "the name of the PDF",
+   "steps": [
+    {
+     "do": "Look for hidden slides in the thumbnails and ask if they may be in it",
+     "check": "it is decided"
+    },
+    {
+     "do": "Open Save As with ctrl+shift+s and choose PDF as the type",
+     "check": "Save as type shows PDF"
+    },
+    {
+     "do": "Give a new name and choose Save",
+     "check": "the window closes without asking to replace a file"
+    },
+    {
+     "do": "Open the PDF",
+     "check": "one page for each slide and all fonts are right"
+    }
+   ],
+   "usual_mistake": "Not asking about hidden slides: they can end up in the PDF too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Swap a word, a name or a year in the whole deck",
+   "needs": "the old and the new text",
+   "steps": [
+    {
+     "do": "Save a copy under a new name",
+     "check": "the title shows the new name"
+    },
+    {
+     "do": "Open the replace window with ctrl+h",
+     "check": "both boxes are empty or hold old text"
+    },
+    {
+     "do": "Fill in both texts and choose Replace All",
+     "check": "a message gives the number of changes"
+    },
+    {
+     "do": "Look at two slides with the word",
+     "check": "the new text fits into its box"
+    },
+    {
+     "do": "Check pictures, the master and the footer",
+     "check": "the old text is not left there either"
+    }
+   ],
+   "usual_mistake": "Thinking pictures and the master are included: text in pictures is never found.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Tidy up a slide with many objects",
+   "needs": "nothing",
+   "steps": [
+    {
+     "do": "Open the Selection pane with alt+f10",
+     "check": "all objects are listed"
+    },
+    {
+     "do": "Rename the important ones with f2",
+     "check": "their names say what they are"
+    },
+    {
+     "do": "Select those that belong in one row",
+     "check": "several names are marked"
+    },
+    {
+     "do": "Choose Align on the format tab, one edge, then Distribute",
+     "check": "they stand in line with even gaps"
+    },
+    {
+     "do": "Group them with ctrl+g",
+     "check": "they are one entry in the pane"
+    },
+    {
+     "do": "Move the group to its place",
+     "check": "nothing is covered"
+    }
+   ],
+   "usual_mistake": "Dragging one by one by eye.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "names": {
+  "Hide Slide": {
+   "es": "Ocultar diapositiva",
+   "from": "docs"
+  }
+ }
+}

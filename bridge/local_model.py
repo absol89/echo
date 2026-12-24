@@ -43,6 +43,11 @@ elif (_MERGED_DIR / "echo-vision-1-Q4_K_M.gguf").is_file() and (_MERGED_DIR / "e
     MODEL = _MERGED_DIR / "echo-vision-1-Q4_K_M.gguf"
     MMPROJ = _MERGED_DIR / "echo-vision-1-mmproj-F16.gguf"
     LORA = None
+elif (_MERGED_DIR / "echo-vision-1-IQ4_XS.gguf").is_file() and (_MERGED_DIR / "echo-vision-1-mmproj-Q8_0.gguf").is_file():
+    MODEL_DIR = _MERGED_DIR
+    MODEL = _MERGED_DIR / "echo-vision-1-IQ4_XS.gguf"
+    MMPROJ = _MERGED_DIR / "echo-vision-1-mmproj-Q8_0.gguf"
+    LORA = None
 else:
     MODEL_DIR = ROOT / "models" / "MiniCPM-o-4.5-GGUF"
     MODEL = MODEL_DIR / "MiniCPM-o-4_5-Q4_K_M.gguf"
@@ -50,9 +55,14 @@ else:
     LORA = ROOT / "models" / "echo-lora" / "echo-minicpm-lora-2026-12-20-f16.gguf"
 # The user picked Light (Q4) in the first-run window and both are here: use that one.
 _quality = ROOT / "quality.txt"
-if _quality.is_file() and _quality.read_text(encoding="utf-8").strip() == "light" and "echo-vision-1" in MODEL.name:
+_want = os.environ.get("ECHO_CLICK_QUALITY", "") or (_quality.read_text(encoding="utf-8").strip() if _quality.is_file() else "")
+if _want == "light" and "echo-vision-1" in MODEL.name:
     _q4 = MODEL_DIR / "echo-vision-1-Q4_K_M.gguf"
     MODEL = _q4 if _q4.is_file() else MODEL
+    # 2026-12-22: the newer, smaller Light: 59 of 72 clicks (the older one 58), 5.4 GB instead of 6.9.
+    _small, _eyes = MODEL_DIR / "echo-vision-1-IQ4_XS.gguf", MODEL_DIR / "echo-vision-1-mmproj-Q8_0.gguf"
+    if _small.is_file() and _eyes.is_file():
+        MODEL, MMPROJ = _small, _eyes
 # Echo: ECHO_LOCAL_MODEL = a folder name under local-ai\models (one model .gguf
 # and one *mmproj*.gguf in it) picks another local model for A/B tests.
 _pick = os.environ.get("ECHO_LOCAL_MODEL", "").strip()
@@ -82,10 +92,14 @@ if STREAM and not _ONE_FILE:
 PORT = 8081
 STREAM_URL = f"http://127.0.0.1:{PORT}" if STREAM else ""
 IDLE_STOP_S = 600
+DEMAND_STOP_S = 300  # beside a planner that finds most clicks itself: unloaded this long after the last one it was asked for
+# The model and the newest pictures of every slot are on the graphics card. --cache-ram is only for older ones, in normal
+# RAM: 4 GB of them grew the server to 9.4 GB in 90 minutes (2026-12-24).
 ARGS = [
     "-m", str(MODEL), "-mm", str(MMPROJ),
-    "-dev", "Vulkan0", "-ngl", "99", "-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "16384" if STREAM else "8192", "-np", "3" if STREAM else "2",
-    "-b", "2048", "-ub", "512", "-t", "6", "-tb", "6", "--cache-ram", "4096",
+    "-dev", "Vulkan0", "-ngl", "99", "-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "8192", "-np", "3" if STREAM else "2",
+    "-kvu", "--no-cache-idle-slots",  # one shared memory for all three: 0.6 GB less, clicks and stream together use about 4,100 of it
+    "-b", "2048", "-ub", "512", "-t", "6", "-tb", "6", "--cache-ram", "512",
     "--jinja", "--host", "127.0.0.1", "--port", str(PORT),
 ]
 if LORA is not None and LORA.exists():
@@ -118,6 +132,10 @@ class LocalModel:
         self.started = 0.0
         self.failed = 0  # times in a row it ended by itself
         self.job = None  # Windows ends the server with the bridge, however the bridge ends
+        # "vision": it runs while Echo works. With a planner on this PC that finds the clicks itself (bridge.py sets it):
+        # "planner": never, "demand": only when a click has to be found by sight (`want`).
+        self.mode = lambda: "vision"
+        self.asked = -1e9
 
     @property
     def available(self) -> bool:
@@ -146,6 +164,8 @@ class LocalModel:
         self.off_since = None
         if speech:
             self.start_stt()
+        if self.mode() == "planner" or (self.mode() == "demand" and time.monotonic() - self.asked > DEMAND_STOP_S):
+            return
         if not self.available or (self.proc is not None and self.proc.poll() is None) or self.healthy():
             return
         env = dict(os.environ, GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM="1")  # AMD/Windows: keep weights in VRAM
@@ -188,9 +208,7 @@ class LocalModel:
             self._start(False)
 
     def _lora_off_by_default(self, proc: subprocess.Popen) -> None:
-        for _ in range(240):
-            if proc.poll() is not None:
-                return
+        while proc.poll() is None:  # loading can take minutes on a busy PC
             if self.healthy():
                 try:
                     req = urllib.request.Request(f"http://127.0.0.1:{PORT}/lora-adapters", method="POST",
@@ -202,9 +220,20 @@ class LocalModel:
                 return
             time.sleep(0.5)
 
+    def want(self) -> None:
+        """A click has to be found by sight: load it, or keep it for some time more."""
+        self.asked = time.monotonic()
+        if self.failed <= 2 and (self.proc is None or self.proc.poll() is not None):
+            self.start(False)
+
     def stop(self) -> None:
         with self.lock:
             self._stop()
+
+    def stop_model(self) -> None:
+        """The model only: speech goes on."""
+        with self.lock:
+            self._stop_model()
 
     def restart_if_dead(self) -> None:
         with self.lock:
@@ -228,6 +257,12 @@ class LocalModel:
             self._start(False)
 
     def _stop(self) -> None:
+        self._stop_model()
+        if self.stt is not None and self.stt.poll() is None:
+            self.stt.terminate()
+        self.stt = None
+
+    def _stop_model(self) -> None:
         if self.proc is not None and self.proc.poll() is None:
             self.proc.terminate()
             try:
@@ -236,9 +271,6 @@ class LocalModel:
                 self.proc.kill()
             log.info("Local model stopped")
         self.proc = None
-        if self.stt is not None and self.stt.poll() is None:
-            self.stt.terminate()
-        self.stt = None
 
     def live_changed(self, on: bool) -> None:
         if on:
@@ -252,10 +284,13 @@ class LocalModel:
         it once neither has for long enough."""
         while True:
             await asyncio.sleep(10)
+            mode = self.mode()
+            if self.proc is not None and (mode == "planner" or mode == "demand" and time.monotonic() - self.asked > DEMAND_STOP_S):
+                await asyncio.to_thread(self.stop_model)
             if live_on():
                 self.off_since = None
                 await asyncio.to_thread(self.restart_if_dead)
-            elif self.proc is not None:
+            elif self.proc is not None or mode != "vision" and self.stt is not None:
                 if self.off_since is None:
                     self.off_since = time.monotonic()
                 elif time.monotonic() - self.off_since > IDLE_STOP_S:

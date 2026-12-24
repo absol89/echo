@@ -1,0 +1,1715 @@
+{
+ "format": 1,
+ "app": "code",
+ "name": "Visual Studio Code",
+ "seen_version": null,
+ "docs_version": "docs read 2026-12-22; names and source checked for 1.151.1",
+ "note": "Shortcuts are the Windows defaults for a US keyboard; extensions, a keymap or the user's own keybindings.json can change them. Program text uses English command names, which the palette also finds in other languages.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu Selection|Selección",
+    "menu Go|Ir|Ir a",
+    "menu Terminal"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "palette": {
+   "kind": "dialog",
+   "mark": [
+    "field Type the name of a command to run.|Escriba el nombre de un comando para ejecutar.",
+    "list Quick Input|Entrada rápida"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "quick_open": {
+   "kind": "dialog",
+   "mark": [
+    "field Search files by name (append : to go to line or @ to go to symbol), or paste a link|Buscar archivos por nombre (anexar : ir a la línea o @ ir al símbolo) o pegar un vínculo",
+    "list Quick Input|Entrada rápida"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "dialog",
+   "mark": [
+    "field Search settings|Buscar configuración",
+    "button Clear Settings Search Input|Borrar entrada de búsqueda de configuración",
+    "tab User|Usuario"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "explorer": {
+   "kind": "page",
+   "mark": [
+    "tree Files Explorer|Explorador de archivos",
+    "button New File...|Nuevo archivo..."
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search": {
+   "kind": "page",
+   "mark": [
+    "field Search: Type Search Term and press Enter to search|Búsqueda: Escriba el término de búsqueda y presione Entrar para buscar",
+    "button Toggle Search Details|Alternar detalles de la búsqueda"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find": {
+   "kind": "dialog",
+   "mark": [
+    "field Find|Buscar",
+    "button Toggle Replace|Alternar reemplazar",
+    "button Find in Selection|Buscar en selección"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "scm": {
+   "kind": "page",
+   "mark": [
+    "tab Source Control|Control de código fuente",
+    "button Commit"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "run": {
+   "kind": "page",
+   "mark": [
+    "text Variables",
+    "text Watch|Inspección",
+    "text Breakpoints|Puntos de interrupción"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "extensions": {
+   "kind": "page",
+   "mark": [
+    "field Search Extensions in Marketplace|Buscar extensiones en Marketplace",
+    "button Filter Extensions...|Filtrar las extensiones..."
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "terminal": {
+   "kind": "page",
+   "mark": [
+    "button New Terminal|Nuevo terminal",
+    "button Kill Terminal|Terminar el terminal"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "problems": {
+   "kind": "page",
+   "mark": [
+    "tab Problems|Problemas",
+    "button Collapse All|Contraer todo"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "trust_question": {
+   "kind": "dialog",
+   "mark": [
+    "button Yes, I trust the authors|Sí, confío en los autores",
+    "button No, I don't trust the authors|No, no confío en los autores"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu View",
+    "item Command Palette..."
+   ],
+   "key": "ctrl+shift+p",
+   "to": "palette",
+   "names": {
+    "en": [
+     "View",
+     "Command Palette..."
+    ],
+    "es": [
+     "Ver",
+     "Paleta de comandos..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Go",
+    "item Go to File..."
+   ],
+   "key": "ctrl+p",
+   "to": "quick_open",
+   "names": {
+    "en": [
+     "Go",
+     "Go to File..."
+    ],
+    "es": [
+     "Ir a",
+     "Ir a archivo..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Preferences",
+    "item Settings"
+   ],
+   "key": "ctrl+comma",
+   "to": "settings",
+   "names": {
+    "en": [
+     "File",
+     "Preferences",
+     "Settings"
+    ],
+    "es": [
+     "Archivo",
+     "Preferencias",
+     "Configuración"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Find"
+   ],
+   "key": "ctrl+f",
+   "to": "find",
+   "names": {
+    "en": [
+     "Edit",
+     "Find"
+    ],
+    "es": [
+     "Editar",
+     "Buscar"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Find in Files"
+   ],
+   "key": "ctrl+shift+f",
+   "to": "search",
+   "names": {
+    "en": [
+     "Edit",
+     "Find in Files"
+    ],
+    "es": [
+     "Editar",
+     "Buscar en archivos"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu View",
+    "item Explorer"
+   ],
+   "key": "ctrl+shift+e",
+   "to": "explorer",
+   "names": {
+    "en": [
+     "View",
+     "Explorer"
+    ],
+    "es": [
+     "Ver",
+     "Explorador"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu View",
+    "item Problems"
+   ],
+   "key": "ctrl+shift+m",
+   "to": "problems",
+   "names": {
+    "en": [
+     "View",
+     "Problems"
+    ],
+    "es": [
+     "Ver",
+     "Problemas"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu View",
+    "item Run"
+   ],
+   "key": "ctrl+shift+d",
+   "to": "run",
+   "names": {
+    "en": [
+     "View",
+     "Run"
+    ],
+    "es": [
+     "Ver",
+     "Ejecutar"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Terminal",
+    "item New Terminal"
+   ],
+   "to": "terminal",
+   "names": {
+    "en": [
+     "Terminal",
+     "New Terminal"
+    ],
+    "es": [
+     "Terminal",
+     "Nuevo terminal"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Source Control"
+   ],
+   "key": "ctrl+shift+g",
+   "to": "scm",
+   "names": {
+    "en": [
+     "Source Control"
+    ],
+    "es": [
+     "Control de código fuente"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Extensions"
+   ],
+   "key": "ctrl+shift+x",
+   "to": "extensions",
+   "names": {
+    "en": [
+     "Extensions"
+    ],
+    "es": [
+     "Extensiones"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "find",
+   "how": [
+    "button Toggle Replace"
+   ],
+   "key": "ctrl+h",
+   "to": "find",
+   "names": {
+    "en": [
+     "Toggle Replace"
+    ],
+    "es": [
+     "Alternar reemplazar"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "search",
+   "how": [
+    "button Toggle Search Details"
+   ],
+   "key": "ctrl+shift+j",
+   "to": "search",
+   "names": {
+    "en": [
+     "Toggle Search Details"
+    ],
+    "es": [
+     "Alternar detalles de la búsqueda"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "run",
+   "how": [
+    "link create a launch.json file"
+   ],
+   "to": "main",
+   "names": {
+    "en": [
+     "create a launch.json file"
+    ]
+   },
+   "risk": "file",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Nearly every action has a name in the Command Palette: ctrl+shift+p or f1, type part of the name, enter.",
+   "screen": "palette",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/reference/default-keybindings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "With VS Code in another language, the palette still finds a command by its English name.",
+   "screen": "palette",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+p finds a file by name in the open folder and opens it with enter; no need to unfold the Explorer tree.",
+   "screen": "quick_open",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/getting-started/userinterface",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Typing ? in the ctrl+p box lists what else that box can search for.",
+   "screen": "quick_open",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/getting-started/tips-and-tricks",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+g goes to a line: type 42, or 42:5 for line 42 column 5, then enter. A text file must be open.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/reference/default-keybindings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+o lists the functions, classes or Markdown headings of the file; type to filter, enter jumps there.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/languages/markdown",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The window title begins with the name of the file in front, then the open folder: read it to see where you are.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A dot on a file's tab means the changes are not saved to disk yet; ctrl+s saves the file in front.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/codebasics",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Typing changes only the screen until ctrl+s, unless File > Auto Save is on; then saving happens by itself.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/codebasics",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Unsaved edits come back after a normal exit: VS Code keeps a backup, but the file on disk is still the old one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1, ctrl+2 and ctrl+3 put the cursor in the first, second or third editor group, away from side panels.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/getting-started/userinterface",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Two-part shortcuts such as ctrl+k ctrl+s are pressed one after the other: first ctrl+k, then the second key.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/reference/default-keybindings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Shortcuts with symbols (` \\ / [ ]) sit on other keys on non-US keyboards; use the palette or a menu there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tasks, project settings and search across files need an open folder, not just a single open file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Opening another file shows it in the editor group that is active; click the right-hand one first to open it there.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/getting-started/userinterface",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A new folder may open in Restricted Mode: terminal, tasks, debugging, many extensions and some settings are off.",
+   "screen": "trust_question",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Trusting a folder lets its code run on the PC: only the user decides that; reading and editing works without it.",
+   "screen": "trust_question",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "If running, debugging or a terminal does nothing, look for the Restricted Mode badge in the status bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings apply the moment they are changed; there is no Save or OK button in the Settings editor.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Settings page opens as a panel over the editor; escape closes it.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Type @id: and the setting's ID in the Settings search to get exactly one setting, e.g. @id:editor.fontSize.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/configure/settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "@modified in the Settings search shows only what was changed from the default.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/configure/settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "User settings count everywhere; Workspace settings count only in this folder and win over the user's value.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a changed setting has no effect, a Workspace or language-specific value may be overriding the User one.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/configure/settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "User settings are the file %APPDATA%\\Code\\User\\settings.json (default profile); project ones .vscode\\settings.json.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/configure/settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Undo one setting with the gear beside it, Reset Setting; emptying settings.json loses every setting for good.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Auto save: files.autoSave is off, afterDelay, onFocusChange or onWindowChange.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/codebasics",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Format on save is off by default: the setting is editor.formatOnSave.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/codebasics",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Color theme: ctrl+k then ctrl+t; the arrow keys only preview a theme, enter keeps it.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/configure/themes",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "With window.autoDetectColorScheme on, VS Code follows Windows' light or dark mode, not one fixed theme.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The interface language comes from a Language Pack extension: palette, Configure Display Language, then a restart.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+k then ctrl+s lists every shortcut and lets the user change it; ctrl+comma is the normal settings.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+h replaces in the open file; ctrl+shift+h replaces in all files of the folder.",
+   "screen": "find",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/reference/default-keybindings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In the find box: enter next hit, shift+enter previous, alt+c match case, alt+w whole word, alt+r regular expression.",
+   "screen": "find",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Selected text is put into the find box by itself; check the box before replacing.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Replacing in many files shows each change as a comparison first; Replace All then writes all of them.",
+   "screen": "search",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+f does not search in node_modules and other excluded folders unless the exclude switch is turned off.",
+   "screen": "search",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/codebasics",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Find in Folder in an Explorer folder's right-click menu limits the search to that folder.",
+   "screen": "explorer",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/codebasics",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+d selects the next place with the same text; ctrl+shift+l selects all of them, to edit them together.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/codebasics",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "f2 on a variable or function renames the symbol itself, not every piece of text that looks the same.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/reference/default-keybindings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Lines: alt+up or alt+down moves, shift+alt+down copies, ctrl+shift+k deletes; no selecting is needed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+x or ctrl+c with nothing selected takes the whole line.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+alt+f formats the file only if there is a formatter for its language; otherwise a message says there is none.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/codebasics",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Built-in formatters cover JavaScript, TypeScript, JSON, HTML and CSS; Python and others need an extension.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/codebasics",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Sort Lines Ascending and Delete Duplicate Lines (palette) use the whole file unless several lines are selected.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+z switches the wrapping of long lines on or off.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/reference/default-keybindings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The status bar's right end shows the file's language; clicking it lets you choose another.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+space shows suggestions; tab or enter accepts one, so close the list with escape before typing a new line.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/codebasics",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In code, VS Code adds closing brackets and quotes itself: typed text can end up with a double one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+click adds a second cursor: everything typed then appears in several places.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/editing/codebasics",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+v shows a Markdown file as a formatted page; ctrl+k then v shows it beside the text.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+t reopens the tab that was closed last; ctrl+f4 closes the one in front.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/reference/default-keybindings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Program output is in the Terminal or the Debug Console, depending on the debugger; look at both tabs.",
+   "screen": "terminal",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f5 runs with the debugger and stops at breakpoints, ctrl+f5 runs without it, f9 sets a breakpoint on the line.",
+   "screen": "run",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/reference/default-keybindings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "VS Code can debug JavaScript and TypeScript by itself; Python, C++, Java and C# need their extension and tools.",
+   "screen": "run",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A hollow grey breakpoint is not active: that line has no runnable code or the debugger does not support the file.",
+   "screen": "run",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/debugtest/debugging",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "While paused, the highlighted line has not run yet, so a variable it sets still shows its old value.",
+   "screen": "run",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The play button at the top right runs the Python file in the terminal; it comes from the Python extension.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/python/run",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Problems (ctrl+shift+m) lists errors and warnings; f8 goes to the next one.",
+   "screen": "problems",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/reference/default-keybindings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The Debug Console evaluates expressions while paused; it is not a place for shell commands.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/debugtest/debugging",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Save, stage, commit and push are four separate steps: a commit stays on this PC until it is pushed.",
+   "screen": "scm",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/sourcecontrol/staging-commits",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A commit takes what is staged; later edits must be staged again. With nothing staged it may offer to take all: stage first.",
+   "screen": "scm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Source Control, U is a new untracked file, M modified, D deleted.",
+   "screen": "scm",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/sourcecontrol/staging-commits",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Unstage keeps the edits, Discard Changes throws them away and may not be recoverable: ask first.",
+   "screen": "scm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sync pulls first and then pushes, so it both changes local files and uploads; it is not a harmless refresh.",
+   "screen": "scm",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/sourcecontrol/repos-remotes",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Git must be installed separately; without it Source Control cannot make a repository.",
+   "screen": "scm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pressing Commit with an empty message opens a COMMIT_EDITMSG tab: write the message there, or cancel.",
+   "screen": "scm",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/sourcecontrol/staging-commits",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Publish to GitHub creates a repository in the user's account and uploads the code: only if asked.",
+   "screen": "scm",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/sourcecontrol/quickstart",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In Extensions (ctrl+shift+x), Install becomes a gear once it is installed; a new publisher asks for trust first.",
+   "screen": "extensions",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "@id:publisher.name in the extension search finds exactly that extension among similar names.",
+   "screen": "extensions",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The code command can also open a file at a place (-g file:line:column), compare two files (-d and both files) or open a new window (-n).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f12 jumps to where the name under the cursor is defined; alt+left goes back.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/reference/default-keybindings"
+  },
+  {
+   "text": "ctrl+/ (US keyboard) or Edit, Toggle Line Comment comments out the line or selected lines, and again brings them back.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/reference/default-keybindings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+b hides or shows the side bar with the file list.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://code.visualstudio.com/docs/reference/default-keybindings",
+   "documented": "2026-12-23"
+  }
+ ],
+ "programs": {
+  "open_folder": {
+   "args": [
+    "folder",
+    "folder_name"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"{folder} in Visual Studio Code\"",
+    "wait for \"{folder_name}\" 15"
+   ],
+   "after": {
+    "window": "{folder_name}"
+   },
+   "changes": "none",
+   "note": "folder as Echo writes it: Documents\\\\Project. A trust question may come first: only the user answers it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_file": {
+   "args": [
+    "path",
+    "file_name"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+o",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"{file_name}\" 5"
+   ],
+   "after": {
+    "window": "{file_name}"
+   },
+   "changes": "none",
+   "note": "path is the full path. alt+n is Windows' own key for the name box.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_project_file": {
+   "args": [
+    "file_name"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+p",
+    "type \"{file_name}\"",
+    "wait for \"{file_name}\" 5",
+    "press enter"
+   ],
+   "after": {
+    "window": "{file_name}"
+   },
+   "changes": "none",
+   "note": "Needs: a folder is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_line": {
+   "args": [
+    "line"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+g",
+    "type \"{line}\"",
+    "press enter"
+   ],
+   "after": {
+    "see_any": [
+     "Ln {line},",
+     "Lín. {line},"
+    ]
+   },
+   "changes": "none",
+   "note": "Needs: a text file is open in front.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_symbol": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+shift+o",
+    "type \"{name}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": [
+     "{name}"
+    ]
+   },
+   "changes": "none",
+   "note": "Needs: a text file is open in front.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "write_new_file": {
+   "args": [
+    "path",
+    "text",
+    "file_name"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "file.write \"{path}\" \"{text}\"",
+    "press ctrl+o",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"{file_name}\" 5"
+   ],
+   "after": {
+    "file": "{path}",
+    "window": "{file_name}"
+   },
+   "changes": "file",
+   "note": "Fails safely when the file exists: file.write never overwrites.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as": {
+   "args": [
+    "path",
+    "file_name"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"{file_name}\" 5"
+   ],
+   "after": {
+    "file": "{path}",
+    "window": "{file_name}"
+   },
+   "changes": "file",
+   "note": "Needs: a text file is open in front. Only to a new name. If Windows asks whether to replace a file, answer No and ask the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_in_file": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+f",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "press enter"
+   ],
+   "after": {
+    "equals": {
+     "Find": "{text}"
+    },
+    "gone": [
+     "No results"
+    ]
+   },
+   "changes": "none",
+   "note": "Needs: a text file is open in front.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "replace_all_in_file": {
+   "args": [
+    "old",
+    "new"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+f",
+    "press ctrl+a",
+    "type \"{old}\"",
+    "press ctrl+h",
+    "press ctrl+a",
+    "type \"{new}\"",
+    "press ctrl+alt+enter"
+   ],
+   "after": {
+    "equals": {
+     "Find": "{old}",
+     "Replace": "{new}"
+    },
+    "see": [
+     "No results"
+    ]
+   },
+   "changes": "document",
+   "note": "Needs: a text file is open in front. 'No results' is expected unless the new text contains the old one. Not saved yet: ctrl+s. Undo: escape, then ctrl+z.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_folder": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+shift+f",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "press enter",
+    "wait for \"result\" 8"
+   ],
+   "after": {
+    "screen": "search",
+    "see_any": [
+     "results in",
+     "result in",
+     "resultados en",
+     "resultado en"
+    ]
+   },
+   "changes": "none",
+   "note": "Needs: a folder is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "format_file": {
+   "args": [],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+shift+p",
+    "type \"Format Document\"",
+    "press enter"
+   ],
+   "after": {
+    "gone": [
+     "There is no formatter for",
+     "No hay formateador para"
+    ]
+   },
+   "changes": "document",
+   "note": "Needs: a text file is open in front. Not saved yet: ctrl+s.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "sort_lines": {
+   "args": [],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+shift+p",
+    "type \"Sort Lines Ascending\"",
+    "press enter"
+   ],
+   "after": {
+    "window": "●"
+   },
+   "changes": "document",
+   "note": "Needs: a text file is open in front. Works on the whole file unless several lines are selected. No dot in the title if the lines were in order already.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_language": {
+   "args": [
+    "language"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+k",
+    "press m",
+    "wait for \"Select Language Mode\" 3",
+    "type \"{language}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": [
+     "{language}"
+    ]
+   },
+   "changes": "none",
+   "note": "Needs: a text file is open in front. The wait text is English; leave that line out in another language.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_theme": {
+   "args": [
+    "theme"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+k",
+    "press ctrl+t",
+    "type \"{theme}\"",
+    "wait for \"{theme}\" 4",
+    "press enter",
+    "press ctrl+comma",
+    "press ctrl+a",
+    "type \"@id:workbench.colorTheme\""
+   ],
+   "after": {
+    "screen": "settings",
+    "see": [
+     "{theme}"
+    ]
+   },
+   "changes": "app-setting",
+   "note": "Ends on the Color Theme setting, where the chosen name stands; escape closes it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_setting": {
+   "args": [
+    "setting_id"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+comma",
+    "press ctrl+a",
+    "type \"@id:{setting_id}\""
+   ],
+   "after": {
+    "screen": "settings",
+    "equals": {
+     "Search settings": "@id:{setting_id}"
+    }
+   },
+   "changes": "none",
+   "note": "Shows one setting so it can be read or changed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_terminal": {
+   "args": [],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+shift+p",
+    "type \"Terminal: Create New Terminal\"",
+    "press enter"
+   ],
+   "after": {
+    "screen": "terminal"
+   },
+   "changes": "none",
+   "note": "Opens it only; commands typed there run at once on the PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_extension": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+shift+x",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "wait for \"{name}\" 8"
+   ],
+   "after": {
+    "screen": "extensions",
+    "see": [
+     "{name}"
+    ]
+   },
+   "changes": "none",
+   "note": "Only searches. Installing is the user's decision.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "rename_symbol": {
+   "args": [
+    "new_name"
+   ],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press f2",
+    "press ctrl+a",
+    "type \"{new_name}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": [
+     "{new_name}"
+    ]
+   },
+   "changes": "document",
+   "note": "Needs: the cursor is on the variable or function. Other files may change too and stay unsaved: ctrl+k then s saves all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_all": {
+   "args": [],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+k",
+    "press s"
+   ],
+   "after": {
+    "gone": [
+     "●"
+    ]
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_in_file_explorer": {
+   "args": [],
+   "needs": {
+    "app": "code"
+   },
+   "lines": [
+    "press ctrl+k",
+    "press r"
+   ],
+   "after": {
+    "app": "explorer"
+   },
+   "changes": "none",
+   "note": "Needs: a text file is open in front.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a new project with a few files and show it in VS Code",
+   "needs": "a name and a place for the folder",
+   "steps": [
+    {
+     "do": "Make the folder and its files with file.mkdir and file.write, not by typing in the editor",
+     "check": "the file lines report success"
+    },
+    {
+     "do": "Open that folder directly in Visual Studio Code, without the File menu",
+     "check": "the window title contains the folder name"
+    },
+    {
+     "do": "If a trust question shows, tell the user what it asks and let them choose",
+     "check": "the question is gone"
+    },
+    {
+     "do": "Open the main file with ctrl+p and its name",
+     "check": "its name is at the start of the window title and its text is visible"
+    }
+   ],
+   "usual_mistake": "Typing code into the editor line by line: automatic indents and closing brackets change what was typed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change a word or name in every file of a project",
+   "needs": "the folder is open",
+   "steps": [
+    {
+     "do": "Search it first with ctrl+shift+f",
+     "check": "the list says how many results in how many files"
+    },
+    {
+     "do": "Turn on match case (alt+c) or whole word (alt+w) if the list holds things that should stay",
+     "check": "only wanted hits are left"
+    },
+    {
+     "do": "Press ctrl+shift+h and type the new text in the replace box",
+     "check": "each hit shows old and new text"
+    },
+    {
+     "do": "Use Replace All and confirm only when the list is right",
+     "check": "the search finds nothing more, or only the new text"
+    },
+    {
+     "do": "Save all with ctrl+k then s",
+     "check": "no tab has a dot"
+    }
+   ],
+   "usual_mistake": "Replacing without looking at the list: parts of longer words are changed too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Rename a variable or function safely",
+   "needs": "the language has code support",
+   "steps": [
+    {
+     "do": "Open the file and put the cursor on the name (ctrl+f finds it, escape closes the box)",
+     "check": "the cursor stands in the name"
+    },
+    {
+     "do": "Press f2, type the new name, enter",
+     "check": "the name changes in all places in the file"
+    },
+    {
+     "do": "Look at Problems with ctrl+shift+m",
+     "check": "no new errors"
+    },
+    {
+     "do": "Save all with ctrl+k then s",
+     "check": "no tab has a dot"
+    }
+   ],
+   "usual_mistake": "Using find and replace, which also changes comments and other names that contain the word.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Run a Python file and read what it prints",
+   "needs": "Python and the Python extension are installed; the folder is trusted",
+   "steps": [
+    {
+     "do": "Open the .py file",
+     "check": "the title starts with its name"
+    },
+    {
+     "do": "Save it with ctrl+s",
+     "check": "the tab has no dot"
+    },
+    {
+     "do": "Click the play button at the top right (Run Python File)",
+     "check": "a terminal opens below and shows the command"
+    },
+    {
+     "do": "Read the terminal text",
+     "check": "the program's output is there and the prompt is back, or an error names file and line"
+    },
+    {
+     "do": "If the play button is missing, check in Extensions whether Python is installed",
+     "check": "the Python extension shows a gear"
+    }
+   ],
+   "usual_mistake": "Calling it finished while the terminal still waits for input or shows an error.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why a program goes wrong, with the debugger",
+   "needs": "the runtime and its debugger are installed; the folder is trusted",
+   "steps": [
+    {
+     "do": "Open the source file and go to the suspicious line with ctrl+g",
+     "check": "the status bar shows the line"
+    },
+    {
+     "do": "Press f9",
+     "check": "a filled red dot stands beside the line"
+    },
+    {
+     "do": "Press f5 and choose the debugger if asked",
+     "check": "the debug toolbar appears and the program runs or stops at the line"
+    },
+    {
+     "do": "Read VARIABLES at the left",
+     "check": "the values are shown"
+    },
+    {
+     "do": "Step on with f10 and compare the values",
+     "check": "the highlighted line moves by one"
+    },
+    {
+     "do": "Stop with shift+f5",
+     "check": "the debug toolbar is gone"
+    }
+   ],
+   "usual_mistake": "Setting the breakpoint on an empty line or comment: it turns hollow and the program never stops.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give a project its own settings (tab size, format on save, wrap)",
+   "needs": "the project folder is known",
+   "steps": [
+    {
+     "do": "Look with file.list whether the folder has .vscode\\settings.json",
+     "check": "it is there or not"
+    },
+    {
+     "do": "If not, write it with file.write, valid JSON such as {\"editor.tabSize\": 2, \"editor.formatOnSave\": true}",
+     "check": "file.read shows the text"
+    },
+    {
+     "do": "If it is there, open it in VS Code and add the lines inside the braces, with commas",
+     "check": "no error under Problems"
+    },
+    {
+     "do": "Search the setting with @id: and look at the Workspace tab",
+     "check": "it shows the new value"
+    }
+   ],
+   "usual_mistake": "Changing the User tab instead: that changes all projects, not just this one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Set up a build or run command for a project",
+   "needs": "the folder is open and trusted; the command is known",
+   "steps": [
+    {
+     "do": "Write .vscode\\tasks.json with version 2.0.0 and one task: label, type shell, command, group build",
+     "check": "file.read shows it"
+    },
+    {
+     "do": "Open the palette and choose Tasks: Run Task",
+     "check": "the label is in the list"
+    },
+    {
+     "do": "Choose it only if the user wants it run now",
+     "check": "the terminal shows the command's output"
+    },
+    {
+     "do": "Read the end of the terminal",
+     "check": "no error; a check mark or an X shows on the terminal tab"
+    }
+   ],
+   "usual_mistake": "Working with a single open file: tasks exist only for an open folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Record the current state of a project with Git (local commit)",
+   "needs": "Git is installed with the user's name and email",
+   "steps": [
+    {
+     "do": "Open Source Control with ctrl+shift+g",
+     "check": "the changed files are listed, or an Initialize Repository button"
+    },
+    {
+     "do": "If it is not a repository and the user wants one, run Git: Initialize Repository",
+     "check": "Changes lists the files with U"
+    },
+    {
+     "do": "Look at what is listed, for secrets or huge files",
+     "check": "nothing is there that should stay out"
+    },
+    {
+     "do": "Stage the wanted files with +, or Git: Stage All Changes",
+     "check": "they stand under Staged Changes"
+    },
+    {
+     "do": "Click the message box, type a short summary, click Commit",
+     "check": "Staged Changes is empty and the commit is in the graph"
+    }
+   ],
+   "usual_mistake": "Pressing the button when it says Sync or Publish: that uploads. A commit alone never leaves the PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "See what was changed in a file",
+   "needs": "the folder is a Git repository, or the file has unsaved edits",
+   "steps": [
+    {
+     "do": "For unsaved edits: palette, File: Compare Active File with Saved",
+     "check": "two versions side by side"
+    },
+    {
+     "do": "For edits since the last commit: Source Control, click the file under Changes",
+     "check": "two versions side by side, old at the left"
+    },
+    {
+     "do": "Read both sides",
+     "check": "added and removed lines are coloured"
+    }
+   ],
+   "usual_mistake": "Taking the staged version for the newest one: later edits are listed separately under Changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change how the editor looks (font size, theme, wrap)",
+   "needs": "none",
+   "steps": [
+    {
+     "do": "Press ctrl+comma and type @id: with the ID: editor.fontSize, workbench.colorTheme, editor.wordWrap",
+     "check": "exactly that setting shows"
+    },
+    {
+     "do": "Check that the User tab is chosen, unless it is only for this project",
+     "check": "the User tab is the active one"
+    },
+    {
+     "do": "Set the value in its field or list",
+     "check": "a coloured bar appears at its left"
+    },
+    {
+     "do": "Close with escape and look at the text",
+     "check": "the editor looks as asked"
+    }
+   ],
+   "usual_mistake": "Changing the zoom with ctrl+= : that is another setting (window.zoomLevel), not the editor's font size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Clean up a list or log file (sort, no duplicates, no trailing spaces)",
+   "needs": "the file is open; the user wants the file changed",
+   "steps": [
+    {
+     "do": "Save a copy under a new name first with ctrl+shift+s if the original must stay",
+     "check": "the title shows the new name"
+    },
+    {
+     "do": "Run Sort Lines Ascending from the palette",
+     "check": "the lines are in order"
+    },
+    {
+     "do": "Run Delete Duplicate Lines",
+     "check": "no line is there twice"
+    },
+    {
+     "do": "Run Trim Trailing Whitespace",
+     "check": "the file still reads right"
+    },
+    {
+     "do": "Save with ctrl+s",
+     "check": "the tab has no dot"
+    }
+   ],
+   "usual_mistake": "Having a few lines selected: then only those are sorted.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -8,7 +8,7 @@ planner step of a task is kept in its own folder:
                          answered, the lines it chose, thinking, image size, ms
         step-NN.jpg      the exact screenshot the planner saw at that step
 
-Nothing is sent anywhere; it is for improving Echo from real use. API keys
+Typed text is kept as its length only (typed_text.py). Nothing is sent anywhere; it is for improving Echo from real use. API keys
 never reach the planner, so they never reach this folder either. Off unless
 the variable is set; a failure here never stops a task.
 """
@@ -21,6 +21,8 @@ import re
 import threading
 import time
 from pathlib import Path
+
+from ..typed_text import scrub, scrub_obj
 
 _lock = threading.Lock()
 _tasks: dict[str, tuple[Path, int, float]] = {}  # goal -> (folder, steps so far, last use)
@@ -78,7 +80,7 @@ def planner_step(goal: str, system: str, text: str, frame, raw: str, **meta) -> 
         if n == 1:
             (folder / "system-prompt.txt").write_text(system, encoding="utf-8")
         with open(folder / "steps.jsonl", "a", encoding="utf-8") as f:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            f.write(json.dumps(scrub_obj(row), ensure_ascii=False) + "\n")
     except Exception:
         pass
 
@@ -94,7 +96,7 @@ def note_confirm(what: str, reason: str, risk=None) -> None:
         folder = newest[0] if newest else root
         folder.mkdir(parents=True, exist_ok=True)
         with open(folder / "confirms.jsonl", "a", encoding="utf-8") as f:
-            f.write(json.dumps({"at": time.strftime("%H:%M:%S"), "what": what[:300], "reason": reason[:300],
+            f.write(json.dumps({"at": time.strftime("%H:%M:%S"), "what": scrub(what)[:300], "reason": reason[:300],
                                 "risk": risk}, ensure_ascii=False) + "\n")
     except Exception:  # noqa: BLE001 - recording never breaks a task
         pass

@@ -137,6 +137,29 @@ def test_preground_upcoming_reuses_valid_target_and_drops_on_patch_change():
     asyncio.run(run())
 
 
+def test_an_icon_said_by_its_number_is_not_looked_for_on_the_whole_screen():
+    async def run():
+        ring = FrameRing()
+        ring.push(_frame("white"))
+        asked = []
+
+        class Finder:
+            grounder = None
+
+            async def find(self, target, **k):
+                asked.append(target)
+
+        la = PlannerLookahead(ring, Finder())
+        session = SimpleNamespace(ring=ring, state={"front_program": "edge", "front_title": "Home"})
+        for line in ('click @"#7 (highlighter)"', 'click @"icon #3"', 'click @"Search"'):
+            la.preground_upcoming([line], session, job_id=7)
+            await asyncio.sleep(0.01)
+        assert asked == ["Search"]
+        la.cancel()
+
+    asyncio.run(run())
+
+
 def test_operate_plan_uses_lookahead_between_steps(monkeypatch):
     """End-to-end check on LiveAgent._operate_plan: step 1 uses speech prewarm
     and step 2 uses inter-step lookahead without waiting for a serial ax_query."""

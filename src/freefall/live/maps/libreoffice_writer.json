@@ -1,0 +1,1018 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "libreoffice_writer",
+ "exe": ["soffice.bin", "soffice"],
+ "window_ends": ["LibreOffice Writer"],
+ "name": "LibreOffice Writer",
+ "seen_version": null,
+ "docs_version": "LibreOffice 26.8, the version of the online help read for this map",
+ "status": "unverified",
+ "from": "docs",
+ "note": "On Windows all LibreOffice programs run as soffice.bin, so this map has to be chosen by the window title (it ends in LibreOffice Writer), not by the program. Menu names are English and from the help for 26.8; the ribbon-like tabbed view, which the user can switch on, has other places.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window LibreOffice Writer",
+    "menu Styles",
+    "menu Table",
+    "menu Form"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_replace": {
+   "kind": "dialog",
+   "mark": [
+    "window Find and Replace|Find & Replace",
+    "button Replace All",
+    "button Find Next"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pdf_options": {
+   "kind": "dialog",
+   "mark": [
+    "window PDF Options|Export as PDF",
+    "tab Initial View",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as": {
+   "kind": "dialog",
+   "mark": [
+    "window Save As",
+    "field File name",
+    "button Save"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "toc": {
+   "kind": "dialog",
+   "mark": [
+    "window Table of Contents, Index or Bibliography",
+    "tab Type"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "page_style": {
+   "kind": "dialog",
+   "mark": [
+    "window Page Style",
+    "tab Page",
+    "tab Header",
+    "tab Footer"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_table": {
+   "kind": "dialog",
+   "mark": [
+    "window Insert Table",
+    "text Size"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_break": {
+   "kind": "dialog",
+   "mark": [
+    "window Insert Break",
+    "radio Page break",
+    "list Page Style"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "word_count": {
+   "kind": "dialog",
+   "mark": [
+    "window Word Count",
+    "text Characters"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "navigator": {
+   "kind": "page",
+   "mark": [
+    "window LibreOffice Writer",
+    "list Navigate By",
+    "text Navigator"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Find & Replace"
+   ],
+   "to": "find_replace",
+   "key": "ctrl+h",
+   "names": {
+    "en": [
+     "Edit",
+     "Find & Replace"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "any_language": true,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Export As",
+    "item Export as PDF"
+   ],
+   "to": "pdf_options",
+   "names": {
+    "en": [
+     "File",
+     "Export As",
+     "Export as PDF"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Save As"
+   ],
+   "to": "save_as",
+   "key": "ctrl+shift+s",
+   "names": {
+    "en": [
+     "File",
+     "Save As"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "ui_language": "en",
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Insert",
+    "item Table of Contents and Index",
+    "item Table of Contents, Index or Bibliography"
+   ],
+   "to": "toc",
+   "names": {
+    "en": [
+     "Insert",
+     "Table of Contents and Index",
+     "Table of Contents, Index or Bibliography"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Format",
+    "item Page Style"
+   ],
+   "to": "page_style",
+   "names": {
+    "en": [
+     "Format",
+     "Page Style"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Table",
+    "item Insert Table"
+   ],
+   "to": "insert_table",
+   "key": "ctrl+f12",
+   "names": {
+    "en": [
+     "Table",
+     "Insert Table"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "any_language": true,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Insert",
+    "item More Breaks",
+    "item Manual Break"
+   ],
+   "to": "insert_break",
+   "names": {
+    "en": [
+     "Insert",
+     "More Breaks",
+     "Manual Break"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Tools",
+    "item Word Count"
+   ],
+   "to": "word_count",
+   "names": {
+    "en": [
+     "Tools",
+     "Word Count"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu View",
+    "item Navigator"
+   ],
+   "to": "navigator",
+   "key": "f5",
+   "names": {
+    "en": [
+     "View",
+     "Navigator"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "any_language": true,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "A new text document is made faster with Echo's python script tool: save_docx writes headings, lists and tables, and Writer opens the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save As is ctrl+shift+s; f12 is a different command here than in Microsoft Office.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Word files open and can be saved here, but some formatting may be lost: save as .odt first, then in the other format.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save As adds the right ending by itself; a name like list.txt with the type ODF becomes list.txt.odt, so set the file type first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PDF comes from File, Export As, Export as PDF; the Export button then asks for the name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without the screen: soffice --headless --convert-to pdf --outdir FOLDER FILE turns a document into a PDF in another folder.",
+   "route": "CLI",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Echo's open cannot give switches to soffice, so the command line is for other tools; use the export menu.",
+   "route": "CLI",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Echo cannot read .odt files without opening them; for a look without the screen save a copy as .docx first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+m takes hand-made formatting off the selection, so that the style shows again.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+h opens Find & Replace; ctrl+f only opens the search bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+shift+v pastes text without its formatting; ctrl+shift+v opens the list of ways to paste.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+q closes all of LibreOffice, not only this document; ctrl+f4 closes one document.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A menu shows its shortcuts at the right edge; f10 opens the first menu and escape closes it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without a menu bar at the top, ctrl+alt+shift+home shows or hides it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A command that is grey or missing in a menu needs another selection first: text, a cell, a table or an object.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Escape closes a dialog without keeping the changes.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a dialog, alt+down opens the list that has the focus and space changes a ticked box.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 to ctrl+5 make the paragraph a heading of that level, ctrl+0 makes it body text; nothing has to be selected.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Headings made with a heading style feed the table of contents and the Navigator; big bold text does not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Table of contents: put the cursor there, Insert, Table of Contents and Index, first entry of the submenu, then OK.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The table of contents does not follow later edits: right-click it and choose Update Index or Table of Contents.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools, Update, All Indexes and Tables renews every table of contents and index at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Page size, direction, margins, header and footer belong to a page style, not to a page: a change hits all pages of that style.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The page style of the current page stands in the bar at the bottom of the window; read it before changing page settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Landscape for all pages: Format, Page Style, Page, Landscape.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Landscape for some pages only: Insert, More Breaks, Manual Break, Page break with the page style Landscape, and later one back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+enter starts a new page; backspace in front of the first letter of that page removes the break again.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A page break right before a table is removed in the table's properties, on Text Flow, not with backspace.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+enter is a new line in the same paragraph; enter starts a new paragraph.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert, Page Numbers puts numbers into the header or footer of the current page style in one step.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert, Field, Page Number puts one number at the cursor; use it inside a header or footer, or it only stands on one page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the words Page number stand there instead of a number, field names are shown: ctrl+f9 switches back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Another first page number: Format, Paragraph, Text Flow, Breaks: tick Insert and With Page Style, then set the number.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Header or footer: Insert, Header and Footer, then Header or Footer and the page style named in the status bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Different headers in one document need different page styles; without them a change shows on all pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Different left and right pages: Format, Page Style, Header, and untick Same content left/right.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+pageup jumps from the text into the header, ctrl+pagedown into the footer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The number of words stands in the bar at the bottom; with text selected it counts only that text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A table is made with ctrl+f12 or Table, Insert Table; the Table commands work only with the cursor in a table.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+a in a table takes only the cell, a second time the whole table. In Spanish the help gives ctrl+e for select all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With whole table cells selected, ctrl+shift+delete deletes the rows, and with all rows selected the table.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Table, Header Rows Repeat Across Pages shows the first row on every page the table fills.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tracking changes: Edit, Track Changes, Record. The same entry stops it; a tick beside it means that it is on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While recording, deleted text stays visible, crossed out in colour; that is not a failed delete.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A date from Insert, Field, More Fields can be fixed or change at every opening; choose Date (fixed) for letters.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f9 updates fields and ctrl+f10 shows or hides paragraph marks and spaces.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f5 opens the Navigator, a list of headings, tables and pictures for jumping to one of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f11 opens the list of styles; a double click on one applies it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f12 turns the paragraph into a numbered list and shift+f12 into a bulleted one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+up and ctrl+alt+down move the whole paragraph.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Cells pasted from Calc become an embedded sheet; for a real table choose Paste Special, Formatted text.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "save_document_as": {
+   "does": "Saves the document under a new name and goes on with that file.",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"Save As\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 20"
+   ],
+   "after": {
+    "file": "{path}",
+    "window": "{name}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .odt; name: the file name for the title. Stops at the question if the name is taken. Needs the Windows file window, which can be switched off in the options.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_pdf": {
+   "does": "Exports the document as a new PDF.",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Export As\"",
+    "click @\"Export as PDF\"",
+    "click @\"Export\"",
+    "wait for \"File name\" 10",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 60"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .pdf. The name box must have the focus when the file window opens, with the old name selected.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "replace_everywhere": {
+   "does": "Replaces a text in the whole document.",
+   "args": [
+    "old",
+    "new"
+   ],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "press ctrl+h",
+    "wait for \"Find and Replace\" 5",
+    "fill \"Find\" \"{old}\" \"Replace\" \"{new}\"",
+    "click @\"Replace All\"",
+    "wait 2",
+    "press escape"
+   ],
+   "after": {
+    "see": "{new}",
+    "gone": "Replace All"
+   },
+   "changes": "document",
+   "note": "Old ticks in the window, such as Current selection only, still count.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "clear_formatting": {
+   "does": "Takes hand-made formatting off the selected text or cells.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "press ctrl+m",
+    "wait 1"
+   ],
+   "after": {
+    "window": "LibreOffice Writer"
+   },
+   "changes": "document",
+   "any_language": true,
+   "note": "Something has to be selected first. The check is weak: look at the text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_heading_1": {
+   "does": "Writes a heading of level 1 at the end of the text.",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "press ctrl+end",
+    "press enter",
+    "press ctrl+1",
+    "type \"{text}\"",
+    "press enter",
+    "press ctrl+0"
+   ],
+   "after": {
+    "see": "{text}",
+    "window": "LibreOffice Writer"
+   },
+   "changes": "document",
+   "any_language": true,
+   "note": "Weak check: the text is also visible in a wrong field. Read the end of the page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_heading_2": {
+   "does": "Writes a heading of level 2 at the end of the text.",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "press ctrl+end",
+    "press enter",
+    "press ctrl+2",
+    "type \"{text}\"",
+    "press enter",
+    "press ctrl+0"
+   ],
+   "after": {
+    "see": "{text}",
+    "window": "LibreOffice Writer"
+   },
+   "changes": "document",
+   "any_language": true,
+   "note": "Weak check: the text is also visible in a wrong field. Read the end of the page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_text_at_end": {
+   "does": "Adds a paragraph at the end of the text.",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "press ctrl+end",
+    "press enter",
+    "press ctrl+0",
+    "type \"{text}\""
+   ],
+   "after": {
+    "see": "{text}",
+    "window": "LibreOffice Writer"
+   },
+   "changes": "document",
+   "any_language": true,
+   "note": "Weak check: the text is also visible in a wrong field. If the document ends in a table, the cursor may be in its last cell.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_contents": {
+   "does": "Puts a table of contents at the cursor.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "click @\"Insert\"",
+    "click @\"Table of Contents and Index\"",
+    "click @\"Table of Contents, Index or Bibliography\"",
+    "wait for \"Type\" 5",
+    "click @\"OK\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": "Table of Contents",
+    "gone": "Type and Title"
+   },
+   "changes": "document",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "update_all_contents": {
+   "does": "Renews all tables of contents and indexes.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "click @\"Tools\"",
+    "click @\"Update\"",
+    "click @\"All Indexes and Tables\"",
+    "wait 2"
+   ],
+   "after": {
+    "window": "LibreOffice Writer"
+   },
+   "changes": "document",
+   "note": "Weak check: compare the entries with the headings.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_page_style": {
+   "does": "Opens the settings for paper, margins, header and footer.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "click @\"Format\"",
+    "click @\"Page Style\"",
+    "wait for \"Page Style\" 5"
+   ],
+   "after": {
+    "screen": "page_style"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_landscape": {
+   "does": "Turns all pages with the current page style to landscape.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "click @\"Format\"",
+    "click @\"Page Style\"",
+    "click @\"Page\"",
+    "click @\"Landscape\"",
+    "click @\"OK\"",
+    "wait 1"
+   ],
+   "after": {
+    "gone": "Landscape",
+    "window": "LibreOffice Writer"
+   },
+   "changes": "document",
+   "note": "Look at the page afterwards: it must be wider than high.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_word_count": {
+   "does": "Shows words and characters of the document or the selection.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "click @\"Tools\"",
+    "click @\"Word Count\"",
+    "wait for \"Characters\" 5"
+   ],
+   "after": {
+    "window": "Word Count"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_insert_table": {
+   "does": "Opens the window for a new table.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "press ctrl+f12",
+    "wait 1"
+   ],
+   "after": {
+    "window": "Insert Table"
+   },
+   "changes": "none",
+   "note": "The Spanish window title is not shown in the source; only the key is.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_page_numbers": {
+   "does": "Opens the window that puts page numbers into header or footer.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Writer"
+   },
+   "lines": [
+    "click @\"Insert\"",
+    "click @\"Page Numbers\"",
+    "wait 1"
+   ],
+   "after": {
+    "window": "Page Number"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Report with contents, page numbers and headings",
+   "needs": "the text and the names of the chapters",
+   "steps": [
+    {
+     "do": "Give each chapter line the style of a heading with ctrl+1 or ctrl+2",
+     "check": "the style box shows Heading 1 or 2"
+    },
+    {
+     "do": "Open Insert, Page Numbers and confirm",
+     "check": "every page has its own number"
+    },
+    {
+     "do": "Put the cursor on an empty line at the start and insert the table of contents",
+     "check": "all chapters are listed"
+    },
+    {
+     "do": "Insert a page break after it with ctrl+enter",
+     "check": "the first chapter starts on a new page"
+    },
+    {
+     "do": "Right-click the contents and update",
+     "check": "its page numbers match the chapters"
+    },
+    {
+     "do": "Save under a new name",
+     "check": "the title shows the name"
+    }
+   ],
+   "usual_mistake": "Making headings by hand with bold letters: the contents stay empty.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "One wide table on a landscape page",
+   "needs": "where the table stands",
+   "steps": [
+    {
+     "do": "Put the cursor before the table and choose Insert, More Breaks, Manual Break",
+     "check": "the window is open"
+    },
+    {
+     "do": "Choose Page break and the page style Landscape",
+     "check": "both are set"
+    },
+    {
+     "do": "Confirm",
+     "check": "the table's page is wide, the page before still upright"
+    },
+    {
+     "do": "Put the cursor after the table and insert a break with the former page style",
+     "check": "the text goes on upright"
+    },
+    {
+     "do": "Look at the bar at the bottom on each page",
+     "check": "the right page style is named"
+    }
+   ],
+   "usual_mistake": "Changing the direction in Format, Page Style: that turns all pages of the style.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "First page without header",
+   "needs": "the text of the header",
+   "steps": [
+    {
+     "do": "Open the list of styles with f11 and show the page styles",
+     "check": "First Page and Default Page Style are in the list"
+    },
+    {
+     "do": "Put the cursor on the first page and double-click First Page",
+     "check": "the bar at the bottom shows First Page"
+    },
+    {
+     "do": "Go to page two",
+     "check": "the bar shows Default Page Style"
+    },
+    {
+     "do": "Add the header with Insert, Header and Footer, Header, Default Page Style",
+     "check": "a header box is on page two"
+    },
+    {
+     "do": "Write the header",
+     "check": "it is on all pages but the first"
+    }
+   ],
+   "usual_mistake": "Adding the header to all styles: then the first page has it too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give a Word file back without surprises",
+   "needs": "the .docx file",
+   "steps": [
+    {
+     "do": "Open it and save a copy under a new name at once",
+     "check": "the original is untouched"
+    },
+    {
+     "do": "Turn on Edit, Track Changes, Record if the other side wants to see the changes",
+     "check": "a tick is at the entry"
+    },
+    {
+     "do": "Make the changes",
+     "check": "new text is coloured"
+    },
+    {
+     "do": "Save and keep the Word format when asked",
+     "check": "the name still ends in .docx"
+    },
+    {
+     "do": "Export a PDF too",
+     "check": "the other side can see how it should look"
+    }
+   ],
+   "usual_mistake": "Saving only as .odt when the other side needs Word.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

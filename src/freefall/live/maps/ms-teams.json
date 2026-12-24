@@ -1,0 +1,784 @@
+{
+ "format": 1,
+ "app": "ms-teams",
+ "sends_with_enter": true,
+ "name": "Microsoft Teams",
+ "seen_version": null,
+ "docs_version": "new Teams for Windows, docs read 2026-12-22 (the pages give no version number)",
+ "note": "Shortcuts are the desktop app's defaults on a US keyboard; the user can change them in the shortcuts window. Teams in a browser uses other keys for many of them. Nothing here sends, posts, calls or invites.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button Settings and more",
+    "field Search"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "shortcuts": {
+   "kind": "dialog",
+   "mark": [
+    "text Keyboard shortcuts",
+    "button Edit shortcut"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "chat": {
+   "kind": "page",
+   "mark": [
+    "button Actions and apps",
+    "button Send"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_in_chat": {
+   "kind": "page",
+   "mark": [
+    "text Find in chat",
+    "button Go"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "results": {
+   "kind": "page",
+   "mark": [
+    "button Messages",
+    "button Files",
+    "button Group chats"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button Settings and more",
+    "item Keyboard shortcuts"
+   ],
+   "key": "ctrl+period",
+   "to": "shortcuts",
+   "names": {
+    "en": [
+     "Settings and more",
+     "Keyboard shortcuts"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "chat",
+   "key": "ctrl+f",
+   "to": "find_in_chat",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "ctrl+period lists all shortcuts of this Teams; the user can change any of them there, so look there when a key does nothing.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+e goes to the search box at the top; in Teams in a browser it is ctrl+alt+e.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+g goes to a chat or channel by name, the short way to a conversation in the desktop app and in the browser.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Typing / in the search box shows commands; /goto lists chats and channels to jump to.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/teams/chat/search-for-messages-and-more-in-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+n starts a new chat in the desktop app; in a browser it is left alt+n.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+1 to ctrl+9 open the apps on the app bar by their order, so a changed or added app moves every number.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+r puts the cursor in the message box in the desktop app, ctrl+l goes to the chat list and ctrl+m to the messages.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the message box enter sends and shift+enter starts a new line.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+x makes the message box bigger with all formatting; in that big box ctrl+enter sends.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+f searches only the open chat or channel; the hits are listed on the right under Find in chat.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/teams/chat/search-for-messages-and-more-in-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Teams keeps its own form of Markdown: one star on each side is bold, not two.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the message box _text_ is italic, ~text~ is struck through and `text` is code; ctrl+z takes the formatting back.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/teams/chat/use-markdown-formatting-in-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "- or * and a space start a bullet list, 1. and a space a numbered list, > a quote and three backticks a code block.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+v pastes without formatting; use it for a long link, which Teams may otherwise show shortened.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/teams/chat/send-a-file-picture-or-link-in-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+shift+o attaches a file to the message; the button way is Actions and apps, then Attach file.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Attach file offers recent files, Attach cloud files, and Upload from this device for a file on the PC.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/teams/chat/send-a-file-picture-or-link-in-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Teams checks whether the people in the chat may open an attached file before the message goes out.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A message can be scheduled only in a conversation that is already open with that person.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/teams/chat/schedule-chat-messages-in-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Schedule message is under Actions and apps; a scheduled message goes out by itself at that time, so it counts as sending.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An edited message is saved with Done; there is no limit on how often a sent message can be edited.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/teams/chat/edit-or-delete-a-sent-message-in-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A deleted own message leaves an Undo on its place; the company can switch editing and deleting off.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The same chat cannot be open in two windows, but different chats can each have their own.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Double-clicking a chat's name in the list, or ctrl+o, opens that conversation in its own window.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A chat in its own window lacks some features, such as scheduling a meeting; go back to the main window for those.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Important marks the message with the word IMPORTANT! for everyone in the chat; it is under Set delivery options.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/teams/chat/mark-a-message-as-important-in-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+shift+a starts an audio call and alt+shift+v a video call at once in the open chat: never press them to look around.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In a call ctrl+shift+m turns the microphone on or off and ctrl+shift+o the camera; the same key does both directions.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a call ctrl+shift+e opens the tray for sharing the screen and ctrl+shift+h hangs up.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+k raises the hand, and pressed again it lowers it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Holding ctrl+space unmutes for a moment only if that is switched on in Settings, Privacy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+escape marks everything as read; ctrl+alt+u shows only unread chats and ctrl+alt+z clears all filters.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the chat list looks too short, a filter may be on: ctrl+alt+z clears all filters.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In the calendar alt+n makes a new event and alt+shift+3 shows the week, alt+shift+4 the month, alt+shift+y today.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In an event form ctrl+s saves, and with people invited it can send the invitation; ctrl+enter sends it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Search results can be narrowed by Messages, Files and Group chats, then by From, Date and Teams and channels.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/teams/chat/search-for-messages-and-more-in-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A group chat is found by its name or by the names of the people in it.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/teams/chat/search-for-messages-and-more-in-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The Shared tab of a chat or channel lists its files and links.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/teams/chat/search-for-messages-and-more-in-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A link teams.microsoft.com/l/chat/0/0?users= with an email address opens the chat with exactly that account.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If that chat already exists, the link opens the existing chat instead of a new one.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/deep-link-workflow",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+p shows or hides the details pane of the open conversation.",
+   "screen": "chat",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Mute a chat: point at it in the list, More options, Mute; @mentions still notify. Unmute there undoes it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/teams/chat/hide-unhide-mute-add-a-chat-to-favorites-or-mark-a-chat-as-unread-in-microsoft-teams",
+   "documented": "2026-12-23"
+  }
+ ],
+ "programs": {
+  "search_everything": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "ms-teams"
+   },
+   "lines": [
+    "press ctrl+e",
+    "type \"{text}\"",
+    "press enter",
+    "wait for \"Messages\" 8"
+   ],
+   "after": {
+    "see": [
+     "{text}",
+     "Messages"
+    ]
+   },
+   "changes": "none",
+   "note": "Desktop app only; in a browser the key is ctrl+alt+e.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_conversation": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "ms-teams"
+   },
+   "lines": [
+    "press ctrl+g",
+    "type \"{name}\"",
+    "wait for \"{name}\" 5"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "note": "Stops at the list on purpose: read the rows, then choose the one that is exactly the right person, group or channel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_in_open_chat": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "ms-teams"
+   },
+   "lines": [
+    "press ctrl+f",
+    "type \"{text}\"",
+    "press enter",
+    "wait for \"Find in chat\" 5"
+   ],
+   "after": {
+    "see": [
+     "Find in chat",
+     "{text}"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_shortcuts": {
+   "args": [],
+   "needs": {
+    "app": "ms-teams"
+   },
+   "lines": [
+    "press ctrl+period",
+    "wait for \"Keyboard shortcuts\" 5"
+   ],
+   "after": {
+    "see": "Keyboard shortcuts"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_unread_chats": {
+   "args": [],
+   "needs": {
+    "app": "ms-teams"
+   },
+   "lines": [
+    "press ctrl+alt+u",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "app": "ms-teams"
+   },
+   "changes": "none",
+   "note": "Only filters the list; clear_filters undoes it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "clear_filters": {
+   "args": [],
+   "needs": {
+    "app": "ms-teams"
+   },
+   "lines": [
+    "press ctrl+alt+z",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "app": "ms-teams"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_settings": {
+   "args": [],
+   "needs": {
+    "app": "ms-teams"
+   },
+   "lines": [
+    "press ctrl+comma",
+    "wait for \"Settings\" 5"
+   ],
+   "after": {
+    "see": "Settings"
+   },
+   "changes": "none",
+   "note": "Desktop app; in a browser it is ctrl+shift+comma.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Write a chat message to one person and leave it for the user to send",
+   "needs": "the person's full name or, better, work email address, and the text",
+   "steps": [
+    {
+     "do": "Press ctrl+g and write the person's name",
+     "check": "a list with that name shows"
+    },
+    {
+     "do": "Compare every row with the name; if two people or a group fit, ask the user which one",
+     "check": "exactly one row is the right one"
+    },
+    {
+     "do": "Choose that row",
+     "check": "the name at the top of the conversation is the person, and it is not a group"
+    },
+    {
+     "do": "Read the last messages if there are any",
+     "check": "they fit what the user said about this person"
+    },
+    {
+     "do": "Press ctrl+r and write the text, with shift+enter for new lines",
+     "check": "the whole text is in the message box and nothing was sent"
+    },
+    {
+     "do": "Stop and ask the user: say who the chat is with, read the text back, and wait for a yes",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Trusting the first hit of a search: names repeat, and group chats carry the same names. Pressing enter for a new line sends half a message.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Open the right chat from an email address with a draft in it",
+   "needs": "the exact work email address and the text",
+   "steps": [
+    {
+     "do": "Open https://teams.microsoft.com/l/chat/0/0?users=ADDRESS&message=TEXT, with spaces in the text written as %20",
+     "check": "Teams or a page that offers to open Teams shows"
+    },
+    {
+     "do": "If the page asks, let it open the Teams app",
+     "check": "the Teams window is in front"
+    },
+    {
+     "do": "Read the name at the top of the conversation",
+     "check": "it is the person with that address"
+    },
+    {
+     "do": "Read the message box",
+     "check": "the text is there in full; nothing was sent"
+    },
+    {
+     "do": "Stop and ask the user before anything is sent",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Leaving out the check of the name because the address looked right, or writing a second message on top of the draft.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Write a post for a channel and leave it for the user to post",
+   "needs": "team name, channel name and the text",
+   "steps": [
+    {
+     "do": "Press ctrl+g and write the channel's name",
+     "check": "the channel shows in the list"
+    },
+    {
+     "do": "Look at the team that belongs to it: many teams have a channel with the same name",
+     "check": "the team is the one the user named"
+    },
+    {
+     "do": "Open it",
+     "check": "channel and team name are at the top"
+    },
+    {
+     "do": "Start a new post in the channel, not a reply under someone else's post",
+     "check": "an empty message box for a new post shows"
+    },
+    {
+     "do": "Write the text",
+     "check": "the text is complete in the box"
+    },
+    {
+     "do": "Stop and ask the user: name the team and channel and say that all its members will see it",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Writing in the General channel of another team, or answering in an old thread instead of a new post.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Attach a file from the PC to a message",
+   "needs": "the right chat open, and the full path of the file",
+   "steps": [
+    {
+     "do": "Check the name at the top of the conversation",
+     "check": "it is the person or group the user named"
+    },
+    {
+     "do": "Press alt+shift+o, or click Actions and apps and then Attach file",
+     "check": "choices for the file show"
+    },
+    {
+     "do": "Choose Upload from this device",
+     "check": "a Windows file window opens"
+    },
+    {
+     "do": "Press alt+n, write the full path and click Open",
+     "check": "the file window is gone"
+    },
+    {
+     "do": "Wait until the file shows on the message and its progress mark is gone",
+     "check": "the file name is in the message box"
+    },
+    {
+     "do": "Stop and ask the user before sending",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Sending while the file is still uploading, or choosing an older cloud copy with the same name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find what someone wrote",
+   "needs": "a word from the message; perhaps the person or the date",
+   "steps": [
+    {
+     "do": "Press ctrl+e, write the word and press enter",
+     "check": "a page of results shows"
+    },
+    {
+     "do": "Choose Messages",
+     "check": "only messages are listed"
+    },
+    {
+     "do": "Use From for the person and Date for the time",
+     "check": "the list gets shorter and the filters show their values"
+    },
+    {
+     "do": "Open the hit",
+     "check": "the conversation opens at that message"
+    }
+   ],
+   "usual_mistake": "Using ctrl+f first: it looks only in the chat that is open now.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare a meeting for the user to check",
+   "needs": "title, date, start and end, and who should come",
+   "steps": [
+    {
+     "do": "Open the calendar and go to the right week",
+     "check": "the date is visible"
+    },
+    {
+     "do": "Press alt+n for a new event",
+     "check": "an empty form shows"
+    },
+    {
+     "do": "Write the title and set date, start and end",
+     "check": "the form shows the right day and both times"
+    },
+    {
+     "do": "Write the people into the field for attendees and pick each from the list",
+     "check": "each one shows with full name or address"
+    },
+    {
+     "do": "Read everything back and compare the time zone if people are elsewhere",
+     "check": "all values are as asked"
+    },
+    {
+     "do": "Stop and ask the user: saving with people in it can send the invitations",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Pressing ctrl+s to save a draft: with people in it, that is the invitation.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Schedule a message",
+   "needs": "the right chat open, the text, a date and a time",
+   "steps": [
+    {
+     "do": "Check the name at the top of the conversation",
+     "check": "it is the person or group the user named"
+    },
+    {
+     "do": "Write the text with shift+enter for new lines",
+     "check": "the text is complete in the box"
+    },
+    {
+     "do": "Click Actions and apps, then Schedule message",
+     "check": "a small window with date and time opens"
+    },
+    {
+     "do": "Set date and time and click Continue",
+     "check": "the time shows with the message"
+    },
+    {
+     "do": "Stop and ask the user: after Send it goes out by itself at that time",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Leaving after Continue: the message is not scheduled until Send, which only the user allows.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Correct a message that was already sent",
+   "needs": "the chat, the wrong text and the right text",
+   "steps": [
+    {
+     "do": "Open the chat and point at the user's own message",
+     "check": "buttons for the message show"
+    },
+    {
+     "do": "Choose Edit",
+     "check": "the text can be changed"
+    },
+    {
+     "do": "Change only what is wrong",
+     "check": "the new text is right"
+    },
+    {
+     "do": "Stop and ask the user: after Done everyone in the chat sees the new text",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Writing a second message instead, or editing when the company has switched it off: then there is no Edit.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Look something up in a busy chat list",
+   "needs": "what to look for: unread chats, channels or meeting chats",
+   "steps": [
+    {
+     "do": "Press ctrl+alt+u for unread, ctrl+alt+a for channels or ctrl+alt+b for meeting chats",
+     "check": "the list changes and shows a filter"
+    },
+    {
+     "do": "Read the names in the list",
+     "check": "the wanted conversation is there or clearly is not"
+    },
+    {
+     "do": "Press ctrl+alt+z to clear the filter again",
+     "check": "the full list is back"
+    }
+   ],
+   "usual_mistake": "Leaving the filter on: later the user misses chats that are only hidden.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

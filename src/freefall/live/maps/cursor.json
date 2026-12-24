@@ -1,0 +1,720 @@
+{
+ "format": 1,
+ "app": "cursor",
+ "exe": [
+  "cursor.exe"
+ ],
+ "name": "Grok Build (called Cursor until 30 November 2026)",
+ "seen_version": null,
+ "docs_version": "Grok Build desktop app, versions 3.24 to 3.35, official documentation read in December 2026 (cursor.com/docs now leads to docs.grok.com/build)",
+ "sends_with_enter": true,
+ "note": "Code editor made from VS Code, with AI agents. Two windows: the editor, and the Agents Window. Enter in the chat box gives the agent a job: it costs usage and can change files and run commands.",
+ "screens": {
+  "editor": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Edit",
+    "menu Terminal"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "extensions": {
+   "kind": "page",
+   "mark": [
+    "text Extensions",
+    "button Install"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "page",
+   "mark": [
+    "text General",
+    "text Privacy Mode",
+    "text Agents"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "approvals": {
+   "kind": "page",
+   "mark": [
+    "text Auto-review",
+    "text Allowlist",
+    "text Run Everything"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "rules": {
+   "kind": "page",
+   "mark": [
+    "text Rules",
+    "button New"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "editor",
+   "how": [
+    "button Extensions"
+   ],
+   "key": "ctrl+shift+x",
+   "to": "extensions",
+   "names": {
+    "en": [
+     "Extensions"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "The program Cursor was renamed Grok Build at the end of November 2026; both names mean the same app, and the logo stayed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "There is also Grok Build TUI, the command grok in a terminal: that is another program.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Agents Window is for running many agents; the editor is the classic view with files, tabs and extensions.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "From the editor to the Agents Window: Ctrl+Shift+P, then Open Agents Window. Back again: Ctrl+Shift+P, then Open IDE.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Something named in a guide is missing: perhaps the other of the two windows is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Shift+P opens the command palette, which finds every command by name; the surest way in both windows.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+P finds a file by name, Ctrl+Shift+F searches in all files.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Open Folder opens a project; without a folder the agent has no files to work with.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Most keys are those of VS Code, but Ctrl+K and Ctrl+L open the agent here.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+I opens and closes the agent at the side.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The first press of Ctrl+I shows the panel, the second hides it: look whether it is open before pressing.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Shift+J opens the program's own settings; Ctrl and comma the general editor settings.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "All keys: Ctrl+R and then Ctrl+S. Here they can be changed.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the chat box Enter gives the job at once, or puts it in the queue while the agent works.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Enter in the chat box sends at once, even in the middle of the agent's work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Enter with suggested changes on the screen accepts all of them; Ctrl+Shift+Backspace rejects all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Shift+Backspace while the agent works stops it; so does the button Stop.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Marked code and Ctrl+L starts a new chat with it; Ctrl+Shift+L adds it to the open chat.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Four ways of working: Agent changes files, Ask only answers, Plan writes a plan first, Debug looks for a fault.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+Tab in the chat box changes between Agent, Ask, Plan and Debug; read the name in the box before sending.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For questions about code choose Ask: it cannot change anything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Plan nothing is built until the button Build is pressed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Switching the agent's mode starts with an empty memory: tell it again what it must know.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.grok.com/build/agents-window/help/ai-features/agent"
+  },
+  {
+   "text": "Ctrl and slash changes the AI model; dearer models use up the plan faster.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "@ in the chat box adds a file, folder, terminal output or the last Git changes to the question.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A picture or a log can be pasted into the chat box with Ctrl+V.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Shift+Space turns dictation on and off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The agent's changes are already in the files while it works; reviewing means keeping or rejecting them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Restore Checkpoint, at an earlier message, brings the files back to that time; the chat stays.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Checkpoints are only on this PC and only for the agent's changes; Git is the real safety copy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Before a large job commit with Git, so that everything can be compared and taken back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "How freely commands run is set in Settings > Agents > Approvals & Execution.",
+   "screen": "approvals",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Auto-review runs known commands and has others checked; it can err and is no safety wall.",
+   "screen": "approvals",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Run Everything runs every tool call and command without asking: never turn it on for the user.",
+   "screen": "approvals",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Allowlist runs only commands from the user's own list.",
+   "screen": "approvals",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A question of the agent whether a command may run: read the command to the user and let the user decide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Grey text at the cursor is a suggestion: Tab takes it, Esc refuses it, Ctrl+Right takes one word.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tab again jumps to the next likely place, so Tab does not always indent.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The word Tab at the lower right switches suggestions off for a time, for a file type or everywhere.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Privacy Mode is under General; with it on, code is not used for training. Code is still sent to AI firms.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": ".cursorignore hides files from the agent's own reading, but its terminal and MCP tools can still open them: no safe place for secrets.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The agent does not see a file: look into .cursorignore (it blocks @ too) and .gitignore.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Extensions come from Open VSX, not from Microsoft's shop; some are missing or have another maker.",
+   "screen": "extensions",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The same name can belong to someone else here: look at the publisher before installing.",
+   "screen": "extensions",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Light or dark: Ctrl+Shift+P, then Preferences: Color Theme; the arrow keys show each one at once.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "General > Account > VS Code Import takes over extensions, keys and settings from VS Code.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rules are lasting instructions for the agent; Ctrl+Shift+P, then Open Rules.",
+   "screen": "rules",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file AGENTS.md in the project's main folder is read by the agent without any setting.",
+   "screen": "rules",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Old versions can be blocked from use. To update: Ctrl+Shift+P, then Attempt Update.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Update required means only the agent is blocked; chats and settings are kept.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A blank window at the start: quit the program fully, also in the tray, and open it again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slow typing usually comes from an extension; switch them off one by one.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "search_in_files": {
+   "does": "Opens the search through all files",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+shift+f",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "see": [
+     "Search"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "toggle_agent": {
+   "does": "Shows or hides the agent at the side",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+i",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "editor"
+   },
+   "changes": "app-setting",
+   "note": "It switches back and forth. Nothing is sent.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_app_settings": {
+   "does": "Opens the program's own settings",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+shift+j",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "Privacy Mode",
+     "General"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Ask how a piece of code works",
+   "needs": "The project is open",
+   "steps": [
+    {
+     "do": "Open the agent with Ctrl+I if it is not there",
+     "check": "The chat box shows"
+    },
+    {
+     "do": "Press Shift+Tab until Ask is shown",
+     "check": "The box says Ask"
+    },
+    {
+     "do": "Type the question and add the file with @",
+     "check": "The file's name shows as a label"
+    },
+    {
+     "do": "Press Enter after the user agrees with the text",
+     "check": "An answer is written"
+    },
+    {
+     "do": "Read the files it names",
+     "check": "They fit the answer"
+    },
+    {
+     "do": "Look at the list of changed files",
+     "check": "Nothing was changed"
+    }
+   ],
+   "usual_mistake": "Asking while Agent is set, which may start to change files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Let the agent change something",
+   "needs": "A clear wish and saved work in Git",
+   "steps": [
+    {
+     "do": "Look in Source Control for unsaved changes",
+     "check": "They are committed or known"
+    },
+    {
+     "do": "Open a new chat with Ctrl+N in the agent",
+     "check": "It is empty"
+    },
+    {
+     "do": "Press Shift+Tab until Agent is shown",
+     "check": "The box says Agent"
+    },
+    {
+     "do": "Write what should change, where, and how one can see that it works",
+     "check": "It is clear"
+    },
+    {
+     "do": "Press Enter after the user's yes",
+     "check": "The agent starts"
+    },
+    {
+     "do": "A command waits for permission: tell the user what it does",
+     "check": "The user decides"
+    },
+    {
+     "do": "Look through each changed file",
+     "check": "Only wanted changes are there"
+    },
+    {
+     "do": "Run the program or its tests",
+     "check": "It works"
+    },
+    {
+     "do": "Wrong: press Restore Checkpoint at the message before",
+     "check": "The files are as before"
+    }
+   ],
+   "usual_mistake": "Accepting all without looking, or a wish so short that the agent has to guess.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Plan a larger job first",
+   "needs": "What the result should be",
+   "steps": [
+    {
+     "do": "Open the agent and press Shift+Tab until Plan",
+     "check": "The box says Plan"
+    },
+    {
+     "do": "Describe the job and press Enter",
+     "check": "It looks through the project"
+    },
+    {
+     "do": "Answer its questions",
+     "check": "It goes on"
+    },
+    {
+     "do": "Read the plan, which opens like a file",
+     "check": "Each step is understood"
+    },
+    {
+     "do": "Change what is wrong in the text",
+     "check": "It is right"
+    },
+    {
+     "do": "Press Build after the user's yes",
+     "check": "The work starts"
+    },
+    {
+     "do": "Look through the changes at the end",
+     "check": "They follow the plan"
+    }
+   ],
+   "usual_mistake": "Pressing Build before reading; correcting the plan is much cheaper.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Undo what the agent did",
+   "needs": "The message after which it went wrong",
+   "steps": [
+    {
+     "do": "Stop the agent if it still works",
+     "check": "It is still"
+    },
+    {
+     "do": "Go up in the chat to the last good message",
+     "check": "It shows"
+    },
+    {
+     "do": "Point at it and find Restore Checkpoint",
+     "check": "The button shows"
+    },
+    {
+     "do": "Tell the user that later changes to these files are lost, then press it",
+     "check": "A question or the old state shows"
+    },
+    {
+     "do": "Open the files",
+     "check": "They are as before"
+    },
+    {
+     "do": "Look in Source Control",
+     "check": "No unwanted change is left"
+    }
+   ],
+   "usual_mistake": "Thinking it also takes back commands, such as a deleted database; it only brings back files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring settings over from VS Code",
+   "needs": "VS Code was used on this PC",
+   "steps": [
+    {
+     "do": "Press Ctrl+Shift+J",
+     "check": "The settings open"
+    },
+    {
+     "do": "Choose General and look for Account",
+     "check": "VS Code Import shows"
+    },
+    {
+     "do": "Press Import",
+     "check": "It works for a while"
+    },
+    {
+     "do": "Press Ctrl+Shift+X",
+     "check": "The extensions are listed"
+    },
+    {
+     "do": "Compare the list with VS Code",
+     "check": "Missing ones are known"
+    },
+    {
+     "do": "Search for each missing one and look at its publisher",
+     "check": "It is the right one, or there is none"
+    },
+    {
+     "do": "Try a key that is often used",
+     "check": "It works"
+    }
+   ],
+   "usual_mistake": "Expecting every Microsoft extension; some do not exist here.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Install an extension",
+   "needs": "Its exact name and maker",
+   "steps": [
+    {
+     "do": "Be in the editor; if not, Ctrl+Shift+P and Open IDE",
+     "check": "The file list is at the side"
+    },
+    {
+     "do": "Press Ctrl+Shift+X",
+     "check": "The search box shows"
+    },
+    {
+     "do": "Type the name",
+     "check": "Matches show"
+    },
+    {
+     "do": "Compare the publisher with the one the user wants",
+     "check": "It is the same"
+    },
+    {
+     "do": "Press Install after the user's yes",
+     "check": "The button changes"
+    },
+    {
+     "do": "Open a file it is for",
+     "check": "It works"
+    }
+   ],
+   "usual_mistake": "Taking a copy with the same name from an unknown maker.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give the agent lasting rules",
+   "needs": "What it should always do",
+   "steps": [
+    {
+     "do": "Press Ctrl+Shift+P and type Open Rules",
+     "check": "It is found"
+    },
+    {
+     "do": "Choose it",
+     "check": "The page Rules opens"
+    },
+    {
+     "do": "Press New beside the project",
+     "check": "A name is asked for"
+    },
+    {
+     "do": "Give a name in small letters with hyphens",
+     "check": "A file opens"
+    },
+    {
+     "do": "Write short clear lines, one rule in each",
+     "check": "They show"
+    },
+    {
+     "do": "Choose Always Apply if it should count in every chat",
+     "check": "It shows"
+    },
+    {
+     "do": "Save with Ctrl+S",
+     "check": "The dot on the tab is gone"
+    },
+    {
+     "do": "Start a new chat and give a small job",
+     "check": "The rule is followed"
+    }
+   ],
+   "usual_mistake": "Long general advice; short rules with an example work better.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn off the grey suggestions",
+   "needs": "For how long, or for which files",
+   "steps": [
+    {
+     "do": "Click a text file of the kind in question",
+     "check": "It is in front"
+    },
+    {
+     "do": "Click Tab at the lower right",
+     "check": "A small menu opens"
+    },
+    {
+     "do": "Choose Snooze, this file type, or everywhere",
+     "check": "It is marked"
+    },
+    {
+     "do": "Type a few letters",
+     "check": "No grey text appears"
+    },
+    {
+     "do": "Later turn it on at the same place",
+     "check": "It is on"
+    }
+   ],
+   "usual_mistake": "Switching off all AI features where only the suggestions disturb.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

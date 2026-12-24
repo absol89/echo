@@ -1,0 +1,1061 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "gimp", "exe": ["gimp.exe", "gimp-3.exe", "gimp-3.0.exe", "gimp-3.2.exe"],
+ "name": "GIMP",
+ "seen_version": null,
+ "docs_version": "GIMP 3.2 manual (docs.gimp.org/3.2/en) and gimp.org command line page, read 2026-12-22; the app itself was not available",
+ "note": "The program file can be named gimp-3 or gimp-3.2: Echo needs an alias. GIMP draws its own windows, so Windows may not see its buttons; shortcuts and the title bar are the safe way. Shortcuts are the defaults and can be changed in Edit > Keyboard Shortcuts.",
+ "names": {
+  "Image": {
+   "es": "Imagen",
+   "from": "docs"
+  }
+ },
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Image",
+    "menu Layer",
+    "menu Colors",
+    "menu Filters"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_image": {
+   "kind": "dialog",
+   "mark": [
+    "window Create a New Image",
+    "list Template",
+    "field Width",
+    "field Height"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "scale_image": {
+   "kind": "dialog",
+   "mark": [
+    "window Scale Image",
+    "field Width",
+    "field Height",
+    "field X resolution",
+    "list Interpolation"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "canvas_size": {
+   "kind": "dialog",
+   "mark": [
+    "window Set Image Canvas Size",
+    "field Width",
+    "field Height"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "print_size": {
+   "kind": "dialog",
+   "mark": [
+    "window Set Image Print Resolution",
+    "field X resolution",
+    "field Y resolution"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_layer": {
+   "kind": "dialog",
+   "mark": [
+    "window New Layer",
+    "field Layer name",
+    "list Mode"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "scale_layer": {
+   "kind": "dialog",
+   "mark": [
+    "window Scale Layer",
+    "field Width",
+    "field Height"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_image": {
+   "kind": "dialog",
+   "mark": [
+    "window Export Image",
+    "field Name",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_jpeg": {
+   "kind": "dialog",
+   "mark": [
+    "window Export Image as JPEG",
+    "slider Quality",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "gaussian_blur": {
+   "kind": "dialog",
+   "mark": [
+    "window Gaussian Blur",
+    "field Size X",
+    "field Size Y",
+    "checkbox Merge Filter"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_command": {
+   "kind": "dialog",
+   "mark": [
+    "window Search and Run a Command",
+    "field Search"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item New..."
+   ],
+   "to": "new_image",
+   "key": "ctrl+n",
+   "names": {
+    "en": [
+     "File",
+     "New..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Image",
+    "item Scale Image..."
+   ],
+   "to": "scale_image",
+   "names": {
+    "en": [
+     "Image",
+     "Scale Image..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Image",
+    "item Canvas Size..."
+   ],
+   "to": "canvas_size",
+   "names": {
+    "en": [
+     "Image",
+     "Canvas Size..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Image",
+    "item Print Size..."
+   ],
+   "to": "print_size",
+   "names": {
+    "en": [
+     "Image",
+     "Print Size..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Layer",
+    "item New Layer..."
+   ],
+   "to": "new_layer",
+   "key": "shift+ctrl+n",
+   "names": {
+    "en": [
+     "Layer",
+     "New Layer..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Layer",
+    "item Scale Layer..."
+   ],
+   "to": "scale_layer",
+   "names": {
+    "en": [
+     "Layer",
+     "Scale Layer..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Export As..."
+   ],
+   "to": "export_image",
+   "key": "shift+ctrl+e",
+   "names": {
+    "en": [
+     "File",
+     "Export As..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Filters",
+    "menu Blur",
+    "item Gaussian Blur..."
+   ],
+   "to": "gaussian_blur",
+   "names": {
+    "en": [
+     "Filters",
+     "Blur",
+     "Gaussian Blur..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Help",
+    "item Search and Run a Command"
+   ],
+   "to": "find_command",
+   "names": {
+    "en": [
+     "Help",
+     "Search and Run a Command"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Help > Search and Run a Command finds every command by its name and runs it with a double-click: use it when a menu is not found.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save writes only GIMP's own XCF format, with all layers. For JPG, PNG and all others use Export As.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export As is shift+ctrl+e: the ending in the name, such as .png or .pdf, decides the format.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Overwrite replaces the opened JPG or PNG without asking, ctrl+e the file exported last: use Export As with a new name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The title bar shows the file name, number of layers and size in pixels, such as 800x600; a star in front means changes not yet saved.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Most actions work only on the active layer. Click the right layer in the Layers list first.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Nothing happens when painting? Look for a selection somewhere else and remove it with shift+ctrl+a.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The status bar under the picture says why a tool does not work: read it before trying again.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layers can be smaller than the picture, and painting outside the yellow dashed border of the layer does nothing.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layer > Layers to Image Size makes a layer as large as the picture, so that one can paint everywhere.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the eraser leaves white instead of transparency, the layer has no alpha channel.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layer > Transparency > Add Alpha Channel lets a layer be transparent; layers without it have a bold name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A layer with its eye switched off is hidden; one can work on it without seeing any change.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "You cannot paint on a layer group: open the group and pick a layer in it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Colors come out wrong or limited when the picture is in indexed mode, as with GIF files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image > Mode > RGB brings back all colors for editing an indexed picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Unexpected black or white strokes: you are painting on the layer mask. Click the layer's own small picture instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a brush or eraser shows no effect, look at its opacity in the tool options: it may be zero.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If moving or rotating shows no effect, the tool may be set to work on the selection or a path instead of the layer.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tool options lost? Windows > Dockable Dialogs > Tool Options brings them back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the toolbox and all side panels have gone, press the tab key once: it hides and shows them.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Similar tools share one button in the toolbox: hover or click on it to see the others of the group.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools by key: R rectangle select, F free select, U fuzzy select, shift+o by color, M move, shift+c crop, shift+s scale, shift+r rotate, T text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Paint keys: P paintbrush, N pencil, shift+e eraser, shift+b bucket fill, G gradient, C clone, H heal, O color picker.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "D sets the colors back to black and white, X swaps foreground and background color.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+, fills with the foreground color, ctrl+. with the background color; delete clears the selected area.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+i turns the selection inside out, for example to go from the background to the subject.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+q covers everything outside the selection with a color (Quick Mask); press it again before going on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+ctrl+j fits the picture in the window, the key 1 shows it in real size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+v puts the copied picture on a new layer above the active one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+ctrl+v makes a new picture from the clipboard; shift+ctrl+c copies what all visible layers show together.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A floating selection blocks all other layers: anchor it with ctrl+h or turn it into a new layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Open as Layers (ctrl+alt+o) puts another picture file into the open one as a layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scale Image changes the pixels of the whole picture; Scale Layer only one layer; Canvas Size only the space around it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In size windows a closed chain keeps the proportions: set one number and the other follows. Open the chain to set both.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Making a picture larger adds no detail; it only gets softer.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Print Size changes only how large it prints, not the pixels.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The crop tool works on all layers. Press enter to finish.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The crop tool leaves the old canvas size unless Delete cropped pixels is ticked in its options; Image > Crop to Selection always cuts it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image > Zealous Crop also removes empty stripes inside the picture, not only at the edge.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text makes its own layer and can be changed later: choose the text tool and click on the text.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Font, size, color and outline of text are set in the tool options.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many filters stay changeable: they show an effect sign at the layer and can be edited again later.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The tick Merge Filter in a filter window writes the effect into the layer for good.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filters show a preview in the picture, but nothing is applied until OK.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+f repeats the last filter with the same values, shift+ctrl+f opens it again to change them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Levels and Curves in the Colors menu treat dark and bright parts apart and give better results than Brightness-Contrast.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Colors > Desaturate > Desaturate makes the picture gray but keeps the RGB mode.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Colors > Auto > White Balance or Stretch Contrast corrects a dull photo in one step; judge the result, it can shift colors.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Colors > Color to Alpha makes one color transparent, good for a logo on plain white.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To repair a spot with heal or clone, first ctrl+click a clean area as source, then paint over the spot.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fuzzy select takes connected areas of similar color; the threshold in its options says how similar.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Foreground Select cuts out a subject with uneven background; it needs much memory with large pictures.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A layer mask hides parts without deleting them: black hides, white shows.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit > Undo History shows all steps as small pictures; a click goes back to that state.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "JPG has no transparency and no layers, and loses quality at every new export. Use PNG for logos and transparent pictures.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A PDF export can put each layer on its own page with Layers as pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "GIF allows 256 colors and no half transparent parts; it is still used for short animations.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For many files, gimp-console with -b and a Script-Fu command, then --quit, works without any window; better than clicking each file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Turn or mirror the whole picture: Image > Transform, then Rotate 90° clockwise or counter-clockwise, Flip Horizontally or Vertically.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.gimp.org/3.2/en/gimp-image-transform.html"
+  }
+ ],
+ "programs": {
+  "scale_image_width": {
+   "args": [
+    "width"
+   ],
+   "needs": {
+    "app": "gimp"
+   },
+   "lines": [
+    "click @\"Image\"",
+    "click @\"Scale Image...\"",
+    "wait for \"Width\" 10",
+    "fill \"Width\" \"{width}\"",
+    "press tab",
+    "click @\"Scale\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": " {width}x"
+   },
+   "changes": "document",
+   "note": "Whole picture, width in pixels, height follows if the chain is closed. The title bar shows the new size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_image": {
+   "args": [
+    "width",
+    "height"
+   ],
+   "needs": {
+    "app": "gimp"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait for \"Width\" 10",
+    "fill \"Width\" \"{width}\" \"Height\" \"{height}\"",
+    "press tab",
+    "click @\"OK\"",
+    "wait 2"
+   ],
+   "after": {
+    "window": " {width}x{height}"
+   },
+   "changes": "document",
+   "note": "Size in pixels.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_as": {
+   "args": [
+    "full_path"
+   ],
+   "needs": {
+    "app": "gimp"
+   },
+   "lines": [
+    "press shift+ctrl+e",
+    "wait for \"Export\" 10",
+    "press ctrl+a",
+    "type \"{full_path}\"",
+    "press enter",
+    "wait for \"Export Image as\" 10",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "file": "{full_path}",
+    "gone": "already exists"
+   },
+   "changes": "file",
+   "note": "full_path is a new name; its ending chooses the format. The options window keeps its values.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_copy_xcf": {
+   "args": [
+    "full_path"
+   ],
+   "needs": {
+    "app": "gimp"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Save a Copy...\"",
+    "wait 2",
+    "press ctrl+a",
+    "type \"{full_path}\"",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "file": "{full_path}",
+    "gone": "already exists"
+   },
+   "changes": "file",
+   "note": "A new name ending in .xcf; the open picture keeps its name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_layer": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "gimp"
+   },
+   "lines": [
+    "press shift+ctrl+n",
+    "wait for \"Layer name\" 10",
+    "fill \"Layer name\" \"{name}\"",
+    "click @\"OK\"",
+    "wait 1"
+   ],
+   "after": {
+    "gone": "Layer name"
+   },
+   "changes": "document",
+   "note": "An empty layer above the active one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "blur_layer": {
+   "args": [
+    "size"
+   ],
+   "needs": {
+    "app": "gimp"
+   },
+   "lines": [
+    "click @\"Filters\"",
+    "click @\"Blur\"",
+    "click @\"Gaussian Blur...\"",
+    "wait for \"Size X\" 10",
+    "fill \"Size X\" \"{size}\" \"Size Y\" \"{size}\"",
+    "press tab",
+    "click @\"OK\"",
+    "wait 3"
+   ],
+   "after": {
+    "gone": "Size X"
+   },
+   "changes": "document",
+   "note": "Works on the active layer, or only on the selected area.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_command": {
+   "args": [
+    "command"
+   ],
+   "needs": {
+    "app": "gimp"
+   },
+   "lines": [
+    "click @\"Help\"",
+    "click @\"Search and Run a Command\"",
+    "wait 2",
+    "type \"{command}\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": "Search and Run a Command"
+   },
+   "changes": "none",
+   "note": "Lists matching commands. The planner looks and then double-clicks the right one.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make the background transparent",
+   "needs": "which picture; what stays",
+   "steps": [
+    {
+     "do": "Open the picture and add an alpha channel to the layer",
+     "check": "the layer name is not bold any more"
+    },
+    {
+     "do": "Pick fuzzy select and click the background; with shift add missed parts",
+     "check": "the moving line follows the subject"
+    },
+    {
+     "do": "If the background is uneven, use Foreground Select and invert the selection",
+     "check": "only the background is selected"
+    },
+    {
+     "do": "Grow the selection by one pixel and feather it a little",
+     "check": "no hard bright edge"
+    },
+    {
+     "do": "Press delete",
+     "check": "a gray checker pattern shows in place of the background"
+    },
+    {
+     "do": "Remove the selection and look at the edges",
+     "check": "clean at large zoom"
+    },
+    {
+     "do": "Export As with a new name ending in .png",
+     "check": "the file opens with a transparent background"
+    }
+   ],
+   "usual_mistake": "Exporting as JPG: it turns transparent parts into a plain color.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Resize a picture",
+   "needs": "new width or height; purpose",
+   "steps": [
+    {
+     "do": "Open the picture and read its size in the title bar",
+     "check": "the size is known"
+    },
+    {
+     "do": "Choose Image > Scale Image",
+     "check": "the window shows width and height"
+    },
+    {
+     "do": "Set one number and leave the chain closed",
+     "check": "the other number follows"
+    },
+    {
+     "do": "Press Scale",
+     "check": "the title bar shows the new size"
+    },
+    {
+     "do": "Export As with a new name",
+     "check": "the file has the new size and the original is unchanged"
+    }
+   ],
+   "usual_mistake": "Using Scale Layer: it changes the layer, not the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Crop a picture",
+   "needs": "which part or which proportions",
+   "steps": [
+    {
+     "do": "Choose rectangle select (R), or crop (shift+c)",
+     "check": "the tool options show it"
+    },
+    {
+     "do": "For fixed proportions tick Fixed and enter them such as 16:9",
+     "check": "the frame keeps its shape"
+    },
+    {
+     "do": "Drag over the part to keep",
+     "check": "the frame surrounds it"
+    },
+    {
+     "do": "Choose Image > Crop to Selection, or enter with the crop tool",
+     "check": "the title bar shows the smaller size"
+    },
+    {
+     "do": "Export As with a new name",
+     "check": "the picture shows only the wanted part"
+    }
+   ],
+   "usual_mistake": "After the crop tool the canvas can stay large: tick Delete cropped pixels.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put text on a picture",
+   "needs": "text; place; color",
+   "steps": [
+    {
+     "do": "Choose the text tool (T) and set font, size and color",
+     "check": "the options show them"
+    },
+    {
+     "do": "Click in the picture and write",
+     "check": "the text shows and a text layer is in the list"
+    },
+    {
+     "do": "Move it with the move tool",
+     "check": "it is in the right place"
+    },
+    {
+     "do": "If it is hard to read add Drop Shadow from Filters > Light and Shadow",
+     "check": "it stands out"
+    },
+    {
+     "do": "Save as XCF to keep it changeable, then export",
+     "check": "both files exist"
+    }
+   ],
+   "usual_mistake": "Writing when another layer is hidden behind: look at the layer order.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Remove a spot or small object from a photo",
+   "needs": "what to remove",
+   "steps": [
+    {
+     "do": "Duplicate the picture",
+     "check": "a second window or tab with the copy"
+    },
+    {
+     "do": "Zoom in on the spot",
+     "check": "it is large enough"
+    },
+    {
+     "do": "Choose heal (H) for spots, clone (C) for objects; brush a bit larger than the spot",
+     "check": "the circle covers it"
+    },
+    {
+     "do": "Ctrl+click a clean place with the same light",
+     "check": "the source is marked"
+    },
+    {
+     "do": "Click or paint in short strokes over the spot",
+     "check": "it disappears"
+    },
+    {
+     "do": "Take new sources often and zoom out",
+     "check": "no repeated pattern can be seen"
+    }
+   ],
+   "usual_mistake": "No source set: the tool does not paint until a place was ctrl+clicked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a photo look better",
+   "needs": "what is wrong; how strong",
+   "steps": [
+    {
+     "do": "Duplicate the picture",
+     "check": "the original stays safe"
+    },
+    {
+     "do": "Try Colors > Auto > White Balance and undo it if it looks wrong",
+     "check": "white things look white"
+    },
+    {
+     "do": "Open Colors > Levels, move dark and bright ends to where the curve starts",
+     "check": "the photo has real dark and bright parts"
+    },
+    {
+     "do": "Raise the saturation a little if colors are dull",
+     "check": "skin still looks natural"
+    },
+    {
+     "do": "Sharpen last with Sharpen (Unsharp Mask)",
+     "check": "no bright borders"
+    },
+    {
+     "do": "Compare with Split view before OK",
+     "check": "it is better, not only stronger"
+    },
+    {
+     "do": "Export with a new name",
+     "check": "the file exists"
+    }
+   ],
+   "usual_mistake": "Too much of all: go back to half of it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Combine two pictures",
+   "needs": "base; second picture; place",
+   "steps": [
+    {
+     "do": "Open the base picture",
+     "check": "the title shows its name"
+    },
+    {
+     "do": "Choose File > Open as Layers and the second file",
+     "check": "the list shows a new layer on top"
+    },
+    {
+     "do": "Scale it with shift+s and move it with M",
+     "check": "size and place are right"
+    },
+    {
+     "do": "Add a white layer mask and paint black where it should vanish",
+     "check": "the edge blends in"
+    },
+    {
+     "do": "Match brightness with Levels on that layer",
+     "check": "both look alike"
+    },
+    {
+     "do": "Save as XCF and export",
+     "check": "the export shows both"
+    }
+   ],
+   "usual_mistake": "Painting on the layer instead of its mask: check what is marked in the list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a picture file smaller for the web",
+   "needs": "largest size; format",
+   "steps": [
+    {
+     "do": "Scale the picture to the width needed",
+     "check": "the title bar shows it"
+    },
+    {
+     "do": "Export As with the ending .jpg or .webp",
+     "check": "the options window opens"
+    },
+    {
+     "do": "Lower the quality step by step with the preview on",
+     "check": "it still looks good"
+    },
+    {
+     "do": "Export",
+     "check": "the new file exists"
+    },
+    {
+     "do": "Look at the file size in the folder",
+     "check": "it is under the limit"
+    }
+   ],
+   "usual_mistake": "Only lowering the quality of a very large picture: scale it first.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

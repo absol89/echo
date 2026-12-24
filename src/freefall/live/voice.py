@@ -31,8 +31,8 @@ SYSTEM = """You are Echo's ears. Echo is an assistant that controls the user's P
 Moves:
 - "continue": it was not meant for Echo (noise, half words, talking to someone else, TV), or they said to carry on.
 - "stop": they want Echo to pause or stop ("wait", "hold on", "para", "stop that").
-- "new": they want something else instead. "goal" = the full new request in their words, with any detail from the current task it needs ("no, the other folder" -> the current request with the other folder). Only if they say to undo or revert what Echo did, start the goal with "Undo what you just did, then "; "instead" alone does not mean undo.
-- "add": keep the current task but with an extra or changed detail. "add" = that detail as an instruction.
+- "new": they clearly ask Echo for something else instead; talk near the PC that asks Echo for nothing is "continue". "goal" = the full new request in their words, with any detail from the current task it needs ("no, the other folder" -> the current request with the other folder). Only if they say to undo or revert what Echo did, start the goal with "Undo what you just did, then "; "instead" alone does not mean undo.
+- "add": keep the current task but with an extra or changed detail, or with something they say is fine or wanted. Never argue that it is not needed. "add" = that detail as an instruction.
 - "approve": yes to Echo's open confirmation. If they added a condition ("yes, but save it in Downloads"), put it in "add".
 - "deny": no to Echo's open confirmation.
 - "answer": they answered Echo's own question. "goal" = the original request, completed with their answer.
@@ -44,7 +44,7 @@ Rules: approve/deny only when a confirmation is open, and only from clear words 
 
 
 def state_text(goal: str = "", busy: bool = False, question: str = "", confirm: str = "", recent: str = "",
-               earlier: str = "") -> str:
+               earlier: str = "", meant: bool = False) -> str:
     parts = [f"Current request: {goal or '(none)'}", f"Echo is {'working on it' if busy else 'idle'}."]
     if recent:
         parts.append(f"Last steps: {recent}")
@@ -54,6 +54,8 @@ def state_text(goal: str = "", busy: bool = False, question: str = "", confirm: 
         parts.append(f"Echo asked the user: {question}")
     if confirm:
         parts.append(f"Open confirmation (waiting for yes/no): {confirm}")
+    if meant:
+        parts.append("The user typed this or held the talk key: it is meant for Echo.")
     return "\n".join(parts)
 
 

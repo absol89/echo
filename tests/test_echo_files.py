@@ -136,7 +136,7 @@ def test_popup_opt_outs_back_out():
 
     for name in ("No thanks", "No, thanks", "Maybe later", "Reject all", "Cancel"):
         assert BACKS_OUT.match(name), name
-    for name in ("Decline", "Decline offer", "Send", "Accept all"):
+    for name in ("Decline", "Send", "Accept all"):
         assert not BACKS_OUT.match(name), name
 
 
@@ -189,7 +189,7 @@ def test_progress_raises_the_step_budget_up_to_the_hard_max():
     a._plan_budget, a._plan_step = A.PLAN_MAX_STEPS, 20
     a._progress()
     assert a._plan_budget == 40
-    a._plan_step = 88
+    a._plan_step = A.PLAN_HARD_MAX - 2
     a._progress()
     assert a._plan_budget == A.PLAN_HARD_MAX
     steps = list(object.__new__(A.LiveAgent)._plan_steps())

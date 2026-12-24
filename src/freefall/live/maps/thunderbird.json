@@ -1,0 +1,790 @@
+{
+ "format": 1,
+ "app": "thunderbird",
+  "sends_with_enter": true,
+ "name": "Mozilla Thunderbird",
+ "seen_version": null,
+ "docs_version": "Key and name files of Thunderbird's own source code (development branch) and Mozilla's help, read 2026-12-22 through search extracts where the page refuses programs",
+ "note": "Single letters act at once on the marked message, so never type text while the list of messages has the focus. Sending, sending later, deleting for good and accounts are left to the user. Ctrl+Enter sends in the writing window.",
+ "screens": {
+  "mail": {
+   "kind": "main",
+   "mark": [
+    "button Get Messages",
+    "text Folders",
+    "button Quick Filter"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "quick_filter": {
+   "kind": "main",
+   "mark": [
+    "field Filter messages",
+    "button Unread",
+    "button Starred",
+    "button Attachment"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "compose": {
+   "kind": "dialog",
+   "mark": [
+    "window Write:",
+    "field Subject",
+    "button Send"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "compose_es": {
+   "kind": "dialog",
+   "mark": [
+    "window Escribir:",
+    "field Asunto",
+    "button Enviar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "mail",
+   "key": "ctrl+shift+k",
+   "to": "quick_filter",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "mail",
+   "key": "ctrl+n",
+   "to": "compose",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Single letters are commands in the list of messages: a archives, j marks as junk, m switches read and unread.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Never type a name or a word while the list has the focus: each letter would do something to the message.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+k goes to the search over all messages.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+k opens the quick filter, which narrows only the folder that is open.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If messages are missing in a folder, look whether a quick filter is still on.",
+   "screen": "quick_filter",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The quick filter has buttons for Unread, Starred, Contact, Tags and Attachment, and they can be combined.",
+   "screen": "quick_filter",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With words in the filter field, Sender, Recipients, Subject and Body decide where to look.",
+   "screen": "quick_filter",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A pin button in the quick filter keeps it on when another folder is opened.",
+   "screen": "quick_filter",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f looks for words in the open message only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f5 gets new messages of the present account, shift+f5 of all accounts.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f and b go to the next and the previous message; n and p to the next and previous unread one.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "s puts a star on the marked message or takes it away.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The numbers 1 to 9 put tags on the marked message and 0 takes all tags away.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "a moves the message to the archive; it is then no longer in the inbox but not deleted.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "delete moves the message to the trash; shift+delete deletes for good, so never press it.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "r marks the whole conversation as read; it does not answer. ctrl+r answers.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+c marks everything in the folder as read.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+a marks all messages of the conversation.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+o opens the message in its own tab or window and ctrl+shift+o the whole conversation.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f8 shows or hides the pane with the text of the message.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+s in the main window saves the message as a file; in the writing window it saves the draft.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+u shows the message's source with all its technical lines.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+w closes the tab and ctrl+shift+t opens the last closed one again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+b opens the address book.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+n opens an empty message in a window of its own whose title begins with Write.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+r answers only the sender, ctrl+shift+r all, ctrl+shift+l the mailing list; look at the To lines.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+l forwards the marked message and ctrl+e opens it for editing as a new one.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the writing window ctrl+enter sends, and ctrl+shift+enter puts it in the queue for later.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the writing window ctrl+s keeps the message as a draft; the window stays open.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drafts lie in the Drafts folder of the account, or in another one chosen in the account's settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+v pastes text without its look, ctrl+shift+o pastes it as a quotation.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+p or f7 checks the spelling in the writing window.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f9 in the writing window shows the contacts at the side.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f2 renames the marked folder.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Message Filters is in the Tools menu; Run Now applies a filter to messages that are already there.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "By default a saved filter runs by itself only on new mail arriving in the Inbox; other folders need Run Now.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+i makes a new event and ctrl+d a new task in the calendar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+end goes to today in the calendar; f11 shows or hides the pane with today's events.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Started with -compose and fields such as to, subject and body, Thunderbird opens a filled draft and does not send.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "get_messages": {
+   "args": [],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press f5",
+    "wait 5",
+    "read"
+   ],
+   "after": {
+    "app": "thunderbird"
+   },
+   "changes": "none",
+   "note": "For the present account.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "get_all_messages": {
+   "args": [],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press shift+f5",
+    "wait 8",
+    "read"
+   ],
+   "after": {
+    "app": "thunderbird"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_all_mail": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press ctrl+k",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "press enter",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "filter_folder": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press ctrl+shift+k",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "quick_filter"
+   },
+   "changes": "none",
+   "note": "Narrows the open folder only. It stays on until the field is empty again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_unread_only": {
+   "args": [],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press ctrl+shift+k",
+    "wait 1",
+    "click @\"Unread\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "quick_filter"
+   },
+   "changes": "none",
+   "note": "The same button shows all again. In Spanish No leídos.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_in_message": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "note": "A message must be open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "next_unread": {
+   "args": [],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press n",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "app": "thunderbird"
+   },
+   "changes": "none",
+   "note": "The list must have the focus. The message can become read by this.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "next_message": {
+   "args": [],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press f",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "thunderbird"
+   },
+   "changes": "none",
+   "note": "The list must have the focus, not a text field.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "toggle_star": {
+   "args": [],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press s",
+    "wait 1"
+   ],
+   "after": {
+    "app": "thunderbird"
+   },
+   "changes": "document",
+   "note": "The list must have the focus, not a text field; the same key takes the star away.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_message_pane": {
+   "args": [],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press f8",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "thunderbird"
+   },
+   "changes": "none",
+   "note": "The same key hides it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_address_book": {
+   "args": [],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press ctrl+shift+b",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "New Contact",
+     "Nuevo contacto"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_message_tab": {
+   "args": [],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "app": "thunderbird"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_today_pane": {
+   "args": [],
+   "needs": {
+    "app": "thunderbird"
+   },
+   "lines": [
+    "press f11",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "thunderbird"
+   },
+   "changes": "none",
+   "note": "The same key hides it.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Prepare a new message",
+   "needs": "exact address, subject, text and files",
+   "steps": [
+    {
+     "do": "Press ctrl+n",
+     "check": "a window whose title begins with Write opens"
+    },
+    {
+     "do": "Write the address in To and leave the field with tab",
+     "check": "the whole address shows, not only a name"
+    },
+    {
+     "do": "Compare it letter by letter with what the user gave",
+     "check": "it is the same"
+    },
+    {
+     "do": "Click Subject and write it",
+     "check": "the window's title shows the subject"
+    },
+    {
+     "do": "Click the big field and write or paste the text",
+     "check": "the text is there"
+    },
+    {
+     "do": "Add files if needed and wait",
+     "check": "each file shows with its name"
+    },
+    {
+     "do": "Press ctrl+s",
+     "check": "the draft is kept"
+    },
+    {
+     "do": "Read address, subject and text to the user, then stop and ask the user",
+     "check": "only the user sends"
+    }
+   ],
+   "usual_mistake": "Pressing ctrl+enter for a new line, which sends the message.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare an answer",
+   "needs": "the message and what to say",
+   "steps": [
+    {
+     "do": "Find the message and open it",
+     "check": "sender, date and subject are the right ones"
+    },
+    {
+     "do": "Press ctrl+r, or ctrl+shift+r only if all shall get it",
+     "check": "a writing window opens"
+    },
+    {
+     "do": "Read all lines with addresses",
+     "check": "nobody is there whom the user did not name"
+    },
+    {
+     "do": "Write the answer above the old text",
+     "check": "the text is there"
+    },
+    {
+     "do": "Press ctrl+s",
+     "check": "the draft is kept"
+    },
+    {
+     "do": "Read addresses and text to the user, then stop and ask the user",
+     "check": "only the user sends"
+    }
+   ],
+   "usual_mistake": "Pressing r alone, which marks the conversation as read and answers nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find an old message",
+   "needs": "a word, a person or about when",
+   "steps": [
+    {
+     "do": "Press ctrl+k and write a word or name, then enter",
+     "check": "results show"
+    },
+    {
+     "do": "If there are too many, use the choices beside them or a second word",
+     "check": "fewer show"
+    },
+    {
+     "do": "If the folder is known, open it and press ctrl+shift+k instead",
+     "check": "the quick filter shows"
+    },
+    {
+     "do": "Write the word and choose Sender or Subject",
+     "check": "only messages that fit show"
+    },
+    {
+     "do": "Read sender, date and subject of the hit",
+     "check": "it is the right one"
+    },
+    {
+     "do": "Empty the filter again",
+     "check": "the whole folder shows"
+    }
+   ],
+   "usual_mistake": "Leaving the filter on and later thinking that messages are lost.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Sort new messages into a folder by a rule",
+   "needs": "the sender or word, and the folder",
+   "steps": [
+    {
+     "do": "Make the folder if it does not exist",
+     "check": "it is in the list of folders"
+    },
+    {
+     "do": "Open Message Filters in the Tools menu",
+     "check": "a window with filters and the right account shows"
+    },
+    {
+     "do": "Click New and give a name",
+     "check": "a window for the rule opens"
+    },
+    {
+     "do": "Set the condition, for example From contains the address",
+     "check": "it fits the user's words"
+    },
+    {
+     "do": "Set the action to move the message to the folder",
+     "check": "the right folder is chosen"
+    },
+    {
+     "do": "Save it",
+     "check": "the filter is in the list and ticked"
+    },
+    {
+     "do": "Ask the user whether old messages shall move as well; if so, Run Now",
+     "check": "the folder has the messages"
+    }
+   ],
+   "usual_mistake": "Choosing an action that deletes or forwards instead of moving.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a message as a file",
+   "needs": "the message and a folder",
+   "steps": [
+    {
+     "do": "Click the message once",
+     "check": "only this one is marked"
+    },
+    {
+     "do": "Press ctrl+s in the main window",
+     "check": "a Windows file window opens"
+    },
+    {
+     "do": "Write a full path with a new name and save",
+     "check": "no question about replacing comes"
+    },
+    {
+     "do": "Look in the folder",
+     "check": "the file is there and is not empty"
+    }
+   ],
+   "usual_mistake": "Pressing ctrl+s in the writing window, which keeps a draft instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Go through the unread messages",
+   "needs": "which folder",
+   "steps": [
+    {
+     "do": "Open the folder and click one message in the list",
+     "check": "one line is marked"
+    },
+    {
+     "do": "Press n",
+     "check": "the next unread message shows"
+    },
+    {
+     "do": "Read sender and subject, then a short summary to the user",
+     "check": "the user has heard it"
+    },
+    {
+     "do": "Ask what to do: star, archive or leave",
+     "check": "the user has answered"
+    },
+    {
+     "do": "Press s or a, or nothing",
+     "check": "the line changed as wanted"
+    },
+    {
+     "do": "Go on with n",
+     "check": "no unread message is left"
+    }
+   ],
+   "usual_mistake": "Typing words while the list has the focus: each letter is a command.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare an event in the calendar",
+   "needs": "title, day, start and end",
+   "steps": [
+    {
+     "do": "Press ctrl+i",
+     "check": "a window for a new event opens"
+    },
+    {
+     "do": "Write the title",
+     "check": "it is in the window"
+    },
+    {
+     "do": "Set start and end",
+     "check": "day and time are right"
+    },
+    {
+     "do": "Leave guests empty unless the user named them",
+     "check": "no address is there"
+    },
+    {
+     "do": "Read everything to the user",
+     "check": "the user says it is right"
+    },
+    {
+     "do": "Save and close",
+     "check": "the event is on the right day"
+    }
+   ],
+   "usual_mistake": "Adding guests: they can get an invitation, so stop and ask the user first.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

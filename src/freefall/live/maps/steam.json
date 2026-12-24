@@ -1,0 +1,343 @@
+{
+ "format": 1,
+ "app": "steamwebhelper",
+ "name": "Steam",
+ "seen_version": "Steam client as installed in December 2026",
+ "ui_languages": [
+  "en",
+  "es"
+ ],
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "downloads": {
+   "kind": "page",
+   "mark": [
+    "text Up Next|text A continuación",
+    "text Unscheduled|text No programadas",
+    "text Completed|text Completadas"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "properties": {
+   "kind": "dialog",
+   "mark": [
+    "tab Installed Files|tab Archivos instalados",
+    "tab Updates|tab Actualizaciones",
+    "tab Compatibility|tab Compatibilidad"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "Buying, installing, uninstalling and accepting terms are only for the user. Never click Buy, Install or a price.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The library lists owned games at the left; its search box finds a game by name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The big button of a game says what is possible: Play, Install, Update, Resume or Stop.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Install on the button means the game is owned but not on this PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Installed Only and Ready to play are filters of the library: games seem to be missing while a filter is on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A hidden game does not show in the normal list; it was hidden with Hide this game, not deleted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click a game > Properties opens its settings: Updates, Installed Files, Compatibility, Launch Options and more.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Properties > Installed Files has: verify integrity of game files, back up, and Move install folder.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Verifying compares the game with the server and downloads what is damaged. First help when a game crashes or does not start.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click a game > Manage > Browse local files opens the game's folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Library folders on other drives are managed in Settings > Storage.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A Steam library folder cannot be the root of a drive, and the folder must be empty when it is added.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Moving a game keeps it installed and does not need a new download: Move install folder, then choose the drive.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Never move game folders in File Explorer; use Move install folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Downloads page has the parts Up Next, Scheduled, Unscheduled and Completed.",
+   "screen": "downloads",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Downloads stop while a game runs, unless this is allowed in Settings > Downloads. A paused download is then no error.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A slow download can have a limit: Settings > Downloads > Limit Download Speed. Steam counts in bytes, providers in bits.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clearing the download cache keeps the games but signs the user out: they need password and code again. Ask first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Offline mode: Steam menu > Go Offline. Start each game once online before, with updates finished.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Games with their own online launcher or an online duty do not run in offline mode.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Playing offline on two PCs can give two different cloud saves; Steam then asks which to keep. Let the user choose.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f12 takes a screenshot in a game, shift+tab opens the Steam overlay; both can be changed in the settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Screenshots are in View > Screenshots; from there they can be shown in the folder or shared. Sharing is public: ask.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Backups of a game are made in Properties > Installed Files and brought back with Steam > Restore Game Backup.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A backup holds the game, not always the saved games; those may lie in another folder or in the cloud.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Games > Add a Non-Steam Game to My Library makes a shortcut to any program; it does not buy or update it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Launch Options in Properties are words given to the game at start. Only enter what the user or the game's maker gives.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Links such as steam://open/downloads or steam://rungameid/ID exist, but Echo cannot open them; use the window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Games copied between two PCs in the same home network save the download; both must be online in Steam.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Offers of codes, trades or gifts in chat are often fraud; never open such links or accept trades for the user.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_game_page": {
+   "does": "Shows the page of an owned game; does not start it",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "steamwebhelper"
+   },
+   "lines": [
+    "click @\"Library\"",
+    "wait 2",
+    "click @\"Search\"",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "wait 2",
+    "click @\"{name}\""
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_downloads": {
+   "does": "Shows running and waiting downloads",
+   "args": [],
+   "needs": {
+    "app": "steamwebhelper"
+   },
+   "lines": [
+    "click @\"View\"",
+    "click @\"Downloads\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "downloads"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_game_properties": {
+   "does": "Opens the settings of a game that is visible in the list; changes nothing",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "steamwebhelper"
+   },
+   "lines": [
+    "click @\"{name}\" right",
+    "click @\"Properties...\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "properties"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Repair a game that does not start",
+   "needs": "Name of the game; it is installed",
+   "steps": [
+    {
+     "do": "Restart the PC if it was on for days, and close the game fully",
+     "check": "The button says Play, not Stop"
+    },
+    {
+     "do": "Open its Properties > Installed Files",
+     "check": "The page with size and drive"
+    },
+    {
+     "do": "Choose to verify the integrity of the game files",
+     "check": "A progress in percent"
+    },
+    {
+     "do": "Wait for the result",
+     "check": "All files are right, or some are downloaded again"
+    },
+    {
+     "do": "Ask, then start the game",
+     "check": "It starts"
+    }
+   ],
+   "usual_mistake": "Uninstalling at once: this can delete saved games and costs a long download",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Move a game to another drive",
+   "needs": "Game and target drive with enough space",
+   "steps": [
+    {
+     "do": "Look at the size of the game under Installed Files",
+     "check": "The free space on the target is larger"
+    },
+    {
+     "do": "If the drive is not in Settings > Storage, ask the user to add it",
+     "check": "The drive is listed"
+    },
+    {
+     "do": "Properties > Installed Files > Move install folder",
+     "check": "A window with a choice of drives"
+    },
+    {
+     "do": "Choose the drive; stop and ask, then start",
+     "check": "A progress bar"
+    },
+    {
+     "do": "Look at Installed Files again",
+     "check": "The new drive is named"
+    }
+   ],
+   "usual_mistake": "Moving the folder in File Explorer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why a download does not go on",
+   "needs": "Downloads page is open",
+   "steps": [
+    {
+     "do": "Read the text beside the game",
+     "check": "Paused, waiting, disk space or an error"
+    },
+    {
+     "do": "Paused: is a game running?",
+     "check": "If yes, this is the reason"
+    },
+    {
+     "do": "Press the resume button if the user wants it",
+     "check": "Speed above zero"
+    },
+    {
+     "do": "Not enough space: tell the user how much is missing",
+     "check": "The user decides what to remove"
+    },
+    {
+     "do": "Slow: look whether a limit is shown",
+     "check": "The limit is known"
+    }
+   ],
+   "usual_mistake": "Clearing the cache or reinstalling Steam before reading the message",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

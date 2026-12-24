@@ -1,0 +1,459 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "taskmgr",
+ "name": "Task Manager",
+ "seen_version": "Windows 11 22H2 to 24H2",
+ "ui_languages": "en",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Task Manager",
+    "button Run new task"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "processes": {
+   "kind": "page",
+   "mark": [
+    "window Task Manager",
+    "button End task",
+    "button Efficiency mode"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "startup": {
+   "kind": "page",
+   "mark": [
+    "window Task Manager",
+    "button Enable",
+    "button Disable"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "item Processes"
+   ],
+   "to": "processes",
+   "names": {
+    "en": [
+     "Processes"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "item Startup apps"
+   ],
+   "to": "startup",
+   "names": {
+    "en": [
+     "Startup apps"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Open it with ctrl+shift+escape, or right-click the taskbar and choose Task Manager.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Its pages are icons down the left side: Processes, Performance, App history, Startup apps, Users, Details, Services.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The page icons at the left show no text until the navigation bar is expanded; it is folded again at the next start.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+tab goes to the next page, ctrl+shift+tab to the one before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The box at the top filters by program name, process number (PID) or publisher; everything else is then hidden from the list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f goes to the filter box; Microsoft's first announcement of the box named alt+f.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filtering by publisher was announced with a known fault on Processes; the program name is the safer thing to type.",
+   "screen": "processes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Click the CPU, Memory, Disk or Network heading on Processes to sort by it and see what uses most.",
+   "screen": "processes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The numbers and the order keep changing. Holding ctrl freezes the list so the right row can be read or clicked.",
+   "screen": "processes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Processes sorts the list into three groups: Apps, Background processes and Windows processes.",
+   "screen": "processes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One app can consist of many processes; expand it in the Name column to see them singly.",
+   "screen": "processes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "End task, delete and alt+e all end the selected process at once, and unsaved work in it is lost. Always ask the user first.",
+   "screen": "processes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With a process selected, enter can also end it, so never press enter on a selected row.",
+   "screen": "processes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Efficiency mode lowers a process's priority and power use; it does not close it. Greyed out means Windows does not allow it there.",
+   "screen": "processes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Efficiency mode works on one process, not on a whole app: expand the app and select a single line first.",
+   "screen": "processes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Efficiency mode is gone when the app is closed and started again.",
+   "screen": "processes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edge and Chrome can show Efficiency mode although nobody set it: they switch it on themselves.",
+   "screen": "processes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "More columns on Processes: right-click a column heading and pick one, such as Command line or GPU.",
+   "screen": "processes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Performance shows live graphs for processor, memory, each disk, each network adapter and the graphics card.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The graphics card's temperature is on the Performance page under GPU, if the card reports it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On the Performance page a disk shows its kind of connection (SATA, NVMe) under its name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One graph per processor core: right-click the CPU graph, Change graph to, Logical processors.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Startup apps lists what starts when the user signs in, whether it is enabled, and how much it slows the start.",
+   "screen": "startup",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Disable on Startup apps only stops the automatic start; the app stays installed and can still be opened.",
+   "screen": "startup",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Startup impact High means over 1 second of processor time or over 3 MB of disk use at the start; Not measured means no data yet.",
+   "screen": "startup",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Windows Settings has the same startup list with simple switches: the page ms-settings:startupapps.",
+   "screen": "startup",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Details shows every process with its PID; right-click a heading and choose Select columns for more.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Services lists the services; right-click one for its actions, or for Open Services, the full Windows tool.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Run new task (alt+n) starts a program by its file name; a check box there runs it with administrator rights.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the desktop or taskbar is gone, running explorer.exe through Run new task brings it back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Users shows what each signed-in person's programs use. Disconnect there affects the other person: ask first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Task Manager's own Settings page (bottom left) holds Always on top and the default start page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Double-clicking a graph on Performance shrinks the window to that graph; double-click again to get back.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_task_manager": {
+   "does": "Opens Task Manager",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "press ctrl+shift+escape",
+    "wait for \"Task Manager\" 5"
+   ],
+   "after": {
+    "window": "Task Manager"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_processes": {
+   "does": "Goes to the list of running programs",
+   "args": [],
+   "needs": {
+    "app": "taskmgr"
+   },
+   "lines": [
+    "click @\"Processes\"",
+    "wait for \"Efficiency mode\" 5"
+   ],
+   "after": {
+    "screen": "processes"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_startup_apps": {
+   "does": "Goes to the list of programs that start with Windows; changes nothing",
+   "args": [],
+   "needs": {
+    "app": "taskmgr"
+   },
+   "lines": [
+    "click @\"Startup apps\"",
+    "wait for \"Disable\" 5"
+   ],
+   "after": {
+    "screen": "startup"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_process": {
+   "does": "Shows only processes with this name; ends nothing",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "processes"
+   },
+   "lines": [
+    "press ctrl+f",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "processes",
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "sort_processes_by": {
+   "does": "Sorts the list by CPU, Memory, Disk or Network. Look whether the largest value is on top; if not, once more",
+   "args": [
+    "column"
+   ],
+   "needs": {
+    "screen": "processes"
+   },
+   "lines": [
+    "click @\"{column}\"",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "processes",
+    "see": "{column}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Find out what makes the PC slow",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Open Task Manager and its Processes page",
+     "check": "The list shows Apps and Background processes"
+    },
+    {
+     "do": "Read the four percentages in the headings: CPU, Memory, Disk, Network",
+     "check": "One stands out, or none does"
+    },
+    {
+     "do": "Click the heading that is highest",
+     "check": "The largest users of it are on top"
+    },
+    {
+     "do": "Watch a few seconds and read the top three names and values",
+     "check": "The same names stay on top"
+    },
+    {
+     "do": "Tell the user the names and values, and suggest closing the app in its own window first",
+     "check": "Nothing was ended"
+    }
+   ],
+   "usual_mistake": "Judging from one moment: a short peak is normal",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Close a program that hangs",
+   "needs": "The user named the program",
+   "steps": [
+    {
+     "do": "Type its name into the filter box on Processes",
+     "check": "The program is in the list"
+    },
+    {
+     "do": "Click its row under Apps",
+     "check": "Only this row is highlighted"
+    },
+    {
+     "do": "Stop and ask the user: ending it loses unsaved work in it",
+     "check": "The user said yes"
+    },
+    {
+     "do": "Only then click End task",
+     "check": "The row disappears"
+    }
+   ],
+   "usual_mistake": "Choosing a row under Windows processes, or another program with a similar name",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Stop an app from starting with Windows",
+   "needs": "The user named the app",
+   "steps": [
+    {
+     "do": "Open the Startup apps page",
+     "check": "A list with a Status column"
+    },
+    {
+     "do": "Click the app",
+     "check": "Its row is highlighted and its status is Enabled"
+    },
+    {
+     "do": "Stop and ask the user before changing it",
+     "check": "The user said yes"
+    },
+    {
+     "do": "Click Disable",
+     "check": "The status is Disabled"
+    }
+   ],
+   "usual_mistake": "Thinking this uninstalls or closes the app: it only stops the automatic start",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Tell the user which graphics card, memory or disk the PC has and how busy it is",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Open the Performance page",
+     "check": "Graphs for CPU, Memory, disks, network and GPU"
+    },
+    {
+     "do": "Click the part asked for in the list",
+     "check": "Its large graph and data are shown"
+    },
+    {
+     "do": "Read the name and the values shown with the graph",
+     "check": "A model name or size is readable"
+    },
+    {
+     "do": "Tell the user the values with their units",
+     "check": "They match the screen"
+    }
+   ],
+   "usual_mistake": "Mixing up two disks or two graphics cards: each has its own entry",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

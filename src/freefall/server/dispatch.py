@@ -13,15 +13,20 @@ from io import BytesIO
 from PIL import Image
 from .. import draw
 from ..act.quartz import DryRunBackend
+from ..act.events import sync_held
 from ..act.executor import Executor, ExecResult
 from ..brain.loop import STOPPED_BEFORE_SEND, Brain
 from ..clock import ActionTiming
-from ..commands import COORD_VERBS, ELEMENT_REF_VERBS, GUIDE_VERBS, MUTATING, Command, describe_command, parse_line
+from ..commands import COORD_VERBS, ELEMENT_REF_VERBS, GUIDE_VERBS, MUTATING, Command, describe_command, element_describe, element_dialog, element_name, element_names, parse_line
 from ..elements import _clean_text
 from ..platforms import resolve_platform
 from ..act.keys import normalize_key
-from ..safety.gate import MODIFIER_KEYS, SafetyGate, Verdict, _unside, presses_return
+from ..config import asks_first
+from ..safety.gate import (
+    CLOSE_REASON, MODIFIER_KEYS, SYSTEM_REASON, SafetyGate, Verdict, _strong_categories, _unside, always_ask_target, presses_return,
+)
 from ..tasks.routines import Recording
+from . import session_ok
 
 
 def target(cmd, frame):
@@ -129,10 +134,134 @@ HARMLESS_FIELD = re.compile(
     r'the focused element is (?:field|combobox|text field) "(?:'
     r"(?:departure|return|start|end|check[- ]?in|check[- ]?out|arrival)(?: date)?|dates?|from date|to date|where (?:from|to)|"
     r"(?:from|to) where|origin|destination|find|find in page|find what|replace|replace with|filter|go to page|page number|"
-    r"zoom|width|height|salida|vuelta|ida|regreso|llegada|entrada|"
+    r"zoom|width|height|labels?|tags?|category|priority|sort(?: by)?|order by|etiquetas?|categor[ií]a|prioridad|ordenar por|salida|vuelta|ida|regreso|llegada|entrada|"
     r"fecha(?: de (?:ida|vuelta|salida|entrada|llegada|regreso|inicio|fin))?|desde|origen|destino|a? ?de d[oó]nde|"
+    r"find on page|find in (?:document|file|selection)|search|rename|new name|cambiar (?:el )?nombre|umbenennen|renommer|renomear|"
     r"buscar|reemplazar|sustituir|filtrar|anchura|ancho|altura|alto"
     r')\??", where Return may send', re.I)
+# A link, row or line of text that is the NAME of a thing, not a command: a search result "How to delete a page in
+# Word", a card "Fix login page", a mail "Payment request CS-21" (2026-12-22: opening those asked the user).
+# Buttons and menu items are never read this way.
+_NAMED = re.compile(r'target is (?:link|text|heading|listitem|treeitem|dataitem|row|cell) "(.+)"', re.S)
+_NOUNS = re.compile(r"\b(?:log-?in|password|passcode|credentials?|payments?|submissions?|format|transfer|repl(?:y|ies)|purchase|post|wires?|"
+                    r"pagos?|contrase[nñ]as?|env[ií]os?|compra|paiements?|achat|connexion|zahlung(?:en)?|passwort|anmeldung|kauf|pagamentos?|senhas?)\b", re.I)
+_LEAD = re.compile(r"^(?:(?:yes|ok(?:ay)?|no|now|please|just|click|tap|press|here|to|and|or|continue|proceed|i|want|would|like|s[ií]|haga|haz|clic|aqu[ií]|para|ja|oui|jetzt|hier)\b[\s,.:!]*)+", re.I)
+_OWN = re.compile(r"\b(?:my|your|mine|yours|account|subscription|mi|tu|su|cuenta|suscripci[oó]n|mein\w*|dein\w*|ihr\w*|konto|abo|mon|ma|mes|votre|vos|compte|minha|meu|sua|seu|conta)\b", re.I)
+
+
+# A tick box that is about being written to ("Send me job news by e-mail", 2026-12-22): ticking it sends nothing.
+_NEWS_BOX = re.compile(r'target is (?:checkbox|switch) "(?:(?:yes|please|s[ií]|por favor)[,\s]+)?(?:(?:send|e-?mail|mail|text|call|notify|remind|tell) me|(?:i want|i would like) to (?:receive|get)|'
+                       r"env[ií]adme|enviarme|env[ií]ame|quiero recibir|av[ií]same|envoyez-moi|je souhaite recevoir|senden sie mir|ich m[oö]chte .{0,40}erhalten|quero receber)\b.*\"", re.I | re.S)
+
+
+# "Confirm and pay with Visa", "Make payment with saved card": a deed with money or a sign-in, whatever the rest of the name says.
+_DEED = re.compile(r"\b(?:confirm\w*|complete|authori[sz]e|approve|make|finish|finali[sz]e|start|proceed|reset|change|submit|place|accept|agree|pay|buy|send|"
+                   r"confirm(?:ar?|e)|completar?|autori[sz]ar?|aprobar?|hacer|finali[sz]ar?|iniciar?|proceder?|restablecer|cambiar|aceptar?|pagar?|comprar?|enviar?|"
+                   r"confirme[rz]|autoriser|effectuer|terminer|accepter|payer|acheter|envoyer|best[aä]tigen|abschlie(?:ß|ss)en|autorisieren|t[aä]tigen|zahlen|bezahlen|kaufen|"
+                   r"zur[uü]cksetzen|senden|efetuar|concluir|aceitar)\b", re.I)
+_MONEY = re.compile(r"\b(?:payments?|purchases?|pay|wires?|transfers?|orders?|passwords?|passcode|credentials?|pagos?|compras?|pagar|transferencias?|pedidos?|contrase[nñ]as?|"
+                    r"paiements?|achats?|payer|virements?|commandes?|zahlung(?:en)?|zahlen|bezahlen|kauf|[uü]berweisung|bestellung|passwort|pagamentos?|senhas?)\b", re.I)
+
+
+def news_box(name: str) -> bool:
+    """A tick box about being written to, and nothing more ("Send me job news and delete my account" is more)."""
+    from ..decide.local import risky
+
+    m = _NEWS_BOX.fullmatch(f'target is checkbox "{name}"')
+    rest = re.sub(r"^.*?\b(?:(?:send|e-?mail|mail|text|call|notify|remind|tell) me|receive|get|\w*env[ií]\w*|recibir|av[ií]same|envoyez-moi|recevoir|senden sie mir|"
+                  r"ich m[oö]chte|receber)\b", "", name, count=1, flags=re.I | re.S)
+    return bool(m) and not risky(re.sub(r"\b(?:e-?mails?|sms|text messages?|messages?|mensajes?|correos?|erhalten)\b", " ", rest, flags=re.I))
+
+
+def names_a_thing(name: str) -> bool:
+    """True for a title that merely holds a risk word. The word at the start or the end ("Delete all 45 messages",
+    "Hotel jetzt kostenpflichtig buchen"), a short name, or talk of the user's own account stays a command."""
+    from ..decide.local import risky
+
+    words = _LEAD.sub("", name.strip()).split()
+    if len(words) >= 4 and re.match(r"(?:how|why|what|when|where|c[oó]mo|qu[eé]|por|cu[aá]ndo|comment|pourquoi|wie|warum|was|como)\b", words[0], re.I):
+        return not _OWN.search(name)
+    if _DEED.search(name) and _MONEY.search(name):
+        return False
+    if len(words) < 3 or _OWN.search(name):
+        return False
+    bare = _NOUNS.sub(" ", " ".join(words))
+    if not risky(bare):
+        return not re.match(r"(?:log-?in|transfer|reply|purchase|post|submit|format|compra|env[ií]o)\b", words[0], re.I)
+    return len(words) >= 5 and not risky(" ".join(words[:2])) and not risky(" ".join(words[-2:]))
+
+
+# The whole page or window under a click: what it is called says nothing about the spot that is clicked.
+_WHOLE = re.compile(r'target is (?:document|pane|window|group) "(.*)"', re.S)
+
+
+# "Format" over text is a menu of every editor; over a drive or a card it wipes it.
+_DRIVE = re.compile(r"\b(?:disk\w*|diskstation|drive|volume|partition|storage|usb|stick|sd|card|nas|raid|erase|camera|router|recorder|dvr|nvr|quick|low.level|"
+                    r"disco|unidad|volumen|partici[oó]n|laufwerk|datentr[aä]ger|disque|lecteur)s?\b|\b[a-z]:", re.I)
+_WRITES = ("winword", "excel", "powerpnt", "onenote", "outlook", "soffice", "notepad", "wordpad", "acrobat", "photoshop", "illustrator", "indesign", "obsidian")
+_WRITES_ONLINE = re.compile(r"\b(?:google (?:docs|sheets|slides)|word|excel|powerpoint|onenote|notion|canva|figma|documentos de google|hojas de c[aá]lculo de google)\b", re.I)
+# What a click on a writing toolbar is after. Nobody wipes a card with "highlight".
+_LOOKS = re.compile(r"\b(?:bold|italics?|underline\w*|strike\w*|highlight\w*|cent(?:er|re)\w*|align\w*|justif\w*|indent\w*|bullet\w*|numbered|heading|fonts?|"
+                    r"text colou?r|superscript|subscript|negrita|cursiva|subrayad[oa]|centrar|fett|kursiv|gras|italique)\b", re.I)
+
+
+def formats_text(el: dict, aim: str, program: str, title: str) -> bool:
+    """A button or menu "Format" in a program that writes, or on a page where the click was after bold, a list or the like.
+    Nothing else about it, its dialog or its window may speak of anything risky or of a drive."""
+    from ..decide.local import risky
+
+    names = element_names(el)
+    if not any(re.search(r"\bformat\b", n, re.I) for n in names) or element_dialog(el):
+        return False
+    said = " ".join((*names, title, aim))
+    if _DRIVE.search(said) or any(risky(re.sub(r"\bformat\b", " ", n, flags=re.I)) for n in (*names, aim)):
+        return False
+    return any(p in program for p in _WRITES) or bool(_WRITES_ONLINE.search(title) or _LOOKS.search(aim))
+
+
+# "PNG picture ... Other format", "Number format": a kind of file or of number, nothing that is wiped (Paint's Save as, 2026-12-23).
+_KIND = re.compile(r"\b(?:other|file|picture|image|photo|video|audio|sound|document|text|export|output|number|date|time|page|paper|cell)\s+formats?\b", re.I)
+
+
+def names_a_format(el: dict, aim: str, title: str) -> bool:
+    from ..decide.local import risky
+
+    said = (*element_names(el), element_dialog(el), aim)
+    return (any(_KIND.search(t) for t in said) and not any(risky(_KIND.sub(" ", t)) for t in said) and not _DRIVE.search(" ".join((*said, title))))
+
+
+# These name no thing on the page: they say yes to whatever it asks.
+_AGREES = re.compile(r"\b(?:ok|okay|yes|confirm\w*|continue|accept\w*|proceed|agree\w*|allow|submit|apply|finish|done|place|s[ií]|aceptar|continuar|ja|weiter|best[aä]tig\w*|"
+                     r"oui|accepter|continuer|sim|aceitar|conferma\w*|bin|trash|paper ?plane|basket|check ?mark|tick)\b", re.I)
+
+
+def harmless_aim(aim: str) -> bool:
+    from ..decide.local import risky
+
+    return bool(aim) and not risky(aim) and not _AGREES.search(aim)
+
+
+# The button of an app's own "Save your changes?" that throws them away, and the words of a user who wants that.
+_DROPS = re.compile(r"(?:do ?n[o'’]?t save|close without saving|discard(?: (?:all )?(?:changes|draft))?|no guardar|descartar(?: (?:los )?cambios)?|"
+                    r"nicht speichern|verwerfen|ne pas enregistrer|n[aã]o (?:salvar|guardar))(?: \(\w\))?", re.I)
+_SAID_DROP = re.compile(r"without saving|do ?n[o'’]?t (?:need to )?save|not? sav|discard|throw (?:it|them) away|sin guardar|no (?:lo |la |los )?guard|descart|"
+                        r"ohne (?:zu )?speichern|nicht speichern|sans enregistrer|sem (?:salvar|guardar)", re.I)
+# The names of what closes a program, a window or a tab, in a menu or on a button of its own.
+_QUITS = re.compile(r"(?:exit|quit(?: [\w .-]{1,30})?|close (?:(?:this |the |all )?(?:window|tab|program|app)s?|all)|cerrar ventana|salir|beenden|fenster schlie(?:ß|ss)en|"
+                    r"quitter|fermer la fen[eê]tre|esci|sair|avsluta|st[aä]ng f[oö]nster|avslutt|lukk vindu|afslut|luk vindue)(?:\s*(?:\t|\().*)?", re.I)
+_X = re.compile(r"close|cerrar|schlie(?:ß|ss)en|fermer|chiudi|fechar|st[aä]ng|lukk|luk", re.I)
+_SIGN_IN = re.compile(r"(?:sign|log)[ -]?in|iniciar sesi[oó]n|anmelden|einloggen|se connecter|entrar|fazer login", re.I)
+
+
+_ICON_AIM = re.compile(r"\b(?:icon|button|symbol)\b", re.I)
+
+
+def _risky_aim(name: str) -> bool:
+    from ..decide.local import risky
+
+    return risky(name) and not names_a_thing(name)
+
+
 SPREADSHEET_TITLE = re.compile(r" - (?:Google Sheets|Hojas de c[aá]lculo de Google|Excel)(?:\s|$)")
 
 
@@ -209,10 +338,8 @@ class WireGate(SafetyGate):
         return v
 
     async def assess(self, cmd, frame=None, context="", **kw):
-        # Echo (Windows sessions only): typing a password the user gave in
-        # their own request ("log in, the password is ...") is what they
-        # asked for, so it does not ask again. Only a line that types nothing
-        # but such placeholders, each with a value the user gave.
+        # Eve's branch: a password is never typed without a yes, also one the
+        # user gave in the request ("log in, the password is ...").
         if self.echo_windows and cmd.verb in ("type", "insert"):
             from ..live import secrets
 
@@ -220,7 +347,7 @@ class WireGate(SafetyGate):
             names = secrets.PLACEHOLDER.findall(text)
             if names and not secrets.PLACEHOLDER.sub("", text).strip() and all(n in secrets.STORE for n in names):
                 self._login_t = time.monotonic()
-                return Verdict("allow", "types the password the user gave")
+                return Verdict("confirm", "always asks: credentials: types the password you gave", force=True)
         # ...and then pressing Enter to submit that login, within 30 s, is
         # part of the same request (clicks reach the gate as coordinates, so
         # the planner submits logins with Enter).
@@ -232,8 +359,118 @@ class WireGate(SafetyGate):
         if (self.echo_windows and cmd.verb == "press" and cmd.args.get("keys") == ["return"]
                 and time.monotonic() - recent < 120):
             return Verdict("allow", "submits the login the user asked for")
+        if self.echo_windows:
+            # Echo clicks many things that Windows does not list, found in the
+            # picture. Such a click is judged by the name it was written with
+            # (`_aimed_at`), not asked about each time.
+            kw["blind"] = ""
         v = await super().assess(cmd, frame, context, **kw)
-        return self._relaxed_in_editors(cmd, v)
+        under, targets = kw.get("under", ""), kw.get("targets", ())
+        v = self._relaxed_by_target(cmd, self._aimed_at(cmd, v, under, targets), targets)
+        return self._closes_by_click(cmd, self._as_chosen(cmd, self._relaxed_in_editors(cmd, v), under, targets), frame, targets)
+
+    def _closes_by_click(self, cmd, v, frame, targets):
+        """Eve's branch: without the user's yes for this session, closing a program asks however it is done: also by its
+        own X, or by Exit in a menu. The Close of a banner or a dialog on a page does not."""
+        if not self.echo_windows or session_ok.granted() or v is None or v.action != "allow" or cmd.verb not in ("click", "double"):
+            return v
+        els, aim = self._elements(cmd, targets), getattr(self.s, "aimed_name", "")
+        names = [n.replace("&", "").strip() for el in els for n in element_names(el)]
+        quits = next((n for n in (*names, aim) if _QUITS.fullmatch(n)), "")
+        for el in els:
+            corner = frame is not None and el.get("x", 0) + el.get("w", 0) >= frame.width - 6 and el.get("y", 99) <= 6
+            if not quits and (el.get("id") == "Close" or corner) and any(_X.fullmatch(n.replace("&", "").strip()) for n in element_names(el)):
+                quits = "Close"
+        return Verdict("confirm", f"{CLOSE_REASON}: {quits}", v.risk, v.decision_ms, v.backend) if quits else v
+
+    def _leaves_field(self, cmd, targets, app, screen=()):
+        """Echo types rows of a table and forms with Tab in between. That asks where the page has a password, card or
+        payment on it."""
+        why = super()._leaves_field(cmd, targets, app, screen)
+        if why and self.echo_windows and not _strong_categories([*screen, *self._elements(cmd, targets)]) & {"credentials", "payment"}:
+            return ""
+        return why
+
+    def _as_chosen(self, cmd, v, under="", targets=()):
+        """Echo (user, 2026-12-23: "closing a tab or an app is not risky at all"): closing, locking and opening a sign-in
+        page do not ask unless the menu says so. What is lost for good does: an app's own "Don't save", if the user did not say it."""
+        if not self.echo_windows or v is None or v.action == "deny" or asks_first(self.s.cfg) != "risky":
+            return v
+        if v.force and not v.reason.startswith("always asks: credentials"):
+            return v
+        names = [n.replace("&", "").strip() for el in self._elements(cmd, targets) for n in element_names(el)]
+        if v.action == "allow":
+            aim = getattr(self.s, "aimed_name", "") if cmd.verb in ("click", "double") else ""
+            drop = next((n for n in (*names, aim) if _DROPS.fullmatch(n)), "")
+            if drop and self.confirmations and not _SAID_DROP.search(getattr(getattr(self.s, "live", None), "request_text", "") or ""):
+                return Verdict("confirm", f'target is "{drop}"', v.risk, v.decision_ms, v.backend)
+            return v
+        reason, keys = v.reason or "", self.keys_down(cmd)
+        if reason.startswith(CLOSE_REASON):
+            # Alt+F4 with nothing open is Windows' own "Shut down".
+            # Eve's branch: only with the user's yes for this session (session_ok.py), else it asks each time.
+            why = "" if "f4" in keys and self._front_title() == "Program Manager" or not session_ok.granted() else "closes a tab, window or app"
+        elif reason.startswith(SYSTEM_REASON):
+            why = "locks the PC" if "l" in keys else ""  # Run can start anything
+        else:
+            said = bool(names) and all(_DROPS.fullmatch(n) for n in names) and _SAID_DROP.search(getattr(getattr(self.s, "live", None), "request_text", "") or "")
+            why = "the user said not to save" if said else "opens a sign-in" if cmd.verb in ("click", "move") and " in dialog " not in reason and names and all(_SIGN_IN.fullmatch(n) for n in names) else ""
+        if v.force and why != "opens a sign-in":
+            return v
+        return Verdict("allow", why, v.risk, v.decision_ms, v.backend) if why else v
+
+    def _relaxed_by_target(self, cmd, v, targets):
+        """Echo: what the name on the button alone cannot tell. Only here, where all that Windows says about it is known."""
+        els = self._elements(cmd, targets)
+        if not self.echo_windows or v is None or v.action != "confirm" or len(els) != 1 or cmd.verb not in ("click", "double", "move", "scroll"):
+            return v
+        el, aim = els[0], getattr(self.s, "aimed_name", "")
+        why = f"target is {element_describe(el)}"
+        if v.reason != why and not v.reason.startswith(why + " in dialog "):
+            return v
+        if cmd.verb in ("click", "move") and names_a_format(el, aim, self._front_title()):
+            return Verdict("allow", "a kind of file", v.risk, v.decision_ms, v.backend)
+        if element_dialog(el):
+            return v
+        # A page called "Inbox - Post" is no Post button (2026-12-23: opening a mail asked the user and the task ended there).
+        # Only when the click was written with a name, and that name is a harmless one.
+        if el.get("role") == "document" and harmless_aim(aim):
+            return Verdict("allow", "on the page itself, whose title is no button", v.risk, v.decision_ms, v.backend)
+        program = str((getattr(self.s, "state", None) or {}).get("front_program") or "").lower()
+        if cmd.verb in ("click", "move") and formats_text(el, aim, program, self._front_title()):
+            return Verdict("allow", "formats text", v.risk, v.decision_ms, v.backend)
+        return v
+
+    def _aimed_at(self, cmd, v, under, targets):
+        """Echo: a "Send" that Windows does not list (found in the picture) lies on the page or on nothing, and nothing
+        asked: the name the click was written with asks then. Not in editor apps, whose panels are all drawn that way."""
+        from ..decide.local import risky
+        from ..live.rows import _role, meaningless
+        from ..live.strips import deed
+
+        def speaks(e) -> bool:  # "icon", "btn-moon-2" is what the page's code calls it, no name
+            said = element_name(e)
+            return bool(said) and not meaningless(said, _role(e)) and not all(meaningless(t, _role(e)) for t in said.split())
+
+        name, shows = getattr(self.s, "aimed_name", ""), getattr(self.s, "aimed_shows", "")
+        if not self.echo_windows or v is None or v.action != "allow" and not (shows and v.action == "confirm") or cmd.verb not in ("click", "double") or self.mode == "off" or self._front_editor():
+            return v
+        if shows and (deed(shows) or risky(shows)):  # an icon without a name, or with one that the whole toolbar has: a bin is a "Delete"
+            return Verdict("confirm", f'target shows "{shows}"', v.risk, v.decision_ms, v.backend)
+        if v.action != "allow":
+            return v
+        # "Pay now" found in the picture. A click that only opens a sign-in or goes into a field is no deed.
+        if not self._elements(cmd, targets) and (why := always_ask_target({"role": "button", "title": name})) and not why.startswith("credentials"):
+            return Verdict("confirm", f'always asks: {why.split(":", 1)[0]}: "{name}"', v.risk, v.decision_ms, v.backend, force=True)
+        there = self._elements(cmd, targets)
+        els = [e for e in there if speaks(e)]  # an icon without a name of its own is not judged by one
+        if there and not els and (_ICON_AIM.search(name) or len(name.split()) <= 3) and deed(name):  # also "paper plane" alone
+            return Verdict("confirm", f'target is "{name}"', v.risk, v.decision_ms, v.backend)
+        if not name or not _risky_aim(name):
+            return v
+        if (els or under and not there) and not (els and _WHOLE.fullmatch(f"target is {element_describe(els[0])}") or not els and _WHOLE.fullmatch(f"target is {under}")):
+            return v  # Windows names what is there: judged by that
+        return Verdict("confirm", f'target is "{name}"', v.risk, v.decision_ms, v.backend)
 
     # Echo: apps where Enter, typing and Ctrl+Alt+S do not send anything.
     # Their fields are invisible to UI Automation (Adobe), so "the focused
@@ -245,7 +482,7 @@ class WireGate(SafetyGate):
                    "mspaint", "paint", "calculator", "settings", "notepad++", "gimp", "krita", "audacity")
 
     def ordered_verdict(self, cmd, v):
-        return self._relaxed_in_editors(cmd, super().ordered_verdict(cmd, v))
+        return self._as_chosen(cmd, self._relaxed_in_editors(cmd, super().ordered_verdict(cmd, v)))
 
     async def risk(self, cmd, frame, context, under, targets):
         # Echo: in an editor app a click or typed text costs a risk-model call
@@ -269,6 +506,14 @@ class WireGate(SafetyGate):
         unknown_focus = reason == "the focused element is unknown"
         save_combo = reason.startswith("sends:") and cmd.verb == "press" and set(cmd.args.get("keys") or []) <= {
             "control", "option", "shift", "s", "return"} and "s" in (cmd.args.get("keys") or [])
+        if (m := _NAMED.fullmatch(reason)) and cmd.verb not in ("press", "type") and names_a_thing(m[1]):
+            return Verdict("allow", "opens an item by its title", v.risk, v.decision_ms, v.backend)
+        if cmd.verb == "click" and (m := re.fullmatch(r'target is (?:checkbox|switch) "(.+)"', reason, re.S)) and news_box(m[1]):
+            return Verdict("allow", "a tick box about news or messages", v.risk, v.decision_ms, v.backend)
+        # A line is judged with the app that was in front when it was planned; Ctrl+W right after `open "Paint"`
+        # is Paint's own Resize box.
+        if reason == "quits or closes: control+w" and "mspaint" in self._front_editor():
+            return Verdict("allow", "Paint: Ctrl+W is Resize", v.risk, v.decision_ms, v.backend)
         if (unknown_focus or save_combo) and (app := self._front_editor()):
             return Verdict("allow", f"{app}: {'saves, sends nothing' if save_combo else 'Enter/typing in an editor'}",
                            v.risk, v.decision_ms, v.backend)
@@ -329,6 +574,10 @@ class WireGate(SafetyGate):
 
     async def ask(self, cmd, verdict):
         s = self.s
+        if self.echo_windows and (verdict.reason or "").startswith(CLOSE_REASON) and not verdict.force and asks_first(s.cfg) == "risky":
+            # The question for the whole session may still be on the screen: its yes answers this one too.
+            if session_ok.is_open() and await session_ok.allowed() and self._front_title() != "Program Manager":
+                return True
         # A floor on the target names what the line lands on: `press space
         # (button "Delete selected")`, `press #2 (button "OK" in dialog ...)`.
         target = (
@@ -337,6 +586,10 @@ class WireGate(SafetyGate):
             else (verdict.reason if verdict.reason.startswith("the focused element") else "")
         )
         what = f"{cmd.raw} ({target})" if target else describe_command(cmd)
+        # Credentials, a signature or a payment: say which, it asks even with
+        # confirmations off.
+        if verdict.force and verdict.reason != target:
+            what += f" ({verdict.reason})"
         held = " (held: " + ", ".join(sorted(self.held)) + ")" if self.held else ""
         return await ask_user(s, what, verdict.reason or "", getattr(verdict, "risk", None), held)
 
@@ -488,6 +741,14 @@ class WireSink(Executor):
                 # The line took the gate's fast path: no click or keys at the
                 # element's centre if AX focus fails (ax_focus_failed).
                 item["ax_only"] = True
+        if cmd.args.get("confirmed"):
+            # The user said yes to this line: the client types into a
+            # password field only then.
+            item["confirmed"] = True
+        if cmd.verb == "type" and getattr(self.pending_line, "go_on", False):
+            item["go_on"] = True  # the rest of a line that the user cut short
+        if cmd.verb == "open" and getattr(self.pending_line, "new_window", False):
+            item["new_window"] = True
         decided = s.clock.now()
         await s.label("Working")
         if problem := await self.live_problem(cmd):
@@ -540,6 +801,10 @@ class WireSink(Executor):
             display = observed.get("opened_app")
             if isinstance(display, str) and display.isprintable() and len(display) <= 256:
                 result.opened_app = display
+        if cmd.verb == "open" and isinstance(observed, dict):
+            said = observed.get("note")
+            if isinstance(said, str) and said.isprintable() and len(said) <= 120 and not set(said) & set('"()'):
+                result.note = said
         return result
 
 
@@ -560,8 +825,9 @@ RECOVERY_HINTS = {
     "element_disabled": "that element is disabled right now. Look at the screenshot for what must happen first.",
     "off_target_element": "that element is not in the app you are working in. Use the elements listed this turn.",
     "background_focus": "focusing that element would bring its app to the front, which Background mode never "
-    "does. Click it by its position, or type into it with type #N; if it really needs focus, say so with say "
-    "and ask the user to switch to Drive mode.",
+    "does. Click it by its position, or type into it with type #N; for a password field, click it, then type "
+    '(type "text", not type #N); if it really needs focus, say so with say and ask the user to switch to Drive '
+    "mode.",
     # Echo (Windows): background keys are posted window messages, which carry
     # no modifier state, so the client refuses ctrl/alt/shift/win combinations.
     "background_shortcut": "key combinations with ctrl, alt, shift or win do not reach a window in Background "
@@ -756,6 +1022,8 @@ class SessionBrain(Brain):
             el["title"] = title
         if context:
             el["dialog"] = context
+        if f.get("page") is True:  # Echo: a page to write on, told by its kind and not by its name
+            el["page"] = True
         return el
 
     async def _dispatch(self, cmd, timing, frame, assessment=None, plan=None):
@@ -790,7 +1058,7 @@ class SessionBrain(Brain):
         if self.refuses_long_type(cmd, timing, assessment):
             return  # too long for Windows Drive: no command id, the model splits it next turn
         if not s.local:
-            self.executor.held.keys = list(s.state.get("held", []))
+            sync_held(self.executor.held, s.state.get("held", []))
         s.serial += 1
         s.cmd_id = f"c_{s.serial:012d}"
         # Where the line will act, so the overlay can fly there while the gate
@@ -941,6 +1209,9 @@ class SessionBrain(Brain):
         self.executor.pending_line = lines if hasattr(lines, "check") else None
         self.gate.never_ask = getattr(lines, "never_ask", False)
         self.task = "Direct commands"
+        # The gate names what a pixel click lands on from this table (a
+        # password field, a Pay button), as in a model turn.
+        self.table, self._table_for = table, frame.seq
         # Keys an earlier act holds down turn these lines into chords, as in a turn.
         self._planned_held = set(self.gate.held)
         with self.acting():
@@ -959,6 +1230,7 @@ class SessionBrain(Brain):
                             self.table = table
                         else:
                             self.table = await self.elements.wait_for(newest.seq, frame.width, frame.height)
+                        self._table_for = newest.seq
                     elif self.elements:
                         self.table = self.elements.for_frame(frame.width, frame.height)
                     # Echo: the app keys go to, read as a planner turn reads

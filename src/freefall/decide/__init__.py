@@ -40,6 +40,7 @@ DECIDERS: dict[str, str] = {
     "jev": "jev",
     "typesafe": "jev",
     "nemotron": "nemotron",
+    "local-planner": "local_planner",  # Echo: no API at all
 }
 
 

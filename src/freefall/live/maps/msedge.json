@@ -1,0 +1,696 @@
+{
+ "format": 1,
+ "app": "msedge",
+ "name": "Microsoft Edge on Windows",
+ "seen_version": "Microsoft Edge 159 and Microsoft's help pages (December 2026)",
+ "ui_languages": [
+  "en",
+  "es"
+ ],
+ "note": "Names in the marks are English, Spanish (Spain). The Spanish shortcut page lists the same letters.",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button New tab|Nueva pestaña",
+    "field Address and search bar|Dirección y barra de búsqueda",
+    "button Settings and more (Alt+F)|Configuración y más (Alt+F)"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find": {
+   "kind": "dialog",
+   "mark": [
+    "field Find on page|Buscar en la página|Find|Buscar",
+    "button Previous result|Resultado anterior|Previous result (Ctrl+Shift+G)|Resultado anterior (Ctrl+Mayús+G)",
+    "button Next result|Siguiente resultado"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "downloads": {
+   "kind": "menu",
+   "mark": [
+    "button Open downloads folder|Abrir carpeta de descargas",
+    "button Search downloads|Buscar en descargas"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "print": {
+   "kind": "dialog",
+   "mark": [
+    "list Printer|Impresora|Destination|Destino",
+    "field Copies|Copias",
+    "text Layout|Disposición",
+    "button Print|Imprimir|Save|Guardar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pdf": {
+   "kind": "page",
+   "mark": [
+    "field Page number|Número de página",
+    "button Fit to page (Ctrl+\\)|Ajustar a la página (Ctrl+\\)|Fit to width (Ctrl+\\)|Ajustar al ancho (Ctrl+\\)",
+    "button Rotate (Ctrl+])|Girar (Ctrl +])",
+    "button Page view|Vista de página"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [],
+   "key": "ctrl+f",
+   "to": "find",
+   "names": {},
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "source": "docs",
+   "any_language": true,
+   "status": "unverified"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "key": "ctrl+j",
+   "to": "downloads",
+   "names": {},
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "source": "docs",
+   "any_language": true,
+   "status": "unverified"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "key": "ctrl+p",
+   "to": "print",
+   "names": {},
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "source": "docs",
+   "any_language": true,
+   "status": "unverified"
+  }
+ ],
+ "facts": [
+  {
+   "text": "ctrl+l, alt+d or f4 selects the address bar; ctrl+e or ctrl+k starts a search from it.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+t opens a new tab, ctrl+w closes the tab in front, ctrl+shift+t brings back the tab closed last.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+w and alt+f4 close the whole window with all its tabs, not one tab.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+1 to ctrl+8 go to the tab at that position; ctrl+9 goes to the LAST tab, not to the ninth.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+tab goes to the next tab, ctrl+shift+tab to the previous one.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+k makes a copy of the tab in front.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+m turns the sound of the tab in front off, and on again.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+n opens an InPrivate window; ctrl+n opens a normal one.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+f or f3 searches the open page; ctrl+g goes to the next match and ctrl+shift+g to the previous one.",
+   "screen": "find",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add #:~:text=WORDS to an address to jump to those words and highlight them; if they are missing the page just opens normally.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+plus and ctrl+minus change the zoom of the page, ctrl+0 sets it back.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+r or f5 loads the page again; ctrl+shift+r or shift+f5 also skips the stored copy when the page looks outdated.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+left goes back and alt+right goes forward.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+f or alt+e opens the menu Settings and more, the three dots at the top right.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+j opens the list of downloads, with buttons to search it and to open the downloads folder.",
+   "screen": "downloads",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In the downloads list Remove from list only takes the entry away; Delete file removes the file itself from the disk.",
+   "screen": "downloads",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clear all download history empties the list only: the files stay in the downloads folder.",
+   "screen": "downloads",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With Ask where to save each file before downloading switched on, a download waits for the Windows save dialog.",
+   "screen": "downloads",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "SmartScreen can block a download as unsafe or not commonly downloaded. Leave the choice to keep such a file to the user.",
+   "screen": "downloads",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+h opens the history, ctrl+shift+o the favorites; Edge says favorites where other browsers say bookmarks.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+d saves the page as a favorite; ctrl+shift+b shows or hides the favorites bar.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+delete opens the choices for deleting browsing data; use it only when the user asked for that.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+v pastes without formatting. ctrl+shift+l opens a copied address, or searches for copied words.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+p opens the print preview of Edge; ctrl+shift+p opens the Windows print dialog instead.",
+   "screen": "print",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "To make a PDF, choose Save as PDF in the Printer list of the print preview; then the file dialog of Windows asks for a name.",
+   "screen": "print",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the print preview, paper size, margins, scale, headers and footers and background graphics are under More settings.",
+   "screen": "print",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Custom pages in the print preview take ranges such as 1-5, 8, 11-13.",
+   "screen": "print",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/edge/print-in-microsoft-edge",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "To print only a part of a page, select it, right-click it and choose Print.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/edge/print-in-microsoft-edge",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "f9 opens the page in Immersive Reader, without ads and menus, and closes it again. It is not offered on every page.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Where Immersive Reader is not offered, select the text, right-click it and choose Open in Immersive Reader.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/education/learning-accelerators/use-immersive-reader-in-microsoft-edge-1",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "For a printout without ads, open the page in Immersive Reader first and print from there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+u starts reading the page aloud and stops it.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/microsoft-edge/keyboard-shortcuts-in-microsoft-edge-50d3edab-30d9-c7e4-21ce-37fe2713cfad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+s takes a screenshot inside Edge; Capture full page also takes the part below the screen.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://explore.microsoft.com/en-us/edge/features/screenshot",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Split screen shows two pages side by side in one tab; leave it with Separate two tabs in its More options.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://explore.microsoft.com/en-us/edge/features/split-screen",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "With vertical tabs the tab list stands at the left side of the window, not at the top; ctrl+shift+comma switches it.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://explore.microsoft.com/en-us/edge/features/vertical-tabs",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A PDF opens in Edge itself, with a toolbar on top for page number, search, zoom, drawing, highlighting and Add text.",
+   "screen": "pdf",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+g goes to the page number field of an open PDF; enter a number and press enter.",
+   "screen": "pdf",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a PDF ctrl+\\ switches between fit to page and fit to width; ctrl+[ and ctrl+] turn the pages by 90 degrees.",
+   "screen": "pdf",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edge fills in basic PDF forms only: XFA forms and forms that need JavaScript do not work there.",
+   "screen": "pdf",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Marks and text you add to a PDF must be saved: Save writes into the same file, Save as makes a new one, so prefer Save as.",
+   "screen": "pdf",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edge can not edit and save a digitally signed PDF in place.",
+   "screen": "pdf",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Table of contents at the left of the PDF toolbar jumps to chapters, when the file has them.",
+   "screen": "pdf",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Leave site? means the page holds unsaved input: Leave throws it away, Cancel stays on the page.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "find_text": {
+   "does": "searches the open page for words",
+   "args": [
+    "words"
+   ],
+   "needs": {
+    "app": "msedge"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{words}\"",
+    "press enter"
+   ],
+   "after": {
+    "equals": {
+     "field Find on page|Buscar en la página|Find|Buscar": "{words}"
+    }
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_here": {
+   "does": "opens an address in a new tab of this browser, also when it is not the default one",
+   "args": [
+    "address_without_https"
+   ],
+   "needs": {
+    "app": "msedge"
+   },
+   "lines": [
+    "press ctrl+t",
+    "wait 1",
+    "type \"{address_without_https}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "see": "{address_without_https}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_private": {
+   "does": "opens an address in a new private window",
+   "args": [
+    "address_without_https"
+   ],
+   "needs": {
+    "app": "msedge"
+   },
+   "lines": [
+    "press ctrl+shift+n",
+    "wait 2",
+    "type \"{address_without_https}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "see": "{address_without_https}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "reopen_closed_tab": {
+   "does": "brings back the tab closed last; title is a word of its title",
+   "args": [
+    "title"
+   ],
+   "needs": {
+    "app": "msedge"
+   },
+   "lines": [
+    "press ctrl+shift+t",
+    "wait 3"
+   ],
+   "after": {
+    "window": "{title}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_page": {
+   "does": "saves the open page as a new file; path ends in .html and must not exist yet",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "msedge"
+   },
+   "lines": [
+    "press ctrl+s",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pdf_page": {
+   "does": "goes to a page of the PDF in front",
+   "args": [
+    "page"
+   ],
+   "needs": {
+    "app": "msedge",
+    "screen": "pdf"
+   },
+   "lines": [
+    "press ctrl+alt+g",
+    "type \"{page}\"",
+    "press enter"
+   ],
+   "after": {
+    "equals": {
+     "field Page number|Número de página": "{page}"
+    }
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_downloads": {
+   "does": "opens the list of downloads",
+   "args": [],
+   "needs": {
+    "app": "msedge"
+   },
+   "lines": [
+    "press ctrl+j",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "downloads"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "page_to_pdf": {
+   "does": "saves the open page as a new PDF; path ends in .pdf and must not exist yet",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "msedge"
+   },
+   "lines": [
+    "press ctrl+p",
+    "wait for \"Printer\" 10",
+    "fill \"Printer\" \"Save as PDF\"",
+    "click @\"Save\"",
+    "wait 3",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "file",
+   "langs": [
+    "en"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "page_to_pdf_es": {
+   "does": "saves the open page as a new PDF; path ends in .pdf and must not exist yet",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "msedge"
+   },
+   "lines": [
+    "press ctrl+p",
+    "wait for \"Impresora\" 10",
+    "fill \"Impresora\" \"Guardar como PDF\"",
+    "click @\"Guardar\"",
+    "wait 3",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "file",
+   "langs": [
+    "es"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "save a web page as a PDF",
+   "needs": "the page is open and fully loaded",
+   "steps": [
+    {
+     "do": "press ctrl+p",
+     "check": "the print preview shows the pages"
+    },
+    {
+     "do": "choose Save as PDF in the Printer list",
+     "check": "the main button reads Save"
+    },
+    {
+     "do": "press Save",
+     "check": "a Windows file dialog opens"
+    },
+    {
+     "do": "give a new file name and confirm",
+     "check": "the dialog closes and the file is in the folder"
+    }
+   ],
+   "usual_mistake": "leaving a real printer chosen, so the page comes out on paper",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "mark text in a PDF and keep the mark",
+   "needs": "the PDF is open in Edge and is not signed or protected",
+   "steps": [
+    {
+     "do": "select the text with the mouse",
+     "check": "the text is highlighted as a selection"
+    },
+    {
+     "do": "right-click it and choose Highlight",
+     "check": "the text stays colored after a click elsewhere"
+    },
+    {
+     "do": "press Save as in the PDF toolbar",
+     "check": "a Windows file dialog opens"
+    },
+    {
+     "do": "give a new name and confirm",
+     "check": "the new file is in the folder"
+    }
+   ],
+   "usual_mistake": "closing the tab without saving, or saving over the user's original",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "print an article without ads",
+   "needs": "the article is open",
+   "steps": [
+    {
+     "do": "press f9",
+     "check": "the page shows as plain text"
+    },
+    {
+     "do": "press ctrl+p",
+     "check": "the preview shows the plain text"
+    },
+    {
+     "do": "choose printer, pages and copies",
+     "check": "the preview and the total fit the request"
+    },
+    {
+     "do": "press Print only if the user asked for paper",
+     "check": "the dialog closes"
+    }
+   ],
+   "usual_mistake": "printing the normal page when f9 did nothing: check that the plain view opened",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

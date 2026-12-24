@@ -4,7 +4,7 @@
 //! here, so the mapping and the privacy rules are tested on any OS.
 
 use freefall_client_core::backend::{AxAction, FocusInfo};
-use freefall_client_core::privacy::{AxNode, TargetBinding};
+use freefall_client_core::privacy::{AxNode, SECURE_BACKGROUND_FOCUS, SECURE_ROLE, TargetBinding};
 use freefall_client_core::protocol::AxElement;
 
 /// UIA_*ControlTypeId values.
@@ -27,6 +27,84 @@ pub mod control {
     pub const DOCUMENT: i32 = 50030;
     pub const SPLIT_BUTTON: i32 = 50031;
     pub const WINDOW: i32 = 50032;
+}
+
+/// Echo: what goes into each number box of a date or time field, from "1994-03-07", "14:30" or
+/// "1994-03-07 14:30". The boxes stand in the order of the user's language, so each is told
+/// by the largest number it takes (12 month, 28-31 day, thousands year, 23 hour, 59 minute).
+pub fn date_parts(text: &str, maxima: &[f64]) -> Option<Vec<String>> {
+    let digits = |s: &str, sep: char| -> Option<Vec<u32>> { s.split(sep).map(|p| p.trim().parse().ok()).collect() };
+    let text = text.trim().replace('T', " ");
+    let (mut date, mut time) = (None, None);
+    for word in text.split_whitespace() {
+        if word.contains('-') {
+            date = Some(digits(word, '-')?);
+        } else if word.contains(':') {
+            time = Some(digits(word, ':')?);
+        } else {
+            return None;
+        }
+    }
+    let has_year = maxima.iter().any(|m| *m > 1000.0);
+    let (year, month, day) = match date.as_deref() {
+        Some([y, m, d]) if *y > 31 => (Some(*y), Some(*m), Some(*d)),
+        Some([y, m]) if *y > 31 => (Some(*y), Some(*m), None),
+        Some(_) => return None,
+        None => (None, None, None),
+    };
+    let hour = time.as_ref().and_then(|t| t.first().copied());
+    let half = maxima.iter().any(|m| *m <= 2.0);
+    let mut month_seen = !has_year;
+    let mut sixty = 1;
+    maxima
+        .iter()
+        .map(|m| match *m as i64 {
+            1001.. => year.map(|y| format!("{y:04}")),
+            59 => {
+                let v = time.as_ref().map(|t| t.get(sixty).copied().unwrap_or(0));
+                sixty += 1;
+                v.map(|v| format!("{v:02}"))
+            }
+            28..=31 => day.map(|d| format!("{d:02}")),
+            12 if !month_seen => {
+                month_seen = true;
+                month.map(|v| format!("{v:02}"))
+            }
+            11 | 12 => hour.map(|h| if h % 12 == 0 { if *m as i64 == 11 { 0 } else { 12 } } else { h % 12 }).map(|h| format!("{h:02}")),
+            23 | 24 if !half => hour.map(|h| format!("{h:02}")),
+            0..=2 => hour.map(|h| if h < 12 { "AM".to_string() } else { "PM".to_string() }),
+            _ => None,
+        })
+        .collect()
+}
+
+/// Echo: one number box of a date or time field: its name, the largest number it takes, what it holds.
+pub type DateBox = (String, f64, f64);
+
+/// Echo: a date or time field by its number boxes, which only take keys: "same" when they hold `text`,
+/// else Err("parts: box=07 | box=1994") for the keyboard. None when the boxes are no date or time.
+pub fn date_boxes(boxes: &[DateBox], text: &str) -> Option<Result<&'static str, String>> {
+    let maxima: Vec<f64> = boxes.iter().map(|b| b.1).collect();
+    let any = |of: &[i64]| maxima.iter().any(|m| of.contains(&(*m as i64)));
+    let time = any(&[59]) && any(&[11, 12, 23, 24]);
+    let date = any(&[12]) && (any(&[28, 29, 30, 31]) || maxima.iter().any(|m| *m > 1000.0));
+    if !(2..=8).contains(&boxes.len()) || !(time || date) {
+        return None;
+    }
+    let Some(parts) = date_parts(text, &maxima) else {
+        return Some(Err("options: write the date as 1994-03-07, a time as 14:30".into()));
+    };
+    // AM and PM are the last two numbers of their box (an empty one holds 0).
+    let holds = |b: &DateBox, p: &str| match p {
+        "AM" => b.2 == b.1 - 1.0,
+        "PM" => b.2 == b.1,
+        _ => p.parse::<f64>().is_ok_and(|n| n == b.2),
+    };
+    if boxes.iter().zip(&parts).all(|(b, p)| holds(b, p)) {
+        return Some(Ok("same"));
+    }
+    let said: Vec<String> = boxes.iter().zip(&parts).map(|(b, p)| format!("{}={p}", b.0.replace(['|', '='], " "))).collect();
+    Some(Err(format!("parts: {}", said.join(" | "))))
 }
 
 pub fn role(control_type: i32) -> &'static str {
@@ -59,6 +137,7 @@ pub mod property {
     pub const PROCESS_ID: i32 = 30002;
     pub const CONTROL_TYPE: i32 = 30003;
     pub const NAME: i32 = 30005;
+    pub const HAS_KEYBOARD_FOCUS: i32 = 30008;
     pub const IS_ENABLED: i32 = 30010;
     pub const AUTOMATION_ID: i32 = 30011;
     pub const HELP_TEXT: i32 = 30013;
@@ -70,22 +149,34 @@ pub mod property {
     /// Windows 10 1809 and later; added to the cache request when the
     /// system knows it (an older one refuses the id).
     pub const IS_DIALOG: i32 = 30174;
+    pub const NATIVE_WINDOW_HANDLE: i32 = 30020;
 
-    pub const CACHED: [i32; 9] = [
+    pub const CACHED: [i32; 11] = [
         BOUNDING_RECTANGLE,
         PROCESS_ID,
         CONTROL_TYPE,
         NAME,
+        HAS_KEYBOARD_FOCUS,
         IS_ENABLED,
         IS_OFFSCREEN,
         AUTOMATION_ID,
         HELP_TEXT,
         IS_PASSWORD,
+        NATIVE_WINDOW_HANDLE,
     ];
 
     /// Cached too, each only when the system accepts it: they tell a dialog
     /// (`uia::is_dialog`), and an unknown one reads as "not a dialog".
     pub const DIALOG: [i32; 3] = [CLASS_NAME, WINDOW_IS_MODAL, IS_DIALOG];
+
+    /// Echo: read for text fields only (`field_marks`).
+    pub const ARIA_PROPERTIES: i32 = 30102;
+    pub const HAS_TEXT: i32 = 30040;
+
+    /// Echo: read only for the few elements that need it (`glyphs`, icons without a name).
+    pub const FRAMEWORK_ID: i32 = 30024;
+    pub const LEGACY_DESCRIPTION: i32 = 30094;
+    pub const FULL_DESCRIPTION: i32 = 30159;
 
     pub const HAS_TOGGLE: i32 = 30041;
     pub const TOGGLE_STATE: i32 = 30086;
@@ -137,6 +228,30 @@ pub fn clip_value(v: &str) -> String {
     v.chars().take(MAX_VALUE_CHARS).collect()
 }
 
+/// Echo: a slider's number as people write it: 30, 0.25.
+pub fn number_value(v: f64) -> String {
+    format!("{}", (v * 1000.0).round() / 1000.0)
+}
+
+/// Echo: what a text field is known for before it is used (`AxElement::marks`).
+/// Pages tell a suggestion list by the class of the field (jQuery UI,
+/// typeahead.js, MUI, Algolia, Google Places) or as a combo box to type in.
+pub fn field_marks(e: &UiaElement) -> Option<String> {
+    if !matches!(e.control_type, control::EDIT | control::COMBO_BOX) {
+        return None;
+    }
+    let class = e.class_name.to_ascii_lowercase();
+    let listed = ["autocomplete", "auto-complete", "typeahead", "tt-input", "combobox", "suggest", "aa-input"];
+    // "no-autocomplete", "autocomplete-off": that is what it does not have.
+    let suggests = e.types
+        || class
+            .split_whitespace()
+            .any(|c| listed.iter().any(|w| c.contains(w)) && !c.split(['-', '_']).any(|p| matches!(p, "no" | "off" | "disabled" | "without")));
+    let invalid = e.aria.split(';').any(|p| p.trim() == "invalid=true"); // not "spelling"
+    let marks: Vec<&str> = [(suggests, "suggests"), (invalid, "invalid")].into_iter().filter(|m| m.0).map(|m| m.1).collect();
+    (!marks.is_empty()).then(|| marks.join(" "))
+}
+
 /// The control patterns an element supports, asked at act time.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Patterns {
@@ -165,6 +280,11 @@ pub struct UiaElement {
     pub is_enabled: bool,
     /// UIA_IsPasswordPropertyId.
     pub is_password: bool,
+    /// UIA_HasKeyboardFocusPropertyId (true only while the app is in front),
+    /// or the element is the target's focus window (`mark_focus_window`).
+    pub has_keyboard_focus: bool,
+    /// UIA_NativeWindowHandlePropertyId (0 for windowless elements).
+    pub native_window: isize,
     pub process_id: u32,
     /// Echo: a Document whose ValuePattern is writable (Notepad's editor, a
     /// rich text editor): text goes in, so the brain sees it as a field, as
@@ -179,7 +299,51 @@ pub struct UiaElement {
     pub is_dialog: bool,
     /// UIA_WindowIsModalPropertyId.
     pub is_modal: bool,
+    /// Echo: UIA AriaProperties of a text field or combo box (`invalid=true;...`).
+    pub aria: String,
+    /// Echo: a combo box that takes text, not a plain drop-down list.
+    pub types: bool,
+    /// Echo: the name was only a sign of an icon font (`glyphs`).
+    pub sign: bool,
     pub children: Vec<UiaElement>,
+}
+
+/// Echo: a control without words that people click by its icon.
+pub fn iconic(control_type: i32) -> bool {
+    matches!(control_type, control::BUTTON | control::HYPERLINK | control::IMAGE | control::MENU_ITEM)
+}
+
+/// Echo: the icon inside a control says what a nameless control is, and nothing more once the control has a name
+/// ("Save", with the picture of a disk listed a second time inside it).
+pub fn settle_signs(e: &mut UiaElement) {
+    if !iconic(e.control_type) && !matches!(e.control_type, control::TAB_ITEM | control::LIST_ITEM | control::TREE_ITEM) {
+        return;
+    }
+    let mut signs = e.children.iter_mut().filter(|c| c.sign && c.children.is_empty());
+    if e.name.trim().is_empty() {
+        if e.help_text.trim().is_empty()
+            && let (Some(c), None) = (signs.next(), signs.next())
+        {
+            e.name = std::mem::take(&mut c.name);
+            e.sign = true;
+        }
+    } else {
+        signs.for_each(|c| c.name.clear());
+    }
+}
+
+/// Echo: takes out what lies under the windows in front of its own (`above`): nobody sees it, and a click there lands on
+/// what covers it. Listed as well, it would name that click, being the smaller of the two: a word of the page for the
+/// "Delete" of a small window over it, and nothing would ask.
+pub fn drop_covered(e: &mut UiaElement, above: &[[i64; 4]]) {
+    e.children.retain_mut(|c| {
+        drop_covered(c, above);
+        let [x, y, w, h] = c.rect;
+        let (cx, cy) = (x + w / 2, y + h / 2);
+        // What is larger than the window over it (a page, an editor) shows beside it.
+        let under = |a: &[i64; 4]| cx >= a[0] && cx < a[0] + a[2] && cy >= a[1] && cy < a[1] + a[3] && w * h <= a[2] * a[3];
+        !c.children.is_empty() || !above.iter().any(under)
+    });
 }
 
 fn non_empty(s: &str) -> Option<String> {
@@ -196,15 +360,61 @@ pub fn node_role(e: &UiaElement) -> &'static str {
     }
 }
 
+/// The window class of the page in Windows 11's Notepad. Its name is "Text editor" in English only (issue #5).
+const NOTEPAD_PAGE: &str = "RichEditD2DPT";
+
 /// Echo: the focus report for client.state: the listed role and the name,
 /// trimmed and capped; a password field never sends its name.
 pub fn focus_info(e: &UiaElement) -> FocusInfo {
     let title = if e.is_password { "" } else { e.name.trim() };
     FocusInfo {
-        role: node_role(e).to_string(),
+        role: if e.is_password { SECURE_ROLE } else { node_role(e) }.to_string(),
         title: title.chars().take(200).collect(),
         context: None,
+        page: !e.is_password && (e.editable || e.class_name == NOTEPAD_PAGE),
     }
+}
+
+/// Echo: what a nameless icon of a web page is, from its class: "fa fa-reply" is a reply, "btn icon-trash" a trash.
+/// Chromium (browsers, and apps built on it) reports the class attribute as ClassName. Layout classes and
+/// generated ones ("css-1q2w3e") say nothing; when too much is left it is no name either.
+fn class_words(e: &UiaElement) -> Option<String> {
+    const PLAIN: &[&str] = &[
+        "fa", "fas", "far", "fab", "fal", "fad", "icon", "icons", "ico", "btn", "button", "buttons", "svg", "img", "image", "glyphicon", "glyph", "material",
+        "symbols", "outlined", "filled", "rounded", "sharp", "mdi", "bi", "ui", "lucide", "octicon", "anticon", "codicon", "sprite", "lg", "sm", "md",
+        "xs", "xl", "large", "small", "medium", "tiny", "big", "primary", "secondary", "tertiary", "default", "active", "inactive", "hover", "focus",
+        "focused", "selected", "disabled", "enabled", "hidden", "visible", "wrapper", "container", "inner", "outer", "root", "base", "link", "item",
+        "flex", "inline", "block", "grid", "relative", "absolute", "size", "color", "clickable", "pointer", "cursor", "action", "actions",
+        "scope", "the", "and", "fw", "solid", "regular", "light", "dark", "toolbar",
+    ];
+    if e.is_password
+        || !(e.name.trim().is_empty() && e.help_text.trim().is_empty())
+        || !iconic(e.control_type)
+    {
+        return None;
+    }
+    let mut words: Vec<String> = Vec::new();
+    for token in e.class_name.split_whitespace().take(12) {
+        let kind = token.split(['-', '_']).next().unwrap_or("");
+        if matches!(kind, "css" | "sc" | "jss" | "ng" | "text" | "bg" | "p" | "m" | "w" | "h") || token.chars().any(|c| !(c.is_ascii_alphabetic() || c == '-' || c == '_')) {
+            continue;
+        }
+        let mut word = String::new();
+        let mut last_small = false;
+        for c in token.chars().chain(['-']) {
+            if c == '-' || c == '_' || (c.is_ascii_uppercase() && last_small) {
+                let w = std::mem::take(&mut word);
+                if w.len() >= 3 && w.len() <= 16 && !PLAIN.contains(&w.as_str()) && !words.contains(&w) {
+                    words.push(w);
+                }
+            }
+            if c.is_ascii_alphabetic() {
+                word.push(c.to_ascii_lowercase());
+            }
+            last_small = c.is_ascii_lowercase();
+        }
+    }
+    (1..=3).contains(&words.len()).then(|| words.join(" "))
 }
 
 /// `start_time` answers the start time of a pid (GetProcessTimes), so each
@@ -216,21 +426,36 @@ pub fn to_ax(e: &UiaElement, start_time: &dyn Fn(u32) -> Option<u64>) -> AxNode 
         title: non_empty(&e.name),
         label: non_empty(&e.help_text),
         placeholder: None,
-        id: non_empty(&e.automation_id),
+        id: non_empty(&e.automation_id).or_else(|| class_words(e)),
         value: if e.is_password { None } else { e.value.clone() },
         enabled: e.is_enabled,
         secure: e.is_password,
+        focused: e.has_keyboard_focus,
         owner: start_time(e.process_id).map(|start_time| TargetBinding {
             pid: e.process_id,
             start_time,
         }),
         rect: e.rect,
         dialog: !e.is_password && is_dialog(e),
+        marks: if e.is_password { None } else { field_marks(e) },
         children: if e.is_password {
             Vec::new()
         } else {
             e.children.iter().map(|c| to_ax(c, start_time)).collect()
         },
+    }
+}
+
+/// Background mode posts keys to the target's focus window
+/// (GetGUIThreadInfo) even while another app is in front, when UIA reports
+/// no keyboard focus: the element that is that window counts as focused, so
+/// a Win32 password edit there is known to take the typing.
+pub fn mark_focus_window(e: &mut UiaElement, hwnd: isize) {
+    if hwnd != 0 && e.native_window == hwnd {
+        e.has_keyboard_focus = true;
+    }
+    for c in &mut e.children {
+        mark_focus_window(c, hwnd);
     }
 }
 
@@ -258,7 +483,8 @@ pub fn frame_rect(screen: [f64; 4], region: [f64; 4], frame: [u32; 2]) -> [i64; 
 
 /// The live element the session picked from the table: walked with the same
 /// rules as the table (other processes and password subtrees skipped), same
-/// role and names, rect within a pixel. None when it is gone.
+/// role and names, rect within a pixel. A password field is found by its
+/// role and rect only, as the table lists it. None when it is gone.
 pub fn locate<'a>(
     roots: &'a [UiaElement],
     el: &AxElement,
@@ -271,8 +497,14 @@ pub fn locate<'a>(
         start_time: &dyn Fn(u32) -> Option<u64>,
         target: TargetBinding,
     ) -> Option<&'a UiaElement> {
-        if e.is_password || start_time(e.process_id) != Some(target.start_time) || e.process_id != target.pid {
+        if start_time(e.process_id) != Some(target.start_time) || e.process_id != target.pid {
             return None;
+        }
+        let close = |a: i64, b: i64| (a - b).abs() <= 1;
+        let rect_close = |r: [i64; 4]| close(r[0], el.x) && close(r[1], el.y) && close(r[2], el.w) && close(r[3], el.h);
+        if e.is_password {
+            // Never anything under it.
+            return (el.role == SECURE_ROLE && rect_close(e.rect)).then_some(e);
         }
         let n = to_ax(
             &UiaElement {
@@ -281,7 +513,6 @@ pub fn locate<'a>(
             },
             start_time,
         );
-        let close = |a: i64, b: i64| (a - b).abs() <= 1;
         if n.role == el.role
             && (n.title.as_ref(), n.label.as_ref(), n.id.as_ref())
                 == (el.title.as_ref(), el.label.as_ref(), el.id.as_ref())
@@ -324,17 +555,20 @@ impl UiaAct {
 
 /// Pick the pattern for an action, without the pointer. `current` is the
 /// field's ValuePattern.Value read just before (never for a password field);
-/// typed text is appended to it. `background` is the session mode: in
-/// Background mode the client must not steal foreground focus (#747), so
-/// actions whose whole point is focusing are refused with a recoverable
+/// typed text is appended to it. A password field is only focused (`focus`
+/// and `press`); the session types keys into it after the user's yes.
+/// `background` is the session mode: in Background mode the client must not
+/// steal foreground focus (#747), so actions whose whole point is focusing
+/// (a password field's too) are refused with a recoverable
 /// `background_focus` error the planner can work around (invoke by
 /// coordinate, or switch modes). Invoke/SetValue still run: refusing
 /// them would break background element work entirely, and whether the
 /// target window incidentally activates is the app's doing, reported
 /// honestly in the issue thread for the maintainer's call.
 pub fn plan_act(e: &UiaElement, action: &AxAction, current: Option<&str>, background: bool) -> Result<UiaAct, String> {
-    if e.is_password {
-        return Err("bad_command: secure text fields are never read or typed by element".into());
+    if background && e.is_password {
+        // Every action on it would focus it: click it, then type.
+        return Err(SECURE_BACKGROUND_FOCUS.into());
     }
     if background {
         let wants_focus = match action {
@@ -346,6 +580,12 @@ pub fn plan_act(e: &UiaElement, action: &AxAction, current: Option<&str>, backgr
         if wants_focus {
             return Err("background_focus: focusing would steal the foreground in Background mode; use coordinates or Drive mode".into());
         }
+    }
+    if e.is_password {
+        return match action {
+            AxAction::Focus | AxAction::Press => Ok(UiaAct::Focus),
+            AxAction::Insert(_) => Err("bad_command: secure text fields are never read or typed by element".into()),
+        };
     }
     let p = e.patterns;
     let field = matches!(role(e.control_type), "field" | "combobox" | "document");
@@ -370,6 +610,61 @@ pub fn plan_act(e: &UiaElement, action: &AxAction, current: Option<&str>, backgr
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_icon_inside_a_button_names_it_only_when_it_has_no_name() {
+        let sign = || UiaElement { control_type: control::TEXT, name: "delete icon".into(), sign: true, ..Default::default() };
+        let of = |name: &str, children: Vec<UiaElement>| {
+            let mut b = UiaElement { control_type: control::BUTTON, name: name.into(), children, ..Default::default() };
+            settle_signs(&mut b);
+            (b.name, b.children.into_iter().map(|c| c.name).collect::<Vec<_>>())
+        };
+        assert_eq!(of("", vec![sign()]), ("delete icon".into(), vec!["".into()]));
+        assert_eq!(of("Empty bin", vec![sign()]), ("Empty bin".into(), vec!["".into()]));
+        assert_eq!(of("", vec![sign(), sign()]).0, "", "which of the two?");
+        let words = UiaElement { control_type: control::TEXT, name: "Bin".into(), ..Default::default() };
+        assert_eq!(of("", vec![words]).0, "");
+    }
+
+    #[test]
+    fn what_lies_under_a_small_window_is_not_listed() {
+        let at = |name: &str, rect, children| UiaElement { name: name.into(), rect, children, ..Default::default() };
+        let mut page = at("window", [0, 0, 1000, 700], vec![
+            at("page", [0, 60, 1000, 640], vec![at("Help", [420, 310, 30, 12], vec![]), at("Next", [40, 310, 60, 20], vec![])]),
+            at("editor", [0, 60, 1000, 640], vec![]),
+            at("card", [410, 300, 80, 40], vec![at("Pay", [420, 305, 40, 20], vec![])]),
+        ]);
+        drop_covered(&mut page, &[[400, 280, 200, 120]]);
+        let left: Vec<&str> = page.children.iter().map(|c| c.name.as_str()).collect();
+        assert_eq!(left, ["page", "editor"]);
+        assert_eq!(page.children[0].children.iter().map(|c| c.name.as_str()).collect::<Vec<_>>(), ["Next"]);
+        let whole = page.children.len();
+        drop_covered(&mut page, &[[-1, -1, 0, 0]]);
+        assert_eq!(page.children.len(), whole, "a window that is not on the screen covers nothing");
+    }
+
+    #[test]
+    fn a_nameless_icon_is_called_by_its_class() {
+        let of = |control_type, name: &str, class: &str| {
+            class_words(&UiaElement { control_type, name: name.into(), class_name: class.into(), ..Default::default() })
+        };
+        for (class, words) in [
+            ("reply", Some("reply")),
+            ("fa fa-trash fa-lg", Some("trash")),
+            ("btn btn-primary icon-share", Some("share")),
+            ("glyphicon glyphicon-heart", Some("heart")),
+            ("closeButton", Some("close")),
+            ("fa fa-star ng-star-inserted", Some("star")),
+            ("css-1q2w3e", None),
+            ("flex w-4 hover:bg-gray-100 text-gray", None),
+            ("one two three four", None),
+            ("", None),
+        ] {
+            assert_eq!(of(control::IMAGE, "", class).as_deref(), words, "{class}");
+        }
+        assert_eq!(of(control::BUTTON, "Send", "fa fa-trash"), None, "it has a name");
+        assert_eq!(of(control::TEXT, "", "reply"), None);
+    }
+
     use super::*;
     use freefall_client_core::privacy::element_table;
 
@@ -397,6 +692,21 @@ mod tests {
     }
 
     #[test]
+    fn a_field_that_suggests_or_is_rejected_is_marked() {
+        let marks = |control_type, class: &str, aria: &str, types| {
+            field_marks(&UiaElement { control_type, class_name: class.into(), aria: aria.into(), types, ..Default::default() })
+        };
+        let edit = control::EDIT;
+        assert_eq!(marks(edit, "flight ui-autocomplete-input", "expanded=false;required=false", false).as_deref(), Some("suggests"));
+        assert_eq!(marks(edit, "form-control tt-input", "invalid=true;multiline=false", false).as_deref(), Some("suggests invalid"));
+        assert_eq!(marks(control::COMBO_BOX, "", "haspopup=listbox", true).as_deref(), Some("suggests"));
+        assert_eq!(marks(edit, "form-control", "expanded=false;invalid=spelling", false), None);
+        assert_eq!(marks(edit, "no-autocomplete autocomplete-off", "", false), None);
+        assert_eq!(marks(control::COMBO_BOX, "form-select", "haspopup=menu", false), None);
+        assert_eq!(marks(control::BUTTON, "ui-autocomplete-button", "invalid=true", false), None);
+    }
+
+    #[test]
     fn the_focus_report_names_a_field_but_never_a_password_field() {
         let doc = UiaElement {
             control_type: control::DOCUMENT,
@@ -405,7 +715,11 @@ mod tests {
             ..Default::default()
         };
         let f = focus_info(&doc);
-        assert_eq!((f.role.as_str(), f.title.as_str()), ("field", "Text editor"));
+        assert_eq!((f.role.as_str(), f.title.as_str(), f.page), ("field", "Text editor", true));
+        let edit = |class: &str| {
+            focus_info(&UiaElement { control_type: control::EDIT, name: "テキスト エディター".into(), class_name: class.into(), ..Default::default() }).page
+        };
+        assert!(edit(NOTEPAD_PAGE) && !edit("TextBox"));
         let pw = UiaElement {
             control_type: control::EDIT,
             is_password: true,
@@ -413,7 +727,7 @@ mod tests {
             ..Default::default()
         };
         let f = focus_info(&pw);
-        assert_eq!((f.role.as_str(), f.title.as_str()), ("field", ""));
+        assert_eq!((f.role.as_str(), f.title.as_str()), ("password", ""));
         let long = UiaElement {
             control_type: control::BUTTON,
             name: "x".repeat(500),
@@ -431,7 +745,7 @@ mod tests {
     }
 
     #[test]
-    fn maps_controls_and_never_lists_password_fields_or_other_processes() {
+    fn maps_controls_lists_password_fields_by_role_and_frame_only_and_never_other_processes() {
         let me = TargetBinding {
             pid: 10,
             start_time: 99,
@@ -458,11 +772,19 @@ mod tests {
         let node = to_ax(&window, &start);
         assert_eq!(node.children[1].value, None);
         let (table, _) = element_table(&[node], me, [400, 300]);
-        let names: Vec<_> = table
-            .iter()
-            .map(|e| (e.role.as_str(), e.title.clone().unwrap()))
-            .collect();
-        assert_eq!(names, vec![("field", "User".to_string()), ("button", "OK".to_string())]);
+        let names: Vec<_> = table.iter().map(|e| (e.role.as_str(), e.title.clone())).collect();
+        assert_eq!(
+            names,
+            vec![
+                ("field", Some("User".to_string())),
+                ("password", None),
+                ("button", Some("OK".to_string()))
+            ]
+        );
+        // The password row: role and frame only, never its name or value.
+        assert_eq!((table[1].x, table[1].y, table[1].w, table[1].h), (0, 40, 100, 20));
+        let listed = format!("{table:?}");
+        assert!(!listed.contains("hunter2") && !listed.contains("Password"), "{listed}");
         assert_eq!(role(control::SPLIT_BUTTON), "button");
         assert_eq!(role(12345), "group");
     }
@@ -618,6 +940,32 @@ mod tests {
             locate(std::slice::from_ref(&window), button, &start, reused).is_none(),
             "pid reused"
         );
+        // The password row is found by role and rect (for focus #N and a
+        // confirmed type #N), never by a name.
+        let pw = table.iter().find(|e| e.role == "password").unwrap();
+        assert_eq!(pw.title, None);
+        assert_eq!(locate(std::slice::from_ref(&window), pw, &start, me).unwrap().handle, 3);
+    }
+
+    #[test]
+    fn the_focus_window_marks_a_password_edit_focused() {
+        let (mut window, me) = fixture();
+        window.children[0].native_window = 0x1234;
+        window.children[1].native_window = 0x5678;
+        let start = |pid: u32| (pid == 10).then_some(99);
+        let typing_secure =
+            |w: &UiaElement| freefall_client_core::privacy::types_into_secure(&[to_ax(w, &start)], me, None);
+        assert!(!typing_secure(&window));
+        let mut plain = window.clone();
+        mark_focus_window(&mut plain, 0x5678);
+        assert!(!typing_secure(&plain), "the Name field has focus");
+        mark_focus_window(&mut window, 0x1234);
+        assert!(window.children[0].has_keyboard_focus);
+        assert!(typing_secure(&window), "the password edit is the focus window");
+        mark_focus_window(&mut window, 0);
+        let mut fg = fixture().0;
+        fg.children[0].has_keyboard_focus = true; // UIA HasKeyboardFocus, app in front
+        assert!(typing_secure(&fg));
     }
 
     #[test]
@@ -637,8 +985,14 @@ mod tests {
         let empty = plan_act(field, &insert, Some(""), false).unwrap();
         assert_eq!(empty, UiaAct::SetValue("lo".into()));
         assert!(plan_act(field, &insert, None, false).is_err());
-        assert!(plan_act(pw, &AxAction::Insert("secret".into()), None, false).is_err());
-        assert!(plan_act(pw, &AxAction::Press, None, false).is_err());
+        assert!(plan_act(pw, &AxAction::Insert("secret".into()), Some(""), false).is_err());
+        assert_eq!(plan_act(pw, &AxAction::Press, None, false).unwrap(), UiaAct::Focus);
+        assert_eq!(plan_act(pw, &AxAction::Focus, None, false).unwrap(), UiaAct::Focus);
+        // Background: every action on a password field would focus it and
+        // steal the foreground: refused with the click-then-type hint.
+        for a in [AxAction::Press, AxAction::Focus, AxAction::Insert("secret".into())] {
+            assert_eq!(plan_act(pw, &a, Some(""), true).unwrap_err(), SECURE_BACKGROUND_FOCUS);
+        }
         let mut check = UiaElement {
             control_type: control::CHECK_BOX,
             ..Default::default()
@@ -681,7 +1035,11 @@ mod tests {
             ..Default::default()
         };
         pw.patterns.default_action = true;
-        assert!(plan_act(&pw, &AxAction::Press, None, false).is_err());
+        assert_eq!(
+            plan_act(&pw, &AxAction::Press, None, false).unwrap(),
+            UiaAct::Focus,
+            "focus only"
+        );
         let mut other = UiaElement {
             control_type: control::BUTTON,
             ..Default::default()
@@ -702,6 +1060,7 @@ mod tests {
     #[test]
     fn values_are_read_for_plain_fields_only() {
         assert!(reads_value(control::EDIT, false, false));
+        assert_eq!([number_value(30.0), number_value(0.1 + 0.2), number_value(-7.0)], ["30", "0.3", "-7"]);
         assert!(!reads_value(control::EDIT, true, false), "password field");
         assert!(!reads_value(control::EDIT, false, true), "under a password field");
         assert!(!reads_value(control::BUTTON, false, false));
@@ -744,5 +1103,33 @@ mod tests {
         ));
         // Drive mode (background=false) keeps Focus.
         assert_eq!(plan_act(&button, &AxAction::Focus, None, false).unwrap(), UiaAct::Focus);
+    }
+
+    #[test]
+    fn a_date_goes_into_its_boxes_whatever_their_order() {
+        let us = [12.0, 31.0, 275760.0];
+        let eu = [31.0, 12.0, 275760.0];
+        assert_eq!(date_parts("1994-03-07", &us).unwrap(), ["03", "07", "1994"]);
+        assert_eq!(date_parts("1994-03-07", &eu).unwrap(), ["07", "03", "1994"]);
+        assert_eq!(date_parts("2027-02-01 14:05", &[12.0, 31.0, 275760.0, 12.0, 59.0, 2.0]).unwrap(), ["02", "01", "2027", "02", "05", "PM"]);
+        assert_eq!(date_parts("09:30", &[23.0, 59.0]).unwrap(), ["09", "30"]);
+        assert_eq!(date_parts("2027-02", &[12.0, 275760.0]).unwrap(), ["02", "2027"]);
+        // Chrome's own time field, as it stood in the log of 2026-12-23: 8 in the morning is not 20:00.
+        let time = |h: f64, m: f64, half: f64| -> Vec<DateBox> {
+            vec![("Hours Time".into(), 12.0, h), ("Minutes Time".into(), 59.0, m), ("AM/PM Time".into(), 2.0, half)]
+        };
+        assert_eq!(date_boxes(&time(8.0, 0.0, 2.0), "20:00"), Some(Ok("same")));
+        assert_eq!(date_boxes(&time(8.0, 0.0, 1.0), "08:00"), Some(Ok("same")));
+        for (h, half) in [(8.0, 1.0), (8.0, 0.0), (0.0, 0.0)] {
+            let keys = Err("parts: Hours Time=08 | Minutes Time=00 | AM/PM Time=PM".to_string());
+            assert_eq!(date_boxes(&time(h, 0.0, half), "20:00"), Some(keys));
+        }
+        assert!(matches!(date_boxes(&time(0.0, 0.0, 0.0), "in the evening"), Some(Err(why)) if why.starts_with("options: ")));
+        // Two sliders with one word in common are no time.
+        let sound: Vec<DateBox> = vec![("Music volume".into(), 100.0, 5.0), ("Voice volume".into(), 100.0, 5.0)];
+        assert_eq!(date_boxes(&sound, "20:00"), None);
+        for bad in ["7 March 1994", "07-03-1994", "1994-03", "", "14:30"] {
+            assert!(date_parts(bad, &us).is_none(), "{bad}");
+        }
     }
 }

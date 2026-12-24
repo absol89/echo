@@ -4,7 +4,7 @@
 //!
 //! A layered window with per-pixel alpha, so clicks fall through everywhere
 //! but its own shapes. Always on top, hidden from screen capture (the agent
-//! and the phone's view never see it), never activated unless the user types
+//! and the live stream never see it), never activated unless the user types
 //! in it, and it steps aside (lets input through) when Freefall's pointer
 //! will land on it. Idle, it draws nothing and runs no timer.
 
@@ -22,9 +22,9 @@ use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Memory::{GlobalLock, GlobalUnlock};
 use windows::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
 use windows::Win32::UI::Input::KeyboardAndMouse::{
-    GetKeyState, MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, RegisterHotKey, ReleaseCapture, SetCapture, SetFocus, TME_LEAVE,
-    TRACKMOUSEEVENT, TrackMouseEvent, VK_BACK, VK_CONTROL, VK_DELETE, VK_END, VK_ESCAPE, VK_HOME, VK_LEFT, VK_RETURN,
-    VK_RIGHT,
+    GetAsyncKeyState, GetKeyState, MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, RegisterHotKey, ReleaseCapture, SetCapture, SetFocus, TME_LEAVE,
+    TRACKMOUSEEVENT, TrackMouseEvent, VK_BACK, VK_CONTROL, VK_DELETE, VK_END, VK_ESCAPE, VK_HOME, VK_LBUTTON, VK_LEFT, VK_RBUTTON,
+    VK_RETURN, VK_RIGHT,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     BringWindowToTop, CreateWindowExW, DefWindowProcW, DispatchMessageW, GWL_EXSTYLE, GetCursorPos,
@@ -54,7 +54,7 @@ pub const CLASS: PCWSTR = w!("EchoBarWindow");
 /// Show the bar: from a second launch.
 pub const WM_SHOW: u32 = WM_APP + 0x52;
 const WM_LINK: u32 = WM_APP + 0x53;
-/// Right Alt + Space was pressed (`hotkey::right_alt_space`).
+/// Right Alt + Space was pressed, or with 1 as WPARAM let go (`hotkey::right_alt_space`).
 const WM_SHORTCUT: u32 = WM_APP + 0x54;
 
 const STEP_ASIDE: u32 = freefall_windows::win::input::ECHO_BAR_STEP_ASIDE;
@@ -65,6 +65,11 @@ const T_CARET: usize = 3;
 const T_FLASH: usize = 4;
 const T_CAPTION: usize = 5;
 const T_PAINT: usize = 6;
+const T_AWAY: usize = 7;
+/// Eve's branch: runs while the talk key is held.
+const T_TALK: usize = 8;
+/// A shorter press of the talk key is a tap: it opens the box to type in.
+const TAP: Duration = Duration::from_millis(350);
 const T_UPDCARD: usize = 41;
 const HOTKEY_ID: i32 = 7;
 const WM_MOUSELEAVE: u32 = 0x02A3;
@@ -164,6 +169,8 @@ struct Bar {
     model: String,
     /// Saved API keys, one bit per menu::KEYS row (names only; keys never reach the bar).
     keys: u8,
+    /// Ask before closing things too (the menu's "Ask me before").
+    ask_more: bool,
     flash: Option<String>,
     caption: Option<String>,
     /// When the caption opened, and when it started to close (it stretches open
@@ -187,6 +194,9 @@ struct Bar {
     anim: Option<u32>,
     started: Option<Instant>,
     hotkey: bool,
+    /// Eve's branch: the talk key is held, since when and with which shortcut
+    /// (true: AltGr+Space).
+    talking: Option<(Instant, bool)>,
     /// The newer version on GitHub, empty while up to date.
     update: String,
     win: (i32, i32, i32, i32), // x, y, w, h of the window
@@ -290,6 +300,13 @@ fn status(b: &Bar) -> Option<String> {
     if b.busy {
         // A small Stop pill while Echo works (typed or spoken task), like Skydive's.
         return Some("Stop".into());
+    }
+    // Eve's branch: never listening without a word about it.
+    if b.recording {
+        return Some("Listening".into());
+    }
+    if b.live {
+        return Some("Live · always listening".into());
     }
     // Replies & status belong ONLY in the cursor bubble — never show a 'Live' or
     // duplicate 'Working' label under the orb.
@@ -1198,6 +1215,11 @@ fn set_noactivate(hwnd: HWND, on: bool) {
 
 fn focus_input(b: &mut Bar) {
     b.expanded = true;
+    // SAFETY: our own timer; the reads only forget the press that opened the field.
+    unsafe {
+        let _ = (GetAsyncKeyState(VK_LBUTTON.0 as i32), GetAsyncKeyState(VK_RBUTTON.0 as i32));
+        SetTimer(Some(b.hwnd), T_AWAY, 60, None);
+    }
     if b.focused {
         return;
     }
@@ -1275,6 +1297,34 @@ fn note_for(b: &mut Bar, text: &str, secs: f32) {
     // SAFETY: our own timer.
     unsafe {
         SetTimer(Some(b.hwnd), T_CAPTION, (secs * 1000.0) as u32, None);
+    }
+}
+
+/// The talk key was let go: the microphone closes. After a tap the box opens instead.
+fn talk_ends(b: &mut Bar) {
+    // SAFETY: our own timer.
+    unsafe {
+        let _ = KillTimer(Some(b.hwnd), T_TALK);
+    }
+    let Some((since, _)) = b.talking.take() else { return };
+    let tap = since.elapsed() < TAP;
+    send(b, json!({"type": "voice.talk", "on": false, "drop": tap}));
+    if tap {
+        open_or_close(b);
+    }
+    redraw(b);
+}
+
+/// The shortcut without push to talk: the box to type in.
+fn open_or_close(b: &mut Bar) {
+    if !b.visible {
+        show(b, true);
+        focus_input(b);
+    } else if b.focused {
+        b.expanded = false;
+        unfocus(b, true);
+    } else {
+        focus_input(b);
     }
 }
 
@@ -1391,8 +1441,13 @@ fn menu_state(b: &Bar) -> menu::State {
         busy: b.busy,
         live: b.live,
         voice: b.voice,
-        model: menu::PLANNERS.iter().position(|p| p.0 == b.model).unwrap_or(0) as u8,
+        model: match b.model.as_str() {
+            "local" => menu::LOCAL,
+            m => menu::PLANNERS.iter().position(|p| p.0 == m).unwrap_or(0) as u8,
+        },
+        local: tour::has_local(),
         keys: b.keys,
+        ask_more: b.ask_more,
         autostart: store::autostart(),
         hotkey: b.hotkey,
         update: !b.update.is_empty(),
@@ -1421,6 +1476,10 @@ fn menu_choice(b: &mut Bar, act: menu::Act) {
                 note(b, &format!("Planner: {name}"));
             }
         }
+        Act::AskRisky | Act::AskMore => {
+            b.ask_more = act == Act::AskMore;
+            send(b, json!({"type": "settings.set", "ask_first": if b.ask_more { "more" } else { "risky" }}));
+        }
         Act::KeySave => {
             if let Some((env, key)) = menu::take_key() {
                 send(b, json!({"type": "key.set", "name": env, "key": key}));
@@ -1428,11 +1487,16 @@ fn menu_choice(b: &mut Bar, act: menu::Act) {
             }
         }
         Act::KeyAnthropic | Act::KeyOpenai | Act::KeyDeepseek | Act::KeyGemini => {}
-        Act::OpenPlanner | Act::OpenKeys => {}
+        Act::OpenPlanner | Act::OpenKeys | Act::OpenAsk => {}
         Act::Autostart => store::set_autostart(!store::autostart()),
         Act::Hide => show(b, false),
         Act::Tour => open_tour(b),
         Act::Forget => send(b, json!({"type": "recent.clear"})),
+        Act::Local => {
+            // SAFETY: the module handle of this exe.
+            let instance = unsafe { GetModuleHandleW(None) }.unwrap_or_default();
+            tour::open_planner(b.hwnd, instance.into());
+        }
         Act::Quit => {
             send(b, json!({"type": "app.quit"}));
             // SAFETY: ends this thread's message loop.
@@ -1515,6 +1579,7 @@ fn on_message(b: &mut Bar, v: &Value) {
         }
         "settings" => {
             b.model = s("model");
+            b.ask_more = v["ask_first"] == "more";
             if let Some(u) = v["update"].as_str() {
                 b.update = u.to_string();
             }
@@ -1537,6 +1602,18 @@ fn on_message(b: &mut Bar, v: &Value) {
             t.light_fits = v["recommended"] == "light";
             t.vram = v["vram"].as_u64().unwrap_or(0) as u32;
             t.pct = v["pct"].as_u64().map(|p| p as u32);
+            let l = &v["local"];
+            let f = |o: &Value, k: &str| o[k].as_f64().unwrap_or(0.0) as f32;
+            let w = |o: &Value, k: &str| o[k].as_str().unwrap_or("").to_string();
+            t.local = l["options"].as_array().into_iter().flatten().filter(|o| o["fits"] == true).map(|o| tour::Local {
+                id: w(o, "id"), name: w(o, "name"), note: w(o, "note"),
+                card_gb: f(o, "card_gb"), ram_gb: f(o, "ram_gb"), step_s: f(o, "step_s"), download_gb: f(o, "download_gb"),
+                estimate: o["estimate"] == true, recommended: o["id"] == l["recommended"],
+            }).collect();
+            t.plan = Some(w(l, "picked")).filter(|p| p != "api").unwrap_or_default();
+            t.plan_state = w(l, "state");
+            t.plan_pct = l["pct"].as_u64().unwrap_or(0) as u32;
+            t.why = w(l, "why");
         }),
         "key.needed" => {
             let env = s("name");
@@ -1872,6 +1949,7 @@ fn handle(b: &mut Bar, hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> 
                 tour::PICK_BEST => send(b, json!({"type": "setup.quality", "quality": "best"})),
                 tour::PICK_LIGHT => send(b, json!({"type": "setup.quality", "quality": "light"})),
                 tour::ADD_KEY => ask_key(b, planner_key(b)),
+                n if n >= tour::PLAN => send(b, json!({"type": "setup.planner", "id": tour::plan_id(n - tour::PLAN)})),
                 i => {
                     if let Some(text) = tour::EXAMPLES.get(i) {
                         try_example(b, text);
@@ -1895,7 +1973,7 @@ fn handle(b: &mut Bar, hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> 
         }
         WM_SHOW => {
             show(b, true);
-            b.expanded = true;
+            focus_input(b);
             redraw(b);
             Some(done)
         }
@@ -1990,6 +2068,35 @@ fn handle(b: &mut Bar, hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> 
                     b.caption_out = Some(Instant::now());
                     redraw(b);
                 }
+                T_AWAY => {
+                    // Without the keyboard (Windows can refuse it) no WM_ACTIVATE tells of a click elsewhere,
+                    // and the field stayed open. Not while Echo works: those clicks are its own.
+                    if b.expanded {
+                        let mut p = POINT::default();
+                        // SAFETY: reads the mouse buttons and the pointer.
+                        let pressed = unsafe {
+                            let _ = GetCursorPos(&mut p);
+                            (GetAsyncKeyState(VK_LBUTTON.0 as i32) | GetAsyncKeyState(VK_RBUTTON.0 as i32)) != 0
+                        };
+                        if !pressed || b.busy || hit_at(b, p.x, p.y).is_some() {
+                            return Some(done);
+                        }
+                        b.expanded = false;
+                        unfocus(b, false);
+                    }
+                    // SAFETY: our own timer.
+                    unsafe {
+                        let _ = KillTimer(Some(hwnd), T_AWAY);
+                    }
+                }
+                T_TALK => {
+                    use freefall_windows::win::hotkey::{ctrl_alt_space_down, right_alt_down};
+                    // Space of AltGr+Space never reaches Windows' key state: the hook tells when it goes up.
+                    let held = b.talking.is_some_and(|(_, altgr)| if altgr { right_alt_down() } else { ctrl_alt_space_down() });
+                    if !held {
+                        talk_ends(b);
+                    }
+                }
                 T_FLASH => {
                     // SAFETY: our own timer.
                     unsafe {
@@ -2002,19 +2109,24 @@ fn handle(b: &mut Bar, hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> 
             redraw(b);
             Some(done)
         }
+        WM_SHORTCUT if wparam.0 == 1 => {
+            talk_ends(b);
+            Some(done)
+        }
         WM_HOTKEY | WM_SHORTCUT => {
             // AltGr+Space, or Ctrl+Alt+Space where it is free: with push to talk on (and Live off)
-            // it records a command; otherwise it opens the box to type in.
+            // the microphone listens while it is held; otherwise it opens the box to type in.
             if b.voice && !b.live {
-                send(b, json!({"type": "voice.talk"}));
-            } else if !b.visible {
-                show(b, true);
-                focus_input(b);
-            } else if b.focused {
-                b.expanded = false;
-                unfocus(b, true);
+                if b.talking.is_none() {
+                    b.talking = Some((Instant::now(), msg == WM_SHORTCUT));
+                    send(b, json!({"type": "voice.talk", "on": true, "hold": true}));
+                    // SAFETY: our own timer.
+                    unsafe {
+                        SetTimer(Some(hwnd), T_TALK, 40, None);
+                    }
+                }
             } else {
-                focus_input(b);
+                open_or_close(b);
             }
             redraw(b);
             Some(done)
@@ -2144,7 +2256,8 @@ fn handle(b: &mut Bar, hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> 
         }
         WM_ACTIVATE => {
             if (wparam.0 & 0xffff) as u32 == WA_INACTIVE && b.focused {
-                // Another window took the keyboard: stop typing here.
+                // The user clicked away: the field hides again, like with Esc. What was typed stays for next time.
+                b.expanded = false;
                 unfocus(b, false);
                 redraw(b);
             }
@@ -2230,14 +2343,14 @@ pub fn run(at_login: bool) -> Result<(), String> {
             None,
         )
         .map_err(|e| e.to_string())?;
-        // Never in a screenshot: not the agent's frames, not the phone's view.
+        // Never in a screenshot: not the agent's frames, not the live stream.
         // (ECHO_BAR_IN_CAPTURE=1: visible in screenshots, for looking at it in tests.)
         if std::env::var("ECHO_BAR_IN_CAPTURE").as_deref() != Ok("1") {
             let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
         }
         let bar = hwnd.0 as isize;
-        let altgr = freefall_windows::win::hotkey::right_alt_space(move || {
-            let _ = PostMessageW(Some(HWND(bar as *mut _)), WM_SHORTCUT, WPARAM(0), LPARAM(0));
+        let altgr = freefall_windows::win::hotkey::right_alt_space(move |down| {
+            let _ = PostMessageW(Some(HWND(bar as *mut _)), WM_SHORTCUT, WPARAM(usize::from(!down)), LPARAM(0));
         });
         // For keyboards without a right Alt key. Another program may hold it.
         let ctrl_alt = RegisterHotKey(Some(hwnd), HOTKEY_ID, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, 0x20).is_ok();
@@ -2277,7 +2390,7 @@ pub fn run(at_login: bool) -> Result<(), String> {
         // (0xc000000d in ntdll).
         menu::close();
         with(|b| {
-            for t in [T_ANIM, T_ASIDE, T_CARET, T_FLASH, T_CAPTION, T_PAINT] {
+            for t in [T_ANIM, T_ASIDE, T_CARET, T_FLASH, T_CAPTION, T_PAINT, T_AWAY, T_TALK] {
                 let _ = KillTimer(Some(hwnd), t);
             }
             b.surface = None;

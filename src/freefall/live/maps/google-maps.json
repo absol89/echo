@@ -1,0 +1,901 @@
+{
+ "format": 1,
+ "app": "google maps",
+ "site": [
+  "google.com/maps",
+  "www.google.com/maps",
+  "maps.google.com"
+ ],
+ "sends_with_enter": false,
+ "name": "Google Maps (in the browser)",
+ "docs_version": "Google Maps on the web for a computer, Maps Help and Maps URLs guide read 2026-12-22 (the site has no version number)",
+ "note": "Runs in a browser tab. Addresses with api=1 do most jobs without clicking and do not depend on the language. In an address write + for spaces, %2C for a comma and %7C for the bar between stops. Reviews, edits, bookings and sharing are seen by others: they are left to the user.",
+ "seen_version": null,
+ "screens": {
+  "map": {
+   "kind": "main",
+   "mark": [
+    "button Directions",
+    "button Layers",
+    "button Menu",
+    "button Search"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "route": {
+   "kind": "page",
+   "mark": [
+    "button Driving",
+    "button Transit",
+    "button Walking",
+    "button Cycle"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "place": {
+   "kind": "page",
+   "mark": [
+    "button Save",
+    "button Nearby",
+    "button Directions"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "saved": {
+   "kind": "page",
+   "mark": [
+    "button New list",
+    "text Saved"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "map",
+   "how": [
+    "button Directions"
+   ],
+   "to": "route",
+   "names": {
+    "en": [
+     "Directions"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "map",
+   "how": [
+    "button Menu",
+    "item Saved"
+   ],
+   "to": "saved",
+   "names": {
+    "en": [
+     "Menu",
+     "Saved"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Write a place, an address or a kind of place such as pharmacy in the search box and press enter; the results stand in a list at the left.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The search looks near the part of the map in view: move there first, or write the town too, such as pharmacy in Bergen.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Square pins are advertising, and paid results carry a label; red pins with a picture are the top results, red dots the rest.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many places have the same name: check town and street before giving a route or an opening time.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Opening hours, phone, web page and rating stand in the panel at the left after a place is chosen; scroll there for more.",
+   "screen": "place",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Nearby in a place's panel looks for hotels, food and other things around it.",
+   "screen": "place",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The words near and a place also work in the search, for example coffee near Central Park.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Phone numbers of people cannot be searched.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The arrow at the edge of the left panel hides it and shows the whole map; clicking it again brings it back.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Directions asks for a start and a destination; an empty start often means the user's place, so read what stands there.",
+   "screen": "route",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The pictures at the top choose Driving, Transit, Walking, Cycle or Flight; the time shown is only for the chosen one.",
+   "screen": "route",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several routes can show; the grey ones are choices, and clicking one makes it the route.",
+   "screen": "route",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A driving route can be changed by dragging a point of the line to another road.",
+   "screen": "route",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add destination under the places adds a stop, up to 9 with the end; not for transit and flights. Dragging a stop changes the order.",
+   "screen": "route",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Options has boxes for Tolls and Highways to avoid; look there when a route is strangely long or has a toll.",
+   "screen": "route",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Leave now opens Depart at and Arrive by for another day or hour; this works only with one destination, without stops.",
+   "screen": "route",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Details under a route shows the single turns.",
+   "screen": "route",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Public transport is missing where the local company gives Google no timetable; that does not mean there is none.",
+   "screen": "route",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Travel times change with the traffic: name the hour they were read.",
+   "screen": "route",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click on the scale at the bottom right changes between miles and kilometres.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Route by address: https://www.google.com/maps/dir/?api=1&origin=PLACE&destination=PLACE&travelmode=transit; also driving, walking, bicycling.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Stops in a route's address: &waypoints=PLACE%7CPLACE before or after the other parts, in the order they are visited.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A route's address takes &avoid=tolls, highways or ferries, several with %2C between them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Find a place: https://www.google.com/maps/search/?api=1&query=WORDS; add the town for the right one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Show a point: https://www.google.com/maps/@?api=1&map_action=map&center=LAT%2CLON&zoom=15; zoom goes from 0, the world, to 21, a house.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Satellite by address: map_action=map with &basemap=satellite; &layer=traffic, transit or bicycling adds a layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Street View by address: https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=LAT%2CLON; heading turns the view, 0 is north.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without api=1 all other parts of the address are ignored and only the plain map opens.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Such an address may have at most 2048 characters.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layers at the bottom left changes between map and satellite; pointing at it and More has Terrain, Traffic, Transit, Biking and others.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A layer stays on until it is clicked again; coloured roads mean Traffic is on.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Traffic colours: green free, orange some, red delays, the darker the slower.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Globe view under Layers, More shows the earth as a ball when zoomed far out.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Travel Time under Layers, More shows how far one gets from a point in a set time.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right click on the map has Measure distance: then click the next points; the total stands at the bottom in km and miles.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Measure distance gives the straight line, not the way by road.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right click also shows the latitude and longitude as its first line; clicking them copies them.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Coordinates are written latitude first, with points: 41.40338, 2.17403. Commas as decimal signs fail.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save puts a place in one of the user's lists or a new one; this needs a signed-in user.",
+   "screen": "place",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saved lists are under Saved at the left or in Menu; starred places cannot be shared, other lists can.",
+   "screen": "saved",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A list is private until its Sharing options are changed; then anyone with the link can see it.",
+   "screen": "saved",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hide on your map only hides the marks of a list; Delete list removes it for good.",
+   "screen": "saved",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add a label gives a place an own name that then works in the search; only the user sees it.",
+   "screen": "place",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Street View: drag the yellow figure at the bottom right onto a road; blue lines show where there are pictures.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Street View See more dates shows older pictures where there are any; Back at the top left leaves it.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ask Maps in the menu answers whole questions with AI; it needs WebGL, and its answer should be checked on the place itself.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+/ shows the shortcuts. With the map in focus the arrow keys move it and + and - zoom.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl and + makes the browser's page bigger, not the map; for the map use + alone or the wheel.",
+   "screen": "map",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Wheelchair accessible is under Options when Transit is chosen.",
+   "screen": "route",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "find_place": {
+   "does": "Finds a place or a kind of place; words joined with +, with the town",
+   "args": [
+    "words_with_plus"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://www.google.com/maps/search/?api=1&query={words_with_plus}\"",
+    "wait for \"Directions\" 20",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "Google Maps",
+    "see": "Directions"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "route_driving": {
+   "does": "Shows the way by car. Places joined with +, with the town",
+   "args": [
+    "from_with_plus",
+    "to_with_plus"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://www.google.com/maps/dir/?api=1&origin={from_with_plus}&destination={to_with_plus}&travelmode=driving\"",
+    "wait for \"Driving\" 20",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "window": "Google Maps",
+    "see_any": [
+     "min",
+     "hr"
+    ]
+   },
+   "changes": "none",
+   "note": "Look that start and destination are the places meant.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "route_transit": {
+   "does": "Shows the way by public transport. Places joined with +, with the town",
+   "args": [
+    "from_with_plus",
+    "to_with_plus"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://www.google.com/maps/dir/?api=1&origin={from_with_plus}&destination={to_with_plus}&travelmode=transit\"",
+    "wait for \"Driving\" 20",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "window": "Google Maps",
+    "see_any": [
+     "min",
+     "hr"
+    ]
+   },
+   "changes": "none",
+   "note": "Look that start and destination are the places meant.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "route_walking": {
+   "does": "Shows the way by foot. Places joined with +, with the town",
+   "args": [
+    "from_with_plus",
+    "to_with_plus"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://www.google.com/maps/dir/?api=1&origin={from_with_plus}&destination={to_with_plus}&travelmode=walking\"",
+    "wait for \"Driving\" 20",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "window": "Google Maps",
+    "see_any": [
+     "min",
+     "hr"
+    ]
+   },
+   "changes": "none",
+   "note": "Look that start and destination are the places meant.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "route_bicycling": {
+   "does": "Shows the way by bicycle. Places joined with +, with the town",
+   "args": [
+    "from_with_plus",
+    "to_with_plus"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://www.google.com/maps/dir/?api=1&origin={from_with_plus}&destination={to_with_plus}&travelmode=bicycling\"",
+    "wait for \"Driving\" 20",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "window": "Google Maps",
+    "see_any": [
+     "min",
+     "hr"
+    ]
+   },
+   "changes": "none",
+   "note": "Look that start and destination are the places meant.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "route_from_here": {
+   "does": "Shows the way by car from where the user is",
+   "args": [
+    "to_with_plus"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://www.google.com/maps/dir/?api=1&destination={to_with_plus}&travelmode=driving\"",
+    "wait for \"Driving\" 20",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "window": "Google Maps",
+    "see": "Driving"
+   },
+   "changes": "none",
+   "note": "The start may be empty when the browser does not know the place: then ask the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "route_with_stop": {
+   "does": "Shows the way by car over one stop",
+   "args": [
+    "from_with_plus",
+    "stop_with_plus",
+    "to_with_plus"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://www.google.com/maps/dir/?api=1&origin={from_with_plus}&destination={to_with_plus}&waypoints={stop_with_plus}&travelmode=driving\"",
+    "wait for \"Driving\" 20",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "window": "Google Maps",
+    "see_any": [
+     "min",
+     "hr"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "route_without_tolls": {
+   "does": "Shows the way by car without toll roads",
+   "args": [
+    "from_with_plus",
+    "to_with_plus"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://www.google.com/maps/dir/?api=1&origin={from_with_plus}&destination={to_with_plus}&travelmode=driving&avoid=tolls\"",
+    "wait for \"Driving\" 20",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "window": "Google Maps",
+    "see_any": [
+     "min",
+     "hr"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_satellite": {
+   "does": "Shows a point from above",
+   "args": [
+    "latitude",
+    "longitude"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://www.google.com/maps/@?api=1&map_action=map&center={latitude}%2C{longitude}&zoom=16&basemap=satellite\"",
+    "wait for \"Layers\" 20"
+   ],
+   "after": {
+    "window": "Google Maps",
+    "see": "Layers"
+   },
+   "changes": "none",
+   "note": "Numbers with a point, for example 41.40338.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_traffic": {
+   "does": "Shows the traffic around a point",
+   "args": [
+    "latitude",
+    "longitude"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://www.google.com/maps/@?api=1&map_action=map&center={latitude}%2C{longitude}&zoom=13&layer=traffic\"",
+    "wait for \"Layers\" 20"
+   ],
+   "after": {
+    "window": "Google Maps",
+    "see": "Layers"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_street": {
+   "does": "Opens Street View at a point",
+   "args": [
+    "latitude",
+    "longitude"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint={latitude}%2C{longitude}\"",
+    "wait 8",
+    "read"
+   ],
+   "after": {
+    "window": "Google Maps"
+   },
+   "changes": "none",
+   "note": "A black or empty picture means there is no Street View there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_shortcuts": {
+   "does": "Shows the list of shortcuts",
+   "args": [],
+   "needs": {
+    "screen": "map"
+   },
+   "lines": [
+    "press ctrl+/",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see": "shortcuts"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Tell how long a trip takes",
+   "needs": "from where, to where, by what, and when",
+   "steps": [
+    {
+     "do": "Open the route by its address with start, destination and travelmode",
+     "check": "the left panel shows both places"
+    },
+    {
+     "do": "Read both places with their towns",
+     "check": "they are the ones meant"
+    },
+    {
+     "do": "Look which picture is marked at the top",
+     "check": "it is car, transit, foot or bicycle as asked"
+    },
+    {
+     "do": "For a later trip click Leave now and choose Depart at or Arrive by with day and hour",
+     "check": "the wanted time shows"
+    },
+    {
+     "do": "Read time and distance of the first route and name one other",
+     "check": "they belong to the chosen way of travel"
+    },
+    {
+     "do": "Tell the user the numbers and that they change with traffic",
+     "check": "the answer names both places"
+    }
+   ],
+   "usual_mistake": "Reading the time by car when the user asked for bus or train.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find a good place near somewhere",
+   "needs": "what kind, near what, and what matters",
+   "steps": [
+    {
+     "do": "Search for the kind and the place, such as vegetarian restaurant in Bergen",
+     "check": "a list shows at the left"
+    },
+    {
+     "do": "Leave out entries labelled as advertising",
+     "check": "real results remain"
+    },
+    {
+     "do": "Set what matters with the buttons above the results, such as rating or hours",
+     "check": "the list changes"
+    },
+    {
+     "do": "Click two or three",
+     "check": "each panel shows rating, number of reviews and hours"
+    },
+    {
+     "do": "Read whether it is open at the wanted time",
+     "check": "the line with the hours says so"
+    },
+    {
+     "do": "Tell name, street, rating and hours",
+     "check": "the user can choose"
+    }
+   ],
+   "usual_mistake": "Taking a place with one very good review over one with hundreds.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Plan a trip with several stops",
+   "needs": "start, stops, end, and whether the order is fixed",
+   "steps": [
+    {
+     "do": "Open the route by its address with waypoints in order",
+     "check": "all places show at the left from top to bottom"
+    },
+    {
+     "do": "Read them with their towns",
+     "check": "none is wrong"
+    },
+    {
+     "do": "To add one by hand click Add destination",
+     "check": "a new empty line shows under the others"
+    },
+    {
+     "do": "If the order is free, drag a stop up or down in the list",
+     "check": "the total time changes"
+    },
+    {
+     "do": "Keep the shortest order",
+     "check": "the list shows it"
+    },
+    {
+     "do": "Read total time and distance",
+     "check": "both are for the whole trip"
+    }
+   ],
+   "usual_mistake": "Asking for stops with public transport: it takes only one start and one end.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Check when a place is open",
+   "needs": "its name and town, and the day",
+   "steps": [
+    {
+     "do": "Search for name and town",
+     "check": "its panel opens at the left"
+    },
+    {
+     "do": "Look at the line with the clock",
+     "check": "it says open or closed now"
+    },
+    {
+     "do": "Click the line",
+     "check": "the hours of all days show"
+    },
+    {
+     "do": "Read the wanted day; a holiday can have a note of its own",
+     "check": "the day is the right one"
+    },
+    {
+     "do": "Tell the user, and the phone number if the hours look old",
+     "check": "the answer names day and hours"
+    }
+   ],
+   "usual_mistake": "Answering with the hours of another branch of the same shop.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Measure a distance in a straight line",
+   "needs": "the two points",
+   "steps": [
+    {
+     "do": "Search or move so that both points are in view",
+     "check": "both show"
+    },
+    {
+     "do": "Right click the first point and choose Measure distance",
+     "check": "a white point shows there"
+    },
+    {
+     "do": "Click the second point",
+     "check": "a line shows, with the total at the bottom"
+    },
+    {
+     "do": "For a longer path click more points",
+     "check": "the total grows"
+    },
+    {
+     "do": "Read the number with its unit",
+     "check": "km or miles is named"
+    },
+    {
+     "do": "Click the x on the box at the bottom",
+     "check": "the line is gone"
+    }
+   ],
+   "usual_mistake": "Giving this number as the distance by road.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Get the coordinates of a spot",
+   "needs": "the place",
+   "steps": [
+    {
+     "do": "Search for it and zoom in until the exact spot is clear",
+     "check": "it is in view"
+    },
+    {
+     "do": "Right click the spot itself, not its name",
+     "check": "a small menu opens"
+    },
+    {
+     "do": "Read the first line",
+     "check": "two numbers, latitude first"
+    },
+    {
+     "do": "Click them",
+     "check": "they are in the clipboard"
+    },
+    {
+     "do": "Paste or tell them",
+     "check": "both numbers with their minus signs are there"
+    }
+   ],
+   "usual_mistake": "Clicking a pin, which can lie beside the real entrance.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save places in a list for a trip",
+   "needs": "name of the list and the places",
+   "steps": [
+    {
+     "do": "Look at the top right whether the user is signed in",
+     "check": "a round picture shows, not Sign in"
+    },
+    {
+     "do": "Search for the first place and click Save",
+     "check": "the lists show"
+    },
+    {
+     "do": "Choose New list, write the name and Create",
+     "check": "the place is in it"
+    },
+    {
+     "do": "Search for each other place, Save and choose the list",
+     "check": "Saved shows on its button"
+    },
+    {
+     "do": "Open Saved at the left and the list",
+     "check": "all places are in it"
+    }
+   ],
+   "usual_mistake": "Making a new list for each place.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Look at a street as if standing there",
+   "needs": "the address",
+   "steps": [
+    {
+     "do": "Search for the address",
+     "check": "its panel opens"
+    },
+    {
+     "do": "Click the picture with the round arrow, or drag the yellow figure onto the blue line of the street",
+     "check": "the picture of the street fills the window"
+    },
+    {
+     "do": "Drag the picture to turn to the right side",
+     "check": "the house shows"
+    },
+    {
+     "do": "Read the date of the picture",
+     "check": "it is known how old it is"
+    },
+    {
+     "do": "Click Back at the top left",
+     "check": "the map is there again"
+    }
+   ],
+   "usual_mistake": "Taking an old picture for what the place looks like today.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -95,3 +95,41 @@ def test_a_bare_done_is_not_shown_to_the_final_check():
         assert asyncio.run(cls._screen_shows_done(me, summary)) == 1.0
     assert "'Done.'" not in asked[0] and "Judge the screen itself" in asked[0] and asked[0] == asked[1]
     assert "125 times 8 is 1,000." in asked[2]
+
+
+def test_a_doubt_from_an_old_picture_is_looked_at_again():
+    """The files were sorted, but the picture was from before the folder window was drawn (2026-12-23)."""
+    import asyncio
+    from types import SimpleNamespace as N
+
+    from freefall.live import agent
+
+    cls = next(c for c in vars(agent).values() if isinstance(c, type) and "_screen_shows_done" in vars(c))
+    old, new = (N(t=9.0, seq=i, jpeg=j, meta={"settled": True}) for i, j in ((1, b"loose files"), (2, b"four folders")))
+
+    def look(frames, says):
+        looked = []
+
+        class Decider:
+            async def decide(self, questions, images=()):
+                looked.append(images[-1].jpeg)
+                return [N(probability=says[images[-1].jpeg])]
+
+        ring = N(newest=lambda: frames.pop(0) if len(frames) > 1 else frames[0])
+        me = N(s=N(ring=ring, capabilities=("settled",), clock=N(now=lambda: 10.0), state={}), last_act_t=5.0,
+               decider=Decider(), request_text="sort this folder", metrics=N(decisions=0))
+        return asyncio.run(cls._screen_shows_done(me, "Done.")), looked
+
+    says = {old.jpeg: 0.0, new.jpeg: 0.9}
+    assert look([old, new], says) == (0.9, [old.jpeg, new.jpeg])
+    assert look([old, old], says) == (0.0, [old.jpeg])  # nothing changed: the doubt stands, at no extra cost
+    assert look([new, old], says) == (0.9, [new.jpeg])
+    assert look([old, new], {old.jpeg: 0.0, new.jpeg: 0.1}) == (0.1, [old.jpeg, new.jpeg])
+
+
+def test_the_planner_knows_todays_date():
+    import time
+
+    from freefall.live.owl_plan import today
+
+    assert time.strftime("%Y-%m-%d") in today() and time.strftime("%A") in today()

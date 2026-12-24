@@ -1,0 +1,919 @@
+{
+ "format": 1,
+ "app": "unity",
+ "name": "Unity Editor",
+ "seen_version": null,
+ "docs_version": "Unity 6.4 Manual and Scripting Reference (6000.4), read 2026-12-22",
+ "note": "The process is Unity.exe; projects are opened from Unity Hub, a separate program. Shortcuts are the defaults and can be changed in Edit > Shortcuts. Menu names are for an editor in English. Version 6 calls the old Build Settings window Build Profiles.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu GameObject",
+    "menu Component",
+    "menu Assets"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "hierarchy": {
+   "kind": "page",
+   "mark": [
+    "tab Hierarchy",
+    "tab Scene"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "inspector": {
+   "kind": "page",
+   "mark": [
+    "tab Inspector",
+    "button Add Component"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "project_window": {
+   "kind": "page",
+   "mark": [
+    "tab Project",
+    "text Assets"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "console": {
+   "kind": "page",
+   "mark": [
+    "tab Console",
+    "button Clear",
+    "button Collapse"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "build_profiles": {
+   "kind": "dialog",
+   "mark": [
+    "window Build Profiles",
+    "button Build"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_scene": {
+   "kind": "dialog",
+   "mark": [
+    "window New Scene",
+    "button Create"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "package_manager": {
+   "kind": "dialog",
+   "mark": [
+    "window Package Manager",
+    "item Unity Registry"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "animation": {
+   "kind": "page",
+   "mark": [
+    "tab Animation",
+    "button Preview",
+    "button Add Property"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item New Scene"
+   ],
+   "key": "ctrl+n",
+   "to": "new_scene",
+   "names": {
+    "en": [
+     "File",
+     "New Scene"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Build Profiles"
+   ],
+   "to": "build_profiles",
+   "names": {
+    "en": [
+     "File",
+     "Build Profiles"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Window",
+    "item General",
+    "item Console"
+   ],
+   "to": "console",
+   "names": {
+    "en": [
+     "Window",
+     "General",
+     "Console"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "A project is a folder; its content is in the subfolder Assets. Unity imports every file that lands there, whoever puts it there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files can be brought in by copying them into the project's Assets folder; no import window is needed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Move and rename project files in the Project window, not in File Explorer: each file has a hidden .meta file that must go with it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting something in the Project window deletes the real file on the disk.",
+   "screen": "project_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A project inside OneDrive or another cloud folder is not supported and can be damaged by the sync.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Everything in a scene is a GameObject in the Hierarchy; what it can do comes from its components, shown in the Inspector.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Inspector shows the selected object only: click its name in the Hierarchy first.",
+   "screen": "inspector",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Save writes the scene and project changes; File > Save Project leaves the scene out.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While a prefab is open for editing, File > Save saves only that prefab; leave prefab mode, then save the scene.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Some assets have an Apply button in the Inspector; without Apply their changes are not saved.",
+   "screen": "inspector",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changes made in Play mode are lost when it stops. Darker panels mean that Play mode is on: stop it before editing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Play, Pause and Step buttons are in the toolbar at the top; the game is shown in the Game view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Scene view is for building, the Game view shows what the camera sees. An empty Game view usually means there is no camera.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools in the Scene view: q view, w move, e rotate, r scale, t rectangle (2D and UI), y all in one.",
+   "screen": "hierarchy",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Exact position, rotation and scale: type them in the Transform component in the Inspector.",
+   "screen": "inspector",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f with the mouse over the Scene view moves the view to the selected object; pick the object in the Hierarchy first.",
+   "screen": "hierarchy",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While the right mouse button is held in the Scene view, w, a, s, d, q and e fly around and do not choose tools.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Transform of a child counts from its parent, so a child at 0,0,0 sits exactly on the parent.",
+   "screen": "inspector",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drag an object onto another in the Hierarchy to make it a child: it then moves, turns and scales with the parent.",
+   "screen": "hierarchy",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+d duplicates the selected object, ctrl+shift+n makes an empty one.",
+   "screen": "hierarchy",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+g puts the selected objects under a new empty parent.",
+   "screen": "hierarchy",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Some shortcuts work everywhere (ctrl+z), others only in the window that has the focus: click in the right window first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The backslash key turns grid snapping on and off; ctrl+backslash puts the selected object on the grid.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The eye in the Hierarchy hides an object only in the Scene view; in the game it is still there.",
+   "screen": "hierarchy",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drag an object from the Hierarchy to the Project window to make a prefab; then drag the prefab into scenes as often as needed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Double-click a prefab in the Project window to edit it: the change reaches all its copies in every scene.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A value changed on one prefab copy (blue line in the Inspector) keeps its own value when the prefab changes later.",
+   "screen": "inspector",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Falling and bouncing need a Rigidbody and a collider. A collider alone makes an obstacle that never moves.",
+   "screen": "inspector",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Is Kinematic on a Rigidbody switches physics movement off: gravity and pushes then do nothing.",
+   "screen": "inspector",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A collider marked as a trigger does not block anything; it only reports what passes through.",
+   "screen": "inspector",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "3D and 2D physics are separate systems: a 2D collider never meets a 3D one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Bright pink objects have a material for another render pipeline: convert the material, or choose a URP shader for it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a URP project the normal shader is Universal Render Pipeline/Lit, the counterpart of Standard.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Render Pipeline Converter overwrites project files for good: make a copy of the project folder before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New material: Assets > Create > Material; it is given to an object in its Mesh Renderer, field Material.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New script: Assets > Create > Scripting. It is created in the folder that is open in the Project window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A script does nothing until it is on an object as a component: Add Component, or drag it onto the object.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Give a script file the same name as the class in it; otherwise Unity may not find the class.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A script can also be written as a .cs file straight into Assets with another program; Unity compiles it when it notices the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Red lines in the Console (Window > General > Console) are errors; click one to read all of it. Clear does not remove compiler errors.",
+   "screen": "console",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Error Pause in the Console stops the game at Debug.LogError; if Play stops by itself, look there.",
+   "screen": "console",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The full log is %LOCALAPPDATA%\\Unity\\Editor\\Editor.log: the place to read why an import or a build failed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scripts for the editor itself go into a folder named Editor; they are left out of the finished game and cannot sit on objects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An editor script with [MenuItem(\"Tools/Name\")] on a static method adds a menu entry: one click then does the whole job.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In editor scripts: AssetDatabase.CreateAsset(material, \"Assets/New.mat\") then AssetDatabase.SaveAssets(). An existing file is replaced.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In editor scripts: PrefabUtility.SaveAsPrefabAsset(gameObject, \"Assets/New.prefab\") makes a prefab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scripted jobs without a window: Unity.exe -batchmode -quit -projectPath \"P\" -executeMethod Class.Method -logFile \"L\".",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A project that is open in the editor cannot be used by the command line at the same time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Build without clicks: Unity.exe -batchmode -quit -projectPath \"P\" -activeBuildProfile \"Assets/...asset\" -build \"C:\\new\\game.exe\".",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With -batchmode an error ends Unity with return code 1; the reason is in the log file only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only scenes in the Scene List of File > Build Profiles are in the build; the first one starts.",
+   "screen": "build_profiles",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new scene is not in the build by itself: open it and use Add Open Scenes.",
+   "screen": "build_profiles",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Switch Profile makes another platform active and can take long, because the assets are prepared again.",
+   "screen": "build_profiles",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "More features come as packages: in the Package Manager window choose Unity Registry, then the package, then Install.",
+   "screen": "package_manager",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Assets > Export Assets writes chosen assets to a .unitypackage; keep Include dependencies on or textures are missing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Animation window: values are recorded only while the red record button is on; the time line is then red.",
+   "screen": "animation",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Preview (blue) a changed value turns pink: it is lost unless a keyframe is added for it.",
+   "screen": "animation",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Baked light is computed with Window > Rendering > Lighting > Generate Lighting and only for objects marked static.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "copy_file_into_project": {
+   "args": [
+    "source",
+    "target"
+   ],
+   "needs": {
+    "file": "{source}"
+   },
+   "lines": [
+    "file.copy \"{source}\" \"{target}\"",
+    "file.list \"{target}\""
+   ],
+   "after": {
+    "file": "{target}"
+   },
+   "changes": "file",
+   "note": "target is a NEW file inside the project's Assets folder. Unity imports it when its window comes to the front.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_new_scene_window": {
+   "args": [],
+   "needs": {
+    "app": "unity"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait for \"New Scene\" 5"
+   ],
+   "after": {
+    "screen": "new_scene"
+   },
+   "changes": "none",
+   "note": "Unsaved changes in the open scene bring a question first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_build_profiles": {
+   "args": [],
+   "needs": {
+    "app": "unity"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Build Profiles\"",
+    "wait for \"Build Profiles\" 10"
+   ],
+   "after": {
+    "screen": "build_profiles"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_console": {
+   "args": [],
+   "needs": {
+    "app": "unity"
+   },
+   "lines": [
+    "click @\"Window\"",
+    "click @\"General\"",
+    "click @\"Console\"",
+    "wait for \"Console\" 5"
+   ],
+   "after": {
+    "see": [
+     "Clear",
+     "Collapse"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_lighting": {
+   "args": [],
+   "needs": {
+    "app": "unity"
+   },
+   "lines": [
+    "click @\"Window\"",
+    "click @\"Rendering\"",
+    "click @\"Lighting\"",
+    "wait for \"Lighting\" 5"
+   ],
+   "after": {
+    "see": "Generate Lighting"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_shape": {
+   "args": [
+    "shape"
+   ],
+   "needs": {
+    "app": "unity"
+   },
+   "lines": [
+    "click @\"GameObject\"",
+    "click @\"3D Object\"",
+    "click @\"{shape}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": "{shape}"
+   },
+   "changes": "document",
+   "note": "shape: Cube, Sphere, Capsule, Cylinder, Plane or Quad.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Bring a model or picture into a scene",
+   "needs": "an open project, the file",
+   "steps": [
+    {
+     "do": "Copy the file into the project's Assets folder with file.copy",
+     "check": "the file is there"
+    },
+    {
+     "do": "Bring the Unity window to the front and wait",
+     "check": "the file shows in the Project window"
+    },
+    {
+     "do": "Click it and look at the import settings in the Inspector; press Apply after a change",
+     "check": "Apply is grey"
+    },
+    {
+     "do": "Drag it from the Project window into the Hierarchy",
+     "check": "its name is in the Hierarchy"
+    },
+    {
+     "do": "Click the name, move the mouse over the Scene view, press f",
+     "check": "the model is in view"
+    },
+    {
+     "do": "File > Save",
+     "check": "no * behind the scene name"
+    }
+   ],
+   "usual_mistake": "Moving the file again later in File Explorer: links to it break.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Let an object fall onto a floor",
+   "needs": "an open scene",
+   "steps": [
+    {
+     "do": "GameObject > 3D Object > Plane, position 0,0,0",
+     "check": "Plane is in the Hierarchy"
+    },
+    {
+     "do": "GameObject > 3D Object > Sphere, position 0,5,0",
+     "check": "it is above the plane"
+    },
+    {
+     "do": "With the sphere selected: Add Component > Rigidbody",
+     "check": "Rigidbody is in the Inspector, Use Gravity on"
+    },
+    {
+     "do": "Play",
+     "check": "the sphere falls and stops on the plane"
+    },
+    {
+     "do": "Stop Play, then save",
+     "check": "the panels have their normal colour"
+    }
+   ],
+   "usual_mistake": "Changing values during Play: they are gone afterwards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give an object a colour",
+   "needs": "an object with a Mesh Renderer",
+   "steps": [
+    {
+     "do": "Assets > Create > Material, give it a name",
+     "check": "a ball icon in the Project window"
+    },
+    {
+     "do": "Inspector: the shader is Universal Render Pipeline/Lit in a URP project",
+     "check": "no pink ball"
+    },
+    {
+     "do": "Set the colour beside Base Map (URP shader)",
+     "check": "the ball has the colour"
+    },
+    {
+     "do": "Drag the material onto the object, or into Mesh Renderer > Material",
+     "check": "the object has the colour"
+    },
+    {
+     "do": "File > Save",
+     "check": "the scene has no *"
+    }
+   ],
+   "usual_mistake": "Using the Standard shader in a URP project: the object turns pink.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add a script to an object",
+   "needs": "an open project, what the script should do",
+   "steps": [
+    {
+     "do": "Write the .cs file into Assets with file.write; class name = file name",
+     "check": "the file exists"
+    },
+    {
+     "do": "Bring Unity to the front and wait for the compiling",
+     "check": "the progress mark at the bottom right is gone"
+    },
+    {
+     "do": "Open the Console",
+     "check": "no red lines"
+    },
+    {
+     "do": "Select the object, Add Component, enter the script's name, choose it",
+     "check": "the script is in the Inspector"
+    },
+    {
+     "do": "Fill in its empty fields in the Inspector",
+     "check": "no field says None that should not"
+    },
+    {
+     "do": "Play and watch the Console",
+     "check": "it does the job without red lines"
+    },
+    {
+     "do": "Stop, save",
+     "check": "the scene has no *"
+    }
+   ],
+   "usual_mistake": "Any red compiler error keeps all scripts from running, also the new one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make many copies that can be changed together",
+   "needs": "one finished object",
+   "steps": [
+    {
+     "do": "Drag the object from the Hierarchy into a folder of the Project window",
+     "check": "a prefab with the same name"
+    },
+    {
+     "do": "Drag the prefab into the scene as often as needed",
+     "check": "blue names in the Hierarchy"
+    },
+    {
+     "do": "Double-click the prefab in the Project window",
+     "check": "only the prefab is shown, its name is above the Scene view"
+    },
+    {
+     "do": "Make the change and save",
+     "check": "no * at the prefab"
+    },
+    {
+     "do": "Go back with the arrow in the Hierarchy",
+     "check": "all copies have the change"
+    },
+    {
+     "do": "A copy that did not change: look for blue lines in its Inspector",
+     "check": "its own value is found"
+    }
+   ],
+   "usual_mistake": "Editing one copy in the scene and expecting the others to follow.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a Windows build",
+   "needs": "a project that runs in Play mode",
+   "steps": [
+    {
+     "do": "Console: Clear, then look",
+     "check": "no red lines"
+    },
+    {
+     "do": "File > Build Profiles",
+     "check": "the window opens"
+    },
+    {
+     "do": "Scene List: Add Open Scenes for each level, the start scene on top",
+     "check": "all needed scenes are ticked"
+    },
+    {
+     "do": "Choose Windows; if it is not active, Switch Profile and wait",
+     "check": "the Active mark is on it"
+    },
+    {
+     "do": "Build, choose a new empty folder",
+     "check": "a progress window"
+    },
+    {
+     "do": "Look in the folder and start the .exe",
+     "check": "the game starts with the first scene"
+    }
+   ],
+   "usual_mistake": "Forgetting the scene list: the build starts with a wrong scene.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Do one change on many objects or assets",
+   "needs": "an open project",
+   "steps": [
+    {
+     "do": "Copy the project folder or make sure it is in version control",
+     "check": "a way back exists"
+    },
+    {
+     "do": "Write an editor script into Assets/Editor with a [MenuItem] method that only prints what it would change",
+     "check": "the file exists"
+    },
+    {
+     "do": "Bring Unity to the front; wait",
+     "check": "the new menu is there, no red lines"
+    },
+    {
+     "do": "Click the menu entry",
+     "check": "the list is in the Console"
+    },
+    {
+     "do": "If the list is right, change the script so that it does the work and calls AssetDatabase.SaveAssets",
+     "check": "no red lines"
+    },
+    {
+     "do": "Run it and check two or three objects in the Inspector",
+     "check": "they have the new value"
+    }
+   ],
+   "usual_mistake": "Putting the script outside a folder named Editor: the build fails later.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Repair pink materials",
+   "needs": "pink objects in the scene",
+   "steps": [
+    {
+     "do": "Select a pink object and read the shader name in its material",
+     "check": "for example Standard"
+    },
+    {
+     "do": "Save the project and copy its folder",
+     "check": "the copy exists"
+    },
+    {
+     "do": "Window > Rendering > Render Pipeline Converter",
+     "check": "the window opens"
+    },
+    {
+     "do": "Source Built-In, target URP; choose the material converters only",
+     "check": "the list shows the materials"
+    },
+    {
+     "do": "Start the conversion",
+     "check": "the entries are marked as done"
+    },
+    {
+     "do": "Look at the scene",
+     "check": "no pink"
+    }
+   ],
+   "usual_mistake": "Running the converter without a copy: it overwrites files for good.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Let a door or lift move with an animation",
+   "needs": "an object in the scene",
+   "steps": [
+    {
+     "do": "Select it, open the Animation window, press Create and name the clip",
+     "check": "a time line"
+    },
+    {
+     "do": "Press the record button",
+     "check": "the time line is red"
+    },
+    {
+     "do": "At 0:00 set the start position in the Inspector",
+     "check": "a key at 0"
+    },
+    {
+     "do": "Click the time line at the end time and set the other position",
+     "check": "a second key"
+    },
+    {
+     "do": "Press record again to stop",
+     "check": "the time line is not red"
+    },
+    {
+     "do": "Preview with the play button of that window",
+     "check": "the object moves"
+    },
+    {
+     "do": "Save the scene",
+     "check": "no *"
+    }
+   ],
+   "usual_mistake": "Changing the position without recording: no key, no movement.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take assets to another project",
+   "needs": "both projects",
+   "steps": [
+    {
+     "do": "Project window: select the folders or assets",
+     "check": "they are highlighted"
+    },
+    {
+     "do": "Assets > Export Assets",
+     "check": "a list with tick boxes"
+    },
+    {
+     "do": "Keep Include dependencies on",
+     "check": "textures and materials are in the list"
+    },
+    {
+     "do": "Export to a new .unitypackage",
+     "check": "the file exists"
+    },
+    {
+     "do": "Other project: Assets > Import Package > Custom Package, choose the file",
+     "check": "a list with tick boxes"
+    },
+    {
+     "do": "Import, then look at the Console",
+     "check": "assets are there, no red lines"
+    }
+   ],
+   "usual_mistake": "Copying single files without their .meta files: links between them are lost.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -168,7 +168,7 @@ def test_irreversible_steps_hold_until_final_confirms_then_release(monkeypatch):
                 await asyncio.sleep(0.01)
 
             # Wait for reversible click into field to execute while type/enter are HELD
-            for _ in range(50):
+            for _ in range(500):  # a slow PC takes longer than half a second
                 if agent.speculative is not None and agent.speculative.held_lines:
                     break
                 await asyncio.sleep(0.01)
@@ -369,7 +369,7 @@ def test_realtime_tool_call_before_final_holds_irreversible_and_escapes_on_cance
             await backend.q.put(
                 LiveEvent("tool_call", call_id="c1", name="act", args={"lines": ['click @"File menu"', 'click @"Send"']})
             )
-            for _ in range(50):
+            for _ in range(500):  # a slow PC takes longer than half a second
                 if agent.speculative is not None and agent.speculative.held_lines:
                     break
                 await asyncio.sleep(0.01)

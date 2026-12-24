@@ -7,8 +7,8 @@ def setup_function():
 
 
 def test_a_given_password_is_kept_out_of_the_request():
-    out = secrets.capture('log into my site, the password is "hunter 2" and the user is diego')
-    assert out == "log into my site, the password is {{password}} and the user is diego"
+    out = secrets.capture('log into my site, the password is "hunter 2" and the user is alex')
+    assert out == "log into my site, the password is {{password}} and the user is alex"
     assert secrets.STORE == {"password": "hunter 2"}
     assert secrets.capture("la contraseña es Abc123!.") == "la contraseña es {{password}}"
     assert secrets.STORE["password"] == "Abc123!"
@@ -31,7 +31,7 @@ def test_fill_quotes_the_value_and_reports_a_missing_one():
     assert secrets.redact("field shows a\"b\\c") == "field shows {{password}}"
 
 
-def test_typing_a_given_password_does_not_ask_again(monkeypatch):
+def test_typing_a_given_password_asks_once_and_the_enter_after_it_does_not(monkeypatch):
     import asyncio
 
     from brain_host import as_brain_host
@@ -62,7 +62,7 @@ def test_typing_a_given_password_does_not_ask_again(monkeypatch):
 
     secrets.STORE["password"] = "x1"
     v, asked = asyncio.run(go('type "{{password}}"'))
-    assert v.action == "allow" and not asked
+    assert v.action == "deny" and asked == ["always asks: credentials: types the password you gave"]
     v, asked = asyncio.run(go('type "{{password}} and more"'))  # other text: the usual checks
     assert v.action == "deny" and asked
     secrets.STORE.clear()

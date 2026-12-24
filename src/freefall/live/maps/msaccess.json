@@ -1,0 +1,879 @@
+{
+ "format": 1,
+ "app": "msaccess",
+ "exe": [
+  "msaccess"
+ ],
+ "sends_with_enter": false,
+ "name": "Microsoft Access",
+ "docs_version": "Access for Microsoft 365 and 2016 to 2024, Microsoft support pages read 2026-12-22",
+ "note": "Data typed into a table or form is saved at once when the row is left; there is no way to close without saving it. Keys are for the US keyboard. Queries that change or delete data cannot be undone: make a copy of the file first. For big jobs the documented database engine (DAO or SQL through a script) on a copy is more reliable than clicking.",
+ "seen_version": null,
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "tab External Data",
+    "tab Database Tools",
+    "tab Create"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start": {
+   "kind": "page",
+   "mark": [
+    "item Blank Database|button Blank Database|text Blank Database",
+    "item New|tab New"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "import_excel": {
+   "kind": "dialog",
+   "mark": [
+    "window Get External Data",
+    "field File name",
+    "button Browse"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_excel": {
+   "kind": "dialog",
+   "mark": [
+    "window Export - Excel Spreadsheet",
+    "text File Format"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find": {
+   "kind": "dialog",
+   "mark": [
+    "window Find and Replace",
+    "tab Find"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "relations": {
+   "kind": "page",
+   "mark": [
+    "button Add Tables",
+    "tab Relationships Design"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "key": "ctrl+f",
+   "to": "find",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab External Data",
+    "button New Data Source",
+    "item From File",
+    "item Excel"
+   ],
+   "to": "import_excel",
+   "names": {
+    "en": [
+     "External Data",
+     "New Data Source",
+     "From File",
+     "Excel"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab External Data",
+    "button Excel"
+   ],
+   "to": "export_excel",
+   "names": {
+    "en": [
+     "External Data",
+     "Excel"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Database Tools",
+    "button Relationships"
+   ],
+   "to": "relations",
+   "names": {
+    "en": [
+     "Database Tools",
+     "Relationships"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Access keeps everything in one file: tables hold the data, queries ask for some of it, forms are for typing, reports for paper.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new database must have a file name before it can be used; Access asks for it at the start.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Navigation Pane at the left lists all tables, queries, forms and reports; a double click opens one.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A query stores no data: changing a value in its result changes the table behind it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The tab for tables, queries, forms and reports to be made is Create; what it makes is based on the object marked at the left.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A changed row is saved when the cursor leaves it, without any question; ctrl+s saves only the design, not the data.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape takes back the change in a field, a second escape that of the whole row, as long as the row was not left.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A pencil or changed row that cannot be left has a value that is not allowed: correct it or press escape twice.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F11 shows or hides the Navigation Pane: press it when the list at the left is missing.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F2 switches between marking the whole field and writing in it; arrow keys do different things in the two.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+plus goes to a new empty row, ctrl+minus deletes the row for good after a question.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+semicolon writes today's date, ctrl+shift+colon the time, ctrl+apostrophe the value of the row above.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "tab goes to the next field and at the end into the next row; shift+enter saves the row and stays.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+home goes to the first field of the first row, ctrl+end to the last of the last row.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+F5 goes to the box for the row number at the bottom: write a number and press enter.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f finds a value; it looks in the field with the cursor first, so click the right column before.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+F2 opens a large box for a long value or condition.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F5 in a design of a form shows the form with its data; F4 shows the properties.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the list at the left enter opens an object and ctrl+enter opens its design.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An object can get a new name with F2 only while it is closed.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F9 in a list field brings in new values; F5 or shift+F9 asks for all data again.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The ribbon by keys: alt+h Home, alt+c Create, alt+x External Data, alt+q search for a command.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+w closes the open tab, ctrl+F6 goes to the next one.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Import copies the data; link leaves it in Excel and shows it. A linked sheet cannot be changed from Access.",
+   "screen": "import_excel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One sheet at a time is imported, with at most 255 columns; close the workbook in Excel first.",
+   "screen": "import_excel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "First Row Contains Column Headings must be ticked, else the headings become a row of data.",
+   "screen": "import_excel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The kind of each column is guessed from the first eight rows; mixed columns lose values: format them in Excel first.",
+   "screen": "import_excel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When adding to an existing table the column names must be exactly those of its fields.",
+   "screen": "import_excel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The External Data tab is grey or missing until a database is open.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With formatting the old workbook is replaced and its other sheets are lost; use a new file name.",
+   "screen": "export_excel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without formatting a sheet is added to a workbook that exists; a sheet of the same name may be replaced, so choose another name.",
+   "screen": "export_excel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only rows marked before the export can be exported alone; the tick for it is grey otherwise.",
+   "screen": "export_excel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Excel button in the group Export is another one than Excel under New Data Source: look at the window's title.",
+   "screen": "export_excel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Conditions of a query go into the row Criteria: \"Chicago\", >25 And <50, Between 50 And 100, Is Null.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A part of a text needs Like and stars: Like \"*Korea*\", Like \"U*\".",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Conditions in one row must all be true; one in the row below means \"or\".",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dates in a condition stand between # signs; Date() is today.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A query that updates, adds or deletes changes the table at once when it runs, and undo does not bring it back.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A double click on such a query runs it: open it in Design View to look at it first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Before running it look at the rows it would touch in Datasheet View, which changes nothing.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When nothing happens look for a yellow message bar: the file is open with its active parts blocked. Only the user may trust it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two tables are joined by dragging the number field of one onto the matching field of the other; both need the same kind.",
+   "screen": "relations",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Enforce Referential Integrity stops rows that point to nothing; it fails while such rows are there.",
+   "screen": "relations",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files grow and keep the room of deleted rows; File, Info, Compact & Repair Database makes them small. Make a copy first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Compact & Repair needs that nobody else has the file open.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Form and Report buttons on Create open the result in Layout View; change to Form View or Report View to use it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "show_objects": {
+   "does": "Shows or hides the list of tables, queries and forms",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press f11",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "A second press hides it again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_object": {
+   "does": "Opens a table, query, form or report by name",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "double @\"{name}\"",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "The list at the left must be open. Never use it for a query that updates or deletes: it runs at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_value": {
+   "does": "Finds a value in the open table or form",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait for \"Find What\" 5",
+    "fill \"Find What\" \"{text}\"",
+    "press enter",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "find"
+   },
+   "changes": "none",
+   "note": "Click the right column before. Close the window with escape.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_record": {
+   "does": "Goes to a row by its number",
+   "args": [
+    "number"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press alt+f5",
+    "wait 1",
+    "type \"{number}\"",
+    "press enter",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "A table, query or form must be open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_record": {
+   "does": "Goes to a new empty row",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+plus",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "A table or form must be open. Nothing is saved until something is written.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_import_excel": {
+   "does": "Opens the window for bringing in an Excel sheet",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"External Data\"",
+    "wait 1",
+    "click @\"New Data Source\"",
+    "wait 1",
+    "click @\"From File\"",
+    "wait 1",
+    "click @\"Excel\"",
+    "wait 3"
+   ],
+   "after": {
+    "screen": "import_excel"
+   },
+   "changes": "none",
+   "note": "Access 2016 has the button Excel directly on the tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_query_design": {
+   "does": "Starts a new query in the design",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Create\"",
+    "wait 1",
+    "click @\"Query Design\"",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "see": "Criteria"
+   },
+   "changes": "none",
+   "note": "Nothing is stored until it is saved with a name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_relationships": {
+   "does": "Shows how tables are joined",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Database Tools\"",
+    "wait 1",
+    "click @\"Relationships\"",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "see": "Add Tables"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Bring an Excel sheet into Access",
+   "needs": "the workbook, a name for the table",
+   "steps": [
+    {
+     "do": "In Excel look that the first row has headings and no empty rows follow, then close it",
+     "check": "the workbook is closed"
+    },
+    {
+     "do": "Open the database, or make a new one with a file name",
+     "check": "the tab External Data can be used"
+    },
+    {
+     "do": "Choose New Data Source, From File, Excel",
+     "check": "the window for the source opens"
+    },
+    {
+     "do": "Browse to the file and choose to import into a new table, then OK",
+     "check": "the wizard shows the first rows"
+    },
+    {
+     "do": "Choose the sheet and tick First Row Contains Column Headings",
+     "check": "the headings are above the columns"
+    },
+    {
+     "do": "Click each column and look at its data type",
+     "check": "numbers, dates and texts are right"
+    },
+    {
+     "do": "Let Access add the key and give the table a name",
+     "check": "the name shows"
+    },
+    {
+     "do": "Finish and open the table",
+     "check": "the number of rows is that of the sheet"
+    }
+   ],
+   "usual_mistake": "Telephone and postal numbers imported as numbers, so the zero at the start is gone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Ask for certain rows with a query",
+   "needs": "the table, the condition, the wanted fields",
+   "steps": [
+    {
+     "do": "On Create choose Query Design",
+     "check": "an empty query opens with a list of tables"
+    },
+    {
+     "do": "Add the table and close the list",
+     "check": "the table shows with its fields"
+    },
+    {
+     "do": "Double click each wanted field",
+     "check": "each is a column at the bottom"
+    },
+    {
+     "do": "Write the condition under its field in Criteria",
+     "check": "it shows with quotes or # signs"
+    },
+    {
+     "do": "Choose Run or Datasheet View",
+     "check": "only fitting rows show"
+    },
+    {
+     "do": "Compare some rows with the table",
+     "check": "they are right"
+    },
+    {
+     "do": "Press ctrl+s and give a name that no table has",
+     "check": "the query is in the list at the left"
+    }
+   ],
+   "usual_mistake": "Writing a part of a word without Like and stars, which finds nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add up or count by group",
+   "needs": "the table, what to group by, the number",
+   "steps": [
+    {
+     "do": "On Create choose Query Wizard and Simple Query Wizard",
+     "check": "the wizard opens"
+    },
+    {
+     "do": "Add the field to group by and the number field",
+     "check": "both are in the list of chosen fields"
+    },
+    {
+     "do": "Click Next and choose Summary",
+     "check": "Summary Options can be used"
+    },
+    {
+     "do": "Open Summary Options and tick Sum or another kind, and the count if wanted",
+     "check": "the ticks show"
+    },
+    {
+     "do": "Finish",
+     "check": "one row for each group shows"
+    },
+    {
+     "do": "Add up some rows by hand",
+     "check": "the sum is right"
+    }
+   ],
+   "usual_mistake": "Leaving in a field that differs in every row: then nothing is grouped.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a form for typing in data",
+   "needs": "the table",
+   "steps": [
+    {
+     "do": "Click the table once in the list at the left",
+     "check": "it is marked"
+    },
+    {
+     "do": "On Create choose Form",
+     "check": "a form with all fields opens in Layout View"
+    },
+    {
+     "do": "Make boxes wider or remove those not needed",
+     "check": "the form is easy to read"
+    },
+    {
+     "do": "Press ctrl+s and give it a name",
+     "check": "it is in the list"
+    },
+    {
+     "do": "Change to Form View",
+     "check": "the fields can be written in"
+    },
+    {
+     "do": "Go to a new record and write a test",
+     "check": "it shows in the table"
+    },
+    {
+     "do": "Take the test record out again after asking",
+     "check": "the table is as before"
+    }
+   ],
+   "usual_mistake": "Removing a field in the table when only its box should go.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Print a list as a report",
+   "needs": "the table or query",
+   "steps": [
+    {
+     "do": "Click the table or a query with the right rows",
+     "check": "it is marked"
+    },
+    {
+     "do": "On Create choose Report Wizard",
+     "check": "the wizard opens"
+    },
+    {
+     "do": "Choose the fields in the order for the paper",
+     "check": "they are in the right list"
+    },
+    {
+     "do": "Choose groups and sorting",
+     "check": "the picture shows how it will look"
+    },
+    {
+     "do": "Finish",
+     "check": "the report shows as on paper"
+    },
+    {
+     "do": "Look at the last column and the number of pages",
+     "check": "nothing is cut off"
+    },
+    {
+     "do": "Ask before printing or save it as PDF under a new name",
+     "check": "the file or paper is there"
+    }
+   ],
+   "usual_mistake": "Too many columns for the width of the paper.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Join two tables",
+   "needs": "both tables and the field they share",
+   "steps": [
+    {
+     "do": "Close all open tables",
+     "check": "no table tab is open"
+    },
+    {
+     "do": "On Database Tools choose Relationships",
+     "check": "the page opens"
+    },
+    {
+     "do": "Choose Add Tables and add both",
+     "check": "both show with their fields"
+    },
+    {
+     "do": "Drag the key of the main table onto the same field in the other",
+     "check": "Edit Relationships opens"
+    },
+    {
+     "do": "Look at both field names",
+     "check": "they belong together"
+    },
+    {
+     "do": "Tick Enforce Referential Integrity and click Create",
+     "check": "a line joins the tables"
+    },
+    {
+     "do": "If a message comes, look for rows without a partner",
+     "check": "they are corrected first"
+    }
+   ],
+   "usual_mistake": "Joining a text field with a number field.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a slow or very large file healthy again",
+   "needs": "the file, nobody else using it",
+   "steps": [
+    {
+     "do": "Close Access and copy the file in Explorer",
+     "check": "a copy with date in its name is there"
+    },
+    {
+     "do": "Open the original",
+     "check": "the tables show"
+    },
+    {
+     "do": "Choose File, Info, Compact & Repair Database",
+     "check": "Access works and opens it again"
+    },
+    {
+     "do": "Open the most important tables",
+     "check": "all rows are there"
+    },
+    {
+     "do": "Look at the size of the file",
+     "check": "it is smaller"
+    }
+   ],
+   "usual_mistake": "Doing it without a copy: damaged rows can be cut off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give a table to someone as an Excel file",
+   "needs": "table or query, a new file name",
+   "steps": [
+    {
+     "do": "Click the table or query once",
+     "check": "it is marked"
+    },
+    {
+     "do": "On External Data choose Excel in the group Export",
+     "check": "the export window opens"
+    },
+    {
+     "do": "Write a new file name and the folder",
+     "check": "no old workbook has this name"
+    },
+    {
+     "do": "Tick the formatting if it should look like here",
+     "check": "the tick shows"
+    },
+    {
+     "do": "Click OK",
+     "check": "a message tells that it worked"
+    },
+    {
+     "do": "Open the file",
+     "check": "headings and number of rows are right"
+    }
+   ],
+   "usual_mistake": "Writing over a workbook that has other sheets.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

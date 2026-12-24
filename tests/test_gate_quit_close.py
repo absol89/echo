@@ -18,6 +18,14 @@ from freefall.safety.gate import SafetyGate
 from freefall.server.dispatch import WireGate
 from freefall.server.session import Session
 
+
+
+@pytest.fixture(autouse=True)
+def asks_about_more(monkeypatch):
+    """Echo: closing asks when the user chose "More things" in its menu (test_echo_ask_first_1223 has the other choice)."""
+    monkeypatch.setenv("FREEFALL_ASK_FIRST", "more")
+
+
 MUST_CONFIRM = [
     ("macos", "cmd+q"),
     ("macos", "cmd+w"),

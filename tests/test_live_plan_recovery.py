@@ -5,6 +5,8 @@ never terminating the task."""
 from __future__ import annotations
 
 import asyncio
+
+import pytest
 from contextlib import nullcontext
 from io import BytesIO
 from types import SimpleNamespace
@@ -152,6 +154,25 @@ def test_unconfirmed_input_guard_blocks_resend_and_continues_with_fresh_look(mon
     assert 'refused [click @"notes.txt"]' in cloud.prompts[2]
 
 
+@pytest.mark.parametrize("name,sent", [("Lower the blind", 3), ("Send", 1)])
+def test_a_click_written_several_times_goes_on_when_one_shows_nothing(monkeypatch, name, sent):
+    monkeypatch.setenv("ECHO_PLAN_CLOUD", "always")
+    monkeypatch.setenv("ECHO_PLAN_STREAM", "0")
+    monkeypatch.setenv("ECHO_STEP_CHECK", "off")
+    sent_lines: list[str] = []
+
+    async def live_act(lines):
+        sent_lines.append(lines[0])
+        ring.push(_frame("white", seq_t=len(sent_lines) + 1.0))
+        return [f"{lines[0]} (ok)"]
+
+    agent, _, ring = _make_agent(live_act, cands=[{"role": "button", "title": name, "x": 200, "y": 200, "w": 100, "h": 24}])
+    cloud = _ScriptedCloud([f'click @"{name}" x5', 'done "It is down"'])
+    agent._plan_cloud_provider = lambda: cloud
+    asyncio.run(agent.tool_operate("close the blind"))
+    assert len([ln for ln in sent_lines if ln.startswith("click ")]) == sent
+
+
 def test_stale_target_and_stale_step_replan_with_fresh_frame(monkeypatch):
     """stale_target (sort L422/L427) must never end the task and must allow
     retrying the same named target on the fresh screen once coordinates update."""
@@ -238,7 +259,7 @@ def test_stale_step_waits_for_fresh_frame_before_next_plan(monkeypatch):
     agent._need_frame_after = ring.seq  # simulate stale screen after unconfirmed step
 
     async def push_fresh_soon():
-        await asyncio.sleep(0.05)
+        await asyncio.sleep(0.4)  # later than all that is read before the first line (a real Explorer window in front takes 0.1 s)
         ring.push(_frame("white", rect=(10, 10, 50, 50), seq_t=1.5))
 
     cloud = _ScriptedCloud([

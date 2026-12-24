@@ -141,6 +141,9 @@ class BrainJob:
             self.handle = None
 
 
+VISION_WANTED = "echo: the vision model is wanted"  # what the brain writes when a click has to be found by sight (live/resolve.py)
+
+
 class FreefallService:
     def __init__(self, on_event: OnEvent, mode: str = "drive"):
         self.on_event = on_event
@@ -155,8 +158,14 @@ class FreefallService:
         self._restarting = asyncio.Lock()
         self.voice = False  # voice commands: off until turned on
         self.recording = False
+        self.stopped_by_esc = False  # the session that runs now ends for that
         self._token = ""
+        # The user's answer to the question at start (freefall/server/session_ok.py): "yes", "no", or "" when there is none
+        # yet. In memory only. Every new brain gets it, so Esc twice or a setting does not ask again.
+        self.session_ok = ""
         self._runner: asyncio.Task | None = None
+        self.local_planner: Callable[[], bool] = lambda: False  # the planner runs on this PC (bridge.py sets it)
+        self.planner_env: Callable[[], dict] = lambda: {}  # it finds the clicks too: how it is asked (first_run.PlannerSetup.brain_env)
 
     # --- lifecycle ---------------------------------------------------------
     async def start(self) -> None:
@@ -179,6 +188,12 @@ class FreefallService:
         only the user opens the microphone."""
         async with self._restarting:
             await self._restart()
+
+    async def ask_again(self) -> None:
+        """Echo was closed and opened again while this service went on: what was allowed before is over."""
+        if self.session_ok:
+            self.session_ok = ""
+            await self.restart()
 
     async def _restart(self) -> None:
         working = self.live or self.task_running
@@ -234,6 +249,10 @@ class FreefallService:
     async def _start_brain(self, job: BrainJob) -> None:
         env = user_env()
         env.update(FREEFALL_OWNER_TOKEN=self._token, PYTHONIOENCODING="utf-8", **EVE_ENV)
+        env["ECHO_SESSION_OK"] = self.session_ok  # always set here: nothing outside Echo answers it
+        own_eyes = self.planner_env()
+        for name, value in own_eyes.items():
+            env.setdefault(name, value)
         # Voice commands: local Parakeet speech-to-text, loaded on first use
         # and freed after 5 idle minutes; Live mode may still be turned on.
         env.update(FREEFALL_STT=os.environ.get("ECHO_STT", "parakeet:v3"), FREEFALL_SPEECH_PRELOAD="0",
@@ -248,17 +267,22 @@ class FreefallService:
             from local_model import STREAM_URL
         except Exception:
             STREAM_URL = ""
-        if STREAM_URL:
+        if STREAM_URL and not own_eyes:  # the vision model is not there all the time then
             env.setdefault("ECHO_STREAM_URL", STREAM_URL)
         # 2026-12-21 (user: accuracy over speed; a flight search could not read prices):
         # the planner sees 1280 px screenshots, not 960, and thinks a little on every step.
         env.setdefault("ECHO_PLAN_CLOUD_WIDTH", "1280")
         env.setdefault("ECHO_PLAN_THINKING", "low")
+        # The small "is it done, is it risky" questions go to GPT-6 Luna by default. With only
+        # an Anthropic key nobody answered them: then Haiku does.
+        if env.get("ANTHROPIC_API_KEY") and not env.get("OPENAI_API_KEY") and not self.local_planner():
+            env.setdefault("FREEFALL_DECIDER", "structured:anthropic:claude-haiku-5-5")
         if os.environ.get("ECHO_LOG_RUNS") == "1" or os.environ.get("ECHO_RECORD") == "1":
             env.update(FREEFALL_LOG_SESSIONS="1", FREEFALL_RUNS_DIR=str(ROOT / "logs" / "runs"))
         if os.environ.get("ECHO_RECORD") == "1":
             # Every planner step's screenshot, prompt and reply (live/recorder.py).
             env["ECHO_RECORD_DIR"] = str(ROOT / "logs" / "tasks")
+        self.stopped_by_esc = False
         self.brain = await asyncio.create_subprocess_exec(
             str(BRAIN_PY), "-I", "-B", "-c", BOOT, str(BRAIN_SRC), str(SPEECH), "serve", "--port", str(PORT),
             env=env, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
@@ -281,9 +305,14 @@ class FreefallService:
         assert brain is not None and brain.stdout is not None
         while line := await brain.stdout.readline():
             text = line.decode("utf-8", "replace").rstrip()
+            if text == VISION_WANTED:
+                await self.on_event({"ev": "vision.wanted"})
             # Which provider planned a step and how long it took (never what was asked or seen).
             log.log(logging.INFO if text.startswith("[eve-planner]") else logging.DEBUG, "brain: %s", text)
         if not self.closing and brain is self.brain and self.client and self.client.returncode is None:
+            await asyncio.sleep(0.5)  # the client's own word on why may still be on its way
+            if self.stopped_by_esc:
+                return
             log.error("the Freefall brain exited (%s)", brain.returncode)
             await self.on_event({"ev": "error", "message": "the Freefall brain stopped"})
 
@@ -310,6 +339,11 @@ class FreefallService:
                 ev = json.loads(text)
             except ValueError:
                 continue
+            if str(ev.get("confirm_id", "")).startswith("session-ok-"):  # its pill is all there is to show
+                if ev.get("ev") == "confirm.resolved" and ev.get("by") in ("pc", "timeout"):
+                    self.session_ok = "yes" if ev.get("approved") is True and ev["by"] == "pc" else "no"
+                    log.info("files and closing programs for this session: %s", self.session_ok)
+                continue
             if ev.get("ev") == "ready":
                 self.ready.set()
                 if self.voice:  # a fresh session after Esc twice keeps the choice
@@ -323,7 +357,9 @@ class FreefallService:
                 self.recording = bool(ev.get("recording"))
             elif ev.get("ev") == "stopped":
                 self.task_running = False
-                self.live = False
+                self.live = self.recording = False
+                self.stopped_by_esc = True
+                log.info("stopped by Esc twice; Echo starts again")
             await self.on_event(ev)
         await self.client.wait()
         try:  # the helper hides the cursor while acting; if it died mid-act, bring it back

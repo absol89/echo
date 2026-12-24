@@ -1,9 +1,11 @@
 """Verified Live recipes. Only user requests and proposed commands enter this module."""
 from __future__ import annotations
 
+import functools
 import json
 import os
 import re
+import time
 import unicodedata
 from pathlib import Path, PureWindowsPath
 
@@ -13,6 +15,7 @@ from ..commands import Command, parse_line, quote
 from ..safety.gate import fast_name_ok
 
 from .app_tips import APP_TIPS
+from .marks import unnumbered
 
 TIP_LIMIT = 8
 STOP = {"the", "and", "for", "with", "that", "this", "from", "into", "then", "please", "can", "you", "make", "open",
@@ -49,7 +52,7 @@ TIP_ALIASES = {"olk": "outlook", "whatsapp.root": "whatsapp", "whatsapp beta": "
                "time": "clock", "screensketch": "snippingtool", "teams": "ms-teams", "msteams": "ms-teams", "brave": "chrome",
                "chromium": "chrome", "vivaldi": "chrome", "adobe premiere": "adobe premiere pro",
                "adobe premiere pro (beta)": "adobe premiere pro"}
-BROWSERS = frozenset({"chrome", "msedge", "firefox"})
+BROWSERS = frozenset({"chrome", "msedge", "firefox", "brave", "vivaldi", "opera"})
 # A web app in a browser, by the end (or start) of the window title.
 _END = r"(?=\s*(?:$| [-\u2013\u2014] | and \d+ more| y \d+ p))"
 SITES = tuple((key, re.compile(rx, re.I)) for key, rx in (
@@ -144,11 +147,81 @@ def command(line: str) -> str:
     return ""
 
 
+# ---------------------------------------------------------------- what an earlier task may tell a cloud planner
+
+BLANK = '"..."'
+# Buttons and menus every app has: they stay readable also when the earlier request said the word.
+_COMMON = frozenset("""save open ok cancel yes no close apply next back finish insert export import file edit view help home settings
+video audio copy paste cut undo redo rename delete new share print search find replace crop rotate resize select format tools window
+options more play pause stop record add remove download upload layout design review file explorer desktop documents downloads pictures
+music videos this pc save as more tools save changes""".split()) | {"file explorer", "this pc", "save as", "more tools", "select all"}
+_APPS = frozenset("""notepad calculator paint photoshop premiere blender chrome edge firefox excel word powerpoint outlook settings terminal
+explorer spotify discord slack telegram whatsapp zoom teams steam obs vlc notion obsidian figma canva clock""".split()) | {
+    "microsoft edge", "google chrome", "file explorer", "visual studio code", "vs code", "obs studio", "task manager", "windows terminal",
+    "adobe photoshop", "adobe photoshop 2026", "adobe premiere pro", "adobe premiere pro 2026", "adobe after effects",
+    "adobe after effects 2026", "snipping tool", "microsoft word", "microsoft excel", "desktop", "documents", "downloads", "pictures",
+    "music", "videos"}
+_NAME = re.compile(r"""@("[^"]*"|'[^']*')""")
+
+
+@functools.lru_cache(maxsize=1)
+def _app_words() -> frozenset[str]:
+    """Words the shipped app maps are written in: an app's own words, not a user's."""
+    try:
+        return frozenset(json.loads((Path(__file__).with_name("maps") / "_words.json").read_text(encoding="utf-8"))["share"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return frozenset()
+
+
+@functools.lru_cache(maxsize=1)
+def _user_names(_minutes: int) -> frozenset[str]:
+    from .app_maps import private_names  # it imports this module
+
+    return private_names()
+
+
+def _app_name(name: str, request: str) -> bool:
+    """Is what was clicked the app's own word, and not something the earlier request (or the user's folders) named?"""
+    from .uimap import public_name
+
+    low = " ".join(name.lower().split())
+    if low in _COMMON:
+        return True
+    if not public_name(name, _user_names(int(time.time() // 300))):
+        return False
+    said = " ".join(request.lower().split())
+    return low not in said and not (_stems(name) & _stems(request)) - _app_words()
+
+
+def shows_a_way(lines) -> bool:
+    """A remembered way that is worth telling. Clicks by their place are not kept, and what is left of a form, `type "..."` three
+    times, taught the planner to type without clicking a field (2026-12-23)."""
+    verbs = [str(x).split(maxsplit=1)[0].lower() for x in lines if str(x).strip()]
+    typed = sum(v in ("type", "paste") for v in verbs)
+    placed = sum(v not in ("type", "paste", "wait") for v in verbs)
+    return bool(verbs) and placed >= typed and verbs[0] not in ("type", "paste")
+
+
+def blanked(line: str, request: str = "") -> str:
+    """A step without the user's words, for a planner that is not on this PC: `type "..."`, `click @"..."`. App names, keys and
+    the app's own buttons stay, so the way is still readable."""
+    verb = line.split(maxsplit=1)[0].lower() if line.strip() else ""
+    if verb == "press":
+        return line if len(line.split()[-1]) > 1 else "press ..."  # single letters can spell a word
+    if verb == "open":
+        value = line.split(maxsplit=1)[-1].strip().strip("\"'")
+        return line if value.lower() in _APPS or value.lower().startswith("ms-settings:") else f"open {BLANK}"
+    if "@" in line and verb not in ("type", "paste", "fill"):
+        return _NAME.sub(lambda m: m[0] if _app_name(m[1][1:-1], request) else "@" + BLANK, line)
+    return line if '"' not in line and "'" not in line and verb in ("drag", "scroll", "hold", "release") else f"{verb} {BLANK}"
+
+
 class Recipe:
     def __init__(self, denials: int):
         self.denials = denials
         self.confirmations = 0
         self.errors = 0
+        self.partial = False  # something was done that is not in raw_lines: they are not the whole way
         self.sent: set[str] = set()
         self.steps: dict[str, list[str]] = {}
         self.raw_lines: list[str] = []
@@ -182,6 +255,11 @@ class Recipe:
                 line = "drag"
             elif line.startswith("scroll "):
                 line = "scroll " + str(operator.get("direction"))
+        line, numbered = unnumbered(line)
+        if numbered:  # the numbers in the picture are others the next time
+            self.partial = True
+            if "@" not in line:
+                return
         step = command(line)
         if re.match(r"(click|double)\b", line, re.I):
             self.field = step
@@ -234,19 +312,34 @@ class Skills(AppStore):
         except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
             pass  # A damaged or unavailable memory must not prevent completion.
 
-    def tips(self, app: str, request: str = "", title: str = "") -> list[str]:
+    def forget(self, request: str) -> None:
+        """Drop what was learned from this one request."""
+        want = clean(request)[:400].casefold()
+        with self._locked():
+            apps = self.read()
+            kept = {a: k for a, rows in apps.items() if (k := [r for r in rows if r["request"].casefold() != want])}
+            if want and kept != apps:
+                self._write(kept)
+
+    def forget_all(self) -> None:
+        with self._locked():
+            self._write({})
+
+    def tips(self, app: str, request: str = "", title: str = "", here: bool = False) -> list[str]:
         """What to know in the app in front, for this request: what worked before, the app's first
-        line (what trips an agent up there) and the lines about what is asked. Never another app's."""
+        line (what trips an agent up there) and the lines about what is asked. Never another app's.
+        `here`: the reader is a planner on this PC. Any other one gets the steps with the user's words left out."""
         if not app:
             return []
-        tips = []
+        tips, told = [], {}
         try:
             for row in self.read().get(app, [])[:5]:
                 earlier = clean(row["request"])  # not `request`: that ranks the curated tips below
                 lines = row["lines"]
-                if (earlier and row["app"] == app and isinstance(lines, list) and lines
+                if (earlier and row["app"] == app and isinstance(lines, list) and lines and shows_a_way(lines)
                         and all(command(x) == x and x for x in lines)):
                     tips.append(f"Earlier, '{earlier}' worked as: {'; '.join(lines)}"[:500])
+                    told[tips[-1]] = f"Earlier, a task like this worked as: {'; '.join(blanked(x, earlier) for x in lines)}"[:500]
         except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
             pass
         key = TIP_ALIASES.get(app, app)
@@ -259,4 +352,6 @@ class Skills(AppStore):
             tips = rank(tips, request)[:1]  # up to 500 characters, so the closest one only
             # Neon REPORT-10: "add a marker" in Premiere gets the marker tips, not the first five.
             seeds = seeds[:1] + rank(seeds[1:], request)
+        if not here:
+            tips = [told.get(t, t) for t in tips]
         return (tips + seeds)[:TIP_LIMIT]

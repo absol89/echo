@@ -5,7 +5,7 @@
 //! Echo is doing and takes tasks, voice, Live and Stop. One launch gets
 //! everything: the bar starts the Echo bridge (which runs the Freefall brain
 //! and client) when it is not running, and talks to it over its loopback-only
-//! port with the same messages as the phone.
+//! port.
 
 #![cfg_attr(not(test), windows_subsystem = "windows")]
 

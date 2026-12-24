@@ -2,8 +2,8 @@
 //! rests by the mouse pointer while the agent thinks, flies to each click
 //! target on an arc while the line runs (never before it: no added wait),
 //! lands with a ripple, and shows the brain's label in a pill under it;
-//! `say` text shows in a bubble beside it, and the end of the task shows a
-//! check (done) or a stop.
+//! what Echo says shows in a text card on a free part of the screen
+//! (overlay/cards.rs), and the end of the task shows a check (done) or a stop.
 //!
 //! The window is layered, click-through, topmost, never activated and
 //! excluded from screen capture, so the model never sees it and it never
@@ -16,6 +16,7 @@ use std::sync::{Mutex, Once};
 use std::time::{Duration, Instant};
 
 use freefall_client_core::overlay::{Ink, Overlay};
+mod cards;
 mod ink;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, WPARAM};
 use windows::Win32::Graphics::Gdi::{GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromPoint};
@@ -471,8 +472,8 @@ fn thinking_word_index(seed: u64, slot: usize, len: usize) -> usize {
         let j = ((rng >> 33) as usize) % (i + 1);
         order.swap(i, j);
     }
-    if block > 0 && pos == 0 {
-        let prev_last = thinking_word_index(seed, slot - 1, len);
+    if block > 0 && pos <= 1 {
+        let prev_last = thinking_word_index(seed, slot - pos - 1, len);
         if order[0] == prev_last {
             order.swap(0, 1);
         }
@@ -494,10 +495,8 @@ pub struct Model {
     placed: bool,
     ripple: Option<((f64, f64), f64)>,
     burst: Option<f64>,
-    /// `(text, start_t, persistent)`: questions stay until replaced (never auto-fade);
-    /// non-question statements stay until replaced or task done + ~6 s.
-    bubble: Option<(String, f64, bool)>,
-    bubble_expire_at: Option<f64>,
+    /// It said something since its last step: the task's end needs no "Done" then.
+    spoke: bool,
     last_change: f64,
     last_activity: f64,
     thinking_started: f64,
@@ -535,6 +534,12 @@ fn same_words(a: &str, b: &str) -> bool {
     long.starts_with(short.as_str()) && short.len() * 2 >= long.len()
 }
 
+/// "Done." and the like: said with the check under the arrow, not in a card.
+fn says_done(text: &str) -> bool {
+    let t = text.trim().trim_end_matches(['.', '!']).to_lowercase();
+    matches!(t.as_str(), "done" | "all done" | "hecho" | "listo")
+}
+
 impl Model {
     pub fn new(k: f64) -> Model {
         let seed = std::time::SystemTime::now()
@@ -551,8 +556,7 @@ impl Model {
             placed: false,
             ripple: None,
             burst: None,
-            bubble: None,
-            bubble_expire_at: None,
+            spoke: false,
             last_change: 0.0,
             last_activity: 0.0,
             thinking_started: 0.0,
@@ -607,35 +611,15 @@ impl Model {
             // Listening / idle: never show a 'Thinking' pill while idle.
             self.state = State::Idle;
             self.text.clear();
-            // Questions stay visible until the user answers or a new step starts!
-            if let Some((_, _, persistent)) = &self.bubble {
-                if *persistent {
-                    self.hide_at = None;
-                    return;
-                }
-                // Non-question speech bubble lingers ~6 s after task ends.
-                let until = now + 6.0;
-                self.bubble_expire_at = Some(until);
-                self.hide_at = Some(until + 0.45);
-                return;
-            }
             if self.shown && self.hide_at.is_none() {
                 self.hide_at = Some(now + 1.2);
             }
             return;
         }
         self.appear(pointer);
-        // Starting a real step or model call replaces any previous speech bubble
-        // so ONLY ONE bubble or status pill is ever shown next to the arrow.
-        // A label change alone never wipes Echo's message: the bubble stays until
-        // Echo acts (fly), says something new, or the user takes over (Paused).
-        // Wiping it on every Thinking/Working label made the text flicker away and
-        // come back half-typed.
         let real_step = s == State::Working && detail.map(str::trim).is_some_and(|d| !d.is_empty());
-        let answered = s == State::Thinking && matches!(self.bubble, Some((_, _, true)));
-        if s == State::Paused || real_step || answered {
-            self.bubble = None;
-            self.bubble_expire_at = None;
+        if s == State::Paused || real_step || (s == State::Thinking && self.state == State::Waiting) {
+            self.spoke = false;
         }
         let mut effective_detail = detail;
         if s == State::Thinking {
@@ -674,50 +658,35 @@ impl Model {
 
     pub fn fly(&mut self, target: (f64, f64), now: f64, pointer: (f64, f64)) {
         self.appear(pointer);
-        // Acting replaces any lingering speech bubble.
-        self.bubble = None;
-        self.bubble_expire_at = None;
+        self.spoke = false;
         self.last_activity = now;
         self.placed = true;
         self.flight = Some(Flight::plan(self.tip, target, now, self.k));
     }
 
+    /// Echo said something: the words stand in a text card, the arrow only
+    /// steps back. A bare "Done." is the check under the arrow, no card.
     pub fn say(&mut self, text: &str, now: f64, pointer: (f64, f64)) {
-        let trimmed = text.trim();
-        if trimmed.is_empty() {
+        let text = text.trim();
+        if text.is_empty() {
             return;
         }
         self.appear(pointer);
-        let is_question = trimmed.ends_with('?') || trimmed.ends_with('？');
-        let text: String = trimmed.chars().take(400).collect();
-        // The same words often arrive twice (spoken line + transcript): keep the
-        // bubble as it is instead of restarting the type-on.
-        // Nor when they differ only in case, punctuation or a cut-off end
-        // (the answer, then the same answer as the task's done reply).
-        let (text, start) = match &self.bubble {
-            Some((old, started, _)) if same_words(old, &text) => {
-                let longer = if text.chars().count() > old.chars().count() { text } else { old.clone() };
-                (longer, *started)
-            }
-            _ => (text, now),
-        };
-        self.bubble = Some((text, start, is_question));
-        if is_question {
-            // Question waiting for user: stays indefinitely until answered/replaced,
-            // and never shows a Thinking pill underneath.
+        if says_done(text) {
+            self.ended = true;
+            self.set(State::Done, "Done".into(), now);
+            self.hide_at = Some(now + 1.0);
+            return;
+        }
+        self.spoke = true;
+        if text.ends_with(['?', '？']) {
             self.state = State::Waiting;
             self.text.clear();
-            self.bubble_expire_at = None;
-            self.hide_at = None;
-        } else {
-            // Answer or completion message: stays until replaced or ~6 s after task done.
-            let until = now + 6.0;
-            self.bubble_expire_at = Some(until);
-            if matches!(self.state, State::Idle | State::Done | State::Thinking) {
-                self.state = State::Idle;
-                self.text.clear();
-                self.hide_at = Some(until + 0.45);
-            }
+            self.hide_at = Some(now + 1.2);
+        } else if matches!(self.state, State::Idle | State::Done | State::Thinking) {
+            self.state = State::Idle;
+            self.text.clear();
+            self.hide_at = Some(now + 1.2);
         }
     }
 
@@ -725,47 +694,23 @@ impl Model {
         if !self.shown {
             return;
         }
-        if let Some((_, _, persistent)) = &self.bubble {
-            if *persistent {
-                self.ended = true;
-                return; // Never dismiss a question that is waiting on the user
-            }
-            let until = now + 6.0;
-            self.bubble_expire_at = Some(until);
-            self.hide_at = Some(until + 0.45);
-            // Not working any more: the Windows cursor comes back while the answer shows.
+        self.ended = true;
+        if ok && self.spoke {
+            // It answered: no "Done" after that. The Windows cursor comes back.
             self.state = State::Idle;
             self.text.clear();
-            self.ended = true;
+            self.hide_at = Some(now + 0.6);
             return;
         }
-        self.ended = true;
+        if ok && self.state == State::Done {
+            return;
+        }
         if ok {
             self.set(State::Done, "Done".into(), now);
         } else {
             self.set(State::Error, "Stopped".into(), now);
         }
         self.hide_at = Some(now + if ok { 1.0 } else { 1.4 });
-    }
-
-    /// The bubble's text so far and its opacity (type-on 22 ms a character, capped
-    /// at 0.9 s). Persistent questions never auto-fade; non-question bubbles stay
-    /// until `bubble_expire_at` (~6 s after completion) or until replaced by a new step.
-    fn bubble_at(&self, t: f64) -> Option<(String, f64)> {
-        let (text, start, persistent) = self.bubble.as_ref()?;
-        let n = text.chars().count().max(1);
-        let per = (0.9 / n as f64).min(0.022);
-        let visible = (((t - start) / per).max(0.0) as usize).min(n);
-        if *persistent {
-            return Some((text.chars().take(visible).collect(), 1.0));
-        }
-        let fade_start = self.bubble_expire_at.unwrap_or(f64::INFINITY);
-        let opacity = if t < fade_start {
-            1.0
-        } else {
-            1.0 - (t - fade_start) / 0.4
-        };
-        (opacity > 0.0).then(|| (text.chars().take(visible).collect(), opacity))
     }
 
     /// One frame step. Returns false once nothing is left to show.
@@ -801,18 +746,13 @@ impl Model {
         if self.burst.is_some_and(|b| t - b > 0.7) {
             self.burst = None;
         }
-        if self.bubble.is_some() && self.bubble_at(t).is_none() {
-            self.bubble = None;
-            self.bubble_expire_at = None;
-        }
         if self.hide_at.is_some_and(|h| t >= h) {
             self.shown = false;
             self.placed = false;
             self.hide_at = None;
             self.state = State::Idle;
             self.text.clear();
-            self.bubble = None;
-            self.bubble_expire_at = None;
+            self.spoke = false;
             self.flight = None;
         }
         self.shown
@@ -820,8 +760,7 @@ impl Model {
 
     /// Something moves this frame (draw at 60 a second, else 30).
     pub fn busy(&self) -> bool {
-        self.flight.is_some() || self.ripple.is_some() || self.burst.is_some() || self.bubble.is_some()
-            || self.aura > 0.01
+        self.flight.is_some() || self.ripple.is_some() || self.burst.is_some() || self.aura > 0.01
     }
 }
 
@@ -903,45 +842,6 @@ impl WorkArea {
     }
 }
 
-/// Place a speech bubble beside arrow center `(gx, gy)` inside monitor `work` with `margin`.
-/// Default: to the right of the arrow; flips left if it overflows right edge; shifts/flips
-/// vertically so it stays strictly within `[work.top + margin, work.bottom - margin]`.
-/// Returns `(global_bx, global_by, flipped_left)`.
-pub fn place_bubble(
-    gx: f32,
-    gy: f32,
-    bw: f32,
-    bh: f32,
-    gap: f32,
-    tail: f32,
-    margin: f32,
-    work: WorkArea,
-) -> (f32, f32, bool) {
-    let min_x = work.left + margin;
-    let max_x = (work.right - margin - bw).max(min_x);
-    let min_y = work.top + margin;
-    let max_y = (work.bottom - margin - bh).max(min_y);
-
-    let right_x = gx + gap + tail;
-    let left_x = gx - gap - tail - bw;
-    let flip = right_x + bw > work.right - margin && left_x >= min_x;
-    let raw_x = if flip { left_x } else { right_x };
-    let bx = raw_x.clamp(min_x, max_x);
-
-    let centered_y = gy - bh / 2.0;
-    let raw_y = if centered_y + bh > work.bottom - margin {
-        // Near bottom/taskbar: lift bubble cleanly above the bottom edge.
-        (gy - bh - gap * 0.5).min(max_y)
-    } else if centered_y < min_y {
-        // Near top edge: drop bubble cleanly below the top edge.
-        (gy + gap * 0.5).max(min_y)
-    } else {
-        centered_y
-    };
-    let by = raw_y.clamp(min_y, max_y);
-    (bx, by, flip || bx + bw * 0.5 < gx)
-}
-
 /// Place the status pill below arrow center `(gx, gy)`, flipping above if it would hit
 /// the taskbar/bottom edge, and clamping cleanly inside `work` with `margin`.
 /// Returns `(global_px, global_py)`.
@@ -970,38 +870,6 @@ pub fn place_pill(
     (px, py)
 }
 
-/// If the arrow is idle right next to an edge/corner where a long bubble would be cramped,
-/// return a gentle nearby park target shifted toward the monitor's center (with a small
-/// deterministic organic jitter so Echo never parks at the exact same pixel every time).
-pub fn idle_park_target(tip: (f64, f64), work: WorkArea, k: f64, seed: u64) -> Option<(f64, f64)> {
-    let edge_x = 110.0 * k;
-    let edge_y = 90.0 * k;
-    let near_left = (tip.0 as f32) < work.left + edge_x as f32;
-    let near_right = (tip.0 as f32) > work.right - edge_x as f32;
-    let near_top = (tip.1 as f32) < work.top + edge_y as f32;
-    let near_bottom = (tip.1 as f32) > work.bottom - edge_y as f32;
-    if !(near_left || near_right || near_top || near_bottom) {
-        return None;
-    }
-    let mcx = (work.left + work.right) as f64 * 0.5;
-    let mcy = (work.top + work.bottom) as f64 * 0.5;
-    let jitter_x = (((seed & 0xFF) as f64 / 255.0) - 0.5) * 36.0 * k;
-    let jitter_y = ((((seed >> 8) & 0xFF) as f64 / 255.0) - 0.5) * 28.0 * k;
-    let mut tx = tip.0;
-    let mut ty = tip.1;
-    if near_left || near_right {
-        tx = tip.0 + (mcx - tip.0).signum() * (110.0 * k) + jitter_x;
-    }
-    if near_top || near_bottom {
-        ty = tip.1 + (mcy - tip.1).signum() * (85.0 * k) + jitter_y;
-    }
-    let pad = 48.0 * k;
-    tx = tx.clamp(work.left as f64 + pad, (work.right as f64 - pad).max(work.left as f64 + pad));
-    ty = ty.clamp(work.top as f64 + pad, (work.bottom as f64 - pad).max(work.top as f64 + pad));
-    Some((tx, ty))
-}
-
-/// Draw one frame. `origin`: the window's top-left in global pixels.
 fn render(pen: &Pen, m: &Model, pal: &Palette, origin: (f64, f64), t: f64, work: WorkArea) -> Result<(), String> {
     let k = m.k as f32;
     let local = |g: (f64, f64)| ((g.0 - origin.0) as f32, (g.1 - origin.1) as f32);
@@ -1166,48 +1034,10 @@ fn render(pen: &Pen, m: &Model, pal: &Palette, origin: (f64, f64), t: f64, work:
         }
     }
 
-    // ONLY ONE bubble or pill at a time next to the arrow:
-    // when Echo is saying/asking something, show ONLY the speech bubble and hide the status pill.
-    let active_bubble = m.bubble_at(t);
     let edge_margin = 16.0 * k;
     let gx = origin.0 as f32 + cx;
     let gy = origin.1 as f32 + cy;
-    if let Some((shown, opacity)) = active_bubble {
-        let o = opacity as f32;
-        let body = paint::text(
-            if shown.is_empty() { " " } else { &shown },
-            13.5 * k,
-            500,
-            216.0 * k,
-            true,
-        )?;
-        let (pad_v, pad_h, tail, gap) = (9.0 * k, 12.0 * k, 8.0 * k, 16.0 * k);
-        let w = body.width.max(8.0 * k) + 2.0 * pad_h;
-        let h = body.height + 2.0 * pad_v;
-        let lift = 4.0 * k * (1.0 - o);
-        let (gbx, gby, flip) = place_bubble(gx, gy, w, h, gap, tail, edge_margin, work);
-        let bx = gbx - origin.0 as f32;
-        let by = gby - origin.1 as f32 - lift;
-        let tip_x = if flip { cx - gap } else { cx + gap };
-        pen.shadow(bx, by, w, h, 14.0 * k, k);
-        let surface = pal.surface.alpha(o);
-        pen.round_rect(bx, by, w, h, 14.0 * k, pen.solid(surface));
-        let side = if flip { bx + w } else { bx };
-        let tail_y = (cy - lift).clamp(by + 16.0 * k, (by + h - 16.0 * k).max(by + 16.0 * k));
-        if let Some(tail_geo) = pen.path(|s| unsafe {
-            s.BeginFigure(
-                v(side, tail_y - 6.0 * k),
-                windows::Win32::Graphics::Direct2D::Common::D2D1_FIGURE_BEGIN_FILLED,
-            );
-            s.AddLine(v(tip_x, tail_y));
-            s.AddLine(v(side, tail_y + 6.0 * k));
-            s.EndFigure(windows::Win32::Graphics::Direct2D::Common::D2D1_FIGURE_END_CLOSED);
-        }) {
-            pen.fill(&tail_geo, pen.solid(surface));
-        }
-        pen.round_rect_line(bx, by, w, h, 14.0 * k, pal.hairline.alpha(o), 1.0);
-        pen.text(&body, bx + pad_h, by + pad_v, pen.solid(pal.ink.alpha(o)));
-    } else if m.aura > 0.01 && CONFIRMS_OPEN.load(Ordering::Relaxed) == 0 {
+    if m.aura > 0.01 && CONFIRMS_OPEN.load(Ordering::Relaxed) == 0 {
         // Echo: three still dots under the arrow, like three windows onto one moving band of
         // colour, with a glint passing through (the user's pick, 2026-12-22). `cx` sits 3.2 points
         // right of the arrow's own middle; 2.6 back from it they look centred under the arrow.
@@ -1382,6 +1212,7 @@ fn run(rx: Receiver<Msg>, done: Sender<()>) {
     let palette = Palette::current();
     let clock = Instant::now();
     let mut layer = ink::Layer::default();
+    let mut cards = cards::Cards::default();
     let mut model = Model::new(k);
     let mut visible = false;
     let mut quitting = false;
@@ -1404,7 +1235,7 @@ fn run(rx: Receiver<Msg>, done: Sender<()>) {
                 DispatchMessageW(&msg);
             }
         }
-        let first = if model.shown || quitting || layer.active() {
+        let first = if model.shown || quitting || layer.active() || cards.active() {
             match rx.try_recv() {
                 Ok(m) => Some(m),
                 Err(TryRecvError::Empty) => None,
@@ -1422,19 +1253,34 @@ fn run(rx: Receiver<Msg>, done: Sender<()>) {
         while let Some(m) = next.take() {
             let t = clock.elapsed().as_secs_f64();
             match m {
-                Msg::Label(l, d) => model.label(&l, d.as_deref(), t, pointer()),
-                Msg::Fly(x, y) => model.fly((x, y), t, pointer()),
+                Msg::Label(l, d) => {
+                    if State::from_label(&l) == State::Thinking {
+                        cards.answered(t);
+                    }
+                    model.label(&l, d.as_deref(), t, pointer());
+                }
+                Msg::Fly(x, y) => {
+                    cards.acting(t);
+                    model.fly((x, y), t, pointer());
+                }
                 Msg::Say(s) => {
                     model.say(&s, t, pointer());
-                    if model.flight.is_none() && !matches!(model.state, State::Working) {
-                        let work = WorkArea::for_point(model.tip);
-                        if let Some(park) = idle_park_target(model.tip, work, model.k, model.thinking_seed) {
-                            model.flight = Some(Flight::plan(model.tip, park, t, model.k));
-                        }
+                    if says_done(&s) {
+                        cards.hush(t);
+                    } else {
+                        cards.say(&s, t, pointer());
                     }
                 }
                 Msg::Finish(ok) => model.finish(ok, t),
-                Msg::Draw(i) => layer.add(i, t),
+                Msg::Draw(i) if i.shape == "note" => cards.add(&i, t),
+                Msg::Draw(i) => {
+                    if i.shape == "erase"
+                        && let Some(id) = i.args["id"].as_str()
+                    {
+                        cards.hide(id, t);
+                    }
+                    layer.add(i, t);
+                }
                 Msg::Clear => layer.clear(),
                 Msg::Quit => quitting = true,
             }
@@ -1443,6 +1289,13 @@ fn run(rx: Receiver<Msg>, done: Sender<()>) {
         let t = clock.elapsed().as_secs_f64();
         let dt = if last == 0.0 { 1.0 / 60.0 } else { (t - last).min(0.05) };
         last = t;
+        // Echo's own clicks must reach what is under a card.
+        let acting = model.state == State::Working || model.flight.is_some();
+        cards.tick(t, dt, pointer(), acting);
+        for (id, arrow) in cards.take_arrows() {
+            layer.add(arrow.unwrap_or_else(|| cards::no_arrow(&id)), t);
+        }
+        layer.point(t, pointer(), k as f32, acting);
         layer.tick(t);
         let on = model.advance(pointer(), t, dt) && model.state != State::Paused;
         if on {
@@ -1548,12 +1401,12 @@ fn run(rx: Receiver<Msg>, done: Sender<()>) {
         if quitting && (!on || !(model.busy() || model.state == State::Done)) {
             break;
         }
-        if on || layer.active() {
+        if on || layer.active() || cards.active() {
             // Full rate while anything moves (a flight, or trailing the
             // pointer), a slower one only when the companion is still.
             let moving = (model.tip.0 - prev_tip.0).abs() > 0.2 || (model.tip.1 - prev_tip.1).abs() > 0.2;
             prev_tip = model.tip;
-            next_frame(frame_start, if model.busy() || moving { 15 } else { 30 });
+            next_frame(frame_start, if model.busy() || moving || cards.animating(t) { 15 } else { 30 });
         }
     }
     if let Ok(mut spot) = PILL_SPOT.lock() {
@@ -1654,15 +1507,22 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_same_answer_twice_does_not_retype() {
+    fn an_answer_ends_without_done_and_done_without_a_card() {
         let mut m = Model::new(1.0);
-        m.say("The flight to Rovaniemi is 189 euros.", 1.0, (0.0, 0.0));
-        m.say("The flight to Rovaniemi is 189 euros", 2.0, (0.0, 0.0));
-        let (text, start, _) = m.bubble.clone().unwrap();
-        assert_eq!(start, 1.0);
-        assert_eq!(text, "The flight to Rovaniemi is 189 euros.");
-        m.say("Something else entirely.", 3.0, (0.0, 0.0));
-        assert_eq!(m.bubble.clone().unwrap().1, 3.0);
+        m.label("Thinking", None, 0.0, (0.0, 0.0));
+        m.say("Hi! What a long day.", 1.0, (0.0, 0.0));
+        m.finish(true, 1.1);
+        assert_eq!((m.state, m.text.as_str()), (State::Idle, ""));
+        assert!(!m.advance((0.0, 0.0), 3.0, 1.0 / 60.0));
+        // A task that did something and said nothing: the check.
+        m.label("Working", Some("click"), 4.0, (0.0, 0.0));
+        m.say("Done.", 5.0, (0.0, 0.0));
+        assert_eq!(m.state, State::Done);
+        m.finish(true, 5.2);
+        assert_eq!(m.hide_at, Some(6.0));
+        assert!(says_done("Done!") && !says_done("Done with the first one."));
+        assert!(same_words("The flight is 189 euros.", "the flight is 189 euros"));
+        assert!(!same_words("Something else.", "The flight is 189 euros."));
     }
 
     #[test]
@@ -1682,32 +1542,17 @@ mod tests {
     }
 
     #[test]
-    fn state_driven_single_bubble_and_persistent_question() {
+    fn working_stays_working_and_a_question_ends_the_thinking() {
         let mut m = Model::new(1.0);
-        // 1. State-driven: Working stays Working (never timer-flips to Thinking)
         m.label("Working", Some("Clicking Enviar"), 0.0, (10.0, 10.0));
-        assert_eq!(m.state, State::Working);
         m.advance((10.0, 10.0), 3.0, 1.0 / 60.0);
-        assert_eq!(m.state, State::Working);
-        assert_eq!(m.text, "Clicking Enviar");
-
-        // 2. Question stays visible indefinitely (no auto-fade) and clears Thinking pill
+        assert_eq!((m.state, m.text.as_str()), (State::Working, "Clicking Enviar"));
         m.label("Thinking", None, 4.0, (10.0, 10.0));
         m.say("Should I check the compression status?", 4.5, (10.0, 10.0));
         assert_eq!(m.state, State::Waiting);
-        assert!(m.text.is_empty());
-        assert!(m.thinking_display(5.0).is_none());
-        // Still visible 120 seconds later while waiting for user!
-        assert!(m.advance((10.0, 10.0), 124.5, 1.0 / 60.0));
-        assert_eq!(m.bubble_at(124.5).unwrap().0, "Should I check the compression status?");
-        // Listening/idle does NOT dismiss an unanswered question
-        m.label("Listening", None, 125.0, (10.0, 10.0));
-        assert!(m.bubble_at(130.0).is_some());
-
-        // 3. New step or Thinking clears the question bubble immediately
+        assert!(m.text.is_empty() && m.thinking_display(5.0).is_none());
         m.label("Thinking", None, 131.0, (10.0, 10.0));
-        assert!(m.bubble.is_none());
-        assert!(m.thinking_display(131.5).is_some());
+        assert!(m.shown && m.thinking_display(131.5).is_some());
     }
 
     #[test]
@@ -1738,16 +1583,6 @@ mod tests {
         assert_eq!(m.state, State::Done);
         assert!(m.advance((10.0, 10.0), end + 1.5, 1.0 / 60.0));
         assert!(!m.advance((10.0, 10.0), end + 2.1, 1.0 / 60.0));
-    }
-
-    #[test]
-    fn the_bubble_types_on_and_fades() {
-        let mut m = Model::new(1.0);
-        m.say("Opened YouTube for you", 0.0, (0.0, 0.0));
-        assert_eq!(m.bubble_at(0.0).unwrap().0, "");
-        assert_eq!(m.bubble_at(1.0).unwrap().0, "Opened YouTube for you");
-        assert!(m.bubble_at(5.5).is_some()); // stays ~6 s after completion
-        assert!(m.bubble_at(7.0).is_none()); // faded cleanly after 6.4 s
     }
 
     /// Pictures of the companion's states, for a person to look at:
@@ -2033,7 +1868,7 @@ mod tests {
         let mut m = Model::new(1.0);
         m.label("Thinking", None, 0.0, (100.0, 100.0));
         let mut prev = "";
-        for slot in 0..85 {
+        for slot in 0..400 {
             let t = slot as f64 * THINK_CYCLE_S + 0.5;
             let (word, xfade) = m.thinking_display(t).expect("thinking cycling active");
             assert!(xfade.is_none());
@@ -2087,11 +1922,6 @@ mod tests {
 
         // Single-bubble & state-driven proofs (question waiting, thinking, acting, done)
         let state_cases: &[(&str, fn(&mut Model) -> f64)] = &[
-            ("state-question-waiting.png", |m| {
-                m.label("Thinking", None, 0.0, (0.0, 0.0));
-                m.say("No problem. Should I check the compression status?", 0.2, (0.0, 0.0));
-                15.0 // 15s later: still visible, ZERO pill overlapping!
-            }),
             ("state-thinking.png", |m| {
                 m.label("Thinking", None, 0.0, (0.0, 0.0));
                 0.5
@@ -2123,33 +1953,6 @@ mod tests {
             paint::save_png(&s, &dir.join(fname)).unwrap();
         }
 
-        // Edge placement proofs: right edge (bubble flips left) & bottom-right corner above taskbar
-        let work = WorkArea { left: 0.0, top: 0.0, right: 900.0, bottom: 480.0 };
-        for (fname, ax, ay) in [
-            ("edge-right.png", 862.0f64, 240.0f64),
-            ("edge-bottom-right.png", 862.0f64, 456.0f64),
-        ] {
-            let k = 1.5f64;
-            let pal = Palette::new(true);
-            let mut m = Model::new(k);
-            m.appear((ax, ay));
-            m.tip = (ax, ay);
-            m.say(
-                "No problem. Should I check the compression status and show you a summary?",
-                0.0,
-                (ax, ay),
-            );
-            let mut s = Surface::new_software(900, 520).unwrap();
-            s.draw(|pen| {
-                // Desktop area + visible taskbar strip at y = 480..520
-                pen.round_rect(0.0, 0.0, 900.0, 480.0, 0.0, pen.solid(Rgba::hex(0x1E1F26, 1.0)));
-                pen.round_rect(0.0, 480.0, 900.0, 40.0, 0.0, pen.solid(Rgba::hex(0x111218, 1.0)));
-                pen.line(v(0.0, 480.0), v(900.0, 480.0), Rgba::hex(0xFFFFFF, 0.14), 1.0);
-                render(pen, &m, &pal, (0.0, 0.0), 5.0, work)
-            })
-            .unwrap();
-            paint::save_png(&s, &dir.join(fname)).unwrap();
-        }
     }
 
     /// Frames of thinking, then working, for looking at the motion:
@@ -2231,52 +2034,16 @@ mod tests {
     }
 
     #[test]
-    fn bubble_and_pill_stay_within_work_area_at_all_edges_and_corners() {
+    fn the_pill_stays_within_the_work_area() {
         // Primary monitor 1920x1080 with 40px taskbar (work area bottom = 1040)
         let w1 = WorkArea { left: 0.0, top: 0.0, right: 1920.0, bottom: 1040.0 };
         let margin = 16.0;
-        let (bw, bh) = (260.0, 96.0);
-
-        // Center: defaults to right of arrow
-        let (bx, by, flip) = place_bubble(800.0, 500.0, bw, bh, 16.0, 8.0, margin, w1);
-        assert!(!flip && bx > 800.0 && bx + bw <= w1.right - margin && by >= margin);
-
-        // Right edge: flips to left of arrow, fully inside [margin, right-margin]
-        let (bx, by, flip) = place_bubble(1890.0, 500.0, bw, bh, 16.0, 8.0, margin, w1);
-        assert!(flip && bx + bw < 1890.0 && bx >= margin && bx + bw <= w1.right - margin);
-        assert!(by >= margin && by + bh <= w1.bottom - margin);
-
-        // Bottom-right corner above taskbar: flips left AND stays above work.bottom - margin
-        let (bx, by, flip) = place_bubble(1900.0, 1025.0, bw, bh, 16.0, 8.0, margin, w1);
-        assert!(flip && bx >= margin && bx + bw <= w1.right - margin);
-        assert!(by >= margin && by + bh <= w1.bottom - margin);
-
-        // Top-left corner: stays inside top & left margins
-        let (bx, by, _) = place_bubble(12.0, 10.0, bw, bh, 16.0, 8.0, margin, w1);
-        assert!(bx >= margin && by >= margin && by + bh <= w1.bottom - margin);
-
-        // Long text near bottom-left corner: never overflows bottom/taskbar or left
-        let (bx, by, _) = place_bubble(15.0, 1030.0, 320.0, 220.0, 16.0, 8.0, margin, w1);
-        assert!(bx >= margin && bx + 320.0 <= w1.right - margin);
-        assert!(by >= margin && by + 220.0 <= w1.bottom - margin);
-
-        // Multi-monitor negative coordinates (left monitor -1920..0)
-        let w2 = WorkArea { left: -1920.0, top: 0.0, right: 0.0, bottom: 1040.0 };
-        let (bx, by, flip) = place_bubble(-20.0, 500.0, bw, bh, 16.0, 8.0, margin, w2);
-        assert!(flip && bx >= w2.left + margin && bx + bw <= w2.right - margin);
-        assert!(by >= margin && by + bh <= w2.bottom - margin);
 
         // Pill near taskbar flips ABOVE arrow
         let (px, py) = place_pill(900.0, 1020.0, 180.0, 26.0, 37.0, 34.0, margin, w1);
         assert!(py + 26.0 <= w1.bottom - margin && py < 1020.0);
         assert!(px >= margin && px + 180.0 <= w1.right - margin);
 
-        // Idle park glides away from corner (not center) and varies by seed
-        assert!(idle_park_target((900.0, 500.0), w1, 1.0, 42).is_none());
-        let p1 = idle_park_target((1900.0, 1020.0), w1, 1.0, 100).unwrap();
-        let p2 = idle_park_target((1900.0, 1020.0), w1, 1.0, 99999).unwrap();
-        assert!(p1.0 < 1850.0 && p1.1 < 980.0);
-        assert_ne!(p1, p2);
     }
 
     /// A real companion (it shows for a moment by the pointer): it draws,

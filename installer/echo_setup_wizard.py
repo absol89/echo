@@ -1,7 +1,7 @@
 """Echo First-Run Setup Wizard (Echo dark-glass & peach-pink-purple style).
 
 Guides a new Windows user through:
-  1. Entering their own Anthropic API key (required) and optional OpenAI /
+  1. Entering their own Anthropic or OpenAI API key (one is enough) and optional
      Gemini API keys — encrypted immediately with Windows DPAPI (never plain text).
   2. Checking available free disk space (>= 10 GB recommended).
   3. Downloading the local vision/click models (MiniCPM-o 4.5 Q4_K_M + vision
@@ -282,8 +282,8 @@ def run_gui(install_root: Path) -> int:
 
     entries: dict[str, tk.Entry] = {}
     for key_name, label_txt in (
-        ("ANTHROPIC_API_KEY", "Anthropic API Key (required for Claude Haiku 5.5 planner):"),
-        ("OPENAI_API_KEY", "OpenAI API Key (optional):"),
+        ("ANTHROPIC_API_KEY", "Anthropic API Key (Claude Haiku 5.5 plans):"),
+        ("OPENAI_API_KEY", "or OpenAI API Key (GPT-6 Luna plans). One of the two is enough:"),
         ("GEMINI_API_KEY", "Gemini API Key (optional):"),
     ):
         tk.Label(body, text=label_txt, font=("Segoe UI", 9), fg="#D8DBE6", bg="#14151B").pack(anchor="w")
@@ -340,9 +340,8 @@ def run_gui(install_root: Path) -> int:
     finished_ok = [False]
 
     def on_save_and_download():
-        ant = entries["ANTHROPIC_API_KEY"].get().strip()
-        if not ant:
-            messagebox.showerror("Anthropic API Key Required", "Please enter your Anthropic API key to continue.")
+        if not any(entries[k].get().strip() for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY")):
+            messagebox.showerror("API Key Required", "Please enter an Anthropic or an OpenAI API key to continue.")
             return
         if check_free_disk_gb(install_root) < min_gb:
             if not messagebox.askyesno(
@@ -407,9 +406,8 @@ def run_gui(install_root: Path) -> int:
     btn_go.pack(side="right")
 
     def on_skip_models():
-        ant = entries["ANTHROPIC_API_KEY"].get().strip()
-        if not ant:
-            messagebox.showerror("Anthropic API Key Required", "Please enter your Anthropic API key first.")
+        if not any(entries[k].get().strip() for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY")):
+            messagebox.showerror("API Key Required", "Please enter an Anthropic or an OpenAI API key first.")
             return
         save_keys({k: e.get().strip() for k, e in entries.items()})
         finished_ok[0] = True

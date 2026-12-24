@@ -1,0 +1,450 @@
+{
+ "format": 1,
+ "app": "githubdesktop",
+ "name": "GitHub Desktop",
+ "seen_version": "GitHub Desktop documentation and source (development branch) as of December 2026",
+ "ui_languages": "en",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window GitHub Desktop",
+    "tab Changes",
+    "tab History"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_local": {
+   "kind": "dialog",
+   "mark": [
+    "window Add Local Repository",
+    "button Add Repository"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Add local repository"
+   ],
+   "key": "ctrl+o",
+   "to": "add_local",
+   "names": {
+    "en": [
+     "File",
+     "Add local repository"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Three things decide where work happens: the current repository and current branch at the top, and the tabs Changes and History at the left.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Look at the current branch before a commit: the commit button names the branch it will go to.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A commit is stored on this PC only. Others see it after a push to GitHub.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pushing sends code to the server; it is always the user's decision.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 shows Changes, ctrl+2 History, ctrl+t the list of repositories, ctrl+b the list of branches.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+g puts the cursor into the Summary field of the commit; the description under it may stay empty.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+enter in the Summary or Description field commits at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only ticked files go into the commit. The box above the list ticks or unticks all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Part of a file can be committed: click line numbers of changed lines to leave them out; blue means included.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the comparison green lines were added, red ones removed; Unified shows one column, Split two.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fetch (ctrl+shift+t) only looks whether there is something new on the server; Pull (ctrl+shift+p) brings it into the files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The same button at the top right changes its name: Fetch origin, Pull origin, Push origin or Publish branch. Read it before clicking.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+p pushes at once, without a question. It is not Print.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Discard changes removes a file's edits; the discarded version goes to the Recycle Bin, from where it can be brought back until emptied.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing branch with uncommitted changes asks: leave them on the old branch (stash) or bring them along.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A stash puts all uncommitted changes away for later; ctrl+shift+s makes one, ctrl+h shows or hides it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only one set of changes can be stashed at a time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Undo at the bottom of Changes takes the last commit back and keeps its edits; it is for commits not yet pushed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A pushed commit is taken back with Revert (right-click in History): it adds a new commit that does the opposite.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Reset to commit moves the branch back and keeps the later edits as uncommitted changes; it stops at commits already pushed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Amend commit replaces the last commit. If it was already pushed it needs a force push, which can harm others' work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting a branch cannot be undone; ctrl+shift+d and the Branch menu start it. Only on the user's word.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+n makes a new branch, ctrl+shift+r renames the current one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+b compares with another branch, ctrl+shift+m merges a chosen branch INTO the current one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+f shows the repository's folder in File Explorer; ctrl+shift+a opens it in the code editor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+grave opens the repository in the terminal, ctrl+shift+g opens its page on GitHub in the browser.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The editor is chosen in Options under Integrations; one installed while the program was open appears only after a restart.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+o adds a repository that is already on the PC, ctrl+shift+o clones one from GitHub, ctrl+n creates a new one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A folder that is no Git repository cannot be added; it has to be made one first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Repository > Remove takes the current repository out of the program: ask the user before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The github launcher opens a folder's repository in GitHub Desktop when given that folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The branch list has a second tab with the open pull requests; choosing one switches to its branch.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+comma opens Options, ctrl+0 sets normal text size, ctrl+f filters the list in front.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "show_changes": {
+   "does": "Shows the changed files of the current repository",
+   "args": [],
+   "needs": {
+    "app": "githubdesktop"
+   },
+   "lines": [
+    "press ctrl+1",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "write_commit_message": {
+   "does": "Fills in the title of a commit; does not commit",
+   "args": [
+    "summary"
+   ],
+   "needs": {
+    "app": "githubdesktop"
+   },
+   "lines": [
+    "press ctrl+1",
+    "press ctrl+g",
+    "press ctrl+a",
+    "type \"{summary}\""
+   ],
+   "after": {
+    "see": "{summary}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_repository": {
+   "does": "Switches to a repository that is in the list",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "githubdesktop"
+   },
+   "lines": [
+    "press ctrl+t",
+    "wait 1",
+    "type \"{name}\"",
+    "wait 1",
+    "click @\"{name}\""
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_branch": {
+   "does": "Looks up a branch; does not switch to it",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "githubdesktop"
+   },
+   "lines": [
+    "press ctrl+b",
+    "wait 1",
+    "type \"{name}\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_add_local": {
+   "does": "Opens the window for adding a repository from this PC; adds nothing",
+   "args": [],
+   "needs": {
+    "app": "githubdesktop"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait for \"Add Local Repository\" 4"
+   ],
+   "after": {
+    "screen": "add_local"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Commit the present changes",
+   "needs": "The repository is chosen; a title for the commit",
+   "steps": [
+    {
+     "do": "Read current repository and current branch at the top",
+     "check": "Both are what the user means"
+    },
+    {
+     "do": "Open Changes and read the list of files",
+     "check": "No unexpected file, such as passwords or huge files"
+    },
+    {
+     "do": "Untick what should not go in",
+     "check": "The number of ticked files is right"
+    },
+    {
+     "do": "Fill in the Summary",
+     "check": "The title stands in the field"
+    },
+    {
+     "do": "Stop and ask, then click the button Commit to with the branch name",
+     "check": "The list of changes is empty"
+    },
+    {
+     "do": "Tell the user that it is not on GitHub yet",
+     "check": "The user knows a push is still needed"
+    }
+   ],
+   "usual_mistake": "Committing on main when a branch of its own was wanted",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring the newest version from GitHub",
+   "needs": "The repository is chosen",
+   "steps": [
+    {
+     "do": "Look into Changes",
+     "check": "It is empty, or the user knows about the open changes"
+    },
+    {
+     "do": "Click Fetch origin",
+     "check": "The button now says Pull origin, or nothing is new"
+    },
+    {
+     "do": "Click Pull origin if it is offered",
+     "check": "The button says Fetch origin again"
+    },
+    {
+     "do": "If a window about conflicts appears, list the files and ask the user",
+     "check": "No file was decided without the user"
+    }
+   ],
+   "usual_mistake": "Thinking that Fetch already changed the files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Start a new branch",
+   "needs": "A name, words joined with hyphens",
+   "steps": [
+    {
+     "do": "Press ctrl+shift+n",
+     "check": "The window for a new branch"
+    },
+    {
+     "do": "Enter the name",
+     "check": "It stands in the field"
+    },
+    {
+     "do": "Choose the branch it starts from if asked",
+     "check": "It is the one the user wants, usually main"
+    },
+    {
+     "do": "Create it; if asked about open changes, ask the user",
+     "check": "The new name is the current branch at the top"
+    }
+   ],
+   "usual_mistake": "Leaving open changes behind on the old branch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take back the last commit",
+   "needs": "The user means the newest commit",
+   "steps": [
+    {
+     "do": "Open History and read the first entry",
+     "check": "It is the commit meant"
+    },
+    {
+     "do": "Look at the button at the top: Push origin with a number means the newest commits are not on GitHub yet",
+     "check": "It is known whether the commit was pushed"
+    },
+    {
+     "do": "Not pushed: Undo in Changes. Pushed: stop and explain Revert, then ask",
+     "check": "The user chose"
+    },
+    {
+     "do": "Look at Changes and History",
+     "check": "The edits are back in Changes, or a new commit named Revert is there"
+    }
+   ],
+   "usual_mistake": "Using Undo or Amend on a commit others already have",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Open the project's folder or code",
+   "needs": "The repository is chosen",
+   "steps": [
+    {
+     "do": "Press ctrl+shift+f for File Explorer or ctrl+shift+a for the editor",
+     "check": "A window comes to the front"
+    },
+    {
+     "do": "Compare the folder name with the repository name",
+     "check": "They fit"
+    },
+    {
+     "do": "Open the file the user asked for",
+     "check": "It is in front"
+    }
+   ],
+   "usual_mistake": "Doing this with another repository still chosen",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

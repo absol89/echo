@@ -3,7 +3,7 @@
 
 use crate::plan::PlannedEvent;
 use crate::privacy::{AxNode, CapturePlan, ProcessProbe, TargetBinding, WindowInfo};
-use crate::protocol::{AxElement, DisplayInfo, Mode};
+use crate::protocol::{AxElement, DisplayInfo, Mode, SeenWord};
 
 /// One encoded frame.
 #[derive(Debug, Clone)]
@@ -44,9 +44,27 @@ pub struct NativeCrop {
     pub size: [u32; 2],
 }
 
+/// Echo: the lines of words read in a part of the picture, in frame pixels.
+pub type ReadLines = Vec<Vec<SeenWord>>;
+
 pub trait Capture {
     /// Optional Live foreground identity, including owner instance and geometry.
     fn window_stamp(&self) -> Option<String> {
+        None
+    }
+    /// Eve's branch: can `bring_front` be used on this system?
+    fn supports_front(&self) -> bool {
+        false
+    }
+    /// Eve's branch: bring the window with this stamp to the front again. Err
+    /// when it is gone or another program has its handle now, or when it did
+    /// not come.
+    fn bring_front(&mut self, _stamp: &str) -> Result<(), String> {
+        Err("not on this system".into())
+    }
+    /// Echo: where the window in front is, in global points. None: not known, or it says nothing about where the
+    /// work is (the desktop, the taskbar): the display shown stays.
+    fn front_rect(&self) -> Option<[f64; 4]> {
         None
     }
     fn supports_crop(&self) -> bool {
@@ -55,6 +73,16 @@ pub trait Capture {
     /// Bind only a sent image to a sequence, never a skipped grab.
     fn sent(&mut self, _display: u32, _seq: u32, _windows: &[WindowInfo]) {}
     fn crop(&self, _display: u32, _seq: u32, _rect: [u32; 4]) -> Option<NativeCrop> {
+        None
+    }
+    /// Echo: can `read_text` be used on this system?
+    fn supports_text(&self) -> bool {
+        false
+    }
+    /// Echo: read the words in a part of the sent image, on another thread (a
+    /// tenth of a second or two): the answer comes through the channel. None
+    /// when that image is gone, as for `crop`.
+    fn read_text(&mut self, _display: u32, _seq: u32, _rect: [u32; 4]) -> Option<std::sync::mpsc::Receiver<ReadLines>> {
         None
     }
 
@@ -68,7 +96,15 @@ pub trait Capture {
     fn display_bounds(&self, display: u32) -> Option<[f64; 4]>;
     /// Top-level windows with their owning process (for Private mode).
     fn windows(&self) -> Vec<WindowInfo>;
-    /// Capture what `plan` allows: its region, masked to `plan.keep` when set.
+    /// On-screen windows of password managers (`privacy::is_password_manager`),
+    /// `[x, y, w, h]` in global points: `grab` blacks them out when the plan
+    /// lists them. Default: none, for a backend that cannot list windows
+    /// (the Wayland portal hands over finished frames).
+    fn password_manager_windows(&self) -> Vec<[f64; 4]> {
+        Vec::new()
+    }
+    /// Capture what `plan` allows: its region, masked to `plan.keep` when set,
+    /// with `plan.hide` blacked out (`privacy::black_out`) before encoding.
     /// Windows: Windows.Graphics.Capture (per window in Private mode).
     /// Linux: X11 per-window capture, or the ScreenCast portal on Wayland.
     fn grab(&mut self, display: u32, plan: &CapturePlan) -> Result<Frame, String>;
@@ -95,6 +131,21 @@ pub trait Accessibility {
     /// Act on an element without the pointer (invoke, focus, set value).
     /// Returns the `observed.via` value: ax-press, ax-focus, ax-insert, ax-value.
     fn act(&mut self, target: TargetBinding, element: &AxElement, action: &AxAction) -> Result<&'static str, String>;
+    /// Echo: can `fill` be used on this system?
+    fn can_fill(&self) -> bool {
+        false
+    }
+    /// Echo: make a form field of the last tree hold exactly `text`, without
+    /// the pointer or keys (no suggestion list opens over the next field).
+    /// Returns value, same or focus (see `AxFilled`). Never a password field.
+    fn fill(&mut self, _target: TargetBinding, _element: &AxElement, _text: &str) -> Result<&'static str, String> {
+        Err("unsupported".into())
+    }
+    /// Echo: `fill` for a date or time that is only there as its number boxes ("Hours Time", "Minutes
+    /// Time"). None when those boxes are no date or time.
+    fn fill_parts(&mut self, _target: TargetBinding, _boxes: &[&AxElement], _text: &str) -> Option<Result<&'static str, String>> {
+        None
+    }
     /// Echo: the bound target's focused element (what Space or Return would
     /// press), for client.state `ax_focus`. Role and name only, never a
     /// value; a password field reports its role and no name. None when the
@@ -104,12 +155,40 @@ pub trait Accessibility {
         None
     }
 
+    /// Eve's branch: remember the field that has the keyboard and the text in
+    /// it, before a line is typed there. False: not known (or a password).
+    fn typing_begins(&mut self, _target: TargetBinding) -> bool {
+        false
+    }
+    /// Eve's branch: the insertion point goes right behind `typed` in that
+    /// field, if its text is what it was with `typed` put in, and nothing else.
+    fn go_on_after(&mut self, _typed: &str) -> Result<(), String> {
+        Err("not on this system".into())
+    }
+
     /// Echo: wait (bounded) until the app in front has processed every
     /// input posted so far. True when it answered; false when unsupported,
     /// hung, or nothing is in front.
     fn settle_input(&mut self) -> bool {
         false
     }
+}
+
+/// Eve's branch: where `typed` ends in `now` (in bytes), when `now` is `before`
+/// with `typed` put in once and nothing else changed.
+pub fn left_as_typed(before: &str, typed: &str, now: &str) -> Option<usize> {
+    if typed.is_empty() || now.len() != before.len() + typed.len() {
+        return None;
+    }
+    // The last such place: the same text can fit in more than one, and it is
+    // the same text then.
+    let common = before.bytes().zip(now.bytes()).take_while(|(a, b)| a == b).count();
+    (0..=common).rev().find_map(|at| {
+        let end = at + typed.len();
+        (now.is_char_boundary(at) && now.is_char_boundary(end) && &now[at..end] == typed && before.is_char_boundary(at)
+            && now[end..] == before[at..])
+            .then_some(end)
+    })
 }
 
 /// The focused element as a backend reads it (see `Accessibility::focus`).
@@ -121,6 +200,8 @@ pub struct FocusInfo {
     pub title: String,
     /// The title of the dialog around it, if it is in one.
     pub context: Option<String>,
+    /// Echo: a page to write on (text of many lines), known by its kind and not by its name.
+    pub page: bool,
 }
 
 /// Echo: typed text that went out only in part (`Input::typing_cut`).

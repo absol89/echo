@@ -1,0 +1,983 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "indesign",
+ "name": "Adobe InDesign",
+ "seen_version": null,
+ "docs_version": "Adobe web help for 21.x and 22.0, read 2026-12-22; the app itself was not available",
+ "note": "Shortcuts are the Windows defaults from Adobe's list; Edit > Keyboard Shortcuts can switch to another set, also one that copies Illustrator or Photoshop. Echo has no script line for InDesign.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Layout",
+    "menu Type",
+    "menu Object",
+    "menu Table"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_change": {
+   "kind": "dialog",
+   "mark": [
+    "window Find/Change",
+    "field Find what",
+    "field Change to",
+    "button Change All"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_font": {
+   "kind": "dialog",
+   "mark": [
+    "window Find/Replace Font",
+    "button Find First",
+    "button Change All"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "document_setup": {
+   "kind": "dialog",
+   "mark": [
+    "window Document Setup",
+    "list Page Size",
+    "field Width",
+    "field Height",
+    "checkbox Facing Pages"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "adjust_layout": {
+   "kind": "dialog",
+   "mark": [
+    "window Adjust Layout",
+    "field Width",
+    "field Height",
+    "checkbox Adjust Font Size"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_pages": {
+   "kind": "dialog",
+   "mark": [
+    "window Insert Pages",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "create_table": {
+   "kind": "dialog",
+   "mark": [
+    "window Create Table",
+    "field Body Rows",
+    "field Columns"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_pdf": {
+   "kind": "dialog",
+   "mark": [
+    "window Export Adobe PDF",
+    "list Adobe PDF Preset"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "package": {
+   "kind": "dialog",
+   "mark": [
+    "window Package",
+    "button Package"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Find/Change..."
+   ],
+   "to": "find_change",
+   "names": {
+    "en": [
+     "Edit",
+     "Find/Change..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Type",
+    "item Find/Replace Font..."
+   ],
+   "to": "find_font",
+   "names": {
+    "en": [
+     "Type",
+     "Find/Replace Font..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Document Setup..."
+   ],
+   "to": "document_setup",
+   "names": {
+    "en": [
+     "File",
+     "Document Setup..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Adjust Layout..."
+   ],
+   "to": "adjust_layout",
+   "names": {
+    "en": [
+     "File",
+     "Adjust Layout..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Layout",
+    "item Pages",
+    "item Insert Pages..."
+   ],
+   "to": "insert_pages",
+   "names": {
+    "en": [
+     "Layout",
+     "Pages",
+     "Insert Pages..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Table",
+    "item Create Table..."
+   ],
+   "to": "create_table",
+   "names": {
+    "en": [
+     "Table",
+     "Create Table..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Package..."
+   ],
+   "to": "package",
+   "names": {
+    "en": [
+     "File",
+     "Package..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Everything on a page sits in a frame: text in text frames, pictures in graphic frames. Pasted or placed text gets a frame by itself.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "V is the Selection tool for whole frames, A the Direct Selection tool for the picture inside a frame, T the text tool.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One-letter shortcuts are typed into the text when the text cursor is active: press escape to go to the Selection tool first.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The round mark in the middle of a picture grabs the picture inside its frame; drag outside this mark to move frame and picture together.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging a frame's corner changes only the frame and crops the picture; hold ctrl+shift while dragging to scale both in proportion.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Picture too large or cut in its frame: Object > Fitting > Fill Frame Proportionally fills it, Fit Content Proportionally shows all of it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A red plus at a frame's lower right means there is more text than fits: make the frame larger, the text smaller, or thread it to another frame.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To continue text in another frame, click the red plus with the Selection tool and then click or drag where it should go on.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "View > Extras > Show Text Threads shows with lines which frames belong to one story.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Smart Text Reflow adds pages by itself, but only for primary text frames unless its limit is switched off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dotted frames that cannot be clicked come from the parent page (earlier called master page): change them there, or ctrl+shift+click to free one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A change on a parent page shows at once on every page that uses it: put logos, headers and page numbers there.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A page number is a marker (Type > Insert Special Character > Markers > Current Page Number), best on the parent page, where it shows a letter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Adding pages: Layout > Pages > Insert Pages, with how many and where. F12 opens the Pages panel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+j opens Go to Page: type the page number and press enter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "W switches between working view and Preview, which hides guides and frame edges; it does not change the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Frame edges, guides or menus seem gone: a screen mode is on. View > Screen Mode > Normal brings them back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "All panels gone? With no text cursor active, the tab key shows and hides them.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Character is ctrl+t, Paragraph ctrl+alt+t, Paragraph Styles F11, Layers F7, Swatches F5, Stroke F10.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Paragraph styles hold font, size and spacing: change the style once and all text with it follows. Prefer them to formatting by hand.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A plus after a style name means changes by hand: alt+click the paragraph style clears them; alt+shift+click also removes character styles.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "J chooses if a color goes to the text or to its frame; a wrong choice colors the box instead of the words.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Place imports pictures, Word text and tables. The pointer then carries the content: nothing is on the page until you click or drag.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With a frame selected, a placed picture goes into that frame and can replace what is there: select nothing first for a new one.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Placed pictures are only linked: the document shows a preview and needs the original file for good printing.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Window > Links, a missing mark means the file was moved: Relink. A modified mark means it was changed: Update Link.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A document needs its pictures and fonts when it is sent: File > Package collects all of it in a new folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pink text means its font is missing. Type > Find/Replace Font shows and replaces fonts, also inside styles.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Find/Change works on the area chosen in Search; with the wrong one, such as Story, words elsewhere are not found.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Find/Change can also search only by format: leave the text empty and set Find Format.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A table lives inside a text frame: use the text tool (T) and click in a cell, the Selection tool only moves the whole frame.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a table, tab goes to the next cell and makes a new row after the last one; enter starts a new line in the same cell.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Table > Convert Text to Table turns text with tabs or commas into a table; an Excel or Word table comes in with File > Place.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A row height set to an exact value can hide text; at least lets the row grow.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text runs over or under a picture until Text Wrap is set on the picture (Window > Text Wrap).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text wrap pushes text on any layer, even above the picture, unless Text Wrap Only Affects Text Beneath is on in preferences.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+click on the same spot picks the next object behind; ctrl+alt+click goes back up.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layers run through the whole document, not one page; the top layer in the list lies in front.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An object that cannot be selected may be on a locked layer, be locked itself, or belong to the parent page.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Align (Window > Object & Layout > Align) can align to the selection, the margins, the page or the spread: check Align To first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Document Setup changes the page size but leaves the content where it is; File > Adjust Layout also moves and scales it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The sign at the bottom of the window is Preflight: it reports missing links and fonts or too much text. Window > Output > Preflight lists them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "There is no Save as PDF: use File > Export and choose Adobe PDF (Print), or Adobe PDF (Interactive) for links and buttons.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Links, buttons and video work only in the interactive PDF, not in the print one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Export with JPEG or PNG makes pictures of pages: choose the page range and the resolution in the next window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For print, set bleed in Document Setup and tick the document's bleed in the PDF export under Marks and Bleeds.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file from a newer version may not open in an older one: ask for an IDML export, which CS4 and later can open.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save a Copy stores a copy and keeps the present document open; Save As goes on in the new file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Data Merge (Window > Utilities) fills one layout with rows of a CSV or tab text file: letters, labels, name cards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For a data merge the first row of the file must hold the field names, and the data file is chosen before the fields can be placed.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A picture field in the merge file has a name starting with @, and the cells hold the full path of the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Table of contents: Layout > Table of Contents collects paragraphs by their style. It does not update alone; update it after changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+alt+i shows hidden signs such as spaces, tabs and line ends; they do not print.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scripts are listed in Window > Utilities > Scripts; a double-click runs one.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_find_change": {
+   "args": [
+    "find",
+    "change_to"
+   ],
+   "needs": {
+    "app": "indesign"
+   },
+   "lines": [
+    "click @\"Edit\"",
+    "click @\"Find/Change...\"",
+    "wait for \"Find what\" 10",
+    "fill \"Find what\" \"{find}\" \"Change to\" \"{change_to}\""
+   ],
+   "after": {
+    "reopen": "find_change",
+    "equals": {
+     "Find what": "{find}",
+     "Change to": "{change_to}"
+    }
+   },
+   "changes": "none",
+   "note": "Fills the window only. Check the Search area, then the planner presses Change All.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_page_size": {
+   "args": [
+    "width",
+    "height"
+   ],
+   "needs": {
+    "app": "indesign"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Document Setup...\"",
+    "wait for \"Document Setup\" 10",
+    "fill \"Width\" \"{width}\" \"Height\" \"{height}\"",
+    "click @\"OK\"",
+    "wait gone \"Document Setup\" 20"
+   ],
+   "after": {
+    "reopen": "document_setup",
+    "equals": {
+     "Width": "{width}",
+     "Height": "{height}"
+    }
+   },
+   "changes": "document",
+   "note": "Give the unit with the number, such as 210 mm. Content is not scaled.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "create_table": {
+   "args": [
+    "rows",
+    "columns"
+   ],
+   "needs": {
+    "app": "indesign"
+   },
+   "lines": [
+    "click @\"Table\"",
+    "click @\"Create Table...\"",
+    "wait for \"Body Rows\" 10",
+    "fill \"Body Rows\" \"{rows}\" \"Columns\" \"{columns}\"",
+    "click @\"OK\"",
+    "wait gone \"Body Rows\" 10"
+   ],
+   "after": {
+    "gone": "Create Table"
+   },
+   "changes": "document",
+   "note": "Without a text cursor the pointer is loaded: drag on the page to draw the table.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_file": {
+   "args": [
+    "full_path",
+    "file_type"
+   ],
+   "needs": {
+    "app": "indesign"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Export...\"",
+    "wait for \"Save as type\" 15",
+    "fill \"Save as type\" \"{file_type}\" \"File name\" \"{full_path}\"",
+    "click @\"Save\"",
+    "wait for \"Export\" 15",
+    "click @\"Export\"",
+    "wait 15"
+   ],
+   "after": {
+    "file": "{full_path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "file_type as in the list, such as Adobe PDF (Print), JPEG or PNG. full_path is a new name with the right ending.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_copy": {
+   "args": [
+    "full_path"
+   ],
+   "needs": {
+    "app": "indesign"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Save a Copy...\"",
+    "wait for \"File name\" 15",
+    "fill \"File name\" \"{full_path}\"",
+    "click @\"Save\"",
+    "wait 5"
+   ],
+   "after": {
+    "file": "{full_path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "A new name ending in .indd. The open document stays the same.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a flyer or poster",
+   "needs": "size; text; pictures; print or screen",
+   "steps": [
+    {
+     "do": "Choose File > New > Document, the size, one page and bleed for print",
+     "check": "the empty page has the right shape"
+    },
+    {
+     "do": "Place the main picture with File > Place, draw its frame and use Object > Fitting",
+     "check": "the picture fills its frame, not stretched"
+    },
+    {
+     "do": "Draw text frames for title, details and contact and type the words",
+     "check": "no red plus shows"
+    },
+    {
+     "do": "Set font and size, best with paragraph styles",
+     "check": "the title is the largest and all is readable"
+    },
+    {
+     "do": "Align frames with the Align panel",
+     "check": "edges are on common lines"
+    },
+    {
+     "do": "Press W and look at the result, check spelling",
+     "check": "nothing is cut or covered"
+    },
+    {
+     "do": "Save, then export a PDF with a new name",
+     "check": "the PDF opens and looks the same"
+    }
+   ],
+   "usual_mistake": "Pictures that stop at the page edge: extend them into the bleed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add page numbers",
+   "needs": "which pages; where",
+   "steps": [
+    {
+     "do": "Open the Pages panel (F12) and double-click the parent page",
+     "check": "the parent page shows in the window"
+    },
+    {
+     "do": "Draw a small text frame at the bottom",
+     "check": "the text cursor blinks in it"
+    },
+    {
+     "do": "Choose Type > Insert Special Character > Markers > Current Page Number",
+     "check": "a letter such as A shows"
+    },
+    {
+     "do": "Do the same on the other side if pages face each other",
+     "check": "both sides have the marker"
+    },
+    {
+     "do": "Go to a normal page",
+     "check": "its real number shows"
+    }
+   ],
+   "usual_mistake": "Typing the number by hand on each page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Place long text over several pages",
+   "needs": "the text file",
+   "steps": [
+    {
+     "do": "Choose File > Place and the text file",
+     "check": "the pointer carries the text"
+    },
+    {
+     "do": "Draw the text frame on the first page",
+     "check": "the text starts there; a red plus says there is more"
+    },
+    {
+     "do": "Click the red plus and draw a frame on the next page, or turn on Smart Text Reflow",
+     "check": "the text goes on there"
+    },
+    {
+     "do": "Go to the last page",
+     "check": "no red plus is left"
+    },
+    {
+     "do": "Give titles and body their paragraph styles",
+     "check": "headings look the same everywhere"
+    },
+    {
+     "do": "Turn the pages in Preview (W)",
+     "check": "no empty pages, no single lines alone"
+    }
+   ],
+   "usual_mistake": "Leaving the red plus: the rest of the text is in the file but nobody sees it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make labels or letters from a list",
+   "needs": "the layout; the list as CSV",
+   "steps": [
+    {
+     "do": "Save the list as CSV with field names in the first row",
+     "check": "the file has one row for each person"
+    },
+    {
+     "do": "Open the layout and Window > Utilities > Data Merge",
+     "check": "the panel shows"
+    },
+    {
+     "do": "Choose Select Data Source in the panel menu",
+     "check": "the field names are listed"
+    },
+    {
+     "do": "Put the text cursor in place and click each field",
+     "check": "names in double angle brackets show"
+    },
+    {
+     "do": "Turn on Preview and look at several records",
+     "check": "real data shows and fits"
+    },
+    {
+     "do": "Create the merged document",
+     "check": "a new document has all records"
+    },
+    {
+     "do": "Export it as PDF",
+     "check": "the number of pages is right"
+    }
+   ],
+   "usual_mistake": "Leaving the spreadsheet open or in Excel format: it must be a text file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export a PDF for a print shop",
+   "needs": "the shop's rules",
+   "steps": [
+    {
+     "do": "Look at Preflight at the bottom of the window",
+     "check": "it says no errors"
+    },
+    {
+     "do": "Choose File > Export and Adobe PDF (Print) with a new name",
+     "check": "the PDF window opens"
+    },
+    {
+     "do": "Pick the preset the shop wants, for example a PDF/X one",
+     "check": "the preset name shows"
+    },
+    {
+     "do": "Under Marks and Bleeds tick crop marks and the document bleed",
+     "check": "both are ticked"
+    },
+    {
+     "do": "Export and open the PDF",
+     "check": "pages, pictures and bleed are right"
+    }
+   ],
+   "usual_mistake": "Exporting while links are missing: pictures come out coarse.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Fix missing pictures and fonts",
+   "needs": "where the files are",
+   "steps": [
+    {
+     "do": "Open Window > Links",
+     "check": "missing files are marked"
+    },
+    {
+     "do": "Select one and press Relink, choose the file",
+     "check": "the mark is gone"
+    },
+    {
+     "do": "Let it search the same folder for the others",
+     "check": "no missing links are left"
+    },
+    {
+     "do": "Open Type > Find/Replace Font",
+     "check": "missing fonts are listed first with a mark"
+    },
+    {
+     "do": "Ask the user for the font or a replacement, then Change All",
+     "check": "no pink text is left"
+    },
+    {
+     "do": "Turn all pages",
+     "check": "line breaks are still fine"
+    }
+   ],
+   "usual_mistake": "Replacing a font without telling the user: text can run longer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change a word everywhere",
+   "needs": "old and new word",
+   "steps": [
+    {
+     "do": "Save a copy first",
+     "check": "the copy exists"
+    },
+    {
+     "do": "Choose Edit > Find/Change and fill both boxes",
+     "check": "old and new words are right"
+    },
+    {
+     "do": "Set Search to Document and leave the format boxes empty",
+     "check": "they show no format"
+    },
+    {
+     "do": "Press Change All",
+     "check": "a message tells how many were changed"
+    },
+    {
+     "do": "Look at pages with tight frames",
+     "check": "no red plus appeared"
+    }
+   ],
+   "usual_mistake": "Search is set to the present story only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a table from Excel into the layout",
+   "needs": "the file; which cells",
+   "steps": [
+    {
+     "do": "Choose File > Place, tick Show Import Options and open the file",
+     "check": "a window asks for sheet and cells"
+    },
+    {
+     "do": "Choose the sheet and cell range",
+     "check": "the range is right"
+    },
+    {
+     "do": "Click or drag on the page",
+     "check": "the table shows in a frame"
+    },
+    {
+     "do": "With the text tool drag the column borders",
+     "check": "every cell shows all its text"
+    },
+    {
+     "do": "Format the first row as a header",
+     "check": "it stands out"
+    },
+    {
+     "do": "Compare a few numbers with the file",
+     "check": "they agree"
+    }
+   ],
+   "usual_mistake": "An exact row height hides text that does not fit: use At Least.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change the page size of a finished design",
+   "needs": "new size",
+   "steps": [
+    {
+     "do": "Save under a new name",
+     "check": "the title shows it"
+    },
+    {
+     "do": "Choose File > Adjust Layout",
+     "check": "the window shows the present size"
+    },
+    {
+     "do": "Enter the new size and tick Adjust Font Size",
+     "check": "the values are right"
+    },
+    {
+     "do": "Press OK",
+     "check": "pages have the new shape and content moved with it"
+    },
+    {
+     "do": "Look at every page",
+     "check": "nothing is cut and no red plus shows"
+    }
+   ],
+   "usual_mistake": "Using Document Setup alone: the content stays where it was.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a table of contents",
+   "needs": "heading styles used",
+   "steps": [
+    {
+     "do": "Check that all headings use the same paragraph styles",
+     "check": "clicking a heading shows its style name"
+    },
+    {
+     "do": "Add an empty page at the front",
+     "check": "the page is there"
+    },
+    {
+     "do": "Choose Layout > Table of Contents and add the heading styles",
+     "check": "they are in the included list"
+    },
+    {
+     "do": "Press OK and click on the empty page",
+     "check": "headings with page numbers show"
+    },
+    {
+     "do": "After later changes put the cursor in it and choose Update Table of Contents",
+     "check": "the numbers are right again"
+    }
+   ],
+   "usual_mistake": "Headings formatted by hand instead of with a style do not appear.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -1,0 +1,998 @@
+{
+ "format": 1,
+ "app": "maya",
+ "exe": [
+  "maya.exe"
+ ],
+ "name": "Autodesk Maya",
+ "seen_version": null,
+ "docs_version": "Maya 2027.3 (online help 2027 with its What's New pages; Arnold for Maya user guide)",
+ "sends_with_enter": false,
+ "note": "3D program for modelling, animation and rendering. The menus change with the menu set: if a menu is missing, another set is chosen. Most work happens on the marked object in the view.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Create",
+    "menu Modify",
+    "menu Display",
+    "menu Windows"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "project_window": {
+   "kind": "dialog",
+   "mark": [
+    "window Project Window",
+    "text Current Project",
+    "text Primary Project Locations"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "render_settings": {
+   "kind": "dialog",
+   "mark": [
+    "window Render Settings",
+    "tab Common"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "outliner": {
+   "kind": "page",
+   "mark": [
+    "window Outliner",
+    "menu Show",
+    "menu Display"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "render_view": {
+   "kind": "page",
+   "mark": [
+    "window Render View",
+    "menu Options"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Windows",
+    "menu Outliner"
+   ],
+   "to": "outliner",
+   "names": {
+    "en": [
+     "Windows",
+     "Outliner"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "menu Project Window"
+   ],
+   "to": "project_window",
+   "names": {
+    "en": [
+     "File",
+     "Project Window"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Windows",
+    "menu Rendering Editors",
+    "menu Render Settings"
+   ],
+   "to": "render_settings",
+   "names": {
+    "en": [
+     "Windows",
+     "Rendering Editors",
+     "Render Settings"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Windows",
+    "menu Rendering Editors",
+    "menu Render View"
+   ],
+   "to": "render_view",
+   "names": {
+    "en": [
+     "Windows",
+     "Rendering Editors",
+     "Render View"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "File, Edit, Create, Select, Modify, Display and Windows are always there; the other menus belong to the menu set.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F2 shows the menus for modelling, F3 rigging, F4 animation, F5 effects, F6 rendering.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+F opens a search for menus and tools by name; the result can be started from the list.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A small box beside a menu entry opens its options; the entry itself works at once with the last options.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Channel Box at the right shows position, rotation and size of the marked object as numbers.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Attribute Editor (Ctrl+A) shows all values of the object, in one tab for each part.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Holding Space in the view shows all menus around the mouse; that is the hotbox.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+M brings the menu bar back; Ctrl+Space ends the view without toolbars.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Panels in strange places: choose another Workspace at the upper right, such as Maya Classic.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Menus or panels are gone or Maya is very slow: resetting the preferences helps, but own settings are lost.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Q marks, W moves, E turns, R changes the size. The letters work only while the mouse is over the view.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt with the left button turns the view, with the middle one shifts it, with the right one goes nearer.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F shows the marked object, A everything: the first help when nothing is to be seen.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "4 shows only lines, 5 surfaces, 6 also textures, 7 the lights of the scene.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "G repeats the last command, Ctrl+Z takes back, Ctrl+Y brings back.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+H hides the marked object, Ctrl+Shift+H shows the last hidden one again.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Holding D moves the turning point; holding X, C or V while moving snaps to grid, curve or point.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scenes are .mb (small) or .ma (text); only these two keep everything.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A project is a folder with places for scenes, textures and images; pictures go to its folder images.",
+   "screen": "project_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A scene without its project loses its textures: pass on the whole project or File > Archive Scene.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Increment & Save keeps the old version and saves a new one with a number.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving by itself is off until it is switched on under Preferences > Files/Projects > Autosave.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Open replaces the scene; File > Import adds another file to it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export All and Export Selection make FBX or other files; the type is chosen in the window.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "FBX is not in the list: switch on fbxmaya.mll in the Plug-in Manager.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An export is no save: after exporting, the scene itself must still be saved.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F8 changes between whole objects and their parts; F9 points, F10 edges, F11 faces.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click in the view marks nothing: often the wrong mode is on. F8 leads back to whole objects.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift adds or takes away, Ctrl+Shift always adds, Ctrl takes away from what is marked.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The object marked last is the main one: for parenting it becomes the parent.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+D copies in the same place: the copy is not seen until it is moved.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+G makes a group; P hangs the marked things on the last one, Shift+P frees them.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Modify > Freeze Transformations makes the present place zero; the object does not move.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Modify > Center Pivot puts the turning point into the middle, needed after Combine.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Every step stays changeable as history; Edit > Delete by Type > History fixes the result and makes Maya faster.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For a character with a skeleton use Edit > Delete by Type > Non-Deformer History, which keeps the deformations.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The list shows everything, also hidden things; dragging with the middle button changes the order.",
+   "screen": "outliner",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New shapes come from Create > Polygon Primitives and stand in the middle of the scene.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+E pulls marked faces out; the same with Shift and dragging the arrow of the move tool.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Extrude shows no arrows if Construction History is switched off in the toolbar.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit Mesh > Bevel rounds the marked edges; with a whole object marked, all edges.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit Mesh > Smart Bevel is new in 2027 and works better after Booleans.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mesh > Combine makes one object of several; Mesh > Booleans cuts or joins real shapes.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With Booleans the order counts: Difference (A-B) takes the second object away from the first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "3 only shows the object smooth, 1 as it is. For real smoothing use Mesh > Smooth.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mesh Tools > Multi-Cut cuts faces and adds edge loops; Enter ends a cut.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A bevel or smoothing looks broken: faces with inward corners; cut them or use Mesh > Triangulate.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The small field in the view after a command changes its values, such as Offset or Segments.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "S sets a key for all values of the marked object at the present time.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Auto Key makes further keys by itself, but the first key must be set by hand.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+V plays and stops; Alt+comma and Alt+full stop go one frame; comma and full stop go to the next key.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The frame rate is beside the time line and is saved with the scene; choose it before animating.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Playblast makes a quick preview film from the view; other windows over it may get into the picture.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Arnold is the normal renderer. A black picture nearly always means that there is no light or a weak one.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Arnold > Render opens the Arnold RenderView, which follows every change at once.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Lights come from Create > Lights; in Arnold, light gets weaker with distance, so it often needs far more strength.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A material is given by right-click on the object > Assign New Material; for Arnold take Standard Surface (Ai).",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Common holds file name, format, frames, camera and picture size; normal is 960 x 540.",
+   "screen": "render_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For a film choose a name with # under Frame/Animation ext, then Start frame and End frame.",
+   "screen": "render_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Batch rendering with Arnold needs its own licence; without it a watermark is in the picture.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Esc stops a render of a single picture.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Skin > Bind Skin in the rigging menus joins a model with its skeleton; mark the model and the main joint.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Skin > Go To Bind Pose brings the skeleton back to the first pose, needed before changes at the skin.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_search": {
+   "does": "Opens the search for menus, tools and objects",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Type the name afterwards, such as Smart Bevel, and choose from the list. More presses change what is searched.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_outliner": {
+   "does": "Opens the list of all objects",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Windows\"",
+    "wait 1",
+    "click @\"Outliner\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "Outliner"
+   },
+   "changes": "none",
+   "note": "In the usual arrangement it is already at the left.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "duplicate_selected": {
+   "does": "Copies the marked objects in place",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+d",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "note": "The copy lies exactly on the original; the Outliner shows it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "group_selected": {
+   "does": "Puts the marked objects into a group",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+g",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_modeling_menus": {
+   "does": "Shows the menus for modelling",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press f2",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "see": "Mesh"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_animation_menus": {
+   "does": "Shows the menus for animation",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press f4",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "see": "Playback"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Start a new project",
+   "needs": "The name and the folder",
+   "steps": [
+    {
+     "do": "Open File > Project Window",
+     "check": "The window opens"
+    },
+    {
+     "do": "Press New",
+     "check": "The fields can be changed"
+    },
+    {
+     "do": "Type the name in Current Project",
+     "check": "It shows"
+    },
+    {
+     "do": "Choose the folder at Location",
+     "check": "It shows"
+    },
+    {
+     "do": "Press Accept",
+     "check": "The window closes"
+    },
+    {
+     "do": "Press Ctrl+Shift+S and save the first scene in the folder scenes",
+     "check": "The file is in that folder"
+    },
+    {
+     "do": "Switch on Preferences > Files/Projects > Autosave > Enable and press Save",
+     "check": "It is on"
+    }
+   ],
+   "usual_mistake": "Saving scenes on the desktop, so that textures and pictures land elsewhere.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Model a simple object",
+   "needs": "An idea of its form",
+   "steps": [
+    {
+     "do": "Press F2",
+     "check": "The menu Mesh shows"
+    },
+    {
+     "do": "Choose Create > Polygon Primitives > Cube",
+     "check": "A cube stands in the middle"
+    },
+    {
+     "do": "Set its size in the Channel Box",
+     "check": "It fits"
+    },
+    {
+     "do": "Press F11 and click a face",
+     "check": "The face is marked"
+    },
+    {
+     "do": "Press Ctrl+E and pull the arrow",
+     "check": "A new part grows"
+    },
+    {
+     "do": "Press F10, mark the outer edges and choose Edit Mesh > Bevel",
+     "check": "They are round"
+    },
+    {
+     "do": "Change Fraction and Segments in the small field",
+     "check": "It looks right"
+    },
+    {
+     "do": "Press F8 and then 3",
+     "check": "It shows smooth; 1 shows it as it is"
+    },
+    {
+     "do": "Save it with Ctrl+S",
+     "check": "The file has the present time"
+    }
+   ],
+   "usual_mistake": "Taking the smooth view for real smoothing: the render shows the real form.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Cut a hole into an object",
+   "needs": "Two objects",
+   "steps": [
+    {
+     "do": "Put the cutting object through the other one",
+     "check": "It comes out on both sides"
+    },
+    {
+     "do": "Click the object that stays",
+     "check": "It is marked first"
+    },
+    {
+     "do": "Shift-click the cutting object",
+     "check": "Both are marked"
+    },
+    {
+     "do": "Choose Mesh > Booleans > Difference (A-B)",
+     "check": "The hole is there"
+    },
+    {
+     "do": "Wrong result: open Mesh Display > Conform on both and repeat",
+     "check": "It is right"
+    },
+    {
+     "do": "Mark the edges of the hole and choose Edit Mesh > Smart Bevel",
+     "check": "The edge is soft"
+    },
+    {
+     "do": "It is final: Edit > Delete by Type > History",
+     "check": "The Channel Box shows no more steps"
+    }
+   ],
+   "usual_mistake": "Marking the cutting object first, which leaves the wrong part.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give an object a colour or material",
+   "needs": "The object",
+   "steps": [
+    {
+     "do": "Right-click the object and hold",
+     "check": "A round menu opens"
+    },
+    {
+     "do": "Choose Assign New Material",
+     "check": "A window opens"
+    },
+    {
+     "do": "Choose Standard Surface in the group Arnold",
+     "check": "The Attribute Editor shows it"
+    },
+    {
+     "do": "Choose the colour at Base Color",
+     "check": "The object has it"
+    },
+    {
+     "do": "A picture instead: press the map button beside the colour, choose File and the picture",
+     "check": "It is linked"
+    },
+    {
+     "do": "Press 6",
+     "check": "The picture shows on the object"
+    },
+    {
+     "do": "Only some faces: mark them with F11 first and do the same",
+     "check": "Only they change"
+    }
+   ],
+   "usual_mistake": "Changing lambert1, which belongs to all new objects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Animate a movement",
+   "needs": "The object; the times",
+   "steps": [
+    {
+     "do": "Choose the frame rate beside the time line",
+     "check": "It shows"
+    },
+    {
+     "do": "Go to the first frame",
+     "check": "The marker is there"
+    },
+    {
+     "do": "Put the object in its place and press S",
+     "check": "A red mark shows"
+    },
+    {
+     "do": "Go to the last frame of the movement",
+     "check": "The marker is there"
+    },
+    {
+     "do": "Move the object and press S",
+     "check": "A second mark shows"
+    },
+    {
+     "do": "Press Alt+V",
+     "check": "It moves"
+    },
+    {
+     "do": "Too stiff: open Windows > Animation Editors > Graph Editor and bend the curves",
+     "check": "It starts and ends softly"
+    },
+    {
+     "do": "Choose Windows > Playblast for a preview film",
+     "check": "A film opens"
+    }
+   ],
+   "usual_mistake": "Moving the object without a new key: it jumps back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a picture with Arnold",
+   "needs": "The scene",
+   "steps": [
+    {
+     "do": "Open Windows > Rendering Editors > Render Settings",
+     "check": "Arnold Renderer is chosen"
+    },
+    {
+     "do": "Set the size under Common > Image Size",
+     "check": "It shows"
+    },
+    {
+     "do": "Create a light with Create > Lights",
+     "check": "It is in the scene"
+    },
+    {
+     "do": "Put it beside the object and look at Intensity and Exposure in the Attribute Editor",
+     "check": "The values show"
+    },
+    {
+     "do": "Look through the camera in the view",
+     "check": "The part is right"
+    },
+    {
+     "do": "Choose Arnold > Render",
+     "check": "The Arnold RenderView shows the picture"
+    },
+    {
+     "do": "Too dark: raise Exposure of the light",
+     "check": "It is bright"
+    },
+    {
+     "do": "Save it in that window with File > Save Image",
+     "check": "The file exists"
+    }
+   ],
+   "usual_mistake": "Black pictures are taken for an error; the light is missing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Send a model to a game engine or to Blender",
+   "needs": "The finished model",
+   "steps": [
+    {
+     "do": "Mark the object",
+     "check": "It has a frame"
+    },
+    {
+     "do": "Choose Modify > Freeze Transformations",
+     "check": "The values are zero and one"
+    },
+    {
+     "do": "Choose Edit > Delete by Type > History, for characters Non-Deformer History",
+     "check": "The steps are gone"
+    },
+    {
+     "do": "Choose File > Export Selection",
+     "check": "A window opens"
+    },
+    {
+     "do": "Choose FBX export as the type",
+     "check": "Options show at the right"
+    },
+    {
+     "do": "Textures must go along: switch on Embed Media",
+     "check": "It is on"
+    },
+    {
+     "do": "Type the name and export",
+     "check": "The file exists"
+    },
+    {
+     "do": "Open it with File > Import in an empty scene",
+     "check": "It looks the same"
+    },
+    {
+     "do": "Save the scene itself too with Ctrl+S",
+     "check": "The .mb or .ma file has the present time"
+    }
+   ],
+   "usual_mistake": "Using Export All, so that lights and cameras go along.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find something that is not to be seen",
+   "needs": "The object is said to be there",
+   "steps": [
+    {
+     "do": "Move the mouse over the view and press A",
+     "check": "Everything is shown"
+    },
+    {
+     "do": "Open the Outliner",
+     "check": "The list shows"
+    },
+    {
+     "do": "Click the object there",
+     "check": "It is marked"
+    },
+    {
+     "do": "It may be hidden: press Shift+H",
+     "check": "It is visible"
+    },
+    {
+     "do": "Press F over the view",
+     "check": "The view goes to it"
+    },
+    {
+     "do": "Still nothing: press Ctrl+1",
+     "check": "The view of single objects is off"
+    },
+    {
+     "do": "Look at the size in the Channel Box",
+     "check": "It is not zero"
+    }
+   ],
+   "usual_mistake": "Building it again although it was only hidden or far away.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bind a character to its skeleton",
+   "needs": "Model and skeleton in the right place",
+   "steps": [
+    {
+     "do": "Save a new version with File > Increment & Save",
+     "check": "The name has a new number"
+    },
+    {
+     "do": "Press F3",
+     "check": "The menu Skin shows"
+    },
+    {
+     "do": "Mark the model, then the root joint with Shift",
+     "check": "Both are marked"
+    },
+    {
+     "do": "Choose Skin > Bind Skin",
+     "check": "No error shows"
+    },
+    {
+     "do": "Turn a joint",
+     "check": "The model bends with it"
+    },
+    {
+     "do": "Bad places: correct them with Skin > Paint Skin Weights",
+     "check": "They bend well"
+    },
+    {
+     "do": "Choose Skin > Go To Bind Pose",
+     "check": "The character stands as before"
+    }
+   ],
+   "usual_mistake": "Changing the form after the binding.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

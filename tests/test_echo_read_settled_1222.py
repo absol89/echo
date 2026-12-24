@@ -2,6 +2,8 @@
 
 import asyncio
 
+import pytest
+
 from freefall.live.pagetext import read_settled
 
 
@@ -24,8 +26,15 @@ def test_waits_for_the_new_prices():
     assert _run([old, old, old, old.replace("26", "80"), "Cheapest\n415 euros"])[0] == "Cheapest\n415 euros"
 
 
-def test_a_finished_page_costs_one_short_look():
-    assert _run(["A story about loading docks and 20% more"]) == ("A story about loading docks and 20% more", 0.7)
+def test_a_finished_page_costs_a_short_look():
+    story = "A story about loading docks and 20% more"
+    assert _run([story]) == (story, 0.8)
+    assert _run([story]) == (story, pytest.approx(1.2))  # the text of the last read: the click may only be landing
+
+
+def test_a_click_that_lands_late_is_waited_for():
+    assert _run(["The list"])[0] == "The list"
+    assert _run(["The list", "The list", "The list", "The page"])[0] == "The page"
 
 
 def test_never_waits_for_ever():
@@ -55,3 +64,7 @@ def test_a_web_answer_is_checked_against_the_finished_page(monkeypatch):
     assert not ask(read_t=5.5)[0]
     assert not ask(app="notepad.exe")[0]
     assert not ask(request="Rename the file to 12", said="Renamed to 12")[0]
+    # No list to pick from, and the finished page says that very number: it is answered at once (2026-12-23).
+    assert not ask(request="How much is the flight?", said="It costs 415 euros")[0]
+    assert ask(request="How much is the flight?", said="It costs 526 euros")[0]
+    assert ask(said="It costs 415 euros")[0]  # "the cheapest": looked at once more

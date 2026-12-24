@@ -1,0 +1,700 @@
+{
+ "format": 1,
+ "app": "brave",
+ "exe": [
+  "brave"
+ ],
+ "sends_with_enter": false,
+ "name": "Brave browser",
+ "docs_version": "Brave 1.101 for desktop (18 December 2026), help articles of 15 to 22 December 2026",
+ "note": "Brave is built on Chromium, so tabs, address bar and most pages work as in Chrome; its own pages start with brave://. This map is about the program, not the site in the tab. Crypto wallet, rewards, passwords and VPN are left to the user. Turning protection down for a site is the user's choice.",
+ "seen_version": null,
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Brave",
+    "field Address and search bar",
+    "button New Tab|button New tab"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find": {
+   "kind": "dialog",
+   "mark": [
+    "field Find",
+    "button Next|button Next result",
+    "button Previous|button Previous result"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "shields": {
+   "kind": "menu",
+   "mark": [
+    "text Shields",
+    "button Advanced controls|text Advanced controls"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "page",
+   "mark": [
+    "window Settings",
+    "text Shields",
+    "text Appearance"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "key": "ctrl+f",
+   "to": "find",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "ctrl+l selects the address bar; an address opens, other words are searched.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+enter in the address bar opens the result in a new tab and keeps the present page.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+t opens a tab, ctrl+w closes it, ctrl+shift+t brings the last closed one back, also several times.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+w and alt+F4 close the whole window with all tabs.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 to ctrl+8 go to a tab by its place, ctrl+9 to the last one, ctrl+tab to the next.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+n opens a normal window, ctrl+shift+n a private one.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+h shows the history, ctrl+j the downloads, ctrl+shift+o the bookmarks, each in a tab.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+b shows or hides the bar with bookmarks.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+left goes back and alt+right forward; F5 loads the page again.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the find bar enter or ctrl+g goes to the next place and ctrl+shift+g back; the counter shows how many there are.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+escape opens Brave's own task manager to end one hanging tab.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+delete on a marked suggestion under the address bar takes it out of the list.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "All shortcuts can be changed in Settings, System, Shortcuts: when one does nothing look there.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Brave blocks advertising and trackers on every site; the lion at the right of the address bar shows how many.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When a site does not work, a video does not start or a login hangs, Shields is a common cause.",
+   "screen": "shields",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The switch in the lion's panel is for this one site only and is remembered; other sites stay protected.",
+   "screen": "shields",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Orange lion means protection is on, grey means it is off for this site.",
+   "screen": "shields",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Advanced controls shows single choices such as cookies and scripts; without it the panel only tells.",
+   "screen": "shields",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings, Shields holds the choices for all sites; a choice made for one site wins over them.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A part of a page that annoys is hidden for good by right click, Block Elements, then a click on it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "What was hidden that way is listed at brave://settings/shields/filters and can be taken out there.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A private window forgets history and cookies when it is closed; downloads and bookmarks stay.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A private window does not hide anything from the employer, the internet provider or the site.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A private window with Tor also hides the address of the computer but is slow, and some sites refuse it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Split view shows two tabs side by side: right click the second tab, New Split View with Current Tab; Arrange Split View, Separate views ends it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tabs at the side: Settings, Appearance, Use vertical tabs; there is also Use compact mode for thinner bars.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Buttons at the top are chosen in Settings, Appearance, Customize your toolbar.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pictures saved in Brave lose hidden marks from Facebook and Instagram, so the file is not quite the original one.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Containers keep two accounts of the same site apart: right click the tab, Open in Container.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Containers are switched on and named in brave://settings/braveContent.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The bar at the side opens bookmarks, chosen sites and Leo; when it is missing it was turned off in Appearance.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Leo is the AI helper: it can sum up the open page or video; the first use asks for consent, which the user gives.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ask Leo in the list under the address bar sends the words to Leo, not to the search engine.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An icon in the address bar shows articles without decoration (Speedreader); it is there only when the page is an article.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pages in another language offer Translate in the address bar; for languages the user knows no offer comes.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copy clean link, by right click on a link, leaves out the parts that follow people.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sites can be made into windows of their own: main menu, Save and Share, then the entry for installing the page.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Such site windows are listed at brave://apps.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Bookmarks from another browser come in by main menu, Bookmarks, Import Bookmarks and Settings.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A tab that was not used for a while loads again when it is opened: Memory Saver in Settings, System, Performance.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keep a site awake with Always keep these sites active on the same page.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Cookies and history are cleared at brave://settings/clearBrowserData; that signs the user out of sites.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_here": {
+   "does": "Opens an address in a new tab of Brave",
+   "args": [
+    "address"
+   ],
+   "needs": {
+    "screen": "main",
+    "app": "brave"
+   },
+   "lines": [
+    "press ctrl+t",
+    "wait 1",
+    "type \"{address}\"",
+    "press enter",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "app": "brave",
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Also when another browser is the standard. Weak check: read the title.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_private": {
+   "does": "Opens an address in a private window",
+   "args": [
+    "address"
+   ],
+   "needs": {
+    "screen": "main",
+    "app": "brave"
+   },
+   "lines": [
+    "press ctrl+shift+n",
+    "wait 3",
+    "type \"{address}\"",
+    "press enter",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "window": "Private"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_on_page": {
+   "does": "Finds words on the open page",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "screen": "main",
+    "app": "brave"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "press enter",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "find"
+   },
+   "changes": "none",
+   "note": "Read the counter: 0/0 means the words are not there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "reopen_tab": {
+   "does": "Brings back the tab closed last",
+   "args": [],
+   "needs": {
+    "screen": "main",
+    "app": "brave"
+   },
+   "lines": [
+    "press ctrl+shift+t",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Weak check: read the title.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_downloads": {
+   "does": "Shows all downloads",
+   "args": [],
+   "needs": {
+    "screen": "main",
+    "app": "brave"
+   },
+   "lines": [
+    "press ctrl+j",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "window": "Downloads"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_history": {
+   "does": "Shows the pages visited",
+   "args": [],
+   "needs": {
+    "screen": "main",
+    "app": "brave"
+   },
+   "lines": [
+    "press ctrl+h",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "window": "History"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_bookmarks": {
+   "does": "Shows all bookmarks",
+   "args": [],
+   "needs": {
+    "screen": "main",
+    "app": "brave"
+   },
+   "lines": [
+    "press ctrl+shift+o",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "window": "Bookmarks"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_hidden_parts": {
+   "does": "Shows the list of page parts that were hidden",
+   "args": [],
+   "needs": {
+    "screen": "main",
+    "app": "brave"
+   },
+   "lines": [
+    "press ctrl+t",
+    "wait 1",
+    "type \"brave://settings/shields/filters\"",
+    "press enter",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "window": "Settings"
+   },
+   "changes": "none",
+   "note": "Changes nothing.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "A site does not work or a video does not play",
+   "needs": "the site",
+   "steps": [
+    {
+     "do": "Load the page again with F5",
+     "check": "the fault is still there"
+    },
+    {
+     "do": "Open the site in a private window",
+     "check": "it is known whether an add-on or old data is the cause"
+    },
+    {
+     "do": "Click the lion in the address bar",
+     "check": "the panel names this site"
+    },
+    {
+     "do": "Tell the user that Shields may be the cause and ask whether to turn it off for this site",
+     "check": "the user agreed"
+    },
+    {
+     "do": "Switch it off",
+     "check": "the page loads again and the lion is grey"
+    },
+    {
+     "do": "Try what did not work",
+     "check": "it works or Shields was not the cause"
+    },
+    {
+     "do": "If it was not the cause switch it on again",
+     "check": "the lion is orange"
+    }
+   ],
+   "usual_mistake": "Leaving protection off for a site although it did not help.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Use two accounts of the same site at once",
+   "needs": "the site",
+   "steps": [
+    {
+     "do": "Open brave://settings/braveContent",
+     "check": "Containers are on, or the user wants them on"
+    },
+    {
+     "do": "Open the site in a tab",
+     "check": "the first account is there"
+    },
+    {
+     "do": "Right click the tab and choose Open in Container",
+     "check": "the list of containers shows"
+    },
+    {
+     "do": "Choose one, for example for work",
+     "check": "a tab with a coloured line opens"
+    },
+    {
+     "do": "Let the user sign in there with the second account",
+     "check": "it shows its own name"
+    },
+    {
+     "do": "Go back to the first tab",
+     "check": "the first account is still there"
+    }
+   ],
+   "usual_mistake": "Using a private window, which forgets the account each time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Hide an annoying part of a page",
+   "needs": "the page",
+   "steps": [
+    {
+     "do": "Right click an empty place and choose Block Elements",
+     "check": "the page gets pale"
+    },
+    {
+     "do": "Move over the part until only that is coloured",
+     "check": "the frame fits"
+    },
+    {
+     "do": "Click it",
+     "check": "a small box shows at the bottom right"
+    },
+    {
+     "do": "Move the slider if too much or too little is marked",
+     "check": "only this part is marked"
+    },
+    {
+     "do": "Click Block Elements",
+     "check": "the part is gone"
+    },
+    {
+     "do": "Load the page again",
+     "check": "it is still gone and the rest works"
+    }
+   ],
+   "usual_mistake": "Marking so much that buttons of the page are gone too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put the tabs at the side",
+   "needs": "nothing",
+   "steps": [
+    {
+     "do": "Open brave://settings/appearance",
+     "check": "the page Appearance shows"
+    },
+    {
+     "do": "Scroll to Tabs",
+     "check": "Use vertical tabs shows"
+    },
+    {
+     "do": "Switch it on",
+     "check": "the tabs stand in a list at the side"
+    },
+    {
+     "do": "Make the list wider or smaller at its edge",
+     "check": "titles can be read"
+    },
+    {
+     "do": "Choose Hide completely when minimized if wanted",
+     "check": "the switch is on"
+    },
+    {
+     "do": "Minimize the list",
+     "check": "it comes back when the mouse goes to the edge"
+    }
+   ],
+   "usual_mistake": "Looking for it in the right click menu of the window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring bookmarks from Chrome or another browser",
+   "needs": "which browser",
+   "steps": [
+    {
+     "do": "Close the other browser",
+     "check": "its window is gone"
+    },
+    {
+     "do": "Open the main menu, Bookmarks, Import Bookmarks and Settings",
+     "check": "a window opens"
+    },
+    {
+     "do": "Choose the browser and its profile",
+     "check": "its name shows"
+    },
+    {
+     "do": "Leave only the ticks that are wanted, such as bookmarks",
+     "check": "the others are empty"
+    },
+    {
+     "do": "Click Import and wait",
+     "check": "it says it is done"
+    },
+    {
+     "do": "Press ctrl+shift+o",
+     "check": "the bookmarks show, perhaps in a folder of their own"
+    }
+   ],
+   "usual_mistake": "Importing twice, which makes all of them double.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Compare two pages side by side",
+   "needs": "both pages",
+   "steps": [
+    {
+     "do": "Open both in tabs of one window",
+     "check": "both titles show"
+    },
+    {
+     "do": "Be on the first tab, right click the other one and choose New Split View with Current Tab",
+     "check": "both pages show side by side"
+    },
+    {
+     "do": "Click into one half before scrolling or typing",
+     "check": "both pages show"
+    },
+    {
+     "do": "Drag the line in the middle",
+     "check": "both can be read"
+    },
+    {
+     "do": "Scroll each half by itself",
+     "check": "the other stays"
+    },
+    {
+     "do": "Right click the tab, Arrange Split View, Separate views (older versions: Unsplit tabs)",
+     "check": "the tabs are single again"
+    }
+   ],
+   "usual_mistake": "Expecting both to scroll together.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -101,8 +101,10 @@ def test_the_cost_of_the_tips_is_bounded():
 def test_only_the_learned_recipe_about_the_request_is_sent(sk, monkeypatch):
     rows = [{"app": "notepad", "request": r, "lines": ["press ctrl+s"], "at": 1} for r in ("save the note", "change the font")]
     monkeypatch.setattr(sk, "read", lambda: {"notepad": rows})
-    said = [t for t in sk.tips("notepad", "save this note") if t.startswith("Earlier")]
+    said = [t for t in sk.tips("notepad", "save this note", "", True) if t.startswith("Earlier")]
     assert len(said) == 1 and "save the note" in said[0]
+    cloud = [t for t in sk.tips("notepad", "save this note") if t.startswith("Earlier")]
+    assert cloud == ["Earlier, a task like this worked as: press ctrl+s"]  # not the user's words
     assert not any(t.startswith("Earlier") for t in sk.tips("notepad", "write a poem"))
 
 

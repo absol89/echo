@@ -1,0 +1,1671 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "obs64",
+ "name": "OBS Studio",
+ "seen_version": null,
+ "docs_version": "32.1.x, new names of 33.0.3 noted (source and language files 32.1.2, knowledge base)",
+ "note": "No program here starts a live stream, and Start Streaming, Go Live and Start Virtual Camera must only be pressed when the user asks for exactly that. Button names in the programs are English. The shortcuts are fixed in the program; global hotkeys are set by the user and are empty at first.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window OBS",
+    "button Start Recording|Stop Recording|Iniciar Grabación|Detener Grabación",
+    "button Studio Mode|Modo Estudio",
+    "button Settings|Ajustes"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_scene": {
+   "kind": "dialog",
+   "mark": [
+    "window Add Scene|Añadir escena",
+    "text Please enter the name of the scene|Por favor, introduzca el nombre de la escena"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "select_source": {
+   "kind": "dialog",
+   "mark": [
+    "window Create/Select Source|Crear/seleccionar fuente",
+    "radio Create new|Crear nuevo",
+    "radio Add Existing|Añadir existentes"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "properties": {
+   "kind": "dialog",
+   "mark": [
+    "window Properties for|Propiedades para",
+    "button Defaults|Predeterminados"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "filters": {
+   "kind": "dialog",
+   "mark": [
+    "window Filters for|Filtros para",
+    "text Effect Filters|Filtros de efecto"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "transform": {
+   "kind": "dialog",
+   "mark": [
+    "window Edit Transform for|Editar transformación para",
+    "text Rotation|Rotación",
+    "text Crop|Recorte"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "dialog",
+   "mark": [
+    "window Settings|Ajustes",
+    "list Output|Salida",
+    "list Hotkeys|Atajos",
+    "button Apply|Aplicar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "adv_audio": {
+   "kind": "dialog",
+   "mark": [
+    "window Advanced Audio Properties|Propiedades de Audio avanzadas",
+    "text Sync Offset|Intervalo de sincronización",
+    "text Audio Monitoring|Monitorización de audio"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "remux": {
+   "kind": "dialog",
+   "mark": [
+    "window Remux Recordings|Convertir grabaciones",
+    "button Remux|Convertir"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "stats": {
+   "kind": "dialog",
+   "mark": [
+    "window Stats|Estadísticas",
+    "button Reset Stats|Resetear estadísticas"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button Settings"
+   ],
+   "to": "settings",
+   "names": {
+    "en": [
+     "Settings"
+    ],
+    "es": [
+     "Ajustes"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Remux Recordings"
+   ],
+   "to": "remux",
+   "names": {
+    "en": [
+     "File",
+     "Remux Recordings"
+    ],
+    "es": [
+     "Archivo",
+     "Convertir grabaciones"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Advanced Audio Properties"
+   ],
+   "to": "adv_audio",
+   "names": {
+    "en": [
+     "Edit",
+     "Advanced Audio Properties"
+    ],
+    "es": [
+     "Editar",
+     "Propiedades de audio avanzadas"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Transform",
+    "item Edit Transform"
+   ],
+   "key": "ctrl+e",
+   "to": "transform",
+   "names": {
+    "en": [
+     "Edit",
+     "Transform",
+     "Edit Transform"
+    ],
+    "es": [
+     "Editar",
+     "Transformar",
+     "Editar transformación..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu View",
+    "item Stats"
+   ],
+   "to": "stats",
+   "names": {
+    "en": [
+     "View",
+     "Stats"
+    ],
+    "es": [
+     "Vista",
+     "Estadísticas"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Filters"
+   ],
+   "to": "filters",
+   "names": {
+    "en": [
+     "Filters"
+    ],
+    "es": [
+     "Filtros"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Properties"
+   ],
+   "to": "properties",
+   "names": {
+    "en": [
+     "Properties"
+    ],
+    "es": [
+     "Propiedades"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "OBS works in layers: a scene holds sources, and what the preview shows is exactly what gets recorded.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new OBS is black because its first scene is empty; add a source first, then record.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The list Sources shows only the sources of the scene that is selected in Scenes.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/sources-guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Clicking another scene switches at once to what is recorded or sent live, unless Studio Mode is on.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Studio Mode a click only fills Preview; the Transition button in the middle brings it to Program.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A source higher in the list covers the ones below it; a webcam must stand above the screen capture.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The eye beside a source hides it without deleting it; the lock keeps it from being moved by mistake.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Remove on a source asks first; hiding it with the eye is safer.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Source shortcuts such as ctrl+f or f2 work only after a click on the source in the Sources list.",
+   "screen": "main",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f fits the source into the picture and keeps its shape; ctrl+s stretches it and distorts it.",
+   "screen": "main",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+s is not save in OBS: it stretches the selected source.",
+   "screen": "main",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+d puts the source in the middle, ctrl+r resets its size and place, ctrl+e opens exact numbers.",
+   "screen": "main",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+up and ctrl+down change the order of the source; ctrl+home brings it to the very front.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+z undoes the last change to scenes and sources; ctrl+shift+z or ctrl+y does it again.",
+   "screen": "main",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f2 renames the scene or source that was clicked in its list.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+q quits OBS and ends a recording that runs; OBS warns about active outputs first.",
+   "screen": "main",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Two places have an Add button: the one under Scenes adds a scene, the one under Sources a source.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right click on a scene offers Add Scene..., on a source Add Source; in OBS 33 that opens a window: type at the left, then Add a new ...",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The arrow keys move a source by small steps only after it was clicked in the preview itself.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Holding alt while dragging a red edge crops the source; the edge turns green.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/sources-guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Display Capture shows a whole monitor, notifications included; Window Capture shows only one window.",
+   "screen": "select_source",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Window Capture keeps showing its window even when other windows cover it.",
+   "screen": "select_source",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/window-capture-sources",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Game Capture is only for games; for normal programs choose Window Capture.",
+   "screen": "select_source",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Game Capture of a full-screen game goes blank when switching to OBS on one monitor; that is normal.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/game-capture-troubleshooting",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A game that stays black in Game Capture: run it in a borderless window and use Window Capture.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/game-capture-troubleshooting",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "One Display Capture per monitor is enough: in other scenes add the existing one, not a new one.",
+   "screen": "select_source",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/display-capture-sources",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A webcam is the source Video Capture Device; then choose the camera under Device.",
+   "screen": "select_source",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/video-capture-sources",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Two sources cannot have the same name, not even in different scenes.",
+   "screen": "select_source",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Desktop sound and microphone are recorded by default without any source; the mixer meters show it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a meter in the Audio Mixer does not move, nothing is recorded there: choose the device in Settings, Audio.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The same device in Settings, Audio and again as an audio source is heard twice as an echo.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/audio-sources",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Application Audio Capture records one program only; then set Desktop Audio to Disabled to avoid an echo.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/application-audio-capture-guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Window Capture has a box Capture Audio, which records that program's own sound.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Speech should reach the upper yellow part of the meter; in the red it soon sounds distorted.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The mixer slider stops at full; more than 100 percent goes in Advanced Audio Properties, as a number.",
+   "screen": "adv_audio",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The mute button of a mixer channel is called Mute plus the name of the source.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To hear a source yourself, set its monitoring in Advanced Audio Properties to Monitoring Enabled (up to OBS 32: Monitor and Output).",
+   "screen": "adv_audio",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several sound tracks: tick tracks in Advanced Audio Properties and again in Settings, Output, Recording.",
+   "screen": "adv_audio",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/advanced-recording-guide-and-multi-track-audio",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Normal players play only one sound track at a time, so leave every source on track 1 as well.",
+   "screen": "adv_audio",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/multiple-audio-track-recording-guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Recordings go to the folder in Settings, Output, Recording Path; File, Show Recordings opens it.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/standard-recording-output-guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "When recording ends, the status bar says Recording saved to and gives the full path.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Recordings are named by date and time, not by title; rename the file afterwards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New set-ups record Hybrid MP4, which stays readable after a crash; plain MP4 can be lost completely.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "MKV also survives a crash; File, Remux Recordings then makes an MP4 of it for editing.",
+   "screen": "remux",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pause Recording is missing when Recording Quality is Same as stream; choose High Quality to get it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Output Mode Simple hides most options; Advanced has tabs for Streaming, Recording, Audio and Replay Buffer.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Lossless Quality makes gigantic files; Indistinguishable Quality is already very large.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Base (Canvas) Resolution is the working area; Output (Scaled) Resolution is the size of the finished video.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Video settings cannot be changed while recording, streaming or the virtual camera is running.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings count only after Apply or OK; Cancel throws all changes on every page away.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings, Hotkeys has a Filter field: type a word such as record to find the action.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Source properties take effect immediately in the picture; OK keeps them, Cancel brings the old ones back.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The path field of an image or media source cannot be typed into: press Browse and use the file window.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A media source plays its file once; tick Loop to repeat it.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text (GDI+) can read its text from a .txt file: tick Read from file; the picture follows the file.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Browser shows a web page inside the scene; Width and Height are the size of that page, not the size on screen.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filters belong to one source: select it first, then press Filters; sound filters are for sound sources.",
+   "screen": "filters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Green screen is the filter Chroma Key on the camera; raise Similarity slowly until the green is gone.",
+   "screen": "filters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Making a source half transparent is Opacity in the filter Color Correction.",
+   "screen": "filters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Crop/Pad as a filter crops the source in every scene; cropping in Edit Transform only in this one.",
+   "screen": "filters",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/crop-pad-filter",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Noise Suppression helps against fans and hiss, not against loud voices or music in the room.",
+   "screen": "filters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A yellow frame round the captured screen is from Windows; it is not in the recording.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Encoding overloaded in the status bar means a jerky video: lower the output size or frame rate.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Replay Buffer keeps the last seconds in memory; Save Replay writes them, nothing is saved otherwise.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Replay Buffer button shows only after Enable Replay Buffer is ticked in Settings, Output.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/obsproject/obs-studio/33.0.3/frontend/data/locale/en-US.ini",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A profile stores output, video and stream settings; a scene collection stores scenes and sources.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://obsproject.com/kb/scene-collections",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The title bar shows the active profile and scene collection.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If all scenes seem to be gone, another scene collection is open: look in the menu Scene Collection.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save Source Screenshot (right click on a source) writes a picture into the recordings folder.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Start Virtual Camera gives the picture to Zoom, Discord and the like as a webcam; it does not record.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools, Output Timer stops a recording after a set time by itself.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/obsproject/obs-studio/blob/32.1.2/frontend/plugins/frontend-tools/data/locale/en-US.ini",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Tools, Automatic Scene Switcher changes the scene by the title of the window in front.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a dock is missing, use Docks, Reset Docks or tick its name in the menu Docks.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/obsproject/obs-studio/33.0.3/frontend/data/locale/en-US.ini",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Command line: obs64.exe --scene \"Name\" --startrecording; OBS needs its own folder as the working folder.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "start_recording": {
+   "args": [],
+   "needs": {
+    "app": "obs64",
+    "see_any": [
+     "Start Recording",
+     "Iniciar Grabación"
+    ]
+   },
+   "lines": [
+    "click @\"Start Recording\"",
+    "wait for \"Stop Recording\" 10"
+   ],
+   "after": {
+    "see": [
+     "Stop Recording"
+    ]
+   },
+   "changes": "file",
+   "note": "Records the picture and the sound that OBS shows now, into a new file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "stop_recording": {
+   "args": [],
+   "needs": {
+    "app": "obs64",
+    "see_any": [
+     "Stop Recording",
+     "Detener Grabación"
+    ]
+   },
+   "lines": [
+    "click @\"Stop Recording\"",
+    "wait for \"Recording saved to\" 20"
+   ],
+   "after": {
+    "see": [
+     "Recording saved to"
+    ]
+   },
+   "changes": "file",
+   "note": "The path stands in the status bar for some seconds. If Settings ask for it, OBS wants a confirmation first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pause_recording": {
+   "args": [],
+   "needs": {
+    "app": "obs64",
+    "see": [
+     "Pause Recording"
+    ]
+   },
+   "lines": [
+    "click @\"Pause Recording\"",
+    "wait for \"Unpause Recording\" 5"
+   ],
+   "after": {
+    "see": [
+     "Unpause Recording"
+    ]
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "resume_recording": {
+   "args": [],
+   "needs": {
+    "app": "obs64",
+    "see": [
+     "Unpause Recording"
+    ]
+   },
+   "lines": [
+    "click @\"Unpause Recording\"",
+    "wait for \"Pause Recording\" 5"
+   ],
+   "after": {
+    "gone": [
+     "Unpause Recording"
+    ]
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_scene": {
+   "args": [
+    "existing_scene",
+    "name"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "click @\"{existing_scene}\" right",
+    "click @\"Add Scene...\"",
+    "wait for \"Add Scene\" 5",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": [
+     "{name}"
+    ]
+   },
+   "changes": "document",
+   "note": "existing_scene: any name in the Scenes list. The new scene becomes the active one and is empty.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_source": {
+   "args": [
+    "existing_source",
+    "type",
+    "name"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "click @\"{existing_source}\" right",
+    "click @\"Add Source\"",
+    "click @\"{type}\"",
+    "wait for \"Create new\" 5",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "press enter"
+   ],
+   "after": {
+    "window_any": [
+     "Properties for '{name}'"
+    ]
+   },
+   "changes": "document",
+   "note": "For OBS up to 32: from 33 on Add Source opens another window and this stops before it adds anything. Needs one source in the scene to right-click; otherwise use the plus under Sources. type as in the menu: Display Capture, Window Capture, Image, Media, Text (GDI+), Browser, Video Capture Device. Then set the properties and press OK.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "rename_source": {
+   "args": [
+    "source",
+    "new_name"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "click @\"{source}\"",
+    "press f2",
+    "press ctrl+a",
+    "type \"{new_name}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": [
+     "{new_name}"
+    ]
+   },
+   "changes": "document",
+   "note": "Works the same for a scene in the Scenes list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_source_properties": {
+   "args": [
+    "source"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "double @\"{source}\"",
+    "wait for \"Defaults\" 5"
+   ],
+   "after": {
+    "window_any": [
+     "Properties for '{source}'",
+     "Propiedades para '{source}'"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_filters": {
+   "args": [
+    "source"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "click @\"{source}\"",
+    "click @\"Filters\""
+   ],
+   "after": {
+    "window_any": [
+     "Filters for '{source}'"
+    ]
+   },
+   "changes": "none",
+   "note": "The button is in the bar above the lists; it shows once a source is selected.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "fit_source_to_screen": {
+   "args": [
+    "source"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "click @\"{source}\"",
+    "press ctrl+f",
+    "press ctrl+e"
+   ],
+   "after": {
+    "window_any": [
+     "Edit Transform for '{source}'",
+     "Editar transformación para '{source}'"
+    ]
+   },
+   "changes": "document",
+   "note": "Keeps the shape. Ends in the window with the new numbers; escape closes it. source: the name in the Sources list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "stretch_source_to_screen": {
+   "args": [
+    "source"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "click @\"{source}\"",
+    "press ctrl+s",
+    "press ctrl+e"
+   ],
+   "after": {
+    "window_any": [
+     "Edit Transform for '{source}'",
+     "Editar transformación para '{source}'"
+    ]
+   },
+   "changes": "document",
+   "note": "Fills the whole picture and may distort. Ends in the window with the new numbers; escape closes it. source: the name in the Sources list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "center_source": {
+   "args": [
+    "source"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "click @\"{source}\"",
+    "press ctrl+d",
+    "press ctrl+e"
+   ],
+   "after": {
+    "window_any": [
+     "Edit Transform for '{source}'",
+     "Editar transformación para '{source}'"
+    ]
+   },
+   "changes": "document",
+   "note": "Keeps the size. Ends in the window with the new numbers; escape closes it. source: the name in the Sources list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "screenshot_of_source": {
+   "args": [
+    "source"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "click @\"{source}\" right",
+    "click @\"Save Source Screenshot\"",
+    "wait for \"Screenshot saved to\" 10"
+   ],
+   "after": {
+    "see": [
+     "Screenshot saved to"
+    ]
+   },
+   "changes": "file",
+   "note": "A new picture in the recordings folder; the path stands in the status bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "mute_source": {
+   "args": [
+    "source"
+   ],
+   "needs": {
+    "app": "obs64",
+    "gone": [
+     "'{source}': (currently muted)"
+    ]
+   },
+   "lines": [
+    "click @\"Mute '{source}'\"",
+    "wait for \"currently muted\" 5"
+   ],
+   "after": {
+    "see": [
+     "'{source}': (currently muted)"
+    ]
+   },
+   "changes": "app-setting",
+   "note": "source: its name in the Audio Mixer, such as Mic/Aux. The same button turns the sound on again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "studio_mode_on": {
+   "args": [],
+   "needs": {
+    "app": "obs64",
+    "gone": [
+     "Program:"
+    ]
+   },
+   "lines": [
+    "click @\"Studio Mode\"",
+    "wait for \"Program\" 5"
+   ],
+   "after": {
+    "see": [
+     "Program"
+    ]
+   },
+   "changes": "app-setting",
+   "note": "The same button switches it off again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "switch_scene_collection": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "click @\"Scene Collection\"",
+    "click @\"{name}\""
+   ],
+   "after": {
+    "window_any": [
+     "Scenes: {name}",
+     "Escenas: {name}"
+    ]
+   },
+   "changes": "app-setting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_scene_collection": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "click @\"Scene Collection\"",
+    "click @\"New...\"",
+    "wait for \"Add Scene Collection\" 5",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "press enter"
+   ],
+   "after": {
+    "window_any": [
+     "Scenes: {name}",
+     "Escenas: {name}"
+    ]
+   },
+   "changes": "document",
+   "note": "Starts with an empty scene; the old scenes stay in their own collection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "switch_profile": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "click @\"Profile\"",
+    "click @\"{name}\""
+   ],
+   "after": {
+    "window_any": [
+     "Profile: {name}",
+     "Perfil: {name}"
+    ]
+   },
+   "changes": "app-setting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_settings_page": {
+   "args": [
+    "page"
+   ],
+   "needs": {
+    "app": "obs64"
+   },
+   "lines": [
+    "click @\"Settings\"",
+    "wait for \"Hotkeys\" 5",
+    "click @\"{page}\""
+   ],
+   "after": {
+    "screen": "settings"
+   },
+   "changes": "none",
+   "note": "page: General, Appearance, Stream, Output, Audio, Video, Hotkeys, Accessibility or Advanced. Leave with Cancel if nothing should change.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Record the whole screen with sound",
+   "needs": "OBS is open; the user knows that everything on this monitor will be seen",
+   "steps": [
+    {
+     "do": "Look at the Sources list of the active scene",
+     "check": "there is a Display Capture, or you know it is missing"
+    },
+    {
+     "do": "If it is missing, add the source Display Capture and choose the monitor under Display",
+     "check": "the preview shows the screen"
+    },
+    {
+     "do": "Select it and press ctrl+f",
+     "check": "it fills the preview without black edges"
+    },
+    {
+     "do": "Let something play and look at the Audio Mixer",
+     "check": "the meter of Desktop Audio moves"
+    },
+    {
+     "do": "Press Start Recording",
+     "check": "the button now says Stop Recording and a time runs in the status bar"
+    },
+    {
+     "do": "When finished press Stop Recording",
+     "check": "the status bar gives the path of the saved file"
+    }
+   ],
+   "usual_mistake": "Recording a black picture: the preview was not looked at before starting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Record only one program",
+   "needs": "that program is open and not minimised",
+   "steps": [
+    {
+     "do": "Add the source Window Capture",
+     "check": "its properties open"
+    },
+    {
+     "do": "Choose the program under Window",
+     "check": "the preview in the properties shows it"
+    },
+    {
+     "do": "Tick Capture Audio if its sound is wanted, then OK",
+     "check": "a meter for it is in the Audio Mixer"
+    },
+    {
+     "do": "Press ctrl+f with the source selected",
+     "check": "the window fills the picture"
+    },
+    {
+     "do": "If both the program and Desktop Audio would be heard, mute Desktop Audio",
+     "check": "only one meter moves"
+    },
+    {
+     "do": "Start the recording, and stop it when done",
+     "check": "the status bar gives the path of the file"
+    }
+   ],
+   "usual_mistake": "Choosing Game Capture for a normal program: the picture stays black.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put the webcam in a corner over the screen",
+   "needs": "a scene with a screen capture; a webcam not used by another program",
+   "steps": [
+    {
+     "do": "Add the source Video Capture Device and choose the camera under Device",
+     "check": "the camera picture shows"
+    },
+    {
+     "do": "Press OK and move the source to the top of the list (ctrl+home)",
+     "check": "the camera is seen in front of the screen"
+    },
+    {
+     "do": "Open Edit Transform with ctrl+e",
+     "check": "the window names the camera"
+    },
+    {
+     "do": "Set the size and the position, or drag a corner in the preview",
+     "check": "the camera sits in the wanted corner"
+    },
+    {
+     "do": "Close the window and lock the source",
+     "check": "the lock beside its name is closed"
+    }
+   ],
+   "usual_mistake": "The camera is added below the screen capture and is therefore hidden.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change where and how recordings are saved",
+   "needs": "no recording is running",
+   "steps": [
+    {
+     "do": "Press Settings and choose Output",
+     "check": "Recording Path is seen"
+    },
+    {
+     "do": "Press Browse beside Recording Path and choose the folder",
+     "check": "the new folder stands in the field"
+    },
+    {
+     "do": "Choose the Recording Format: Hybrid MP4 or MKV are the safe ones",
+     "check": "the list shows it"
+    },
+    {
+     "do": "Choose the Recording Quality; High Quality is enough for most",
+     "check": "the list shows it"
+    },
+    {
+     "do": "Press OK and make a recording of a few seconds",
+     "check": "the file is in the new folder and plays"
+    }
+   ],
+   "usual_mistake": "Leaving Settings with Cancel: nothing is changed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Set the size and smoothness of the video",
+   "needs": "nothing is being recorded or streamed",
+   "steps": [
+    {
+     "do": "Press Settings and choose Video",
+     "check": "both resolutions are seen"
+    },
+    {
+     "do": "Set Base (Canvas) Resolution to the size of the monitor",
+     "check": "the value stands there, such as 1920x1080"
+    },
+    {
+     "do": "Set Output (Scaled) Resolution to the wanted size of the video",
+     "check": "the value stands there"
+    },
+    {
+     "do": "Choose 30 or 60 under Common FPS Values",
+     "check": "the number shows"
+    },
+    {
+     "do": "Press OK, select each source and press ctrl+f",
+     "check": "the preview is filled again"
+    }
+   ],
+   "usual_mistake": "The fields are grey: a recording, stream or the virtual camera is still running.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn an MKV recording into MP4",
+   "needs": "the recording is finished",
+   "steps": [
+    {
+     "do": "Choose File, Remux Recordings",
+     "check": "the window Remux Recordings is open"
+    },
+    {
+     "do": "Press the ... button in the first row and choose the MKV",
+     "check": "source and target file are both filled in"
+    },
+    {
+     "do": "Look that the target name does not exist yet",
+     "check": "OBS does not ask about replacing"
+    },
+    {
+     "do": "Press Remux",
+     "check": "OBS says Recording remuxed"
+    },
+    {
+     "do": "Look in the folder",
+     "check": "the .mp4 is beside the .mkv"
+    }
+   ],
+   "usual_mistake": "Answering Yes to replacing a file that exists.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Record microphone and computer sound on separate tracks",
+   "needs": "recording is stopped",
+   "steps": [
+    {
+     "do": "Open Advanced Audio Properties in the menu Edit",
+     "check": "each sound source has boxes 1 to 6"
+    },
+    {
+     "do": "Leave 1 on for all; tick 2 only for Desktop Audio and 3 only for the microphone",
+     "check": "the boxes show it"
+    },
+    {
+     "do": "In Settings, Output choose Output Mode Advanced and the tab Recording",
+     "check": "Audio Track 1 to 6 are seen"
+    },
+    {
+     "do": "Tick 1, 2 and 3 there, choose MKV as format and press OK",
+     "check": "the window closes without a warning"
+    },
+    {
+     "do": "Record a few seconds and open the file in an editor",
+     "check": "three sound tracks are there"
+    }
+   ],
+   "usual_mistake": "Only setting the sources and not the tracks in Output: the file has a single track.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make the microphone louder and cleaner",
+   "needs": "the microphone has a meter in the Audio Mixer",
+   "steps": [
+    {
+     "do": "Speak normally and look at the meter",
+     "check": "you see whether it stays green"
+    },
+    {
+     "do": "Open the menu of that channel in the mixer and choose Filters",
+     "check": "the window names the microphone"
+    },
+    {
+     "do": "Add Noise Suppression with the plus",
+     "check": "it is in the list"
+    },
+    {
+     "do": "Add Gain and raise it a few dB",
+     "check": "speech reaches the yellow part"
+    },
+    {
+     "do": "Add Limiter as the last one",
+     "check": "loud words stay out of the red"
+    },
+    {
+     "do": "Make a short test recording and listen",
+     "check": "the voice is clear and not distorted"
+    }
+   ],
+   "usual_mistake": "Raising Gain without looking at the meter: in the red the sound breaks up for good.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Remove a green background behind a person",
+   "needs": "the camera is a source; even green cloth and light",
+   "steps": [
+    {
+     "do": "Select the camera and press Filters",
+     "check": "the window names the camera"
+    },
+    {
+     "do": "Under Effect Filters press the plus and choose Chroma Key",
+     "check": "it is in the list and the green is mostly gone"
+    },
+    {
+     "do": "Raise Similarity slowly if green is left, lower it if the person gets holes",
+     "check": "only the person is seen"
+    },
+    {
+     "do": "Adjust Smoothness and Key Color Spill Reduction for the edge",
+     "check": "hair has no green rim"
+    },
+    {
+     "do": "Close the window and put the wanted background below the camera in Sources",
+     "check": "the background is behind the person"
+    }
+   ],
+   "usual_mistake": "Placing the background above the camera: it covers the person.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Show a title or a text in the picture",
+   "needs": "the scene is active",
+   "steps": [
+    {
+     "do": "Add the source Text (GDI+) with a clear name",
+     "check": "its properties open"
+    },
+    {
+     "do": "Type the text in the field Text and choose font and colour",
+     "check": "the preview shows it"
+    },
+    {
+     "do": "Press OK and move it to the top of the list",
+     "check": "it is seen in front of the picture"
+    },
+    {
+     "do": "Move it with ctrl+e and numbers, or drag it",
+     "check": "it stands where it should"
+    },
+    {
+     "do": "To hide it, press the eye beside its name",
+     "check": "it is gone from the preview but still in the list"
+    }
+   ],
+   "usual_mistake": "Tick on Read from file: then the typed text is ignored.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare scenes to switch between, such as Start, Screen and Pause",
+   "needs": "the names the user wants",
+   "steps": [
+    {
+     "do": "Add a scene for each name",
+     "check": "all are in the Scenes list"
+    },
+    {
+     "do": "Click each scene and add its sources; add the existing source for ones used before",
+     "check": "each preview is right"
+    },
+    {
+     "do": "Choose the change and its length in Scene Transitions",
+     "check": "for example Fade and 300 ms"
+    },
+    {
+     "do": "Click through the scenes once",
+     "check": "each shows the right picture"
+    },
+    {
+     "do": "If the user wants keys, set Switch to scene under Settings, Hotkeys",
+     "check": "the key stands beside the scene"
+    }
+   ],
+   "usual_mistake": "Adding everything to one scene and hiding parts by hand each time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save the last half minute again and again (replay)",
+   "needs": "Recording Quality is set and enough memory is free",
+   "steps": [
+    {
+     "do": "In Settings, Output tick Enable Replay Buffer and set Maximum Replay Time",
+     "check": "the number of seconds stands there"
+    },
+    {
+     "do": "Set a key for Save Replay in Settings, Hotkeys and press OK",
+     "check": "the key stands there"
+    },
+    {
+     "do": "Press Start Replay Buffer in the controls",
+     "check": "it says Stop Replay Buffer"
+    },
+    {
+     "do": "After the moment press the key or Save Replay",
+     "check": "the status bar says Replay buffer saved to and the path"
+    },
+    {
+     "do": "Open the recordings folder",
+     "check": "the new file is there"
+    }
+   ],
+   "usual_mistake": "Thinking it saves by itself: without Save Replay everything is lost at the end.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "names": {
+  "Start Recording": {
+   "es": "Iniciar Grabación",
+   "from": "docs"
+  },
+  "Stop Recording": {
+   "es": "Detener Grabación",
+   "from": "docs"
+  },
+  "Pause Recording": {
+   "es": "Pausar Grabación",
+   "from": "docs"
+  },
+  "Unpause Recording": {
+   "es": "Reanudar Grabación",
+   "from": "docs"
+  },
+  "Recording saved to": {
+   "es": "Grabación guardada en",
+   "from": "docs"
+  },
+  "Add Scene": {
+   "es": "Añadir escena",
+   "from": "docs"
+  },
+  "Add Scene...": {
+   "es": "Añadir escena",
+   "from": "docs"
+  },
+  "Add Source": {
+   "es": "Añadir fuente",
+   "from": "docs"
+  },
+  "Create new": {
+   "es": "Crear nueva",
+   "from": "docs"
+  },
+  "Filters": {
+   "es": "Filtros",
+   "from": "docs"
+  },
+  "Studio Mode": {
+   "es": "Modo Estudio",
+   "from": "docs"
+  },
+  "Program": {
+   "es": "Programa",
+   "from": "docs"
+  },
+  "Save Source Screenshot": {
+   "es": "Captura de pantalla (Fuente)",
+   "from": "docs"
+  },
+  "Screenshot saved to": {
+   "es": "Captura de pantalla guardada en",
+   "from": "docs"
+  },
+  "Scene Collection": {
+   "es": "Colección de escenas",
+   "from": "docs"
+  },
+  "Add Scene Collection": {
+   "es": "Agregar colección de escenas",
+   "from": "docs"
+  },
+  "Profile": {
+   "es": "Perfil",
+   "from": "docs"
+  },
+  "New...": {
+   "es": "Nuevo",
+   "from": "docs"
+  },
+  "Settings": {
+   "es": "Ajustes",
+   "from": "docs"
+  },
+  "Hotkeys": {
+   "es": "Atajos",
+   "from": "docs"
+  },
+  "Defaults": {
+   "es": "Predeterminados",
+   "from": "docs"
+  },
+  "Properties": {
+   "es": "Propiedades",
+   "from": "docs"
+  },
+  "Stats": {
+   "es": "Estadísticas",
+   "from": "docs"
+  },
+  "File": {
+   "es": "Archivo",
+   "from": "docs"
+  },
+  "Edit": {
+   "es": "Editar",
+   "from": "docs"
+  },
+  "View": {
+   "es": "Vista",
+   "from": "docs"
+  },
+  "Transform": {
+   "es": "Transformar",
+   "from": "docs"
+  },
+  "Edit Transform": {
+   "es": "Editar transformación",
+   "from": "docs"
+  },
+  "Remux Recordings": {
+   "es": "Convertir grabaciones",
+   "from": "docs"
+  },
+  "Advanced Audio Properties": {
+   "es": "Propiedades de audio avanzadas",
+   "from": "docs"
+  }
+ }
+}

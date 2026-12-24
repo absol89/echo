@@ -1,0 +1,890 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "sketchup",
+ "name": "SketchUp",
+ "seen_version": null,
+ "docs_version": "SketchUp Help for desktop (2027 text) and Ruby API reference, read 2026-12-22",
+ "note": "The process is SketchUp.exe (desktop Pro). SketchUp for Web runs in the browser and has no Ruby. The drawing area is one picture for Windows, so tools are best started by keys. Shortcuts can be changed in Window > Preferences > Shortcuts.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Camera",
+    "menu Window"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "welcome": {
+   "kind": "page",
+   "mark": [
+    "button Open File",
+    "text Recent Files"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search": {
+   "kind": "dialog",
+   "mark": [
+    "field Search",
+    "text Search"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "model_info": {
+   "kind": "dialog",
+   "mark": [
+    "window Model Info",
+    "item Units"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "preferences": {
+   "kind": "dialog",
+   "mark": [
+    "window Preferences",
+    "item Shortcuts"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "dialog",
+   "mark": [
+    "window Export Model",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "create_component": {
+   "kind": "dialog",
+   "mark": [
+    "window Create Component",
+    "field Definition"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "entity_info": {
+   "kind": "page",
+   "mark": [
+    "text Entity Info",
+    "text Tag"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "tags": {
+   "kind": "page",
+   "mark": [
+    "text Tags",
+    "text Untagged"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Window",
+    "item Model Info"
+   ],
+   "to": "model_info",
+   "names": {
+    "en": [
+     "Window",
+     "Model Info"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Window",
+    "item Preferences"
+   ],
+   "to": "preferences",
+   "names": {
+    "en": [
+     "Window",
+     "Preferences"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Window",
+    "item Default Tray",
+    "item Entity Info"
+   ],
+   "to": "entity_info",
+   "names": {
+    "en": [
+     "Window",
+     "Default Tray",
+     "Entity Info"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Tools by key: l line, r rectangle, c circle, a arc, p push/pull, m move, q rotate, s scale, f offset, t tape measure.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "More keys: space select, e eraser, b paint, o orbit, h pan, z zoom.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Press space after each job: only the select tool is safe to click with.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+s opens the search: type what you want to do and pick the tool from the list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Exact sizes: start the tool, click, move the mouse the right way, then just type the number and enter. Do not click in the box.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Typed numbers appear in the Measurements box at the bottom right; they count for the last action until a new one starts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Give units with the number: 2500mm, 3.2m, 10cm. Without a unit the unit of the model is used.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rectangle size: click the first corner, move the mouse, type 4000mm,3000mm and enter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A drawn rectangle cannot be given a new size later by typing; undo it, or use Scale.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A closed loop of lines in one plane becomes a face; no face means the loop is open or not flat.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Push/Pull works only on faces: hover until the face is shaded, click, move, type the distance, enter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Push/Pull inwards up to the back face makes a hole; both faces must be parallel and the back face without lines.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Double-click another face with Push/Pull to repeat the last distance.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Lines and faces that touch stick together: moving one bends the other. Make a group of every finished part first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Select a whole loose part with a triple-click, then right-click > Make Group.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To change something inside a group, double-click it with the select tool; a dotted box shows that it is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drawing outside an open group does not join it: open the group before you add to it, click outside to close it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A component changes in all its copies; Make Unique in the right-click menu separates one copy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Explode dissolves a group; its parts then stick to what they touch.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A locked group is not moved or edited: right-click > Unlock.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drag the selection to the right for what is fully inside, to the left for all that is touched.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl adds to the selection, shift changes it, shift+ctrl removes; ctrl+a takes all, ctrl+t nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Move: select first, m, click a corner as handle, move, type the distance, enter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Arrow keys lock the direction: right red, left green, up blue.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copy: with Move press ctrl once, then place the copy. Typing 5x and enter then makes five copies in a row.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Typing 4/ after a copy divides the way between original and copy into equal steps.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scale: corner handles keep the proportions, the others stretch; type a factor such as 1.5.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Whole model in the wrong size: measure one known edge with the tape, type the right length, enter, answer Yes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Inside an open group the tape measure scales only this group.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Guide lines come from the tape measure: ctrl for guide mode, click an edge, move, type the distance.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Follow Me: select the path first, then the tool, then click the profile face. Both must be in the same group.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The profile for Follow Me must stand at a right angle to the path.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The eraser on an edge also removes its faces; shift with the eraser only hides the edge.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a face vanished, undo with ctrl+z or draw one missing edge again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rooms are easier to see from standard views: menu Camera has Top, Front and Iso, and Parallel Projection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For plans and DWG export set Camera > Parallel Projection and a standard view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tags were called layers in older versions; put tags on groups, leave edges and faces untagged.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The eye beside a tag hides or shows all that carries the tag.",
+   "screen": "tags",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The panels on the right are in Window > Default Tray.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Units: Window > Model Info > Units; choose Decimal and millimetres for metric work.",
+   "screen": "model_info",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The template of a new model decides the unit; look at it before the first line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Back sides of faces are dark grey in View > Face Style > Monochrome; right-click > Reverse Faces turns them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Solid Tools work only on solid groups: no holes, no inner faces. Entity Info names a solid group.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Subtract: the first group clicked is the cutter and vanishes, the second is cut.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For 3D printing the model must be one solid group; then File > Export > 3D Model, type .stl, unit millimetres.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "STL is exported in the unit of the model unless Options says otherwise; set millimetres there for slicers.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Importing STL also asks for the unit in Options; the default is millimetres.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "DWG and DXF need a paid version. Clean the drawing before: near the origin, no unused layers, below 15 MB.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Do not keep the only copy of a model in OneDrive or Google Drive; the makers warn of damaged files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Autosave runs every 5 minutes, but only after the model was saved once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One part as its own file: right-click it > Save As, or Save Out in newer versions.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A model that cuts off or flickers when zooming is not damaged; it is the camera clipping. Zoom out and orbit.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dimensions follow the edge they are attached to; text on the screen does not turn with the model.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scenes store view, visible tags and style; they are tabs above the drawing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Ruby console runs Ruby code in the open model: best for many equal parts or exact positions.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ruby lengths are inches inside; always write the unit: 2500.mm or 2.5.m.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ruby box: g=Sketchup.active_model.active_entities.add_group; face=g.entities.add_face(points); face.pushpull(400.mm).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pushpull in Ruby goes to the front side of the face; if the box goes down, use a minus or face.reverse! before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Put model.start_operation('name', true) and model.commit_operation around Ruby work: one undo then removes all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ruby export: Sketchup.active_model.export('C:/new/part.stl', {:units=>'mm', :selectionset_only=>true}).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "model.save_copy('C:/new/copy.skp') in Ruby writes a copy and leaves the open file as it is.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+z zooms to show the whole model; g turns the selection into a component.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://help.sketchup.com/en/default-keyboard-shortcuts"
+  }
+ ],
+ "programs": {
+  "open_search": {
+   "args": [],
+   "needs": {
+    "app": "sketchup"
+   },
+   "lines": [
+    "press escape",
+    "press shift+s",
+    "wait for \"Search\" 5"
+   ],
+   "after": {
+    "screen": "search"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_tool_by_search": {
+   "args": [
+    "tool"
+   ],
+   "needs": {
+    "app": "sketchup"
+   },
+   "lines": [
+    "press escape",
+    "press shift+s",
+    "wait 1",
+    "type \"{tool}\"",
+    "wait 1",
+    "press enter"
+   ],
+   "after": {
+    "app": "sketchup"
+   },
+   "changes": "none",
+   "note": "tool in the language of the program. The first hit is taken; if enter does not work, click the hit. Look at the pointer afterwards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_model": {
+   "args": [
+    "file",
+    "name"
+   ],
+   "needs": {
+    "app": "sketchup",
+    "file": "{file}"
+   },
+   "lines": [
+    "press escape",
+    "click @\"File\"",
+    "click @\"Open...\"",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "type \"{file}\"",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "file is the full path of a .skp, name its file name without the folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_model_as_new_file": {
+   "args": [
+    "new_file"
+   ],
+   "needs": {
+    "app": "sketchup"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Save As\"",
+    "wait for \"Save As\" 10",
+    "press alt+n",
+    "type \"{new_file}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{new_file}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "new_file is a full path that does not exist yet, ending in .skp. Work goes on in the new file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_units": {
+   "args": [],
+   "needs": {
+    "app": "sketchup"
+   },
+   "lines": [
+    "click @\"Window\"",
+    "click @\"Model Info\"",
+    "wait for \"Model Info\" 5",
+    "click @\"Units\""
+   ],
+   "after": {
+    "see": [
+     "Format",
+     "Length"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_preferences": {
+   "args": [],
+   "needs": {
+    "app": "sketchup"
+   },
+   "lines": [
+    "click @\"Window\"",
+    "click @\"Preferences\"",
+    "wait for \"Preferences\" 5"
+   ],
+   "after": {
+    "screen": "preferences"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "group_selection": {
+   "args": [],
+   "needs": {
+    "app": "sketchup"
+   },
+   "lines": [
+    "click @\"Edit\"",
+    "click @\"Make Group\"",
+    "wait 1"
+   ],
+   "after": {
+    "app": "sketchup"
+   },
+   "changes": "document",
+   "note": "Something must be selected. Look for the box around the group; the check only sees that SketchUp is in front.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_component_window": {
+   "args": [],
+   "needs": {
+    "app": "sketchup"
+   },
+   "lines": [
+    "click @\"Edit\"",
+    "click @\"Make Component\"",
+    "wait for \"Create Component\" 5"
+   ],
+   "after": {
+    "screen": "create_component"
+   },
+   "changes": "none",
+   "note": "Something must be selected.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Draw a simple room",
+   "needs": "length, width, height, wall thickness",
+   "steps": [
+    {
+     "do": "Check the unit in Window > Model Info > Units",
+     "check": "Decimal, millimetres"
+    },
+    {
+     "do": "r, click near the origin, move, type 4000mm,3000mm, enter",
+     "check": "a face with these numbers in the box"
+    },
+    {
+     "do": "f, click the face edge, move outwards, type the wall thickness, enter",
+     "check": "a ring around the floor"
+    },
+    {
+     "do": "p, click the ring, move up, type 2500mm, enter",
+     "check": "walls stand"
+    },
+    {
+     "do": "Triple-click a wall, right-click > Make Group",
+     "check": "a box around the room"
+    },
+    {
+     "do": "Measure one wall with t",
+     "check": "the length is right"
+    },
+    {
+     "do": "Save under a new name",
+     "check": "the name is in the title"
+    }
+   ],
+   "usual_mistake": "Clicking once more after typing: it starts a new shape.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Cut a door or window into a wall",
+   "needs": "a room with a wall",
+   "steps": [
+    {
+     "do": "Double-click the wall group",
+     "check": "a dotted box, the rest is pale"
+    },
+    {
+     "do": "Set guides with t at the right distances",
+     "check": "dashed lines"
+    },
+    {
+     "do": "r, draw the opening on the wall face",
+     "check": "an own face in the wall"
+    },
+    {
+     "do": "p, click this face, push in by the wall thickness",
+     "check": "the opening is free"
+    },
+    {
+     "do": "Click outside with the select tool",
+     "check": "the group is closed"
+    }
+   ],
+   "usual_mistake": "Drawing with the group closed: the rectangle lies on the wall and cuts nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a row of equal posts or chairs",
+   "needs": "one finished part",
+   "steps": [
+    {
+     "do": "Select the part, Edit > Make Component, give a name",
+     "check": "one click selects all of it"
+    },
+    {
+     "do": "m, press ctrl, click a corner",
+     "check": "the original stays while you move"
+    },
+    {
+     "do": "Move along the red axis, type the distance, enter",
+     "check": "one copy"
+    },
+    {
+     "do": "Type 9x, enter",
+     "check": "nine copies in a row"
+    },
+    {
+     "do": "Change one of them after a double-click",
+     "check": "all change"
+    }
+   ],
+   "usual_mistake": "Clicking before typing 9x: the number then counts for nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn a profile into a moulding or a bowl",
+   "needs": "a path and a profile face",
+   "steps": [
+    {
+     "do": "Draw the profile at a right angle to the path",
+     "check": "a closed face"
+    },
+    {
+     "do": "Space, select the path edges",
+     "check": "they are highlighted"
+    },
+    {
+     "do": "Start Follow Me from the search",
+     "check": "the pointer changes"
+    },
+    {
+     "do": "Click the profile",
+     "check": "the shape follows the path"
+    },
+    {
+     "do": "Make a group",
+     "check": "a box around it"
+    }
+   ],
+   "usual_mistake": "Path and profile in different groups: nothing happens.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export a part for 3D printing",
+   "needs": "a finished part",
+   "steps": [
+    {
+     "do": "Select it, make one group",
+     "check": "a box around it"
+    },
+    {
+     "do": "Open Entity Info",
+     "check": "it says Solid Group or Solid Component"
+    },
+    {
+     "do": "Not solid: View > Face Style > Monochrome, look for dark faces and gaps, repair",
+     "check": "it says solid now"
+    },
+    {
+     "do": "Keep only this part selected; File > Export > 3D Model, type .stl",
+     "check": "the window Export Model"
+    },
+    {
+     "do": "Options: Export Only Current Selection, Binary, Millimeters",
+     "check": "the settings are shown"
+    },
+    {
+     "do": "Export with a new name",
+     "check": "the file exists"
+    },
+    {
+     "do": "Open it in the slicer",
+     "check": "the size is right"
+    }
+   ],
+   "usual_mistake": "Exporting in the unit of the model (metres or inches): the part is tiny.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Correct the size of a whole model",
+   "needs": "one edge with a known length",
+   "steps": [
+    {
+     "do": "Close all groups",
+     "check": "no dotted box"
+    },
+    {
+     "do": "t, click both ends of the known edge",
+     "check": "its length is in the box"
+    },
+    {
+     "do": "Type the right length with unit, enter",
+     "check": "a question about resizing"
+    },
+    {
+     "do": "Yes",
+     "check": "the model changes"
+    },
+    {
+     "do": "Measure another edge",
+     "check": "it fits too"
+    }
+   ],
+   "usual_mistake": "Doing it inside an open group: only the group changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Keep a large model tidy",
+   "needs": "a model with loose parts",
+   "steps": [
+    {
+     "do": "Make a group or component of each part",
+     "check": "one click selects a whole part"
+    },
+    {
+     "do": "Add tags such as Walls, Roof, Furniture",
+     "check": "they are in the Tags panel"
+    },
+    {
+     "do": "Select groups, choose the tag in Entity Info",
+     "check": "the tag is shown there"
+    },
+    {
+     "do": "Switch each eye off and on",
+     "check": "only the right parts vanish"
+    },
+    {
+     "do": "Set the view and tags, add a scene for each",
+     "check": "a tab for each scene"
+    }
+   ],
+   "usual_mistake": "Tagging loose edges instead of groups.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Place many parts from a list with Ruby",
+   "needs": "a list of positions and sizes",
+   "steps": [
+    {
+     "do": "Save the model under a new name",
+     "check": "the new name is in the title"
+    },
+    {
+     "do": "Write the .rb file with file.write: lengths with .mm, start_operation at the top, commit_operation at the end",
+     "check": "the file is there"
+    },
+    {
+     "do": "Open the Ruby console and load the file for the first two rows",
+     "check": "two parts at the right places"
+    },
+    {
+     "do": "Measure one",
+     "check": "the size is right"
+    },
+    {
+     "do": "Undo once, then run all rows",
+     "check": "as many groups as rows"
+    }
+   ],
+   "usual_mistake": "Numbers without a unit: Ruby takes them as inches.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

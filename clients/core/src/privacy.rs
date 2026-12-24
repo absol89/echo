@@ -11,7 +11,7 @@
 //! everything under them are never listed. The OS crates normalize roles
 //! (UI Automation control types, AT-SPI roles) before calling in here.
 
-use crate::protocol::{AxElement, DisplayInfo};
+use crate::protocol::{AxElement, DisplayInfo, SeenWord};
 
 /// One app instance. A pid alone can be reused; the start time pins it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -63,6 +63,192 @@ pub struct CapturePlan {
     pub keep: Option<Vec<[f64; 4]>>,
     /// Private mode: number of the target's windows in the frame.
     pub windows: Option<u32>,
+    /// The visible parts of password manager windows (global points), read
+    /// before the grab: blacked out of the frame in both scopes, before
+    /// encoding. Empty when the user turned it off.
+    pub hide: Vec<[f64; 4]>,
+    /// Hiding is on: the backend reads the windows again right after it
+    /// grabs the pixels and blacks out both sets (one that opened during
+    /// the grab is covered too).
+    pub hide_password_managers: bool,
+}
+
+impl CapturePlan {
+    /// `plan.hide` plus what `now` (the list read after the grab) adds, inside the region.
+    pub fn hidden_after_grab(&self, now: impl FnOnce() -> Vec<[f64; 4]>) -> Vec<[f64; 4]> {
+        let mut hide = self.hide.clone();
+        if self.hide_password_managers {
+            hide.extend(hidden_rects(&now(), self.region));
+        }
+        hide
+    }
+}
+
+/// Password managers and the system's password windows, by process name
+/// (the file name of the executable, case and punctuation ignored).
+pub const PASSWORD_MANAGER_APPS: &[&str] = &[
+    "1password",
+    "bitwarden",
+    "keepassxc",
+    "keepass",
+    "dashlane",
+    "lastpass",
+    "protonpass",
+    // Windows: the credential prompt (Windows Security).
+    "credentialuibroker",
+    // Linux: GNOME Passwords and Keys, its prompt, KDE Wallet Manager.
+    "seahorse",
+    "gcrprompter",
+    "kwalletmanager",
+];
+
+/// System password windows owned by a general process, by the exact window
+/// title (case and punctuation ignored), and only for these owners: Explorer
+/// shows Credential Manager, GNOME's Seahorse "Passwords and Keys", KDE's
+/// wallet daemon "KDE Wallet". A browser page with the same words in its
+/// title is not one.
+pub const PASSWORD_MANAGER_TITLES: &[(&str, &str)] = &[
+    ("explorer", "credentialmanager"),
+    ("seahorse", "passwordsandkeys"),
+    ("kwalletd", "kdewallet"),
+];
+
+fn squash(s: &str) -> String {
+    s.chars()
+        .filter(|c| c.is_alphanumeric())
+        .flat_map(char::to_lowercase)
+        .collect()
+}
+
+/// Whether a window belongs to a password manager: `exe` is the owner's
+/// executable path or name, `title` the window's title.
+pub fn is_password_manager(exe: &str, title: &str) -> bool {
+    let file = exe.rsplit(['/', '\\']).next().unwrap_or(exe);
+    let stem = file
+        .strip_suffix(".exe")
+        .or_else(|| file.strip_suffix(".EXE"))
+        .unwrap_or(file);
+    let app = squash(stem);
+    if !app.is_empty() && PASSWORD_MANAGER_APPS.iter().any(|m| app.starts_with(m)) {
+        return true;
+    }
+    let title = squash(title);
+    PASSWORD_MANAGER_TITLES
+        .iter()
+        .any(|(owner, t)| app.starts_with(owner) && title == *t)
+}
+
+/// The parts of `hide` inside `display`, for the plan.
+pub fn hidden_rects(hide: &[[f64; 4]], display: [f64; 4]) -> Vec<[f64; 4]> {
+    hide.iter().filter_map(|r| intersect(*r, display)).collect()
+}
+
+/// `rect` minus every rect in `above`: the part of a window that windows in
+/// front of it leave visible, as non-overlapping rects (empty when covered).
+pub fn visible_parts(rect: [f64; 4], above: &[[f64; 4]]) -> Vec<[f64; 4]> {
+    let mut parts = vec![rect];
+    for hole in above {
+        let mut next = Vec::with_capacity(parts.len() + 3);
+        for p in parts {
+            let Some([hx, hy, hw, hh]) = intersect(p, *hole) else {
+                next.push(p);
+                continue;
+            };
+            let [x, y, w, h] = p;
+            // Above, below, then left and right of the hole within its rows.
+            if hy > y {
+                next.push([x, y, w, hy - y]);
+            }
+            if hy + hh < y + h {
+                next.push([x, hy + hh, w, y + h - (hy + hh)]);
+            }
+            if hx > x {
+                next.push([x, hy, hx - x, hh]);
+            }
+            if hx + hw < x + w {
+                next.push([hx + hw, hy, x + w - (hx + hw), hh]);
+            }
+        }
+        parts = next;
+    }
+    parts
+}
+
+/// Password manager windows in a list ordered front to back, each as the
+/// parts no window in front of it covers. `is_vault` names a password
+/// manager window, `covers` a window whose pixels hide what is behind it
+/// (on screen, opaque, captured); `rect` gives a window's rect.
+pub fn visible_vaults<W>(
+    front_to_back: &[W],
+    is_vault: impl Fn(&W) -> bool,
+    covers: impl Fn(&W) -> bool,
+    rect: impl Fn(&W) -> [f64; 4],
+) -> Vec<[f64; 4]> {
+    let mut out = Vec::new();
+    let mut above: Vec<[f64; 4]> = Vec::new();
+    for w in front_to_back {
+        if is_vault(w) {
+            out.extend(visible_parts(rect(w), &above));
+        }
+        if covers(w) {
+            above.push(rect(w));
+        }
+    }
+    out
+}
+
+/// Echo: a tree (frame pixels) without what lies inside `hide` (global
+/// points): a node goes when all of it is hidden, or when its middle is and
+/// nothing under it stays.
+pub fn without_hidden(tree: Vec<AxNode>, hide: &[[f64; 4]], region: [f64; 4], frame: [u32; 2]) -> Vec<AxNode> {
+    if hide.is_empty() || region[2] <= 0.0 || region[3] <= 0.0 {
+        return tree;
+    }
+    let (sx, sy) = (frame[0] as f64 / region[2], frame[1] as f64 / region[3]);
+    let hide: Vec<[f64; 4]> = hide
+        .iter()
+        .map(|h| {
+            let (x, y) = ((h[0] - region[0]) * sx, (h[1] - region[1]) * sy);
+            [x - 1.0, y - 1.0, x + h[2] * sx + 1.0, y + h[3] * sy + 1.0]
+        })
+        .collect();
+    fn keep(mut n: AxNode, hide: &[[f64; 4]]) -> Option<AxNode> {
+        let [x, y, w, h] = n.rect.map(|v| v as f64);
+        let holds = |a: f64, b: f64| hide.iter().any(|r| a >= r[0] && b >= r[1] && a <= r[2] && b <= r[3]);
+        let whole = hide
+            .iter()
+            .any(|r| x >= r[0] && y >= r[1] && x + w <= r[2] && y + h <= r[3]);
+        n.children = n.children.into_iter().filter_map(|c| keep(c, hide)).collect();
+        (n.children.is_empty() && !holds(x + w / 2.0, y + h / 2.0) || !n.children.is_empty() && !whole).then_some(n)
+    }
+    tree.into_iter().filter_map(|n| keep(n, &hide)).collect()
+}
+
+/// Black out `hide` (global points) in a frame of `width` x `height` pixels
+/// that shows `region`; `bytes` pixels of `channels` bytes each, rows top
+/// first. Rounded outward, so no edge of a hidden window survives.
+pub fn black_out(pixels: &mut [u8], width: u32, height: u32, channels: usize, region: [f64; 4], hide: &[[f64; 4]]) {
+    if region[2] <= 0.0 || region[3] <= 0.0 {
+        return;
+    }
+    let sx = width as f64 / region[2];
+    let sy = height as f64 / region[3];
+    for r in hide {
+        let Some([x, y, w, h]) = intersect(*r, region) else {
+            continue;
+        };
+        let x0 = (((x - region[0]) * sx).floor().max(0.0) as usize).min(width as usize);
+        let y0 = (((y - region[1]) * sy).floor().max(0.0) as usize).min(height as usize);
+        let x1 = (((x + w - region[0]) * sx).ceil().max(0.0) as usize).min(width as usize);
+        let y1 = (((y + h - region[1]) * sy).ceil().max(0.0) as usize).min(height as usize);
+        for row in y0..y1 {
+            let start = (row * width as usize + x0) * channels;
+            let end = (row * width as usize + x1) * channels;
+            if let Some(line) = pixels.get_mut(start..end) {
+                line.fill(0);
+            }
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -85,23 +271,26 @@ fn intersect(a: [f64; 4], b: [f64; 4]) -> Option<[f64; 4]> {
 /// this app instance, pick the display showing the largest part of it.
 /// On equal areas keep the earlier display (primary first).
 pub(crate) fn private_display(binding: TargetBinding, displays: &[DisplayInfo], windows: &[WindowInfo]) -> Option<u32> {
-    for window in windows.iter().filter(|w| w.owner == binding && w.on_screen) {
-        let mut best = None;
-        let mut area = 0.0;
-        for d in displays {
-            let [x, y] = d.origin;
-            if let Some([_, _, w, h]) = intersect(window.rect, [x, y, d.width_pt, d.height_pt])
-                && w * h > area
-            {
-                area = w * h;
-                best = Some(d.id);
-            }
-        }
-        if best.is_some() {
-            return best;
+    windows
+        .iter()
+        .filter(|w| w.owner == binding && w.on_screen)
+        .find_map(|w| display_showing(w.rect, displays))
+}
+
+/// The display that shows the largest part of `rect`; on equal parts the earlier one (primary first).
+pub(crate) fn display_showing(rect: [f64; 4], displays: &[DisplayInfo]) -> Option<u32> {
+    let mut best = None;
+    let mut area = 0.0;
+    for d in displays {
+        let [x, y] = d.origin;
+        if let Some([_, _, w, h]) = intersect(rect, [x, y, d.width_pt, d.height_pt])
+            && w * h > area
+        {
+            area = w * h;
+            best = Some(d.id);
         }
     }
-    None
+    best
 }
 
 /// Decide what one frame may show.
@@ -116,6 +305,8 @@ pub fn plan_capture(
                 region: display_bounds,
                 keep: None,
                 windows: None,
+                hide: Vec::new(),
+                hide_password_managers: false,
             });
         }
         CaptureScope::Private { binding, .. } => *binding,
@@ -142,6 +333,8 @@ pub fn plan_capture(
         region,
         windows: Some(mine.len() as u32),
         keep: Some(mine),
+        hide: Vec::new(),
+        hide_password_managers: false,
     })
 }
 
@@ -217,8 +410,13 @@ pub struct AxNode {
     pub id: Option<String>,
     pub value: Option<String>,
     pub enabled: bool,
-    /// Password or other protected text: never listed, nor anything under it.
+    /// Password or other protected text: listed by role (`SECURE_ROLE`) and
+    /// frame only, never a name or value, and nothing under it is listed.
     pub secure: bool,
+    /// It has keyboard focus (UIA HasKeyboardFocus or the target's focus
+    /// window, AT-SPI STATE_FOCUSED). Read so the client knows when typing
+    /// would land in a password field; never sent.
+    pub focused: bool,
     pub owner: Option<TargetBinding>,
     pub rect: [i64; 4],
     /// A dialog, sheet or alert (AT-SPI dialog, alert or file chooser; a UI
@@ -226,6 +424,8 @@ pub struct AxNode {
     /// `dialog` of every element under it, as on macOS: the gate reads an OK
     /// button under "Delete Report 12? This cannot be undone." as a delete.
     pub dialog: bool,
+    /// Echo: `suggests`, `invalid` or both (`AxElement::marks`).
+    pub marks: Option<String>,
     pub children: Vec<AxNode>,
 }
 
@@ -272,7 +472,74 @@ pub fn dialog_text(d: &AxNode, binding: TargetBinding) -> String {
     out.join(" ").chars().take(DIALOG_LIMIT).collect()
 }
 
+/// Echo: how much of a program's tree a backend reads (nodes, levels). A tree
+/// that was cut off there may hide a password field further on.
+pub const TREE_NODES: usize = 3000;
+pub const TREE_LEVELS: usize = 40;
+
+/// Echo: where the password fields on the screen are, in frame pixels. None when
+/// the tree was cut off: then nobody knows.
+pub fn secure_rects(roots: &[AxNode]) -> Option<Vec<[i64; 4]>> {
+    let mut out = Vec::new();
+    let mut todo: Vec<(&AxNode, usize)> = roots.iter().map(|n| (n, 0)).collect();
+    let mut nodes = 0;
+    while let Some((n, level)) = todo.pop() {
+        nodes += 1;
+        if nodes >= TREE_NODES || level >= TREE_LEVELS {
+            return None;
+        }
+        if n.secure && n.rect[2] > 0 && n.rect[3] > 0 {
+            out.push(n.rect);
+        }
+        todo.extend(n.children.iter().map(|c| (c, level + 1)));
+    }
+    Some(out)
+}
+
+/// Echo: what may be told of the words read in the picture: only those in a
+/// window of `target` (nothing of another program that lies over it or beside
+/// it), and none that touches a password field, whatever is shown in it.
+/// `windows` as they were when the picture was taken, topmost first.
+pub fn words_told(
+    lines: Vec<Vec<SeenWord>>,
+    secure: &[[i64; 4]],
+    windows: &[WindowInfo],
+    target: TargetBinding,
+    region: [f64; 4],
+    frame: [u32; 2],
+) -> Vec<Vec<SeenWord>> {
+    const NEAR: f64 = 4.0;
+    let told = |w: &SeenWord| {
+        let SeenWord(_, x, y, width, height) = *w;
+        let hidden = secure.iter().any(|r| {
+            let [sx, sy, sw, sh] = r.map(|v| v as f64);
+            x < sx + sw + NEAR && sx < x + width + NEAR && y < sy + sh + NEAR && sy < y + height + NEAR
+        });
+        let px = region[0] + (x + width / 2.0) * region[2] / frame[0].max(1) as f64;
+        let py = region[1] + (y + height / 2.0) * region[3] / frame[1].max(1) as f64;
+        let on_top = windows
+            .iter()
+            .find(|i| i.on_screen && px >= i.rect[0] && px < i.rect[0] + i.rect[2] && py >= i.rect[1] && py < i.rect[1] + i.rect[3]);
+        !hidden && on_top.is_some_and(|i| i.owner == target)
+    };
+    lines
+        .into_iter()
+        .map(|line| line.into_iter().filter(|w| told(w)).collect::<Vec<_>>())
+        .filter(|line| !line.is_empty())
+        .collect()
+}
+
 pub const MAX_ELEMENTS: usize = 150;
+/// The role of a password field in the element table. The brain reads it as
+/// a text field that always asks (credentials) and keeps no text with it.
+pub const SECURE_ROLE: &str = "password";
+/// The error of a line that would type into a password field without the
+/// user's yes on that line (`WireCommand::confirmed`). Nothing is typed.
+pub const SECURE_FIELD: &str = "secure_field";
+/// The error of an element line on a password row in Background mode: it
+/// would focus the field and bring the app to the front. A click into the
+/// field (Background keys follow it) and then a confirmed `type` work.
+pub const SECURE_BACKGROUND_FOCUS: &str = "background_focus: a password field is focused before typing, which would steal the foreground in Background mode; click it, then type";
 const CONTROLS: [&str; 13] = [
     "button", "field", "link", "tab", "menuitem", "cell", "row", "checkbox", "radio", "combobox", "slider", "document",
     "terminal",
@@ -284,19 +551,28 @@ const CONTENT: [&str; 2] = ["text", "image"];
 /// dialog controls first (never truncated by background list/table cells), then
 /// primary enabled controls, then named/unnamed list rows & cells, then disabled
 /// controls, then text and images, each in reading order; at most 150 (`truncated`
-/// when more). Nodes of other processes, secure fields and their subtrees, and
-/// nodes whose centre is outside the frame are dropped.
+/// when more). Nodes of other processes and their subtrees, everything under a
+/// password field, and nodes whose centre is outside the frame are dropped. A
+/// password field itself is listed by role (`SECURE_ROLE`) and frame only, so
+/// the brain's gate can tell that a click or typing lands in one; its name and
+/// value never leave.
 pub fn element_table(roots: &[AxNode], binding: TargetBinding, frame: [u32; 2]) -> (Vec<AxElement>, bool) {
     type Found<'a> = Vec<(u8, &'a AxNode, Option<String>)>;
     let mut found: Found = Vec::new();
     /// `dialog`: the text of the innermost dialog `n` sits in. A dialog with
     /// no text keeps the one around it: the field is never dropped.
     fn walk<'a>(n: &'a AxNode, binding: TargetBinding, frame: [u32; 2], dialog: Option<&str>, out: &mut Found<'a>) {
-        if n.secure || n.owner != Some(binding) {
+        if n.owner != Some(binding) {
             return; // the whole subtree
         }
         let (cx, cy) = (n.rect[0] + n.rect[2] / 2, n.rect[1] + n.rect[3] / 2);
         let inside = cx >= 0 && cy >= 0 && cx < frame[0] as i64 && cy < frame[1] as i64;
+        if n.secure {
+            if inside && n.rect[2] > 1 && n.rect[3] > 1 {
+                out.push((if n.enabled { 1 } else { 4 }, n, None));
+            }
+            return; // nothing under it
+        }
         let group = if CONTROLS.contains(&n.role.as_str()) {
             if !n.enabled {
                 Some(4)
@@ -332,23 +608,57 @@ pub fn element_table(roots: &[AxNode], binding: TargetBinding, frame: [u32; 2]) 
         .into_iter()
         .take(MAX_ELEMENTS)
         .enumerate()
-        .map(|(i, (_, n, dialog))| AxElement {
-            n: Some(i as u32 + 1),
-            role: n.role.clone(),
-            title: n.title.clone(),
-            label: n.label.clone(),
-            placeholder: n.placeholder.clone(),
-            id: n.id.clone(),
-            value: n.value.clone(),
-            enabled: (!n.enabled).then_some(false),
-            dialog,
-            x: n.rect[0],
-            y: n.rect[1],
-            w: n.rect[2],
-            h: n.rect[3],
+        .map(|(i, (_, n, dialog))| {
+            if n.secure {
+                // Role and frame only: no name, value or dialog text.
+                AxElement {
+                    n: Some(i as u32 + 1),
+                    role: SECURE_ROLE.to_string(),
+                    x: n.rect[0],
+                    y: n.rect[1],
+                    w: n.rect[2],
+                    h: n.rect[3],
+                    ..Default::default()
+                }
+            } else {
+                AxElement {
+                    n: Some(i as u32 + 1),
+                    role: n.role.clone(),
+                    title: n.title.clone(),
+                    label: n.label.clone(),
+                    placeholder: n.placeholder.clone(),
+                    id: n.id.clone(),
+                    value: n.value.clone(),
+                    enabled: (!n.enabled).then_some(false),
+                    dialog,
+                    marks: n.marks.clone(),
+                    x: n.rect[0],
+                    y: n.rect[1],
+                    w: n.rect[2],
+                    h: n.rect[3],
+                }
+            }
         })
         .collect();
     (table, truncated)
+}
+
+/// Whether typing would land in a password field of the bound target: one
+/// that has keyboard focus, or the one under `clicked` (the last click, in
+/// the frame pixels the tree was read in). Only roles, frames and focus are
+/// read; other processes' nodes are skipped.
+pub fn types_into_secure(roots: &[AxNode], binding: TargetBinding, clicked: Option<(i64, i64)>) -> bool {
+    fn walk(n: &AxNode, binding: TargetBinding, clicked: Option<(i64, i64)>) -> bool {
+        if n.owner != Some(binding) {
+            return false;
+        }
+        if n.secure {
+            let [x, y, w, h] = n.rect;
+            return n.focused || clicked.is_some_and(|(cx, cy)| cx >= x && cy >= y && cx < x + w && cy < y + h);
+        }
+        n.children.iter().any(|c| walk(c, binding, clicked))
+    }
+    roots.iter().any(|r| walk(r, binding, clicked))
 }
 
 /// `client.state.frontmost_app`: the target's name when it is frontmost, else
@@ -402,7 +712,9 @@ mod tests {
             CapturePlan {
                 region: [0.0, 0.0, 1920.0, 1080.0],
                 keep: None,
-                windows: None
+                windows: None,
+                hide: Vec::new(),
+                hide_password_managers: false,
             }
         );
     }
@@ -481,11 +793,17 @@ mod tests {
     }
 
     #[test]
-    fn element_table_holds_only_the_target_and_skips_secure_fields() {
+    fn element_table_holds_only_the_target_and_lists_password_fields_by_role_and_frame_only() {
         let mut login = node("group", "login", APP, [0, 0, 400, 300]);
         let mut password = node("field", "Password", APP, [10, 50, 200, 20]);
         password.secure = true;
+        password.label = Some("Your password".into());
+        password.placeholder = Some("hunter2 hint".into());
+        password.id = Some("pw".into());
+        password.value = Some("hunter2".into());
         password.children.push(node("text", "inner", APP, [12, 52, 10, 10]));
+        let mut other_pw = node("field", "Other password", OTHER, [10, 250, 200, 20]);
+        other_pw.secure = true;
         let mut disabled = node("button", "Later", APP, [10, 10, 50, 20]);
         disabled.enabled = false;
         login.children = vec![
@@ -495,22 +813,41 @@ mod tests {
             disabled,
             node("field", "User", APP, [10, 20, 200, 20]),
             node("button", "Other app", OTHER, [10, 200, 60, 20]),
+            other_pw,
             node("button", "Offscreen", APP, [5000, 5000, 10, 10]),
         ];
         let (table, truncated) = element_table(&[login], APP, [400, 300]);
         let names: Vec<_> = table
             .iter()
-            .map(|e| (e.n.unwrap(), e.title.clone().unwrap(), e.enabled))
+            .map(|e| (e.n.unwrap(), e.role.as_str(), e.title.clone(), e.enabled))
             .collect();
         assert_eq!(
             names,
             vec![
-                (1, "User".to_string(), None),
-                (2, "Sign in".to_string(), None),
-                (3, "Later".to_string(), Some(false)),
-                (4, "Welcome".to_string(), None),
+                (1, "field", Some("User".to_string()), None),
+                (2, SECURE_ROLE, None, None),
+                (3, "button", Some("Sign in".to_string()), None),
+                (4, "button", Some("Later".to_string()), Some(false)),
+                (5, "text", Some("Welcome".to_string()), None),
             ]
         );
+        // The password row: role and frame, nothing else, nothing under it.
+        assert_eq!(
+            table[1],
+            AxElement {
+                n: Some(2),
+                role: "password".into(),
+                x: 10,
+                y: 50,
+                w: 200,
+                h: 20,
+                ..Default::default()
+            }
+        );
+        let wire = serde_json::to_string(&table).unwrap();
+        for secret in ["hunter2", "Your password", "\"pw\"", "inner", "Other password"] {
+            assert!(!wire.contains(secret), "{secret} leaked: {wire}");
+        }
         assert!(!truncated);
         let many: Vec<AxNode> = (0..200).map(|i| node("button", "b", APP, [i, 0, 1, 1])).collect();
         let (table, truncated) = element_table(&many, APP, [400, 300]);
@@ -563,6 +900,10 @@ mod tests {
             "omitted outside"
         );
         assert_eq!(serde_json::to_value(ok).unwrap()["dialog"], text);
+        // The password row in it: role and frame only, no dialog text.
+        let pw = table.iter().find(|e| e.role == SECURE_ROLE).unwrap();
+        assert_eq!((pw.title.as_deref(), pw.dialog.as_deref()), (None, None));
+        assert!(!serde_json::to_string(&table).unwrap().contains("hunter2"));
     }
 
     #[test]
@@ -582,12 +923,133 @@ mod tests {
     }
 
     #[test]
+    fn typing_lands_in_a_password_field_when_it_has_focus_or_was_clicked() {
+        let mut window = node("window", "Sign in", APP, [0, 0, 400, 300]);
+        let mut password = node("field", "Password", APP, [10, 50, 200, 20]);
+        password.secure = true;
+        let mut foreign = node("field", "Other", OTHER, [10, 200, 200, 20]);
+        foreign.secure = true;
+        foreign.focused = true;
+        let mut user = node("field", "User", APP, [10, 20, 200, 20]);
+        user.focused = true;
+        window.children = vec![user, password, foreign];
+        let roots = [window];
+        assert!(!types_into_secure(&roots, APP, None), "a focused plain field");
+        assert!(
+            types_into_secure(&roots, APP, Some((20, 55))),
+            "clicked into the password field"
+        );
+        assert!(
+            !types_into_secure(&roots, APP, Some((20, 25))),
+            "clicked into the user field"
+        );
+        assert!(
+            !types_into_secure(&roots, APP, Some((20, 205))),
+            "another app's field is never read"
+        );
+        let mut focused = roots.clone();
+        focused[0].children[1].focused = true;
+        assert!(types_into_secure(&focused, APP, None), "the password field has focus");
+        assert!(types_into_secure(&focused, APP, Some((20, 25))));
+    }
+
+    #[test]
     fn other_apps_names_never_reach_the_wire() {
         assert_eq!(frontmost_for_wire(Some(APP), &private()), Some("FixtureApp".into()));
         assert_eq!(frontmost_for_wire(Some(OTHER), &private()), None);
         assert_eq!(
             frontmost_for_wire(Some(OTHER), &CaptureScope::FullScreen { display: 1 }),
             None
+        );
+    }
+
+    #[test]
+    fn password_managers_are_known_by_process_name_or_system_title() {
+        for exe in [
+            r"C:\Program Files\1Password\app\8\1Password.exe",
+            r"C:\Program Files\Bitwarden\Bitwarden.exe",
+            r"C:\Program Files\KeePassXC\KeePassXC.exe",
+            r"C:\Program Files\KeePass Password Safe 2\KeePass.exe",
+            "Dashlane.exe",
+            "LastPass.exe",
+            r"C:\Program Files\Proton\Pass\Proton Pass.exe",
+            r"C:\Windows\System32\CredentialUIBroker.exe",
+            "/usr/bin/keepassxc",
+            "/opt/1Password/1password",
+            "/usr/bin/seahorse",
+            "/usr/libexec/gcr-prompter",
+            "/usr/bin/kwalletmanager5",
+        ] {
+            assert!(is_password_manager(exe, ""), "{exe}");
+        }
+        assert!(is_password_manager(r"C:\Windows\explorer.exe", "Credential Manager"));
+        assert!(is_password_manager("/usr/bin/kwalletd6", "KDE Wallet"));
+        for (exe, title) in [
+            (r"C:\Windows\System32\notepad.exe", "passwords.txt - Notepad"),
+            ("/usr/bin/FixtureApp", "FixtureApp"),
+            (r"C:\Program Files\Mozilla Firefox\firefox.exe", "Bitwarden blog"),
+            // The title rule is for the system's own windows, with the exact title.
+            (r"C:\Program Files\Mozilla Firefox\firefox.exe", "Credential Manager"),
+            (r"C:\Windows\explorer.exe", "Credential Manager tips"),
+            ("/usr/bin/FixtureApp", "Passwords and Keys"),
+            ("", ""),
+        ] {
+            assert!(!is_password_manager(exe, title), "{exe} {title}");
+        }
+    }
+
+    #[test]
+    fn only_the_visible_part_of_a_vault_is_hidden() {
+        let vault = [0.0, 0.0, 100.0, 100.0];
+        // Nothing in front: the whole window.
+        assert_eq!(visible_parts(vault, &[]), vec![vault]);
+        // A browser over its right half: the left half only.
+        assert_eq!(
+            visible_parts(vault, &[[50.0, -10.0, 200.0, 200.0]]),
+            vec![[0.0, 0.0, 50.0, 100.0]]
+        );
+        // Fully covered: nothing.
+        assert!(visible_parts(vault, &[[-1.0, -1.0, 102.0, 102.0]]).is_empty());
+        // A hole in the middle: four pieces that cover the rest exactly.
+        let parts = visible_parts(vault, &[[40.0, 40.0, 20.0, 20.0]]);
+        let area: f64 = parts.iter().map(|r| r[2] * r[3]).sum();
+        assert_eq!(area, 100.0 * 100.0 - 20.0 * 20.0);
+        assert!(parts.iter().all(|r| intersect(*r, [40.0, 40.0, 20.0, 20.0]).is_none()));
+    }
+
+    #[test]
+    fn a_vault_under_another_window_is_hidden_only_where_it_shows() {
+        // Front to back: a FixtureApp window (the Private-mode target, say),
+        // a 1Password window under it, a see-through overlay that covers nothing.
+        struct W(&'static str, [f64; 4], bool);
+        let list = [
+            W("FixtureApp", [100.0, 0.0, 400.0, 300.0], true),
+            W("overlay", [0.0, 0.0, 2000.0, 2000.0], false),
+            W("1Password", [0.0, 0.0, 300.0, 200.0], true),
+        ];
+        let hidden = visible_vaults(&list, |w| w.0 == "1Password", |w| w.2, |w| w.1);
+        assert_eq!(hidden, vec![[0.0, 0.0, 100.0, 200.0]]);
+    }
+
+    #[test]
+    fn black_out_clears_every_pixel_of_a_hidden_window() {
+        // A 4x2 RGB frame showing region (100, 50) 8x4 points: 2 points a pixel.
+        let mut px = vec![200u8; 4 * 2 * 3];
+        black_out(&mut px, 4, 2, 3, [100.0, 50.0, 8.0, 4.0], &[[103.0, 50.0, 2.0, 2.0]]);
+        // Points 103..105 are pixels 1 (from 1.5 down) to 3 (from 2.5 up), row 0 only.
+        let row0: Vec<u8> = px[..12].to_vec();
+        assert_eq!(row0, [200, 200, 200, 0, 0, 0, 0, 0, 0, 200, 200, 200]);
+        assert!(px[12..].iter().all(|&v| v == 200));
+        // Outside the region: nothing changes.
+        let mut px2 = vec![9u8; 4 * 2 * 4];
+        black_out(&mut px2, 4, 2, 4, [0.0, 0.0, 4.0, 2.0], &[[10.0, 10.0, 5.0, 5.0]]);
+        assert!(px2.iter().all(|&v| v == 9));
+        assert_eq!(
+            hidden_rects(
+                &[[-10.0, 0.0, 20.0, 5.0], [50.0, 50.0, 1.0, 1.0]],
+                [0.0, 0.0, 30.0, 30.0]
+            ),
+            vec![[0.0, 0.0, 10.0, 5.0]]
         );
     }
 }

@@ -1,0 +1,559 @@
+{
+ "format": 1,
+ "app": "zoom",
+ "sends_with_enter": true,
+ "name": "Zoom Workplace",
+ "seen_version": null,
+ "docs_version": "Zoom desktop app for Windows, articles read 2026-12-22",
+ "note": "Shortcuts are the Windows defaults; the user can change them in Settings, Keyboard Shortcuts. Many work only while the Zoom meeting window is in front. Nothing here joins, starts, calls, shares, sends or invites.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "tab Home",
+    "button Schedule"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_event": {
+   "kind": "dialog",
+   "mark": [
+    "window New event",
+    "button Save"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings_recording": {
+   "kind": "page",
+   "mark": [
+    "text Local recording storage",
+    "button Change",
+    "button Open"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "recordings": {
+   "kind": "page",
+   "mark": [
+    "tab Computer recordings",
+    "text Meeting recordings"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button Schedule"
+   ],
+   "to": "new_event",
+   "names": {
+    "en": [
+     "Schedule"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Meeting shortcuts need the meeting window in front; click an empty part of it first if a key does nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+a turns the user's microphone on or off, and alt+v the camera; the same key does both directions.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Read whether the button says Mute or Unmute before pressing alt+a: it only flips the state.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+h shows or hides the chat of the meeting, and alt+u the list of participants.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+s opens the window for sharing the screen, or stops sharing; it works only while the meeting controls have the focus.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+t pauses and goes on with sharing, also only while the meeting controls have the focus; ctrl+alt+shift puts it there.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+y raises or lowers the hand.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+f1 shows the speaker large and alt+f2 shows everyone in a grid; pageup and pagedown turn the grid's pages.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+f goes to full screen and back.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Pressing alt alone switches whether the meeting controls stay visible; without it they hide by themselves.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+q asks whether to end or leave the meeting; for the host, ending closes it for everybody.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+m mutes everyone else and works only for the host.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+r starts or stops a recording on this PC, alt+c one in the cloud, and alt+p pauses it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+shift+i copies the invitation link without sending it; alt+i opens the window for inviting people.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Settings, Keyboard Shortcuts can let a shortcut work also while another program is in front; without that it does not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+n switches to the next camera.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+shift+4 to alt+shift+9 send reactions that everyone sees, so do not press them to try something.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In Zoom's phone part ctrl+p calls a marked number at once: it is not print there.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In team chat ctrl+n begins a new chat and ctrl+up or ctrl+down goes to the previous or next one.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+f goes to the search of the Zoom window and ctrl+tab to the next tab.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+1, ctrl+2 and so on open the tabs of the Zoom window by their order.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "If Home is not in the bar at the top, it is under More.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With a connected calendar, Schedule is on Home and opens New event; without one, it is under Meetings, add, Create event.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving a meeting with invited people asks Send or Don't send: Don't send mails nothing, but the meeting still shows in their calendars.",
+   "screen": "new_event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without a connected calendar, saving a meeting sends nothing to anybody.",
+   "screen": "new_event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Recordings on the PC go to Documents, in the folder Zoom, with one folder for each meeting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings, Recording shows the folder for recordings; Open shows it and Change picks another one.",
+   "screen": "settings_recording",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A recording folder on a network drive or in the cloud can damage the recording; a folder on the PC is right.",
+   "screen": "settings_recording",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Zoom lists a recording made on a PC only on that PC, under Home, Open recordings; the video file itself can be copied.",
+   "screen": "recordings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file double_click_to_convert_01.zoom is a recording not finished yet: double-clicking it turns it into a video.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The meeting chat is saved under the three dots at the top of the chat, Save Chat, if the host allows it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A saved chat is a text file in the meeting's own folder inside Documents, Zoom.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When sharing a video, tick Share sound, or the others see it without sound.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Optimize for video sharing makes films smooth but text unclear: switch it off for documents.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The page zoom.us/test leads through a test of video, loudspeaker and microphone and then into a test meeting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Background or blur: arrow beside Video, Video & effect settings, Virtual backgrounds; in a running meeting others see the change at once.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060387"
+  }
+ ],
+ "programs": {
+  "open_test_meeting_page": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://zoom.us/test\"",
+    "wait for \"Zoom\" 10"
+   ],
+   "after": {
+    "window": "Zoom"
+   },
+   "changes": "none",
+   "note": "Only opens the page. Pressing Join there starts a test meeting: only if the user asked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_schedule_form": {
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Schedule\"",
+    "wait for \"New event\" 8"
+   ],
+   "after": {
+    "see": [
+     "New event",
+     "Save"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the form; nothing is saved.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_zoom": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "zoom"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "wait for \"{text}\" 5"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "note": "For the main Zoom window, not a meeting. Stops at the list of hits.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_recordings_list": {
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Open recordings\"",
+    "wait for \"Computer recordings\" 8",
+    "click @\"Computer recordings\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see": "Computer recordings"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_recordings_folder": {
+   "args": [],
+   "needs": {
+    "file": "Documents\\Zoom"
+   },
+   "lines": [
+    "open \"Documents\\Zoom\"",
+    "wait for \"Zoom\" 5"
+   ],
+   "after": {
+    "window": "Zoom"
+   },
+   "changes": "none",
+   "note": "The default place; another one may be set in Settings, Recording.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Prepare a meeting for the user to check",
+   "needs": "title, date, start, length, and perhaps who should come",
+   "steps": [
+    {
+     "do": "On Home click Schedule",
+     "check": "New event opens"
+    },
+    {
+     "do": "Write the title",
+     "check": "it shows in the form"
+    },
+    {
+     "do": "Set date, start and end",
+     "check": "day and times are right, also the time zone"
+    },
+    {
+     "do": "Add people only if the user named them",
+     "check": "each one shows with full name or address"
+    },
+    {
+     "do": "Open Settings in the form for passcode or waiting room if asked",
+     "check": "the choices show as asked"
+    },
+    {
+     "do": "Stop and ask the user before Save: with people in it, the next question can send the invitations",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Choosing Send in the question after Save when the user only wanted the meeting in the calendar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Test sound and camera before a meeting",
+   "needs": "nothing; the user should be at the PC",
+   "steps": [
+    {
+     "do": "Tell the user that a test with camera and microphone will start, and wait for a yes",
+     "check": "the user has answered"
+    },
+    {
+     "do": "Open https://zoom.us/test and choose Join",
+     "check": "the Zoom test window opens"
+    },
+    {
+     "do": "Follow the questions about the loudspeaker and the microphone, one by one",
+     "check": "the user says they hear the sound and their voice"
+    },
+    {
+     "do": "Leave with alt+q",
+     "check": "the test window is closed"
+    }
+   ],
+   "usual_mistake": "Trying it out in the real meeting, where everybody hears it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare sharing one window in a meeting",
+   "needs": "a running meeting, and which window to show",
+   "steps": [
+    {
+     "do": "Close or hide everything private on the screen",
+     "check": "only what may be seen is open"
+    },
+    {
+     "do": "Click Share in the controls of the meeting",
+     "check": "a window with screens and programs opens"
+    },
+    {
+     "do": "Choose the single window, not the whole screen",
+     "check": "only that window is marked"
+    },
+    {
+     "do": "Tick Share sound only for a video with sound",
+     "check": "the choice shows"
+    },
+    {
+     "do": "Stop and ask the user: after the next click everybody sees it",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Sharing the whole screen, so that messages and mails show up in front of everybody.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find and open a recording",
+   "needs": "the meeting's name or date",
+   "steps": [
+    {
+     "do": "On Home click Open recordings",
+     "check": "the page with recordings opens"
+    },
+    {
+     "do": "Choose Computer recordings",
+     "check": "recordings made on this PC are listed"
+    },
+    {
+     "do": "Look for the title and the date",
+     "check": "the right line is found"
+    },
+    {
+     "do": "Click its title",
+     "check": "the video plays in the PC's own player"
+    }
+   ],
+   "usual_mistake": "Looking on another PC: recordings stay on the PC where they were made.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Finish a recording that is not a video yet",
+   "needs": "the meeting's folder",
+   "steps": [
+    {
+     "do": "Open Documents, Zoom and the folder of the meeting",
+     "check": "its files show"
+    },
+    {
+     "do": "Look for double_click_to_convert_01.zoom",
+     "check": "the file is there"
+    },
+    {
+     "do": "Double-click it",
+     "check": "a window shows the progress"
+    },
+    {
+     "do": "Wait until it is done",
+     "check": "a video file is in the folder"
+    }
+   ],
+   "usual_mistake": "Switching the PC off while it converts, or deleting the .zoom file because no video is there yet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save the chat of a running meeting",
+   "needs": "the meeting is still running and the host allows saving",
+   "steps": [
+    {
+     "do": "Press alt+h",
+     "check": "the chat is open"
+    },
+    {
+     "do": "Click the three dots at its top and choose Save Chat",
+     "check": "a note says that it was saved"
+    },
+    {
+     "do": "Look into Documents, Zoom, the meeting's folder",
+     "check": "a text file with the chat is there"
+    }
+   ],
+   "usual_mistake": "Waiting until the meeting has ended.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "names": {
+  "Schedule": {
+   "es": "Programar",
+   "from": "docs"
+  },
+  "New event": {
+   "es": "Nuevo evento",
+   "from": "docs"
+  }
+ }
+}

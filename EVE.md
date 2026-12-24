@@ -11,15 +11,22 @@ What is different here:
   that Echo Vision writes on this PC. A planner with your own API key can still be picked in Echo's menu.
   - Each step takes seconds to minutes. `bridge/logs/bridge.log` shows provider, mode and time per step on lines with
     `[eve-planner]`, never what was asked or seen.
-  - Typed tasks and push to talk need Live on, because the path without Live plans with pixel positions. Echo asks for
-    that and never opens the microphone by itself.
+  - Typed tasks and push to talk work with Live off. Echo then uses the same planning path as Live with the microphone
+    closed; the path that plans with pixel positions is never used with Eve.
+  - While Echo Vision is still loading, a request waits up to 5 minutes and the bar says so. Loading does not count as time
+    for looking at the screen, and Esc twice ends the wait.
+  - Talk during a task never holds it up: Eve is asked what was meant while the task goes on, and talk that is not for Echo,
+    or that could not be made out, changes nothing. What you add or answer is followed. The first request is kept word for
+    word, and Echo goes through every part of it again before it says it is done.
+  - The log names the kind of each step, how long it took, why it did not run, waits for you, and why a request was
+    cancelled. It never holds what was typed, said or on the screen.
   - The risk check before a click runs offline (`decider = "local"`). Whether a whole task is done is asked through Eve.
   - Echo waits for the whole sentence before planning, and a spoken "stop" never waits for the planner.
-  - Using the PC never pauses a request. If another window is in front when a step is ready, or you typed or clicked in the
-    window since the picture that a typed step was planned on, Echo looks again and goes on.
-  - A key or mouse press stops Echo's typing at once. It types the rest when you are done, if the same field still has the
-    keyboard and you did not type or click in that window. Otherwise it looks again, knowing how many characters went out.
-    The log says how many, never the text.
+  - Using the PC never pauses a request. If you typed or clicked in Echo's window since the picture that a typed step was
+    planned on, Echo looks again and goes on.
+  - A key or mouse press stops Echo's typing at once. When you rest, Echo goes back to the same field and types the rest,
+    if the text there is still as it left it. Otherwise it looks again, knowing the window and the words that are left, and
+    opens no new one for them. The log says how many characters, never the text.
   - On a graphics card that needs more than 1.5 seconds for a new screenshot, a look at the screen that has started runs
     to its end, and step checks wait longer, up to 25 seconds. On a faster card those
     limits stay short. On every card one request to the local model may take 30 seconds (it was 8 or 10) and finding a
@@ -33,13 +40,18 @@ What is different here:
 
 - **The pointer stays yours.** For a click, double-click, drag or scroll Echo borrows the Windows pointer and puts it
   back where you had it, moved on by what your hand did meanwhile. A hover keeps it until Echo's next click or the end of
-  the task, unless you move it. Before it clicks or types, Echo waits until no mouse button or modifier key is down,
+  the task, unless you move it. A click holds the button for 80 ms, as Echo 1.0.5 does, because some programs miss a
+  shorter one; if your hand is moving, the press stays on its place. Before it clicks or types, Echo waits until no mouse button or modifier key is down,
   you finished typing 2 seconds ago, and your last click or scroll was 0.35 seconds ago; after 25 seconds without such
-  a gap it looks again. A key or click of
-  yours cuts a line that Echo is typing short, and Echo looks again. Echo's arrow stays where it last worked, and
+  a gap it looks again. A key or click of yours cuts a line that Echo is typing short; it types the rest when it
+  safely can, as described above, and looks again otherwise. Echo's arrow stays where it last worked, and
   the Windows pointer stays visible (`ECHO_HIDE_CURSOR=1` hides it while Echo acts, as upstream does).
-  - Not solved yet: Echo works in the window in front. Its click brings that window forward, and what you type next
-    goes there.
+  - Echo keeps to its own window. It never types or clicks in a window you switched to. When you rest for 2 seconds it
+    brings its window forward, does the step, and gives you yours back while it thinks. If you type just then, the first
+    key can still land in Echo's window; yours comes back at once and Echo looks again. After two steps in a row that could
+    not run, the bar says what Echo needs.
+  - `open` for an app that this request opened before brings that window back, unless you asked for another one. A
+    Calculator that is already open is used too. Other open windows are left alone, since they may hold your own text.
 - **Echo remembers your last 5 requests** for 30 minutes, with the app and window each ended in, so "write this" goes to
   the document you just opened. Every planner and the voice step read them as untrusted data; the new request and the screen
   win. Typed text is kept only as a length, and passwords are left out. It is in memory only: closing Echo or pressing Esc twice
@@ -47,19 +59,45 @@ What is different here:
 - **AltGr+Space opens Echo.** Ctrl+Alt+Space also works unless another program, such as the Claude app, holds it. Echo's bar
   finds the right Alt key with a keyboard hook and keeps only that Space from the app in front. The hook gets no keys while
   a window running as administrator has focus.
-- **Files and scripts ask first.** Lines that act without a click (`file.*`, `blender.run`, `photoshop.run`,
-  `aftereffects.run`, `premiere.timeline`) use the same question as risky clicks; only `file.list` runs by itself. Stopping
-  Echo also ends a running Blender or After Effects script. Photoshop itself finishes a script it has already started.
+- **One question when Echo starts.** May Echo read files and close programs until it is closed? It says that what it reads
+  goes to the chosen provider. Only your own click on that question counts, the answer is never saved, and the question does
+  not take the keyboard. After "Ask each time", or no answer for 2 minutes, Echo asks at every such step.
+  - It covers `file.read`, `file.find`, scripts that only look but can read files, and closing programs.
+  - Echo never asks for: the text of web pages and the window it works in, `file.list` (names only), public pages with
+    `web.read`, `pc.info`, and scripts that only calculate.
+  - These keep their own question every time: passwords, cards, signatures, payments, sending, deleting, changing files,
+    scripts that write, closing something with unsaved work, and shutting down.
+- **Files and scripts ask first.** Lines that act without a click (`file.*`, `python.run`, `blender.run`, `photoshop.run`,
+  `aftereffects.run`, `premiere.timeline`) use the same question as risky clicks, whatever the menu's "Ask me before" says.
+  What only looks runs by itself: `file.list`, `web.read` and `pc.info`. `file.read`, `file.find` and a `python.run` that
+  calls none of the helpers that write but can read files follow the answer to the question at the start. The box refuses to write a file outside those helpers. `file.read` and `web.read` give what
+  they read to the chosen provider. `web.read` opens at most 8 public pages. Stopping Echo also ends a running Blender or
+  After Effects script. Photoshop itself finishes a script it has already started.
+- **Some things ask every time** (from Freefall 0.3.1), also with "Ask me before" turned down: typing into or clicking a
+  password, card or signature field, and a button that pays. A password you gave in the request asks once too, and the Return
+  right after it does not. A plain "Sign in" button opens a sign-in page without a question. The program itself says which
+  field is a password field; Echo lists it by its place only and refuses to type there without your yes.
+- **Password managers are black.** The windows of 1Password, Bitwarden, KeePass, KeePassXC, Dashlane, LastPass, Proton Pass,
+  Credential Manager and the Windows password prompt are black in every picture, and the names inside them are left out of
+  the list of controls. A password manager that is a browser extension is not covered.
+- **Typed text is not written down.** Logs, task notes and the optional recorder (`ECHO_RECORD=1`) keep only its length and
+  kind (`src/freefall/typed_text.py`). The request itself is kept as you wrote it.
 - **Live waits for the user.** Upstream's bar turns Live, and so the microphone, on as soon as it connects, and turns it
   back on after a restart of Echo's brain. Both are removed, with every planner and however Echo is started: from Eve, by
-  "Start with Windows", by a double-click, or after a lost connection. Live and push to talk open the microphone only when
-  the user turns them on or presses their key. If the brain restarts while Live is on (a new key, planner or model), Live
+  "Start with Windows", by a double-click, or after a lost connection. Live and push to talk are independent. Live listens
+  all the time, and the bar says "Live · always listening". Push to talk listens only while AltGr+Space is held, for at most
+  60 seconds, and works with Live off; a short tap opens the box to type in. The microphone stays off until the user turns
+  one of them on or clicks the microphone button, and a typed request never opens it. If the brain restarts while Live is on (a new key, planner or model), Live
   stays off and Echo says so. The bridge also refuses a Live start marked `auto`. `ECHO_BAR_NO_AUTO_LISTEN` is no longer
   read.
 - **Vulkan only.** llama.cpp's CUDA build is neither downloaded nor used unless `ECHO_GPU_BACKEND=cuda` is set.
 - **No self-update.** `bridge/updater.py` is gone. The menu item and "update yourself" only say that updates are off.
 - **Pinned model.** `installer/models.json` downloads Echo Vision 1 from one fixed Hugging Face commit
-  (`7b1524389b9d0ffab5f8f18cc1c8c787c34d37ea`), and each file's size and SHA-256 are checked before it is used.
+  (`7b1524389b9d0ffab5f8f18cc1c8c787c34d37ea`), and each file's size and SHA-256 are checked before it is used. The smaller
+  Light model (IQ4_XS, with its own projector) was added later, so it has its own fixed commit
+  (`ecedb28abe265369e1a095b675dbbd5110321abc`).
+- **A local planner is a choice.** The menu offers Qwen4 35B on this PC only when the graphics card is big enough. It is a
+  24 GB download that starts only when the user picks it.
 - **Its own settings folder.** `~/.config/echo-eve` (or `ECHO_CONFIG_DIR`), so a real Freefall's settings are left alone.
 
 The Kokoro voice files are checked the same way. The Parakeet speech model already had a fixed revision and hashes in

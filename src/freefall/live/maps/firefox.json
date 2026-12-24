@@ -1,0 +1,816 @@
+{
+ "format": 1,
+ "app": "firefox",
+ "name": "Mozilla Firefox on Windows",
+ "seen_version": "Firefox 162.0.3 (release branch, December 2026)",
+ "ui_languages": [
+  "en",
+  "es"
+ ],
+ "note": "Names in the marks are English, Spanish (Spain). The letters of the shortcuts are the same in both language files. A user can change shortcuts since Firefox 147.",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button New Tab|Nueva pestaña",
+    "field Search or enter address|Término de búsqueda o dirección"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find": {
+   "kind": "dialog",
+   "mark": [
+    "field Find in page|Buscar en la página",
+    "checkbox Highlight All|Resaltar todo",
+    "button Close find bar|Cerrar barra de búsqueda"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "library": {
+   "kind": "page",
+   "mark": [
+    "window Library|Catálogo",
+    "field Search Bookmarks|Buscar marcadores|Search History|Buscar|Search Downloads|Buscar descargas"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "print": {
+   "kind": "dialog",
+   "mark": [
+    "list Destination|Destino",
+    "field Copies|Copias",
+    "button Print|Imprimir|Save|Guardar",
+    "button Cancel|Cancelar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pdf": {
+   "kind": "page",
+   "mark": [
+    "field Page|Página",
+    "button Zoom In|Aumentar",
+    "button Zoom Out|Reducir",
+    "button Tools|Herramientas"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "reader": {
+   "kind": "page",
+   "mark": [
+    "button Close Reader View|Cerrar vista de lectura",
+    "button Text and layout|Texto y disposición",
+    "button Theme|Tema"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [],
+   "key": "ctrl+f",
+   "to": "find",
+   "names": {},
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "source": "docs",
+   "any_language": true,
+   "status": "unverified"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "key": "ctrl+shift+h",
+   "to": "library",
+   "names": {},
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "source": "docs",
+   "any_language": true,
+   "status": "unverified"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "key": "ctrl+shift+o",
+   "to": "library",
+   "names": {},
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "source": "docs",
+   "any_language": true,
+   "status": "unverified"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "key": "ctrl+p",
+   "to": "print",
+   "names": {},
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "source": "docs",
+   "any_language": true,
+   "status": "unverified"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "key": "f9",
+   "to": "reader",
+   "names": {},
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "source": "docs",
+   "any_language": true,
+   "status": "unverified"
+  }
+ ],
+ "facts": [
+  {
+   "text": "ctrl+l or alt+d selects the address bar; ctrl+k or ctrl+e starts a search in it.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+t opens a new tab, ctrl+w closes the tab in front, ctrl+shift+w closes the whole window.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/release/browser/base/content/browser-sets.inc.xhtml",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+t brings back what was closed last: a tab, a window or the last session. Press it again for the one before.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+p opens a private window. In Chrome and Edge that is ctrl+shift+n, which Firefox uses to bring back a closed window.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/release/browser/base/content/browser-sets.inc.xhtml",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+q quits Firefox with all its windows at once: do not use it to close one page.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 to ctrl+8 go to the tab at that position; ctrl+9 goes to the LAST tab, not to the ninth.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/release/browser/base/content/browser-sets.inc.xhtml",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+a lists the open tabs in the address bar: write a part of a title and pick the tab from the list.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/release/browser/base/content/browser-sets.inc.xhtml",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A percent sign and a space at the start of the address bar search the open tabs, ^ the history and * the bookmarks.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A result named Switch to Tab goes to the tab that is already open instead of loading the page a second time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f opens the find bar at the bottom of the page; ctrl+g or f3 goes to the next match, ctrl+shift+g or shift+f3 to the previous one.",
+   "screen": "find",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The find bar shows a counter such as 2 of 7 matches, or Phrase not found when the words are not on the page.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When a search in the find bar seems to miss something, look whether Match Case or Whole Words is still switched on.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add #:~:text=WORDS to an address to jump to those words and highlight them; if they are missing the page just opens normally.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+j opens the downloads in the Library window; in a private window it opens them in a tab.",
+   "screen": "library",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Show in Folder in the downloads list opens File Explorer at the file; Open File opens the file itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the downloads list Remove From History keeps the file, while Delete removes the file from the disk.",
+   "screen": "library",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clear Downloads empties the list only, not the folder with the files.",
+   "screen": "library",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File moved or missing in the downloads list means the file is no longer where Firefox saved it.",
+   "screen": "library",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A blocked download offers Allow Download. Leave that choice to the user, because Firefox takes the file for harmful.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+h shows the history in the sidebar; ctrl+shift+h opens the full history in the Library window with a search field.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+d bookmarks the page, ctrl+b shows bookmarks in the sidebar, ctrl+shift+b switches the bookmarks toolbar.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/release/browser/base/content/browser-sets.inc.xhtml",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+delete opens the dialog that clears recent history; use it only when the user asked for that.",
+   "safe_unverified": true,
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/release/browser/base/content/browser-sets.inc.xhtml",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+o opens all bookmarks in the Library window, which has a field to search them.",
+   "screen": "library",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/release/browser/base/content/browser-sets.inc.xhtml",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+r or f5 loads the page again; ctrl+shift+r or ctrl+f5 also skips the stored copy when the page looks outdated.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/release/browser/base/content/browser-sets.inc.xhtml",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+plus and ctrl+minus change the zoom of the page, ctrl+0 sets it back.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/release/browser/base/content/browser-sets.inc.xhtml",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+m turns the sound of the tab in front off, and on again.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/release/browser/base/content/browser-sets.inc.xhtml",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+s saves the page, ctrl+i shows details of the page, ctrl+u its source.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/release/browser/base/content/browser-sets.inc.xhtml",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "f9 opens Reader View, the text without ads and menus. It works only on pages where Firefox offers it.",
+   "screen": "reader",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Reader View has Text and layout and Theme at the side for larger letters and other colors; Close Reader View goes back.",
+   "screen": "reader",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+] takes the video of the page out into a small window of its own.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+esc opens the process manager of Firefox, which shows the tabs that use much memory or processor time.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/release/browser/base/content/browser-sets.inc.xhtml",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+p opens the print preview. To make a PDF, set Destination to Save to PDF; the Print button then reads Save.",
+   "screen": "print",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pages set to Custom in the print preview takes ranges such as 2-6, 9, 12-16; Current prints only the page in the preview.",
+   "screen": "print",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Paper size, scale, headers and footers, and backgrounds are under More settings in the print preview.",
+   "screen": "print",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Format Simplified in the print preview prints an article without ads; Selection prints only the selected text.",
+   "screen": "print",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Print using the system dialog at the bottom of the preview opens the Windows dialog with the printer's own options.",
+   "screen": "print",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A PDF opens in a tab with its own toolbar: page number, zoom list, search, text, draw, highlight, print and save.",
+   "screen": "pdf",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a PDF n or j goes to the next page and p or k to the previous one, as long as no field is in use.",
+   "screen": "pdf",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a PDF ctrl+alt+g puts the cursor in the page number field; r turns the pages right and shift+r left.",
+   "screen": "pdf",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add #page=5 to the address of a PDF to open it on page 5; #zoom=page-fit shows whole pages, and & joins several such parts.",
+   "screen": "pdf",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text, highlights, images and signatures you add to a PDF are lost unless you save it with ctrl+s under a new name.",
+   "screen": "pdf",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "First and last page, turning pages, two-page view and document properties are in the Tools menu of the PDF toolbar.",
+   "screen": "pdf",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Leave page in the question Are you sure? throws away what was entered; Stay on page keeps it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save PDF before leaving? appears when a PDF has changes that were not saved.",
+   "screen": "pdf",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://github.com/mozilla-firefox/firefox/blob/release/dom/locales/en-US/chrome/dom/dom.properties",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Right-click a tab to pin or duplicate it, move it to a new window, or close the other or the duplicate tabs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+s takes a screenshot: drag over a part of the page, or choose Save visible or Save full page.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Users can change the shortcuts of Firefox 147 and later, so when a shortcut does nothing use the menu instead.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "find_text": {
+   "does": "searches the open page for words",
+   "args": [
+    "words"
+   ],
+   "needs": {
+    "app": "firefox"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{words}\"",
+    "press enter"
+   ],
+   "after": {
+    "equals": {
+     "field Find in page|Buscar en la página": "{words}"
+    }
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_here": {
+   "does": "opens an address in a new tab of this browser, also when it is not the default one",
+   "args": [
+    "address_without_https"
+   ],
+   "needs": {
+    "app": "firefox"
+   },
+   "lines": [
+    "press ctrl+t",
+    "wait 1",
+    "type \"{address_without_https}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "see": "{address_without_https}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_private": {
+   "does": "opens an address in a new private window",
+   "args": [
+    "address_without_https"
+   ],
+   "needs": {
+    "app": "firefox"
+   },
+   "lines": [
+    "press ctrl+shift+p",
+    "wait 2",
+    "type \"{address_without_https}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "see": "{address_without_https}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "reopen_closed_tab": {
+   "does": "brings back the tab closed last; title is a word of its title",
+   "args": [
+    "title"
+   ],
+   "needs": {
+    "app": "firefox"
+   },
+   "lines": [
+    "press ctrl+shift+t",
+    "wait 3"
+   ],
+   "after": {
+    "window": "{title}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_page": {
+   "does": "saves the open page as a new file; path ends in .html and must not exist yet",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "firefox"
+   },
+   "lines": [
+    "press ctrl+s",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_downloads": {
+   "does": "opens the downloads in the Library window",
+   "args": [],
+   "needs": {
+    "app": "firefox"
+   },
+   "lines": [
+    "press ctrl+j",
+    "wait 2"
+   ],
+   "after": {
+    "window_any": [
+     "Library",
+     "Catálogo"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_history": {
+   "does": "opens the full browsing history in the Library window",
+   "args": [],
+   "needs": {
+    "app": "firefox"
+   },
+   "lines": [
+    "press ctrl+shift+h",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "library"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_open_tab": {
+   "does": "lists the open tabs with a word in the title; the tab is then picked from the list",
+   "args": [
+    "word"
+   ],
+   "needs": {
+    "app": "firefox"
+   },
+   "lines": [
+    "press ctrl+shift+a",
+    "wait 1",
+    "type \"{word}\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{word}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "reader_view": {
+   "does": "opens the article in front without ads and menus",
+   "args": [],
+   "needs": {
+    "app": "firefox"
+   },
+   "lines": [
+    "press f9",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "reader"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pdf_page": {
+   "does": "goes to a page of the PDF in front",
+   "args": [
+    "page"
+   ],
+   "needs": {
+    "app": "firefox",
+    "screen": "pdf"
+   },
+   "lines": [
+    "press ctrl+alt+g",
+    "type \"{page}\"",
+    "press enter"
+   ],
+   "after": {
+    "equals": {
+     "field Page|Página": "{page}"
+    }
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_pdf_at_page": {
+   "does": "opens a PDF from the disk at a page; path with forward slashes, such as D:/files/a.pdf",
+   "args": [
+    "path",
+    "page"
+   ],
+   "needs": {
+    "app": "firefox"
+   },
+   "lines": [
+    "press ctrl+t",
+    "wait 1",
+    "type \"file:///{path}#page={page}\"",
+    "press enter",
+    "wait 2"
+   ],
+   "after": {
+    "equals": {
+     "field Page|Página": "{page}"
+    }
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "page_to_pdf": {
+   "does": "saves the open page as a new PDF; path ends in .pdf and must not exist yet",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "firefox"
+   },
+   "lines": [
+    "press ctrl+p",
+    "wait for \"Destination\" 10",
+    "fill \"Destination\" \"Save to PDF\"",
+    "click @\"Save\"",
+    "wait 3",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "file",
+   "langs": [
+    "en"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "page_to_pdf_es": {
+   "does": "saves the open page as a new PDF; path ends in .pdf and must not exist yet",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "firefox"
+   },
+   "lines": [
+    "press ctrl+p",
+    "wait for \"Destino\" 10",
+    "fill \"Destino\" \"Guardar como PDF\"",
+    "click @\"Guardar\"",
+    "wait 3",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "file",
+   "langs": [
+    "es"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "save a web page as a PDF",
+   "needs": "the page is open and fully loaded",
+   "steps": [
+    {
+     "do": "press ctrl+p",
+     "check": "the print preview shows the pages"
+    },
+    {
+     "do": "set Destination to Save to PDF",
+     "check": "the main button reads Save"
+    },
+    {
+     "do": "for an article choose Format Simplified if ads should stay out",
+     "check": "the preview shows the plain text"
+    },
+    {
+     "do": "press Save, give a new file name in the Windows dialog and confirm",
+     "check": "the dialog closes and the file is in the folder"
+    }
+   ],
+   "usual_mistake": "pressing Print while the destination is still a real printer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "write on a PDF and keep the result",
+   "needs": "the PDF is open in a tab",
+   "steps": [
+    {
+     "do": "fill the form fields, or choose Text in the toolbar and click where the words belong",
+     "check": "the words are shown on the page"
+    },
+    {
+     "do": "switch the tool off again",
+     "check": "a click no longer adds text"
+    },
+    {
+     "do": "press ctrl+s",
+     "check": "a Windows file dialog opens"
+    },
+    {
+     "do": "give a new name and confirm",
+     "check": "the new file is in the folder, the old one is unchanged"
+    }
+   ],
+   "usual_mistake": "leaving the page without saving: Firefox asks once, then the changes are gone",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "go to a tab that is already open",
+   "needs": "several tabs are open",
+   "steps": [
+    {
+     "do": "press ctrl+shift+a",
+     "check": "the address bar shows the open tabs"
+    },
+    {
+     "do": "write a part of the title",
+     "check": "the list is shorter"
+    },
+    {
+     "do": "choose the tab in the list",
+     "check": "the window title shows that page"
+    }
+   ],
+   "usual_mistake": "pressing enter too early and starting a web search",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -17,17 +17,17 @@
       "sha256": "685cda1a659c6f23549180b27b4d866a6390e20bf887013a27886382a17e539b"
     },
     {
-      "id": "echo_vision_1_q4",
-      "name": "Echo Vision 1 Q4_K_M (Compact, < 12 GB VRAM)",
-      "dest_rel": "local-ai/models/echo-vision-1/echo-vision-1-Q4_K_M.gguf",
-      "url": "https://huggingface.co/deegoo/echo-vision-1/resolve/7b1524389b9d0ffab5f8f18cc1c8c787c34d37ea/echo-vision-1-Q4_K_M.gguf",
-      "approx_mb": 4794,
+      "id": "echo_vision_1_light",
+      "name": "Echo Vision 1 IQ4_XS (Light, < 12 GB VRAM)",
+      "dest_rel": "local-ai/models/echo-vision-1/echo-vision-1-IQ4_XS.gguf",
+      "url": "https://huggingface.co/deegoo/echo-vision-1/resolve/ecedb28abe265369e1a095b675dbbd5110321abc/echo-vision-1-IQ4_XS.gguf",
+      "approx_mb": 4349,
       "max_vram_gb": 12.0,
       "tier": "standard_vram",
       "required": true,
       "placeholder": false,
-      "bytes": 5026714400,
-      "sha256": "2fdd4778eeb6e6ab148c660eabd8aa41fb9dd29dd2d61c08babb11949f93b7a3"
+      "bytes": 4560801632,
+      "sha256": "d791e5b91410a6f2bbdc96f8f78b3b376d867ac3eb515fdae7ac66095639eac4"
     },
     {
       "id": "echo_vision_1_mmproj",
@@ -38,7 +38,20 @@
       "required": true,
       "placeholder": false,
       "bytes": 1095113184,
-      "sha256": "1453678cc4e4fe18de241952962e234f265cb8dda780773526103ab8ba82f421"
+      "sha256": "1453678cc4e4fe18de241952962e234f265cb8dda780773526103ab8ba82f421",
+      "tier": "high_vram"
+    },
+    {
+      "id": "echo_vision_1_light_mmproj",
+      "name": "Echo Vision 1 Vision Encoder, Light (mmproj Q8_0)",
+      "dest_rel": "local-ai/models/echo-vision-1/echo-vision-1-mmproj-Q8_0.gguf",
+      "url": "https://huggingface.co/deegoo/echo-vision-1/resolve/ecedb28abe265369e1a095b675dbbd5110321abc/echo-vision-1-mmproj-Q8_0.gguf",
+      "approx_mb": 717,
+      "required": true,
+      "placeholder": false,
+      "bytes": 752181952,
+      "sha256": "4e16f3bb9f61d52e99ddec45ecb4d2bb0d4e223caf7e73a2acbf3a7e75ef60f4",
+      "tier": "standard_vram"
     },
     {
       "id": "parakeet_stt",
@@ -73,13 +86,13 @@
     }
   ],
   "nvidia_cuda": {
-    "note": "llama.cpp's official CUDA build of the same release as the bundled Vulkan one (b13411); unzipped into local-ai/llama-cuda on NVIDIA GPUs. Echo falls back to Vulkan if it does not start.",
+    "note": "llama.cpp's official CUDA build of the same release as the bundled Vulkan one (b13593); unzipped into local-ai/llama-cuda on NVIDIA GPUs. Echo falls back to Vulkan if it does not start.",
     "dest_rel": "local-ai/llama-cuda",
     "zips": [
       {
-        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/llama-b13411-bin-win-cuda-12.4-x64.zip",
-        "bytes": 390102943,
-        "sha256": "09cb53ccf4bd28cbea9a078491e83f8d2857a80fe76e8c8b929e1498c9cf22d8"
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13593/llama-b13593-bin-win-cuda-12.4-x64.zip",
+        "bytes": 407692722,
+        "sha256": "e1132d1d26296ac021f380611bba1a674cff2036f240a9f6a4d0da695946ef6a"
       },
       {
         "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13411/cudart-llama-bin-win-cuda-12.4-x64.zip",

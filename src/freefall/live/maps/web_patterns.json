@@ -1,0 +1,1529 @@
+{
+ "format": 1,
+ "name": "General patterns of web pages",
+ "seen_version": "general web practice, sources read in December 2026",
+ "ui_languages": [
+  "en",
+  "es"
+ ],
+ "note": "The marks are common wordings of such controls, collected by us, in English and Spanish; no single source lists them. Every site can word them differently. recognise, do, check_worked and usual_mistake are notes for people; facts and recipes hold the same for Echo.",
+ "status": "unverified",
+ "from": "docs",
+ "patterns": {
+  "consent_banner": {
+   "title": "a question about cookies",
+   "mark": [
+    "button Reject all|Reject|Decline|Decline all|Only necessary|Necessary only|Use necessary cookies only|Continue without accepting|Rechazar todo|Rechazar todas|Rechazar|Solo necesarias|Continuar sin aceptar",
+    "button Accept all|Accept|Allow all|I agree|Aceptar todo|Aceptar todas|Aceptar",
+    "button Cookie settings|Manage preferences|Manage options|Customize|More options|Configurar|Configuración de cookies|Gestionar opciones|Personalizar"
+   ],
+   "need": 2,
+   "recognise": "Words about cookies or partners with a button to accept, and mostly one to reject or to choose, in a bar or a box over the page.",
+   "do": "Choose the button that rejects everything or keeps only what is necessary. If there is none, open the settings, leave every optional switch off and save.",
+   "check_worked": "The bar is gone and the page below reacts. It does not come back after the next page.",
+   "usual_mistake": "Pressing the bright button to accept because it is the first one.",
+   "facts": [
+    {
+     "text": "Choose the button that rejects or keeps only necessary cookies; it may be a small link instead of a button.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "No reject button on the first view: open the settings or options of the banner, the choice to refuse is often there.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "In the settings, switches can already be on, and legitimate interest can be a separate list: turn the optional ones off, then save.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "If the site only lets you accept or pay, stop and let the user decide.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "While the box is open the page behind it may not react to clicks: answer it first.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "close a cookie banner in the most private way",
+     "needs": "the banner is open",
+     "steps": [
+      {
+       "do": "look for a button or link that rejects all or keeps only necessary cookies and press it",
+       "check": "the banner is gone"
+      },
+      {
+       "do": "if there is none, open its settings",
+       "check": "a list of purposes with switches is shown"
+      },
+      {
+       "do": "turn off everything optional, also under legitimate interest",
+       "check": "only the necessary part is on"
+      },
+      {
+       "do": "press the button that saves this choice, not the one that accepts all",
+       "check": "the banner is gone and the page reacts"
+      }
+     ],
+     "usual_mistake": "pressing accept all at the end of the settings, which turns everything on again",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "sign_in": {
+   "title": "a sign-in page",
+   "mark": [
+    "field Email|Email address|Username|User name|Phone or email|Correo electrónico|Usuario|Nombre de usuario",
+    "field Password|Contraseña",
+    "button Sign in|Log in|Login|Iniciar sesión|Entrar|Acceder",
+    "link Forgot password|Forgot your password|Forgot email|Olvidé mi contraseña|¿Olvidaste tu contraseña?"
+   ],
+   "need": 2,
+   "not": [
+    "field Confirm password|Repeat password|Repetir contraseña|Confirmar contraseña"
+   ],
+   "recognise": "A field for a name or mail address, one for a password (sometimes only on the next page) and a button to sign in.",
+   "do": "Stop and tell the user that the site wants them to sign in. Go on only when they have done it.",
+   "check_worked": "The fields are gone and the page shows what was asked for.",
+   "usual_mistake": "Entering a password, or making a new account to get past the page.",
+   "facts": [
+    {
+     "text": "Never enter a password or a code here: tell the user to sign in, and go on afterwards.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Look for a way around that the site offers itself, such as continue as guest, not now or close.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Many sites ask for the name first and show the password field only on the next page: it is still a sign-in.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "After the user signed in, look at the page again: the site may open its start page instead of the one you wanted.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "go on when a page asks for a sign-in",
+     "needs": "the page shows a sign-in form",
+     "steps": [
+      {
+       "do": "look whether the page offers to continue as guest or to close the box",
+       "check": "there is such a button or there is none"
+      },
+      {
+       "do": "if there is one and the task needs no account, use it",
+       "check": "the page with the content is shown"
+      },
+      {
+       "do": "otherwise stop and tell the user which site asks for the sign-in",
+       "check": "the user says that they are signed in"
+      },
+      {
+       "do": "open the wanted page again",
+       "check": "the content is shown and no password field is left"
+      }
+     ],
+     "usual_mistake": "trying out names or passwords",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_account": {
+   "title": "a page to make an account",
+   "mark": [
+    "field Confirm password|Repeat password|Repetir contraseña|Confirmar contraseña",
+    "field Password|Create password|Contraseña",
+    "button Create account|Sign up|Register|Join|Crear cuenta|Registrarse|Regístrate",
+    "checkbox I agree|I accept|Acepto"
+   ],
+   "need": 2,
+   "recognise": "Two password fields, or a password field beside a button to register or sign up.",
+   "do": "Stop. Making an account and agreeing to terms is the user's own step.",
+   "check_worked": "The user says that the account exists, or chooses another way.",
+   "usual_mistake": "Taking it for a sign-in page and filling it.",
+   "facts": [
+    {
+     "text": "This page makes a NEW account; for someone who has one, look for the link to sign in.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Do not make an account or agree to terms for the user: stop and tell them.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "In a shop, look first for guest checkout: many orders need no account.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "handle a page that wants a new account",
+     "needs": "the page shows a form to register",
+     "steps": [
+      {
+       "do": "look for guest, skip or not now",
+       "check": "such a choice is there or not"
+      },
+      {
+       "do": "use it when the task needs no account",
+       "check": "the wanted page is shown"
+      },
+      {
+       "do": "otherwise stop and tell the user what the site asks for",
+       "check": "the user decides"
+      }
+     ],
+     "usual_mistake": "filling in an invented name or mail address",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "human_check": {
+   "title": "a check that a person is there",
+   "mark": [
+    "checkbox I'm not a robot|I am human|No soy un robot|Soy humano",
+    "text Verify you are human|Verifying you are human|Human verification|Verifica que eres humano",
+    "text reCAPTCHA|hCaptcha|CAPTCHA|Cloudflare",
+    "button Verify|Verificar|Audio challenge"
+   ],
+   "need": 2,
+   "recognise": "A box to tick, pictures to choose or letters to copy, before the page opens.",
+   "do": "Stop and let the user do it.",
+   "check_worked": "The check is gone and the page opens.",
+   "usual_mistake": "Loading the page again and again, which makes the site more careful.",
+   "facts": [
+    {
+     "text": "A check that wants proof of a person is for the user: do not solve it, tell them it is waiting.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Some checks finish on their own after a few seconds: wait once, then look again.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "go on when a site checks for a person",
+     "needs": "the check is on screen",
+     "steps": [
+      {
+       "do": "wait a few seconds and look once more",
+       "check": "the page opened or the check is still there"
+      },
+      {
+       "do": "if it is still there, tell the user to do it",
+       "check": "the user says it is done"
+      },
+      {
+       "do": "look at the page again",
+       "check": "the wanted content is shown"
+      }
+     ],
+     "usual_mistake": "trying to solve the check",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "suggest_field": {
+   "title": "a search with places or names to choose from a list",
+   "mark": [
+    "field From|Where from|Leaving from|Origin|Departure|Origen|Desde|Salida",
+    "field To|Where to|Going to|Destination|Destino|A dónde|Hacia",
+    "field Departure date|Check-in|Check in|Depart|Fecha de salida|Ida|Entrada",
+    "button Search|Search flights|Find|Buscar|Buscar vuelos"
+   ],
+   "need": 2,
+   "not": [
+    "button Add to cart|Añadir al carrito"
+   ],
+   "recognise": "A field that opens a list below it while you write, typical for towns, airports, addresses and names.",
+   "do": "Write a few letters, wait for the list, choose the right entry with a click or with down and enter.",
+   "check_worked": "The field shows the full entry from the list, often longer than what was written, and the list is closed.",
+   "usual_mistake": "Writing the whole word and going on: the field looks full, but the site has no choice yet.",
+   "facts": [
+    {
+     "text": "Written text alone often does not count: the site takes the value only when an entry of the list is chosen.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Write a few letters, wait for the list, then click the entry, or press down to reach it and enter to take it.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Read the field after choosing: it should show the full name from the list. If it is empty or unchanged, choose again.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Read the entries before choosing: the first one can be a place with the same name in another country.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Escape closes the list without choosing and can empty the field.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "If enter submits the form too early, click the entry instead of pressing enter.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "fill a field that needs a choice from its list",
+     "needs": "the field is on screen",
+     "steps": [
+      {
+       "do": "click the field and clear old text",
+       "check": "the field is empty"
+      },
+      {
+       "do": "write the first letters of the name",
+       "check": "a list opens below the field"
+      },
+      {
+       "do": "read the list and click the entry that fits",
+       "check": "the list closes"
+      },
+      {
+       "do": "read the field again",
+       "check": "it shows the full name of the entry"
+      },
+      {
+       "do": "fill the next field only now",
+       "check": "the first field kept its value"
+      }
+     ],
+     "usual_mistake": "going on without choosing, so the site complains or searches for nothing",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "date_picker": {
+   "title": "an open calendar to choose a day",
+   "mark": [
+    "button Next month|Move forward to switch to the next month|Mes siguiente|Siguiente mes|Próximo mes",
+    "button Previous month|Move backward to switch to the previous month|Mes anterior",
+    "button Choose date|Change date|Elegir fecha|Clear dates|Borrar fechas",
+    "button Done|Apply|OK|Listo|Aplicar|Aceptar"
+   ],
+   "need": 2,
+   "recognise": "A box with the days of a month and arrows for the month before and after.",
+   "do": "Go to the month first, compare its name, then press the day. For a stay or a round trip press the first and then the last day.",
+   "check_worked": "The date field shows the wanted day, month and year.",
+   "usual_mistake": "Pressing the right number in the wrong month, or leaving the calendar without its Done button.",
+   "facts": [
+    {
+     "text": "Read the name of the month and the year first, then go forward or back until it fits, and only then press the day.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Two months can stand side by side, so the same day number exists twice: choose the one below the right month.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Keys in many calendars: arrows move by day and week, page down and page up by month, enter takes the day, escape closes.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Grey days can usually not be chosen: they lie outside the allowed time.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Read the date field afterwards. 03/04 can be April 3 or March 4, so compare the month in words where it is shown.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Often you can write the date into the field instead; follow the format shown beside it.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "choose a day in a calendar",
+     "needs": "the calendar is open",
+     "steps": [
+      {
+       "do": "read which month and year it shows",
+       "check": "the name of the month is known"
+      },
+      {
+       "do": "press next or previous month until the wanted month is shown",
+       "check": "its name and year fit"
+      },
+      {
+       "do": "press the day",
+       "check": "the day is marked"
+      },
+      {
+       "do": "for a time span press the last day too",
+       "check": "both days are marked"
+      },
+      {
+       "do": "press Done or Apply if there is such a button",
+       "check": "the calendar is closed"
+      },
+      {
+       "do": "read the date field",
+       "check": "it shows the wanted dates"
+      }
+     ],
+     "usual_mistake": "counting the clicks on next month without reading the month",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "date_three_fields": {
+   "title": "a date in three fields",
+   "mark": [
+    "field Day|Día",
+    "field Month|Mes",
+    "field Year|Año"
+   ],
+   "need": 3,
+   "recognise": "Three small fields side by side for day, month and year.",
+   "do": "Fill each field on its own with numbers.",
+   "check_worked": "All three fields show their number and no error stands above them.",
+   "usual_mistake": "Writing the whole date into the first field.",
+   "facts": [
+    {
+     "text": "Fill day, month and year one by one: the cursor does not jump to the next field by itself on many sites.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Write numbers, with four digits for the year.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "An error above the fields says which part is missing or wrong.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Look at the order: some countries put the month before the day.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "fill a date in three fields",
+     "needs": "the three fields are on screen",
+     "steps": [
+      {
+       "do": "write the day into its field",
+       "check": "the field shows it"
+      },
+      {
+       "do": "write the month as a number into its field",
+       "check": "the field shows it"
+      },
+      {
+       "do": "write the year with four digits",
+       "check": "the field shows it"
+      },
+      {
+       "do": "go on and look for an error",
+       "check": "no error stands above the date"
+      }
+     ],
+     "usual_mistake": "swapping day and month",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "dropdown": {
+   "title": "a form with lists that open",
+   "mark": [
+    "list Select|Select an option|Select one|Please select|Choose|Choose an option|Seleccionar|Selecciona|Selecciona una opción|Elegir|Elige una opción",
+    "list Country|State|Province|Language|Size|Title|País|Provincia|Estado|Idioma|Talla",
+    "button Submit|Save|Continue|Next|Enviar|Guardar|Continuar|Siguiente"
+   ],
+   "need": 2,
+   "recognise": "A field with a small arrow that shows one entry and opens a list.",
+   "do": "Open it, choose the entry, then read the closed field.",
+   "check_worked": "The closed field shows the new entry.",
+   "usual_mistake": "Moving through the open list and leaving it without taking the entry.",
+   "facts": [
+    {
+     "text": "Moving to an entry with the arrow keys only marks it; enter, tab or a click takes it, and escape keeps the old one.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Read the closed field afterwards: only the entry shown there counts.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "With the list open, write the first letters of the entry to jump to it instead of scrolling.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "A choice can load new fields below, such as states after the country: wait and look again.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "In a list where several entries may be chosen, a click on a chosen one takes it away again.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "choose an entry in a list field",
+     "needs": "the list field is on screen",
+     "steps": [
+      {
+       "do": "click the field",
+       "check": "its list opens"
+      },
+      {
+       "do": "find the entry, scrolling inside the list or writing its first letters",
+       "check": "the entry is visible"
+      },
+      {
+       "do": "click the entry",
+       "check": "the list closes"
+      },
+      {
+       "do": "read the closed field",
+       "check": "it shows the entry"
+      }
+     ],
+     "usual_mistake": "scrolling the page instead of the list",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "long_form": {
+   "title": "one page of a form with several pages",
+   "mark": [
+    "button Continue|Next|Next step|Save and continue|Continuar|Siguiente|Guardar y continuar",
+    "link Back|Previous|Atrás|Anterior|Volver",
+    "text Step|Page|Section|Paso|Página|Sección",
+    "button Save draft|Save for later|Guardar borrador"
+   ],
+   "need": 2,
+   "not": [
+    "field Password|Contraseña"
+   ],
+   "recognise": "A button to continue, a way back, and often words such as step 2 of 5.",
+   "do": "Fill every field of this page, read it again, go on, and check that the step number changed.",
+   "check_worked": "The heading or step number is a new one and no error is shown.",
+   "usual_mistake": "Pressing Continue twice, or leaving the page with the browser's back button.",
+   "facts": [
+    {
+     "text": "The title or heading often says the step, such as step 2 of 5: read it before and after going on.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "If the same page stays after Continue, look for an error at the top and beside the fields before pressing again.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Go back with the link of the form, not with the browser's back button, so the answers stay.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Fields marked with a star or the word required must be filled; optional ones without an answer from the user stay empty.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Grey words inside an empty field are only an example, not a value.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "The form counts as sent only after the last button. The page before it often lists all answers with links to change them.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "fill in a form with several pages",
+     "needs": "the user gave the answers",
+     "steps": [
+      {
+       "do": "read the heading and all fields of this page",
+       "check": "it is clear what is asked"
+      },
+      {
+       "do": "fill the required fields and those the user gave an answer for",
+       "check": "each field shows its value"
+      },
+      {
+       "do": "press Continue once",
+       "check": "the step number or heading changed"
+      },
+      {
+       "do": "if an error is shown, correct only that field and go on",
+       "check": "the error is gone"
+      },
+      {
+       "do": "repeat this for each page up to the list of answers",
+       "check": "all answers are listed"
+      },
+      {
+       "do": "compare the list with what the user said",
+       "check": "every answer fits"
+      },
+      {
+       "do": "send it only when the user asked for that",
+       "check": "a page confirms it"
+      }
+     ],
+     "usual_mistake": "inventing an answer for a required field instead of asking the user",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "contact_form": {
+   "title": "a form for personal details",
+   "mark": [
+    "field First name|Given name|Nombre",
+    "field Last name|Surname|Family name|Apellidos|Apellido",
+    "field Email|Email address|Correo electrónico",
+    "field Phone|Phone number|Mobile|Teléfono|Móvil",
+    "field Address|Street address|Address line 1|Dirección",
+    "field Postcode|ZIP code|Postal code|Código postal"
+   ],
+   "need": 3,
+   "not": [
+    "field Password|Contraseña",
+    "field Card number|Número de tarjeta"
+   ],
+   "recognise": "Fields for name, mail, phone or address.",
+   "do": "Fill only what the user gave, one field after the other, and read all of them again before sending.",
+   "check_worked": "Every field shows the right value and a confirmation follows after sending.",
+   "usual_mistake": "Name parts in the wrong fields, or old values that the browser filled in.",
+   "facts": [
+    {
+     "text": "After going on, errors stand in a list at the top or beside the field, and the page may only scroll up to them.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Phone, postcode and card fields can want a special form: read the hint next to the field.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "The browser can fill in saved details by itself: compare every field with what the user said.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "A field that jumps back to empty was not accepted: write it again and look for a hint.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Boxes for newsletters can be ticked already: leave them off unless the user wants them.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "The form is sent only when the page says so, for example with a thank you or a number.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "fill in a form with personal details",
+     "needs": "the user gave the details",
+     "steps": [
+      {
+       "do": "fill all fields the user gave a value for",
+       "check": "each field shows its value"
+      },
+      {
+       "do": "read the page once more for required fields that are still empty",
+       "check": "none is left, or ask the user for it"
+      },
+      {
+       "do": "look at every ticked box",
+       "check": "only wanted ones are ticked"
+      },
+      {
+       "do": "send it if the user asked for that",
+       "check": "the page thanks or shows a number"
+      },
+      {
+       "do": "if errors are shown, correct those fields",
+       "check": "the errors are gone"
+      }
+     ],
+     "usual_mistake": "sending twice because nothing seemed to happen",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "review_answers": {
+   "title": "a last page to check before sending",
+   "mark": [
+    "text Check your answers|Review your|Review and|Summary|Confirm your|Revisa tus|Revisar|Resumen",
+    "link Change|Edit|Cambiar|Editar|Modificar",
+    "button Submit|Send|Confirm|Accept and send|Enviar|Confirmar"
+   ],
+   "need": 2,
+   "recognise": "A list of all answers with links to change them and one button to send.",
+   "do": "Compare every line with what the user wants. Send only if the user asked for it.",
+   "check_worked": "A page confirms it, often with a number.",
+   "usual_mistake": "Believing the form is sent because everything is filled in.",
+   "facts": [
+    {
+     "text": "Nothing is sent yet: that happens with the button at the end of this page.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "A change link goes back to one question and then returns to this list.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Sending cannot be taken back on most sites: do it only when the user asked to send, and only once.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "After sending, read the number or the words that confirm it and tell them to the user.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "check and send a form",
+     "needs": "all pages of the form are filled",
+     "steps": [
+      {
+       "do": "read every line of the list",
+       "check": "each one fits what the user said"
+      },
+      {
+       "do": "use the change link of a wrong line and correct it",
+       "check": "the list shows the new answer"
+      },
+      {
+       "do": "press the button to send once, if the user asked for that",
+       "check": "the page changes"
+      },
+      {
+       "do": "read the confirmation",
+       "check": "it says that it was sent"
+      }
+     ],
+     "usual_mistake": "pressing the button again while the page is still working",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_results": {
+   "title": "a list of search results",
+   "mark": [
+    "field Search|Search query|Buscar",
+    "text results|Results for|Showing|resultados|Resultados de",
+    "button Filter|Filters|All filters|Filtrar|Filtros",
+    "list Sort by|Sort|Ordenar por",
+    "link Next|Next page|Siguiente"
+   ],
+   "need": 3,
+   "recognise": "A search field with words in it and a list of entries below, often with their number.",
+   "do": "Read the number and the first entries, narrow the search if needed, then open the entry whose title and address fit.",
+   "check_worked": "The opened page has the title that was wanted.",
+   "usual_mistake": "Opening an advert because it stands first.",
+   "facts": [
+    {
+     "text": "Entries marked Sponsored, Ad or Patrocinado, or under a heading Sponsored results, are adverts: skip them unless the user wants them.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Read the number of results: 0 or very few means other words or fewer filters, not a second click on search.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Wait until the list has changed before reading it: the old results can stay on screen for a moment.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Compare title, seller or address of an entry with the request before you open it.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Going back from an entry can lose the place in a long list: open entries in a new tab with ctrl+click.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "find the right entry in search results",
+     "needs": "a search was made",
+     "steps": [
+      {
+       "do": "read the words in the search field and the number of results",
+       "check": "they belong to this search"
+      },
+      {
+       "do": "skip adverts and read titles and addresses",
+       "check": "one entry fits the request"
+      },
+      {
+       "do": "open that entry",
+       "check": "a new page opens"
+      },
+      {
+       "do": "compare its title with the request",
+       "check": "it is the wanted page"
+      }
+     ],
+     "usual_mistake": "reading the old list before the new one is there",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "filters": {
+   "title": "a list with filters and sorting",
+   "mark": [
+    "button Filter|Filters|All filters|Filter and sort|Filtrar|Filtros|Todos los filtros",
+    "list Sort by|Sort|Ordenar por|Ordenar",
+    "button Clear all|Clear filters|Remove all|Reset|Borrar todo|Eliminar todos|Limpiar filtros",
+    "button Apply|Show results|Apply filters|Aplicar|Ver resultados|Mostrar resultados",
+    "field Minimum price|Min|Max|Maximum price|Precio mínimo|Precio máximo"
+   ],
+   "need": 2,
+   "not": [
+    "field Password|Contraseña"
+   ],
+   "recognise": "Boxes, price fields or lists beside or above a list, and a field for the order.",
+   "do": "Set one filter, wait, look whether the list changed, then set the next one.",
+   "check_worked": "The filter is shown as active, for example as a small label above the list, and the number of results changed.",
+   "usual_mistake": "Ticking boxes and leaving without the button that applies them.",
+   "facts": [
+    {
+     "text": "Some sites filter at once, others only after a button such as Apply or Show results: look for that button.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "A filter works when the number of results changes or its name appears above the list with a cross to remove it.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "After each filter the list loads again and goes back to page 1: wait before you set the next one.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Sorting changes only the order, it leaves nothing out; for cheaper than X use the price filter.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Groups of filters can be closed: open the heading, and note that opening one can close another.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "A price with two handles is easier to set in the two number fields beside it, if there are any.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Lowest price first often brings parts and extras to the top: check that the entry is the thing itself.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "narrow a list with filters and sort it",
+     "needs": "the list is on screen",
+     "steps": [
+      {
+       "do": "open the filters and the group that is needed",
+       "check": "its choices are shown"
+      },
+      {
+       "do": "choose one value",
+       "check": "it is marked"
+      },
+      {
+       "do": "press Apply or Show results if there is such a button",
+       "check": "the number of results changed"
+      },
+      {
+       "do": "repeat this for the next filter",
+       "check": "all wanted filters are shown as active"
+      },
+      {
+       "do": "choose the order last",
+       "check": "the first entries follow that order"
+      }
+     ],
+     "usual_mistake": "setting all filters at once and not seeing that one was not taken",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pages": {
+   "title": "a list with several pages",
+   "mark": [
+    "link Next|Next page|Siguiente|Página siguiente",
+    "link Previous|Previous page|Prev|Anterior|Página anterior",
+    "link 2|Page 2|Página 2",
+    "link 3|Page 3|Página 3"
+   ],
+   "need": 2,
+   "not": [
+    "button Continue|Continuar",
+    "field Password|Contraseña"
+   ],
+   "recognise": "Numbers and the words next and previous below a list.",
+   "do": "Read this page completely, then press next, and compare the first entry with the one before.",
+   "check_worked": "The marked page number and the first entry are new.",
+   "usual_mistake": "Taking the first page for the whole list.",
+   "facts": [
+    {
+     "text": "The list goes on over several pages: what is not here can be on the next one.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "On the last page there is no next link, or it does nothing: that is the end of the list.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "After pressing next compare the first entry or the page number: if nothing changed, wait and look again.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "For the highest, newest or cheapest entry sort the whole list instead of reading page after page.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "If the site offers a larger number of entries per page, choose that before reading the list.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "go through a list with several pages",
+     "needs": "the first page is open",
+     "steps": [
+      {
+       "do": "read all entries of this page down to the page numbers",
+       "check": "they are noted"
+      },
+      {
+       "do": "press next",
+       "check": "the page number is one higher"
+      },
+      {
+       "do": "compare the first entry with the last page",
+       "check": "it is a new entry"
+      },
+      {
+       "do": "repeat until next is missing",
+       "check": "the last page is read"
+      }
+     ],
+     "usual_mistake": "stopping after page 1",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "endless_list": {
+   "title": "a list that grows while scrolling",
+   "mark": [
+    "button Load more|Show more|See more|View more|More results|Cargar más|Mostrar más|Ver más|Más resultados",
+    "button Back to top|Scroll to top|Volver arriba|Subir",
+    "text Loading|Loading more|Cargando",
+    "text End of results|You've reached the end|No more results|No hay más resultados"
+   ],
+   "need": 2,
+   "recognise": "New entries appear at the bottom while scrolling, or a button loads more, and there are no page numbers.",
+   "do": "Scroll to the bottom, wait, look whether new entries came, and set a limit before you start.",
+   "check_worked": "The last entry is another one than before.",
+   "usual_mistake": "Scrolling without end, or reading only what was loaded first.",
+   "facts": [
+    {
+     "text": "Only a part of the list is loaded: ctrl+f and reading find nothing that has not been loaded yet.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Scroll to the bottom, wait a moment, then compare the last entry: if it is the same twice, the list has ended.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Search or filter the list first instead of scrolling a long way.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Opening an entry and going back can start the list at the top again: use a new tab.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Links at the foot of the page may never come into reach: look for them in a menu or on another page.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "find something in a list that keeps loading",
+     "needs": "the list is open",
+     "steps": [
+      {
+       "do": "look for a search field or filter and use it first",
+       "check": "the list is short, or there is none"
+      },
+      {
+       "do": "scroll to the bottom or press the button for more",
+       "check": "new entries appear"
+      },
+      {
+       "do": "read the new entries",
+       "check": "the wanted one is there or not"
+      },
+      {
+       "do": "repeat this up to a limit set before, for example ten times",
+       "check": "the last entry stays the same or the limit is reached"
+      }
+     ],
+     "usual_mistake": "taking the pause while loading for the end",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "waiting": {
+   "title": "a page that is still working",
+   "mark": [
+    "text Loading|Loading results|Cargando",
+    "text Please wait|One moment|Espere|Espera|Un momento",
+    "text Searching|Processing|Buscando|Procesando"
+   ],
+   "need": 2,
+   "recognise": "Words such as loading or please wait, a turning circle, or grey bars where the content will be.",
+   "do": "Wait for the words of the result, not for a fixed time, and do not press the button again.",
+   "check_worked": "The words about waiting are gone and the result is there.",
+   "usual_mistake": "Pressing the button a second time, which can start or send it twice.",
+   "facts": [
+    {
+     "text": "Wait until the waiting words are gone or the result is shown; do not press the same button again.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Grey bars in place of text are only a sketch of the page: nothing there can be read yet.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Do not reload after an order or a sent form: it can be sent a second time.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Still nothing after about half a minute: look for an error on the page before you try again.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "wait for a result that comes late",
+     "needs": "something was started on the page",
+     "steps": [
+      {
+       "do": "wait until the words about loading are gone",
+       "check": "they are gone"
+      },
+      {
+       "do": "read the place where the result belongs",
+       "check": "new content is there"
+      },
+      {
+       "do": "if nothing came, read the page for an error",
+       "check": "there is an error or there is none"
+      },
+      {
+       "do": "try again once, unless it was an order or a sent form",
+       "check": "the result is shown"
+      }
+     ],
+     "usual_mistake": "reading the old content that is still on screen",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "product_page": {
+   "title": "a product in a shop",
+   "mark": [
+    "button Add to cart|Add to basket|Add to bag|Añadir al carrito|Agregar al carrito|Añadir a la cesta|Añadir a la bolsa",
+    "field Quantity|Qty|Cantidad",
+    "button Buy now|Buy it now|Comprar ahora|Comprar ya",
+    "link Cart|View cart|Basket|Shopping cart|Carrito|Ver carrito|Cesta"
+   ],
+   "need": 2,
+   "not": [
+    "field Card number|Número de tarjeta"
+   ],
+   "recognise": "One product with its price and a button to put it into the cart.",
+   "do": "Choose size or color, set the quantity, read the number at the cart, press the button once and read the number again.",
+   "check_worked": "A notice names the product, or the number at the cart went up by the quantity.",
+   "usual_mistake": "Pressing the button again because nothing seemed to happen: then it is in the cart twice.",
+   "facts": [
+    {
+     "text": "Read the number at the cart symbol before and after: it must go up by the quantity you chose.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Press the button once and wait. Pressing it again adds the product a second time.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "It worked when a notice says so, a side cart opens, or the cart page opens: shops differ in this.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Not sure whether it was added? Open the cart and look; do not press the button again.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "The button can stay grey until size or color is chosen; a sold out choice cannot be added.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Set the quantity before adding; a shop can limit it and then says how many you can have.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Buy now skips the cart and goes to paying: do not use it to add something.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "put a product into the cart once",
+     "needs": "the right product page is open",
+     "steps": [
+      {
+       "do": "compare name, version and price with the request",
+       "check": "they fit"
+      },
+      {
+       "do": "choose size, color or version",
+       "check": "the choice is marked and the button can be pressed"
+      },
+      {
+       "do": "set the quantity",
+       "check": "the field shows it"
+      },
+      {
+       "do": "read the number at the cart",
+       "check": "the old number is known"
+      },
+      {
+       "do": "press Add to cart once and wait",
+       "check": "a notice appears or the number went up"
+      },
+      {
+       "do": "open the cart if there is any doubt",
+       "check": "the product stands there once with the right quantity"
+      }
+     ],
+     "usual_mistake": "adding it again after a slow answer",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "cart": {
+   "title": "a shopping cart",
+   "mark": [
+    "button Checkout|Check out|Proceed to checkout|Finalizar compra|Tramitar pedido|Pagar pedido|Realizar pedido",
+    "button Update cart|Update|Actualizar carrito|Actualizar",
+    "field Quantity|Qty|Cantidad",
+    "button Remove|Delete|Remove item|Eliminar|Quitar",
+    "text Subtotal|Estimated total|Cart totals|Total del carrito"
+   ],
+   "need": 2,
+   "not": [
+    "field Card number|Número de tarjeta"
+   ],
+   "recognise": "A list of products with quantities, a sum and a button to go on to paying.",
+   "do": "Compare every line, set the quantity in its field, press update if there is such a button, and read the sum.",
+   "check_worked": "The line and the sum changed.",
+   "usual_mistake": "Leaving after changing the number without the update button.",
+   "facts": [
+    {
+     "text": "After changing a quantity look for a button to update the cart: without it some shops keep the old number.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "The change counts when the sum of the line and the total are new.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Plus and minus change the quantity by one: read the number after each press.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Quantity 0 or the remove button takes the product out; some shops then offer to undo it.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Products from an earlier visit can still be there: tell the user before you take them out.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "The cart is not an order. Going on to pay is a step for the user to confirm.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "change the quantity in the cart",
+     "needs": "the cart page is open",
+     "steps": [
+      {
+       "do": "find the line of the product",
+       "check": "name and version fit"
+      },
+      {
+       "do": "write the new number into its quantity field",
+       "check": "the field shows it"
+      },
+      {
+       "do": "press Update cart if there is such a button",
+       "check": "the page works for a moment"
+      },
+      {
+       "do": "read the line and the total",
+       "check": "both fit the new quantity"
+      }
+     ],
+     "usual_mistake": "adding the product again on its page instead of changing the number here",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "payment": {
+   "title": "a page to pay",
+   "mark": [
+    "field Card number|Número de tarjeta|Número de la tarjeta",
+    "field Security code|CVV|CVC|Código de seguridad",
+    "field Expiration date|Expiry date|Fecha de caducidad|Fecha de vencimiento",
+    "button Place order|Pay now|Pay|Complete order|Complete purchase|Realizar pedido|Pagar|Pagar ahora|Finalizar compra"
+   ],
+   "need": 2,
+   "recognise": "Fields for a card, or a button to place the order.",
+   "do": "Stop. Tell the user the products, the total and what is left to do.",
+   "check_worked": "The user says how to go on.",
+   "usual_mistake": "Going on because the user only asked to fill the cart.",
+   "facts": [
+    {
+     "text": "Stop here: card data, and the button that places the order, are for the user.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Tell the user the products, the quantities and the total with delivery, as the page shows them.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "If a payment page hangs, do not reload or press again: it can be sent twice. Look for an order number first.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "stop at the page to pay",
+     "needs": "the page to pay is open",
+     "steps": [
+      {
+       "do": "read products, quantities, delivery and total",
+       "check": "all of it is known"
+      },
+      {
+       "do": "tell the user and stop",
+       "check": "the user decides"
+      }
+     ],
+     "usual_mistake": "pressing the button to place the order",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "file_upload": {
+   "title": "a page to upload a file",
+   "mark": [
+    "button Choose file|Choose files|Select file|Browse|Upload|Upload file|Elegir archivo|Elegir archivos|Seleccionar archivo|Examinar|Subir archivo",
+    "text No file chosen|No file selected|No se ha seleccionado ningún archivo|Ningún archivo seleccionado",
+    "text Drag and drop|Drop files here|Arrastra|Arrastre",
+    "button Submit|Send|Continue|Enviar|Continuar"
+   ],
+   "need": 2,
+   "not": [
+    "field Password|Contraseña"
+   ],
+   "recognise": "A button to choose a file, or an area to drop one.",
+   "do": "Press the button, give the full path in the Windows dialog, then wait until the page shows the name of the file.",
+   "check_worked": "The name of the file stands on the page, and a bar for the upload is full or gone.",
+   "usual_mistake": "Sending the form while the file is still on its way.",
+   "facts": [
+    {
+     "text": "The button opens the file dialog of Windows: put the full path of the file into the name field there.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "The file is chosen when its name stands beside the button in place of No file chosen.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Choosing a file does not send it on most forms: a second button does.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "A page can accept only certain kinds of files: a file that is missing in the dialog may be of the wrong kind.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Upload only the file the user named.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "upload a file",
+     "needs": "the user named the file",
+     "steps": [
+      {
+       "do": "press the button to choose a file",
+       "check": "a Windows dialog opens"
+      },
+      {
+       "do": "enter the full path and confirm",
+       "check": "the dialog closes"
+      },
+      {
+       "do": "read the page",
+       "check": "the name of the file is shown"
+      },
+      {
+       "do": "wait for the end of the upload",
+       "check": "no bar is moving any more"
+      },
+      {
+       "do": "send the form if the user asked for that",
+       "check": "the page confirms it"
+      }
+     ],
+     "usual_mistake": "dragging the file from another window instead of using the button",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "popup": {
+   "title": "a box over the page with an offer",
+   "mark": [
+    "button No thanks|No, thanks|Not now|Maybe later|Skip|No, gracias|Ahora no|Quizás más tarde|Omitir",
+    "button Close|Dismiss|Close dialog|Cerrar",
+    "button Subscribe|Sign up|Get started|Suscribirse|Suscríbete|Turn on|Activar"
+   ],
+   "need": 2,
+   "not": [
+    "button Accept all|Aceptar todo",
+    "field Password|Contraseña"
+   ],
+   "recognise": "A box for a newsletter, an app or messages that covers the page.",
+   "do": "Close it with the cross, with not now, or with escape, and go on with the page.",
+   "check_worked": "The box is gone and the page below reacts.",
+   "usual_mistake": "Entering a mail address to get rid of it.",
+   "facts": [
+    {
+     "text": "Close it with the cross or with a button such as not now; escape closes many of these boxes too.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "While the box is open the page behind it does not react: close it before you go on.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Do not give a mail address and do not allow messages unless the user wants that.",
+     "status": "unverified",
+     "from": "docs"
+    },
+    {
+     "text": "Read the buttons first: a box can also ask something about your own task, such as deleting or leaving.",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "recipes": [
+    {
+     "goal": "close a box that covers the page",
+     "needs": "the box is open",
+     "steps": [
+      {
+       "do": "read what the box says",
+       "check": "it is only an offer"
+      },
+      {
+       "do": "press the cross or not now",
+       "check": "the box is gone"
+      },
+      {
+       "do": "if it is still there, press escape",
+       "check": "the box is gone"
+      },
+      {
+       "do": "go on with the page",
+       "check": "the page reacts"
+      }
+     ],
+     "usual_mistake": "pressing the large button of the offer",
+     "status": "unverified",
+     "from": "docs"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ }
+}

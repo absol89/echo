@@ -41,6 +41,8 @@ class ExecResult:
     opened_app: str | None = None
     # What an `open` opened, as the client reports it: app | folder | url | draft.
     opened_kind: str | None = None
+    # Echo: what the client says about an `open` that worked ("already open in front ...").
+    note: str | None = None
 
 
 class Executor:

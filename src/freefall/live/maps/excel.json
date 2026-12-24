@@ -1,0 +1,2061 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "excel",
+ "name": "Microsoft Excel",
+ "seen_version": null,
+ "docs_version": "Excel for Microsoft 365, 2024, 2021, 2019 and 2016 on Windows",
+ "status": "unverified",
+ "from": "docs",
+ "note": "Shortcuts are for the US keyboard layout. Spanish names come from Microsoft's own Spanish pages; where none is given, no source showed one.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Excel",
+    "tab Formulas|Fórmulas",
+    "tab Home|Inicio"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_tab": {
+   "kind": "page",
+   "mark": [
+    "window Excel",
+    "button PivotTable",
+    "button Recommended Charts"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "page_layout_tab": {
+   "kind": "page",
+   "mark": [
+    "window Excel",
+    "button Print Titles|Títulos de impresión",
+    "button Print Area|Área de impresión"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "formulas_tab": {
+   "kind": "page",
+   "mark": [
+    "window Excel",
+    "button Name Manager",
+    "button Trace Precedents"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "data_tab": {
+   "kind": "page",
+   "mark": [
+    "window Excel",
+    "button Remove Duplicates",
+    "button Text to Columns"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "review_tab": {
+   "kind": "page",
+   "mark": [
+    "window Excel",
+    "button Protect Sheet",
+    "button Workbook Statistics"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "view_tab": {
+   "kind": "page",
+   "mark": [
+    "window Excel",
+    "button Freeze Panes|Inmovilizar paneles",
+    "button Page Break Preview"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "page_setup_sheet": {
+   "kind": "dialog",
+   "mark": [
+    "window Page Setup|Configurar página",
+    "field Rows to repeat at top|Repetir filas en extremo superior"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "page_setup_page": {
+   "kind": "dialog",
+   "mark": [
+    "window Page Setup|Configurar página",
+    "radio Fit to|Ajustar a"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "remove_duplicates": {
+   "kind": "dialog",
+   "mark": [
+    "window Remove Duplicates",
+    "button OK|Aceptar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "sort": {
+   "kind": "dialog",
+   "mark": [
+    "window Sort",
+    "button OK|Aceptar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "text_to_columns": {
+   "kind": "dialog",
+   "mark": [
+    "window Convert Text to Columns Wizard",
+    "button Finish"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "data_validation": {
+   "kind": "dialog",
+   "mark": [
+    "window Data Validation|Validación de datos",
+    "tab Settings|Configuración"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "create_table": {
+   "kind": "dialog",
+   "mark": [
+    "window Create Table|Crear tabla",
+    "button OK|Aceptar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pivot_dialog": {
+   "kind": "dialog",
+   "mark": [
+    "window PivotTable from table or range|Create PivotTable",
+    "button OK|Aceptar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "format_cells": {
+   "kind": "dialog",
+   "mark": [
+    "window Format Cells|Formato de celdas",
+    "tab Alignment",
+    "tab Number"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to": {
+   "kind": "dialog",
+   "mark": [
+    "window Go To",
+    "button OK|Aceptar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "workbook_statistics": {
+   "kind": "dialog",
+   "mark": [
+    "window Workbook Statistics|Estadísticas del libro",
+    "button OK|Aceptar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as": {
+   "kind": "dialog",
+   "mark": [
+    "window Save As|Guardar como",
+    "button Save|Guardar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "tab Insert"
+   ],
+   "to": "insert_tab",
+   "names": {
+    "en": [
+     "Insert"
+    ],
+    "es": [
+     "Insertar"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Page Layout"
+   ],
+   "to": "page_layout_tab",
+   "names": {
+    "en": [
+     "Page Layout"
+    ],
+    "es": [
+     "Diseño de página"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Formulas"
+   ],
+   "to": "formulas_tab",
+   "names": {
+    "en": [
+     "Formulas"
+    ],
+    "es": [
+     "Fórmulas"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Data"
+   ],
+   "to": "data_tab",
+   "names": {
+    "en": [
+     "Data"
+    ],
+    "es": [
+     "Datos"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Review"
+   ],
+   "to": "review_tab",
+   "names": {
+    "en": [
+     "Review"
+    ],
+    "es": [
+     "Revisar"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab View"
+   ],
+   "to": "view_tab",
+   "names": {
+    "en": [
+     "View"
+    ],
+    "es": [
+     "Vista"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Page Layout",
+    "button Print Titles"
+   ],
+   "to": "page_setup_sheet",
+   "names": {
+    "en": [
+     "Page Layout",
+     "Print Titles"
+    ],
+    "es": [
+     "Diseño de página",
+     "Títulos de impresión"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "page_setup_sheet",
+   "how": [
+    "tab Page"
+   ],
+   "to": "page_setup_page",
+   "names": {
+    "en": [
+     "Page"
+    ],
+    "es": [
+     "Página"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Data",
+    "button Remove Duplicates"
+   ],
+   "to": "remove_duplicates",
+   "names": {
+    "en": [
+     "Data",
+     "Remove Duplicates"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Data",
+    "button Sort"
+   ],
+   "to": "sort",
+   "names": {
+    "en": [
+     "Data",
+     "Sort"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Data",
+    "button Text to Columns"
+   ],
+   "to": "text_to_columns",
+   "names": {
+    "en": [
+     "Data",
+     "Text to Columns"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Data",
+    "button Data Validation"
+   ],
+   "to": "data_validation",
+   "names": {
+    "en": [
+     "Data",
+     "Data Validation"
+    ],
+    "es": [
+     "Datos",
+     "Validación de datos"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Insert",
+    "button Table"
+   ],
+   "to": "create_table",
+   "key": "ctrl+t",
+   "names": {
+    "en": [
+     "Insert",
+     "Table"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Insert",
+    "button PivotTable"
+   ],
+   "to": "pivot_dialog",
+   "names": {
+    "en": [
+     "Insert",
+     "PivotTable"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "to": "format_cells",
+   "key": "ctrl+1",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "to": "go_to",
+   "key": "f5",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "to": "save_as",
+   "key": "f12",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Review",
+    "button Workbook Statistics"
+   ],
+   "to": "workbook_statistics",
+   "key": "ctrl+shift+g",
+   "names": {
+    "en": [
+     "Review",
+     "Workbook Statistics"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "A new workbook, many cells or sums over files are quicker without the screen: Echo's python script tools save_xlsx, set_cells and add_rows do them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "save_xlsx makes a new file only and adds a bold frozen header row and bar, line or pie charts; it never replaces a workbook of the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing an .xlsx as a file can lose shapes in it; a workbook with shapes, or one open with unsaved work, is better changed in Excel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Formulas written into a file without Excel have no result until Excel opens and calculates the workbook.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Echo reads .xlsx, .xlsm and .csv straight from the file, which is safer than reading cells off the screen; the old .xls has to be opened in Excel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pivot tables, conditional formats, sorting inside the user's own layout and page setup are jobs for Excel itself, not for Echo's file tools.",
+   "why": "The file tools only set cells and add rows.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Most commands work on the selected cells, so select first and check the selection; a command on the wrong cell gives no warning.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f5 opens the box for going to a place: a cell or range such as B2:D40 typed there and confirmed selects it, wherever the sheet is scrolled.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+end goes to the last used cell, in the lowest used row and the rightmost used column; ctrl+home goes back to the start.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+arrow key jumps to the edge of the current block of data; with shift held it selects up to there.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+space selects the whole column and shift+space the whole row of the active cell.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+a inside data selects only the block around the cell; up to three presses take the whole sheet. In Spanish ctrl+a opens files.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+page down and ctrl+page up change the sheet.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "With several sheet tabs selected some boxes are blocked, for example the rows to repeat; right-click a tab and choose Ungroup Sheets.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/excel/print-rows-with-column-headers-on-top-of-every-page",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "f8 switches on extending the selection: arrows and clicks then grow it. The status bar shows it, and f8 again ends it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "end switches End mode on, shown in the status bar: the next arrow key then jumps to the edge of the data instead of one cell.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "f2 opens the content of the active cell for editing, with the cursor at its end; use it when only a part has to change.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "An entry only counts after enter or tab; while a cell is being edited many commands are greyed out, for example Print Titles.",
+   "safe_unverified": false,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape cancels what is being typed in the cell and brings the old content back.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "enter confirms and moves down, shift+enter moves up, tab moves right. A user can change where enter goes.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+enter starts a new line inside the cell.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+enter puts the typed entry into all selected cells at once.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+d copies the top cell of the selection, with its format, into the selected cells below it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Flash Fill continues a pattern shown in the cells beside it: ctrl+e, in Spanish Excel ctrl+shift+e.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "delete empties the selected cells but leaves their formats and notes; Clear All on Home, Clear removes those too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+minus opens the box for deleting cells, rows or columns, which moves the rest; that is not the same as emptying them.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Dates and times are stored as numbers and only shown as dates; a date shown as 45000-odd just needs a date format.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Workbooks can count days from 1900 or from 1904; dates copied between the two kinds are off by 1,462 days.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Typing something like 1/4 makes a date; for a fraction type 0 1/4.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Text format makes Excel treat what is typed afterwards as text, numbers too; choose the format before typing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The percent format multiplies a number already in the cell by 100; format first and then type if that is not wanted.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/Office/Client/excel/format-cells-settings.md",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A number in a column that is too narrow is shown differently from what is stored; use Home, Format, AutoFit Column Width before reading it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "What a cell shows and what it holds can differ: rounding in the format does not change the stored number.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/Office/Client/excel/format-cells-settings.md",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Tiny differences such as 0.1+0.2 not equal to 0.3 come from how computers store numbers; compare with ROUND.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The decimal sign and the separator between arguments follow the Windows region while Use system separators is ticked in Options, Advanced.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two-digit years are guessed, and the turning point (2029 or 2049) is a Windows region setting. Type all four digits.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+= puts a SUM below or beside the numbers; look at the range it proposes before confirming with enter.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f4 while editing a formula turns the reference A1 into $A$1, A$1, $A1 and back; outside a formula it repeats the last command.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+` shows the formulas instead of the results and back; on other keyboard layouts the key sits elsewhere.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The message about a problem with this formula often means the wrong sign between arguments: comma or semicolon, as Windows region sets it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "#VALUE! from SUMIF, COUNTIF or COUNTBLANK can simply mean that the workbook they point to is closed; open it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Results that do not change after an edit usually mean manual calculation: set Formulas, Calculation Options to Automatic, or press f9.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/Office/Client/excel/current-mode-of-calculation.md",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The calculation mode comes from the first workbook opened and then counts for every workbook that is open.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/Office/Client/excel/current-mode-of-calculation.md",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A SUM(IF(...)) formula over ranges is an array formula: enter is enough in Microsoft 365 and 2021 or later; older Excel needs ctrl+shift+enter.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/excel/dynamic-array-formulas-and-spilled-array-behavior",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Function names are translated in the program: Spanish Excel wants the Spanish names when typing, while files and scripts use the English ones.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Trace Precedents and Trace Dependents on Formulas draw arrows to the cells a formula uses or feeds; Evaluate Formula steps through it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Column headers showing 1, 2, 3 instead of letters mean the R1C1 style is on; it is a check box in Options, Formulas.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+t turns the block around the active cell into a table, with filters and growing references. Ctrl+l does the same in English Excel.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The tab Table Design is only there while a cell of a table is selected; charts and pivot tables have such tabs of their own.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A list needs one header row with different names and no empty row or column in it: sort, filter and table stop at the gap.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sort A to Z sorts the whole block by the active cell's column. Select one cell of that column, not the full column.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For two or more sort levels use the Sort box on Data; Custom Sort on Home, Sort & Filter opens the same.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sorting stops with a message when merged cells of different sizes are in the range: unmerge them first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filtered rows are hidden, not deleted. Clear on Data shows all rows again; Reapply filters again after a change.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+down on a header with a filter arrow, or on a cell with a drop-down list, opens the list.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Remove Duplicates takes the repeated rows out of the list itself; copy the sheet or the file first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text to Columns writes the pieces into the columns to the right, so make sure those are empty first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Subtotal on Data adds a sum line per group, and only makes sense when the list is sorted by that group first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A pivot table does not follow changes in its data by itself: refresh it with ctrl+alt+f5 or Refresh All on Data.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In a pivot table every column of the source becomes a field, so each column needs a name in the header row.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With the data selected, alt+f1 puts a chart on the same sheet and f11 on a sheet of its own.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Recommended Charts on Insert opens the Insert Chart box, where the type can be chosen with a preview of the real data.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Data Validation only checks what is typed: pasted or deleted values get past it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Entries of a drop-down list can be typed into the Source box with separators or point to a range; a list from a table grows with the table.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If Data Validation cannot be chosen, the sheet may be protected or the workbook shared.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Conditional formatting changes only the look and follows the values; Manage Rules on Home, Conditional Formatting shows what is set.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Freeze Panes keeps the rows above and the columns left of the selected cell, so select the first cell that should scroll.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/excel/get-started/freeze-panes-to-lock-rows-and-columns",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "shift+f11 adds a new sheet; Rename Sheet, Move or Copy Sheet, Tab Color and Hide & Unhide are all under Home, Format.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Deleting a sheet asks for a confirmation first; never confirm it without the user, and keep a copy of the workbook.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A sheet missing from the tabs may be hidden: Home, Format, Hide & Unhide, Unhide Sheet. A very hidden one is not in that list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An opened workbook that shows nothing may have a hidden window: View, Unhide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On a protected sheet only unlocked cells can be changed; tab jumps from one to the next.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Without its password a protected sheet or workbook cannot be unprotected again. Never set one unless the user gave it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Merged cells hold one value, the one of the top left cell, so move other content away before merging.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Print Titles on Page Layout repeats header rows on every page: $1:$1 in Rows to repeat at top repeats row 1.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/excel/print-rows-with-column-headers-on-top-of-every-page",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "To get everything on one page wide, set Width to 1 page on Page Layout and leave Height on Automatic.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With a print area set, only that range is printed or exported; Clear Print Area removes it. Several areas print on separate pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Page Break Preview on View shows what lands on which page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving as CSV exports only the current sheet and drops the formatting, so always keep the .xlsx as well.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "There are several CSV types in the list: UTF-8, Windows, Macintosh and MS-DOS. Take UTF-8 unless another program asks for a different one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PDF: f12, choose PDF in Save as type, give a new name and Save. The workbook itself stays as it is.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f12 opens Save As in English and Spanish. Plain saving is ctrl+s; for Spanish Microsoft lists ctrl+g in one place and ctrl+s in another.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Spanish Excel: bold ctrl+n, new ctrl+u, open ctrl+a, find ctrl+b, replace ctrl+l, select all ctrl+e, print ctrl+p.",
+   "lang": "es",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Find and Replace remembers its last options, such as whole cell only or match case; open Options there when nothing is found.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Paste Special is ctrl+alt+v after copying; then, in English Excel, v picks values only, t formats, w column widths.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Paste Special looks different or lacks choices when the two workbooks run in two separate Excel programs; open both from one Excel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A copy of parts that are not in the same rows or columns fails; copy the ranges one by one.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/Office/Client/excel/command-cannot-be-used-on-selections.md",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Mail merge and other programs get the stored numbers, not how the cells show them, so prices or dates may look different there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Long text in a cell: select the cells and click Wrap Text on the Home tab.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/excel/wrap-text-in-a-cell-in-excel",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Insert a row or column: click a cell there, then Home, Insert, Insert Sheet Rows or Insert Sheet Columns.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/office/insert-or-delete-rows-and-columns-6f40e6e4-85af-45e0-b39d-65dd504a3246",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Open password for a workbook: File, Info, Protect Workbook, Encrypt with Password. Only use a password the user gave.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/excel/get-started/protect-an-excel-file",
+   "documented": "2026-12-23"
+  }
+ ],
+ "programs": {
+  "select_range": {
+   "does": "Selects a cell or a range, such as B2 or A1:D20.",
+   "args": [
+    "range"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press f5",
+    "wait for \"Go To\" 5",
+    "type \"{range}\"",
+    "press enter",
+    "wait gone \"Go To\" 5"
+   ],
+   "after": {
+    "app": "excel",
+    "gone": "Go To"
+   },
+   "changes": "none",
+   "note": "Only proves that the box closed; a wrong range keeps it open with a message. Sheet2!A1 goes to another sheet.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "write_cell": {
+   "does": "Writes a value or a formula into one cell and goes back to it.",
+   "args": [
+    "cell",
+    "value"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press f5",
+    "wait for \"Go To\" 5",
+    "type \"{cell}\"",
+    "press enter",
+    "wait gone \"Go To\" 5",
+    "type \"{value}\"",
+    "press enter",
+    "press up"
+   ],
+   "after": {
+    "see": "{value}",
+    "gone": "Go To"
+   },
+   "changes": "document",
+   "note": "Replaces what is in the cell: only for an empty cell or when the user asked for it. A formula starts with = and shows in the formula bar.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_workbook_as": {
+   "does": "Saves the workbook under a new name.",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press f12",
+    "wait for \"Save As\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 20"
+   ],
+   "after": {
+    "file": "{path}",
+    "window": "{name}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .xlsx; name: the file name for the title. Stops at the question if the name is taken.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_workbook_as_es": {
+   "does": "The same for Excel and Windows in Spanish.",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press f12",
+    "wait for \"Guardar como\" 10",
+    "press alt+m",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Guardar\"",
+    "wait gone \"Nombre\" 20"
+   ],
+   "after": {
+    "file": "{path}",
+    "window": "{name}",
+    "gone": "Confirmar Guardar como"
+   },
+   "changes": "file",
+   "note": "In Spanish file windows ctrl+a selects the box text as everywhere in Windows.",
+   "ui_language": "es",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as_pdf": {
+   "does": "Saves the current sheet as a new PDF.",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press f12",
+    "wait for \"Save As\" 10",
+    "fill \"Save as type\" \"PDF\"",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 30"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .pdf. Set the print area, width and titles first.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_sheet": {
+   "does": "Adds a sheet and names it.",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press shift+f11",
+    "click @\"Home\"",
+    "click @\"Format\"",
+    "click @\"Rename Sheet\"",
+    "type \"{name}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": "{name}",
+    "window": "Excel"
+   },
+   "changes": "document",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "make_table": {
+   "does": "Turns a range with a header row into a table.",
+   "args": [
+    "range"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press f5",
+    "wait for \"Go To\" 5",
+    "type \"{range}\"",
+    "press enter",
+    "press ctrl+t",
+    "wait for \"Create Table\" 5",
+    "click @\"OK\"",
+    "wait gone \"Create Table\" 5"
+   ],
+   "after": {
+    "see": "Table Design",
+    "gone": "Create Table"
+   },
+   "changes": "document",
+   "note": "The box guesses whether there is a header row; look at its check box when the first row is data.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_print_titles": {
+   "does": "Repeats rows at the top of every printed page.",
+   "args": [
+    "rows"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "click @\"Page Layout\"",
+    "click @\"Print Titles\"",
+    "wait for \"Page Setup\" 5",
+    "fill \"Rows to repeat at top\" \"{rows}\"",
+    "click @\"OK\"",
+    "wait gone \"Page Setup\" 5"
+   ],
+   "after": {
+    "reopen": "page_setup_sheet",
+    "equals": {
+     "Rows to repeat at top": "{rows}"
+    }
+   },
+   "changes": "document",
+   "note": "rows as $1:$1. Close the box with escape after the check. Greyed out while a cell is edited, a chart is selected or no printer is there.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_print_titles_es": {
+   "does": "The same for Excel in Spanish.",
+   "args": [
+    "rows"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "click @\"Diseño de página\"",
+    "click @\"Títulos de impresión\"",
+    "wait for \"Configurar página\" 5",
+    "fill \"Repetir filas en extremo superior\" \"{rows}\"",
+    "click @\"Aceptar\"",
+    "wait gone \"Configurar página\" 5"
+   ],
+   "after": {
+    "reopen": "page_setup_sheet",
+    "equals": {
+     "Repetir filas en extremo superior": "{rows}"
+    }
+   },
+   "changes": "document",
+   "ui_language": "es",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "fit_width_to_page": {
+   "does": "Prints the sheet one page wide and as long as it needs.",
+   "args": [],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "click @\"Page Layout\"",
+    "wait for \"Print Titles\" 5",
+    "fill \"Width\" \"1 page\""
+   ],
+   "after": {
+    "equals": {
+     "Width": "1 page"
+    }
+   },
+   "changes": "document",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "freeze_top_row": {
+   "does": "Keeps row 1 in view while scrolling.",
+   "args": [],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press ctrl+home",
+    "click @\"View\"",
+    "click @\"Freeze Panes\"",
+    "click @\"Freeze Top Row\"",
+    "click @\"Freeze Panes\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": "Unfreeze Panes"
+   },
+   "changes": "document",
+   "note": "Leaves the menu open for the check; close it with escape. If panes were frozen before, choose Unfreeze Panes first.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_number_format": {
+   "does": "Gives a range one of the built-in number formats.",
+   "args": [
+    "range",
+    "format"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press f5",
+    "wait for \"Go To\" 5",
+    "type \"{range}\"",
+    "press enter",
+    "click @\"Home\"",
+    "fill \"Number Format\" \"{format}\""
+   ],
+   "after": {
+    "equals": {
+     "Number Format": "{format}"
+    }
+   },
+   "changes": "document",
+   "note": "format: General, Number, Currency, Accounting, Short Date, Long Date, Time, Percentage, Fraction, Scientific or Text.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "quick_chart": {
+   "does": "Puts a chart of a range on the same sheet.",
+   "args": [
+    "range"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press f5",
+    "wait for \"Go To\" 5",
+    "type \"{range}\"",
+    "press enter",
+    "wait gone \"Go To\" 5",
+    "press alt+f1"
+   ],
+   "after": {
+    "see": "Chart Design"
+   },
+   "changes": "document",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_remove_duplicates": {
+   "does": "Selects a list and opens Remove Duplicates; the user decides on the columns.",
+   "args": [
+    "range"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press f5",
+    "wait for \"Go To\" 5",
+    "type \"{range}\"",
+    "press enter",
+    "click @\"Data\"",
+    "click @\"Remove Duplicates\"",
+    "wait for \"Remove Duplicates\" 5"
+   ],
+   "after": {
+    "screen": "remove_duplicates"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_text_to_columns": {
+   "does": "Selects one column and opens the wizard that splits it.",
+   "args": [
+    "range"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press f5",
+    "wait for \"Go To\" 5",
+    "type \"{range}\"",
+    "press enter",
+    "click @\"Data\"",
+    "click @\"Text to Columns\"",
+    "wait for \"Convert Text to Columns\" 5"
+   ],
+   "after": {
+    "window": "Convert Text to Columns"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_pivot_table": {
+   "does": "Selects the data and opens the box for a new pivot table.",
+   "args": [
+    "range"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press f5",
+    "wait for \"Go To\" 5",
+    "type \"{range}\"",
+    "press enter",
+    "click @\"Insert\"",
+    "click @\"PivotTable\"",
+    "wait for \"PivotTable\" 5"
+   ],
+   "after": {
+    "window_any": [
+     "PivotTable from table or range",
+     "Create PivotTable"
+    ]
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_workbook_statistics": {
+   "does": "Shows how many sheets, cells with data, tables and formulas there are.",
+   "args": [],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "press ctrl+shift+g",
+    "wait for \"Workbook Statistics\" 5"
+   ],
+   "after": {
+    "window": "Workbook Statistics"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "copy_before_edit": {
+   "does": "Makes a copy of a workbook before something risky is done to it.",
+   "args": [
+    "path",
+    "copy"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "file.copy \"{path}\" \"{copy}\"",
+    "wait 1"
+   ],
+   "after": {
+    "file": "{copy}"
+   },
+   "changes": "file",
+   "note": "copy: the full path of the new file. Copies the saved state on disk, not unsaved work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "read_workbook": {
+   "does": "Reads a workbook from the file, without the screen.",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "excel"
+   },
+   "lines": [
+    "file.read \"{path}\"",
+    "wait 1"
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "none",
+   "note": "For .xlsx, .xlsm and .csv, not for .xls.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Total a column of numbers",
+   "needs": "which column, and an empty cell below it",
+   "steps": [
+    {
+     "do": "Go to the last number of the column with ctrl+down and then one cell further",
+     "check": "the cell below the last number is selected and empty"
+    },
+    {
+     "do": "Press alt+=",
+     "check": "a SUM with a range is shown in the cell"
+    },
+    {
+     "do": "Compare the range with the first and last number of the column",
+     "check": "the range covers all numbers and no header"
+    },
+    {
+     "do": "Press enter",
+     "check": "the cell shows a number, not an error or the text of the formula"
+    }
+   ],
+   "usual_mistake": "A gap in the column: the proposed range then starts after the gap and the total is too small.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Remove repeated rows from a list",
+   "needs": "the list and which columns decide that two rows are the same",
+   "steps": [
+    {
+     "do": "Save a copy of the workbook under a new name",
+     "check": "the title shows the new name"
+    },
+    {
+     "do": "Note how many rows the list has, by going to its last row",
+     "check": "the row number is known"
+    },
+    {
+     "do": "Select one cell in the list, then Data, Remove Duplicates",
+     "check": "the box Remove Duplicates is open and the whole list is marked"
+    },
+    {
+     "do": "Tick only the columns that decide, and My data has headers if the first row is a header",
+     "check": "the ticks match what the user said"
+    },
+    {
+     "do": "Choose OK",
+     "check": "a message says how many were removed and how many are left"
+    },
+    {
+     "do": "Compare the new last row with the old one",
+     "check": "the difference is the number in the message"
+    }
+   ],
+   "usual_mistake": "Leaving every column ticked: rows that differ only in a date or a number then all stay.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Split full names or codes into separate columns",
+   "needs": "the column and what separates the parts",
+   "steps": [
+    {
+     "do": "Insert empty columns to the right, one for each extra part",
+     "check": "the cells to the right are empty"
+    },
+    {
+     "do": "Select the column with the text",
+     "check": "only that column is marked"
+    },
+    {
+     "do": "Choose Data, Text to Columns",
+     "check": "the wizard Convert Text to Columns is open"
+    },
+    {
+     "do": "Choose Delimited and go on, then pick the separator",
+     "check": "the preview shows the parts in separate columns"
+    },
+    {
+     "do": "Finish the wizard",
+     "check": "the parts stand side by side and nothing to the right was overwritten"
+    }
+   ],
+   "usual_mistake": "No empty columns to the right: the parts are written over the data there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Sort a list by two columns",
+   "needs": "the list, both columns and the direction of each",
+   "steps": [
+    {
+     "do": "Look for empty rows inside the list and for merged cells",
+     "check": "none, or they were dealt with first"
+    },
+    {
+     "do": "Select one cell in the list",
+     "check": "only one cell is marked"
+    },
+    {
+     "do": "Choose Data, Sort",
+     "check": "the box Sort is open and the list is marked"
+    },
+    {
+     "do": "Set the first column and its order, then add a level for the second one",
+     "check": "both levels are listed in the right order"
+    },
+    {
+     "do": "Choose OK",
+     "check": "the first column is in order and equal values follow the second column"
+    },
+    {
+     "do": "Check one row against the original",
+     "check": "its other columns still belong to it"
+    }
+   ],
+   "usual_mistake": "Selecting only one column before sorting: the other columns stay where they are and the rows are mixed up.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Show only the rows that match something",
+   "needs": "a list with a header row, the column and the value",
+   "steps": [
+    {
+     "do": "Select one cell in the list",
+     "check": "a cell inside the data is active"
+    },
+    {
+     "do": "Choose Data, Filter",
+     "check": "arrows appear in the header row"
+    },
+    {
+     "do": "Open the arrow of the column with alt+down on its header",
+     "check": "the list of values is open"
+    },
+    {
+     "do": "Leave only the wanted values ticked and confirm",
+     "check": "the row numbers jump and only matching rows are shown"
+    },
+    {
+     "do": "When done choose Data, Clear",
+     "check": "all rows are back"
+    }
+   ],
+   "usual_mistake": "Taking hidden rows for deleted ones: they come back when the filter is cleared.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a pivot table that sums amounts per category",
+   "needs": "a list with a name over every column; the category and amount columns",
+   "steps": [
+    {
+     "do": "Check that every column has a header and no row is empty",
+     "check": "the list is one block"
+    },
+    {
+     "do": "Select one cell in it and choose Insert, PivotTable",
+     "check": "the box for a new pivot table is open and shows the range"
+    },
+    {
+     "do": "Choose a new worksheet and confirm",
+     "check": "an empty pivot table and a list of fields are on a new sheet"
+    },
+    {
+     "do": "Put the category field into Rows and the amount field into Values",
+     "check": "each category has one line"
+    },
+    {
+     "do": "Read the heading of the values",
+     "check": "it says Sum, not Count"
+    },
+    {
+     "do": "Compare the grand total with the total of the list",
+     "check": "both numbers are the same"
+    }
+   ],
+   "usual_mistake": "A column without a name in the header row: every column has to become a field.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a chart from a table of numbers",
+   "needs": "the range with its row and column names",
+   "steps": [
+    {
+     "do": "Select the numbers together with their names",
+     "check": "the marked range has the header row and the first column in it"
+    },
+    {
+     "do": "Choose Insert, Recommended Charts",
+     "check": "the Insert Chart box shows previews with the real data"
+    },
+    {
+     "do": "Pick the type that suits: line for time, bars for comparing, pie only for parts of one whole",
+     "check": "the preview shows one line or bar for each series"
+    },
+    {
+     "do": "Confirm",
+     "check": "the chart is on the sheet and the tab Chart Design is there"
+    },
+    {
+     "do": "Click the title in the chart and write what it shows",
+     "check": "the title is no longer the placeholder"
+    },
+    {
+     "do": "Look at the names on the axes",
+     "check": "they are the names from the table, not 1, 2, 3"
+    }
+   ],
+   "usual_mistake": "Selecting only the numbers: the axes then show 1, 2, 3 and the series have no names.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give cells a drop-down list to choose from",
+   "needs": "the cells and the allowed entries",
+   "steps": [
+    {
+     "do": "Write the entries under each other on a separate sheet and make them a table",
+     "check": "the entries are in one column without gaps"
+    },
+    {
+     "do": "Select the cells that get the list",
+     "check": "only those cells are marked"
+    },
+    {
+     "do": "Choose Data, Data Validation",
+     "check": "the box Data Validation is open on Settings"
+    },
+    {
+     "do": "Set Allow to List and give the range of the entries as Source",
+     "check": "the source points to the entries without their header"
+    },
+    {
+     "do": "Make sure the drop-down in the cell is ticked and confirm",
+     "check": "an arrow appears beside the selected cell"
+    },
+    {
+     "do": "Open it with alt+down",
+     "check": "all entries are shown"
+    }
+   ],
+   "usual_mistake": "Taking the header of the entries into the source: it can then be chosen too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Mark values above or below a limit in colour",
+   "needs": "the cells, the limit and the colour",
+   "steps": [
+    {
+     "do": "Select the numbers without their header",
+     "check": "only numbers are marked"
+    },
+    {
+     "do": "Choose Home, Conditional Formatting, Highlight Cells Rules",
+     "check": "the list of rules is open"
+    },
+    {
+     "do": "Pick the rule for greater or less than and type the limit",
+     "check": "cells change colour in the sheet at once"
+    },
+    {
+     "do": "Choose the colour and confirm",
+     "check": "the right cells are coloured"
+    },
+    {
+     "do": "Change one value to the other side of the limit and undo it",
+     "check": "its colour changes and comes back"
+    }
+   ],
+   "usual_mistake": "Numbers stored as text do not follow the rule.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Print a large sheet so that it can be read",
+   "needs": "what to print and whether upright or sideways",
+   "steps": [
+    {
+     "do": "Select the range to print and choose Page Layout, Print Area, Set Print Area",
+     "check": "Page Break Preview shows only that range"
+    },
+    {
+     "do": "Set Orientation to Landscape if the table is wide",
+     "check": "the pages in the preview lie sideways"
+    },
+    {
+     "do": "Set Width to 1 page and leave Height on Automatic",
+     "check": "all columns are on one page"
+    },
+    {
+     "do": "Choose Print Titles and put the header row such as $1:$1 into Rows to repeat at top",
+     "check": "the box closes without a message"
+    },
+    {
+     "do": "Open the print view with ctrl+p and look at page 2",
+     "check": "the header row is on it and no column is cut off"
+    },
+    {
+     "do": "Print only when the user says so, or save as PDF",
+     "check": "the PDF exists under a new name"
+    }
+   ],
+   "usual_mistake": "Forcing everything onto a single page: the text becomes too small to read.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a workbook as PDF",
+   "needs": "which sheet, and the name of the PDF",
+   "steps": [
+    {
+     "do": "Go to the sheet that is wanted",
+     "check": "its tab is the active one"
+    },
+    {
+     "do": "Look at it in the print view or Page Break Preview",
+     "check": "nothing is cut off and there are no empty extra pages"
+    },
+    {
+     "do": "Press f12 and choose PDF as the type",
+     "check": "Save as type shows PDF"
+    },
+    {
+     "do": "Give a new name and choose Save",
+     "check": "the window closes without asking to replace a file"
+    },
+    {
+     "do": "Check the new file",
+     "check": "the PDF exists and is not empty"
+    }
+   ],
+   "usual_mistake": "Exporting without looking at the pages: wide sheets are cut into many pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring a CSV file in without damaging numbers and dates",
+   "needs": "the file, its separator and its decimal sign",
+   "steps": [
+    {
+     "do": "Open an empty workbook and choose Data, From Text/CSV",
+     "check": "a window for choosing the file is open"
+    },
+    {
+     "do": "Choose the file",
+     "check": "a preview of the columns is shown"
+    },
+    {
+     "do": "Check separator and character set in the preview",
+     "check": "columns are separate and accents are right"
+    },
+    {
+     "do": "Check columns with leading zeros, long numbers and dates before loading",
+     "check": "codes are text, dates are the right day and month"
+    },
+    {
+     "do": "Load it",
+     "check": "the data stands in a table on a sheet"
+    },
+    {
+     "do": "Compare the number of rows and one line with the file",
+     "check": "they match"
+    },
+    {
+     "do": "Save as .xlsx",
+     "check": "the title ends in the new name"
+    }
+   ],
+   "usual_mistake": "Loading without looking at the preview, so that codes and dates come in as something else.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Copy results without their formulas",
+   "needs": "the cells with formulas and the target",
+   "steps": [
+    {
+     "do": "Select the cells and copy them",
+     "check": "a moving border surrounds them"
+    },
+    {
+     "do": "Select the first cell of the target",
+     "check": "it is empty with enough room"
+    },
+    {
+     "do": "Press ctrl+alt+v",
+     "check": "the box Paste Special is open"
+    },
+    {
+     "do": "Choose Values and confirm",
+     "check": "the target shows the same numbers"
+    },
+    {
+     "do": "Select one target cell and look at the formula bar",
+     "check": "it holds a number, not a formula"
+    }
+   ],
+   "usual_mistake": "Copying something else or typing in between: the moving border is gone and there is nothing left to paste.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Look up values from another table",
+   "needs": "the key both tables share and the column that is wanted",
+   "steps": [
+    {
+     "do": "Check that the key is written the same in both tables, as text or as number in both",
+     "check": "one key found in both by searching"
+    },
+    {
+     "do": "In the first result cell write a lookup formula with fixed references for the table, using f4",
+     "check": "the references have dollar signs"
+    },
+    {
+     "do": "Press enter",
+     "check": "the right value appears for this key"
+    },
+    {
+     "do": "Select the cell and the cells below and fill down",
+     "check": "every row shows a value"
+    },
+    {
+     "do": "Look for error values",
+     "check": "only keys that are truly missing give an error"
+    }
+   ],
+   "usual_mistake": "References without dollar signs: they move while filling down and the last rows find nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why a formula gives an error or a wrong number",
+   "needs": "the cell",
+   "steps": [
+    {
+     "do": "Select the cell and read the formula in the formula bar",
+     "check": "the formula is known"
+    },
+    {
+     "do": "Choose Formulas, Trace Precedents",
+     "check": "arrows point to the cells it uses"
+    },
+    {
+     "do": "Look at those cells for errors, text and blanks",
+     "check": "the first bad cell is found"
+    },
+    {
+     "do": "Use Evaluate Formula when the formula has several parts",
+     "check": "the step at which the error appears is seen"
+    },
+    {
+     "do": "Repair the source cell or the reference",
+     "check": "the error is gone"
+    },
+    {
+     "do": "Choose Formulas, Remove Arrows",
+     "check": "the arrows are gone"
+    }
+   ],
+   "usual_mistake": "Hiding the error with IFERROR instead of repairing its cause.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a sheet with a formula that others can fill in but not break",
+   "needs": "the cells that may be changed, and whether a password is wanted",
+   "steps": [
+    {
+     "do": "Select the cells that may be filled in",
+     "check": "only those are marked"
+    },
+    {
+     "do": "Open Format Cells with ctrl+1, tab Protection, and take the tick off Locked",
+     "check": "the box closes"
+    },
+    {
+     "do": "Choose Review, Protect Sheet",
+     "check": "the box Protect Sheet is open"
+    },
+    {
+     "do": "Leave the password empty unless the user gave one, and confirm",
+     "check": "the box closes without a message"
+    },
+    {
+     "do": "Try to type into a formula cell",
+     "check": "Excel refuses with a message"
+    },
+    {
+     "do": "Press tab several times",
+     "check": "the cursor only stops at the cells that may be filled in"
+    }
+   ],
+   "usual_mistake": "Protecting without unlocking first: then nothing at all can be filled in.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

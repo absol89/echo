@@ -1,0 +1,1555 @@
+{
+ "format": 1,
+ "app": "settings",
+ "title": "Windows Settings (finding pages only)",
+ "seen_version": "Windows 11 build 26300 (page names); ms-settings list of 2026-11-02",
+ "docs_version": "Windows 11 24H2 to 26H2 (Release Preview build 26100.9267, August 2026); support pages read 2026-12-22; ms-settings list of 2026-11-02",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Settings",
+    "field Find a setting"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "display": {
+   "kind": "page",
+   "mark": [
+    "text Display",
+    "text Display resolution"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "colors": {
+   "kind": "page",
+   "mark": [
+    "text Colors",
+    "text Choose your mode"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "notifications": {
+   "kind": "page",
+   "mark": [
+    "text Notifications",
+    "text Do not disturb"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "storage": {
+   "kind": "page",
+   "mark": [
+    "text Storage",
+    "text Storage Sense"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "power": {
+   "kind": "page",
+   "mark": [
+    "text Power & battery",
+    "text Power mode"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "default_apps": {
+   "kind": "page",
+   "mark": [
+    "text Default apps",
+    "text Set defaults for applications"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "open": "ms-settings:display",
+   "to": "display",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "open": "ms-settings:colors",
+   "to": "colors",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "open": "ms-settings:notifications",
+   "to": "notifications",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "open": "ms-settings:storagesense",
+   "to": "storage",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "open": "ms-settings:powersleep",
+   "to": "power",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "open": "ms-settings:defaultapps",
+   "to": "default_apps",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Every Settings page has an address that starts with ms-settings: and works in every language; it is quicker than the menu.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The box Find a setting searches all pages by a word when the page is not known.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A page for hardware the PC does not have, such as a battery or touchpad, may not open or may be missing.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ms-settings:display has brightness, scale, resolution, orientation and the arrangement of several screens.",
+   "screen": "display",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Some desktop PCs show no brightness slider: an external monitor has its own buttons for that.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-display-brightness-and-color-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:nightlight is Night light: its strength and the hours when it is on.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Low resolutions look less sharp; the choice marked Recommended is usually the right one, also for scale.",
+   "screen": "display",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ms-settings:sound chooses the speaker and the microphone; ms-settings:apps-volume is the mixer for each app.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:notifications has the switch for each app and also Do not disturb.",
+   "screen": "notifications",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "With Do not disturb on, messages wait in the notification center (win+n); alarms and reminders still show.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ms-settings:powersleep has the times for screen off and sleep, power mode and the battery.",
+   "screen": "power",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Screen and sleep times are separate for battery and for plugged in; check both when someone asks.",
+   "screen": "power",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ms-settings:storagesense shows what fills the disk; Storage Sense, the automatic cleaning, is one part of that page.",
+   "screen": "storage",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Storage Sense works only on the Windows drive and is off at first; it can empty the Recycle Bin, so change it only if asked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ms-settings:clipboard has clipboard history; win+v shows the history itself.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Clipboard history keeps 25 entries and forgets them at a restart, except for pinned ones.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ms-settings:about has the facts about this PC and its Windows version.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:bluetooth is for wireless devices, ms-settings:printers for printers and scanners.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:mousetouchpad is the mouse page; ms-settings:devices-touchpad is the touchpad of a laptop.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:network-status is the start for network questions; ms-settings:network-wifi is only Wi-Fi.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Saved Wi-Fi networks are at ms-settings:network-wifisettings, a page of its own.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "VPN, proxy, hotspot and airplane mode: ms-settings:network- followed by vpn, proxy, mobilehotspot or airplanemode.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:personalization-background is the desktop picture, ms-settings:lockscreen the lock screen.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Dark mode is at ms-settings:colors, in the list Choose your mode: Light, Dark or Custom.",
+   "screen": "colors",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Custom mode at Colors sets Windows and the apps apart, so one can be dark and the other light.",
+   "screen": "colors",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/personalization/personalize-your-colors-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Some apps have their own dark mode and do not follow the one of Windows.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ms-settings:taskbar is the taskbar, ms-settings:personalization-start the Start menu, ms-settings:themes the themes.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:appsfeatures is the page Installed apps, where apps are removed; opening the page removes nothing.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:defaultapps sets which app opens a kind of file: search the ending, such as .pdf, or pick an app.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The default browser is set on the page of that browser inside Default apps.",
+   "screen": "default_apps",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/apps/change-default-apps-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:startupapps lists apps that start with Windows; one missing there may be in the Startup folder.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:dateandtime is time zone and clock; ms-settings:regionformatting is how dates and numbers look.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:regionlanguage is for display language and keyboards.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:easeofaccess-display is Text size: it makes text larger without changing the resolution.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Mouse pointer size and colour are at ms-settings:easeofaccess-mousepointer, not on the mouse page.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Contrast themes, colour filters, magnifier and narrator: ms-settings:easeofaccess- plus highcontrast, colorfilter, magnifier or narrator.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Whether apps may use camera, microphone or location: ms-settings:privacy- plus webcam, microphone or location.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:windowsupdate is Windows Update; adding -history to it shows what was installed.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:recovery, ms-settings:activation and ms-settings:troubleshoot each go straight to the page of that name.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:signinoptions has PIN, face and fingerprint; the user must change those himself.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ms-settings:gaming-gamemode is Game Mode, ms-settings:gaming-gamedvr is Captures.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The old addresses for tablet mode and for the backup page do not lead to those pages in Windows 11.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Second screen: win+p chooses PC screen only, Duplicate, Extend or Second screen only, without Settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text size makes only text larger and needs the button Apply; Scale on the Display page makes everything larger.",
+   "screen": "display",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scale, Display resolution and Display orientation are together on the Display page under Scale & layout.",
+   "screen": "display",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-your-screen-resolution-and-layout-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "With several screens choose the right one in the picture at the top of the Display page first; the choices below are for that one.",
+   "screen": "display",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Identify on the Display page shows a number on each screen; the arrangement can then be dragged and confirmed.",
+   "screen": "display",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a connected screen does not show, open Multiple displays on the Display page and press Detect.",
+   "screen": "display",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/how-to-use-multiple-monitors-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Multiple displays also decides whether windows remember their screen and shrink when it is unplugged.",
+   "screen": "display",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Brightness is quickest in the quick settings: click the network icon at the right of the taskbar.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-display-brightness-and-color-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Night light has Strength and Schedule night light: from sunset to sunrise or at set hours.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-display-brightness-and-color-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Screen Tint, a colour over the whole screen against glare, is a page of its own under Accessibility in new versions.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Colors has Transparency effects and Accent color, Automatic or Manual.",
+   "screen": "colors",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Accent colour on Start and taskbar is only possible in dark or custom mode.",
+   "screen": "colors",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mouse has Primary mouse button, Mouse pointer speed, Enhance pointer precision and Lines to scroll at a time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Double-click speed and pointer trails are in the old window Mouse Properties: Mouse page, Additional mouse settings.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/hardware/input-devices/change-mouse-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Mouse pointer and touch under Accessibility has Size, Style and Mouse indicator, a circle that shows when ctrl is pressed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Moving things and see-through effects can be switched off at Visual effects under Accessibility.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Taskbar has the parts Taskbar items, System tray icons and Taskbar behaviors; a right click on the taskbar also leads there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Taskbar alignment, Center or Left, and hiding the taskbar automatically are in Taskbar behaviors.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-taskbar-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The newest Windows 11 (26H2, given out in steps) can put the taskbar at the top, left or right; if the setting is missing, it cannot yet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Start has a choice of menu size and switches for Pinned, Recent and All; Recent was called Recommended before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Each app in the list at Notifications opens its own page with banners, sound and priority.",
+   "screen": "notifications",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Do not disturb can turn itself on at set times, in games or while the display is duplicated: Turn on do not disturb automatically.",
+   "screen": "notifications",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Screen and sleep times are behind the line Screen, sleep & hibernate timeouts on the power page.",
+   "screen": "power",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/power-battery/power-settings-in-windows-11",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Power Mode with Best Power Efficiency saves battery; Energy saver on the same page also dims the screen.",
+   "screen": "power",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/power-battery/power-settings-in-windows-11",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Cleanup recommendations on the Storage page lists temporary, large, unused and synced files and unused apps with sizes.",
+   "screen": "storage",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Space on other drives: Storage, Advanced storage settings, Storage used on other drives.",
+   "screen": "storage",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Storage Sense can be told to empty Downloads after some time; that part is off unless someone chose it.",
+   "screen": "storage",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Default apps: a file ending goes into the search box at the top; the present app then shows below and can be changed there.",
+   "screen": "default_apps",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Default apps, Set defaults for applications, then the browser: the button Set default is at the top of its page.",
+   "screen": "default_apps",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/apps/change-default-apps-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Task Manager, Startup apps, shows the same list as the Startup page and also how much each app slows the start.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "win+v asks once to Turn on the clipboard history; Clear all there keeps the pinned entries.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clipboard history across devices sends copied text through the user's account; leave it as it is unless asked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Quick settings, win+a, has Wi-Fi, Bluetooth, volume, brightness and energy saver without opening Settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "win+space switches between the installed keyboard layouts.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows"
+  },
+  {
+   "text": "ms-settings:windowsupdate-options is Advanced options; ms-settings:windowsupdate-optionalupdates has optional updates such as drivers.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ms-settings:sound-devices lists all sound devices; ms-settings:network-ethernet is the wired network.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings",
+   "documented": "2026-12-23"
+  }
+ ],
+ "programs": {
+  "open_display": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:display\"",
+    "wait for \"Display resolution\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Display",
+     "Display resolution"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_night_light": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:nightlight\"",
+    "wait for \"Strength\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Night light",
+     "Strength"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_sound": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:sound\"",
+    "wait for \"Sound\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Sound"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_volume_mixer": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:apps-volume\"",
+    "wait for \"Volume mixer\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Volume mixer"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_notifications": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:notifications\"",
+    "wait for \"Do not disturb\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Notifications",
+     "Do not disturb"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_power": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:powersleep\"",
+    "wait for \"Power mode\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Power & battery",
+     "Power mode"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_storage": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:storagesense\"",
+    "wait for \"Storage Sense\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Storage",
+     "Storage Sense"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_clipboard": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:clipboard\"",
+    "wait for \"Clear clipboard data\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Clipboard",
+     "Clear clipboard data"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_about": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:about\"",
+    "wait for \"Device specifications\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "About",
+     "Device specifications"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_bluetooth": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:bluetooth\"",
+    "wait for \"Bluetooth & devices\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Bluetooth & devices"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_printers": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:printers\"",
+    "wait for \"Printers & scanners\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Printers & scanners"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_mouse": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:mousetouchpad\"",
+    "wait for \"Mouse\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Mouse"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_wifi": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:network-wifi\"",
+    "wait for \"Wi-Fi\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Wi-Fi"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_background": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:personalization-background\"",
+    "wait for \"Background\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Background"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_colors": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:colors\"",
+    "wait for \"Choose your mode\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Colors",
+     "Choose your mode"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_taskbar": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:taskbar\"",
+    "wait for \"Taskbar\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Taskbar"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_installed_apps": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:appsfeatures\"",
+    "wait for \"Installed apps\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Installed apps"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_default_apps": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:defaultapps\"",
+    "wait for \"Set defaults for applications\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Default apps",
+     "Set defaults for applications"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_startup_apps": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:startupapps\"",
+    "wait for \"Startup\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Startup"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_windows_update": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"ms-settings:windowsupdate\"",
+    "wait for \"Windows Update\" 8"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": [
+     "Windows Update"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page; changes nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make text or everything on the screen bigger",
+   "needs": "Only text, or everything",
+   "steps": [
+    {
+     "do": "For text only go to ms-settings:easeofaccess-display",
+     "check": "A slider Text size shows"
+    },
+    {
+     "do": "For everything go to ms-settings:display and find Scale",
+     "check": "A percentage shows"
+    },
+    {
+     "do": "Tell the user what is set now and change it only if that was asked",
+     "check": "The old value was named"
+    },
+    {
+     "do": "Text size needs Apply; Scale changes at once",
+     "check": "Text on the screen is larger"
+    }
+   ],
+   "usual_mistake": "Lowering the resolution, which makes everything blurred",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn on dark mode",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Go to ms-settings:colors",
+     "check": "The page Colors shows"
+    },
+    {
+     "do": "Find Choose your mode",
+     "check": "Light, Dark or Custom stands there"
+    },
+    {
+     "do": "Tell the user what is set now and change it only if that was asked",
+     "check": "The old value was named"
+    },
+    {
+     "do": "Look at another window",
+     "check": "Windows is dark; some apps have their own switch"
+    }
+   ],
+   "usual_mistake": "Taking contrast themes for dark mode",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Set night light against blue light in the evening",
+   "needs": "The hours, if wished",
+   "steps": [
+    {
+     "do": "Go to ms-settings:nightlight",
+     "check": "Strength and Schedule night light show"
+    },
+    {
+     "do": "Tell the user what is set now and change it only if that was asked",
+     "check": "The old value was named"
+    },
+    {
+     "do": "For a schedule choose sunset to sunrise or set hours",
+     "check": "The times show"
+    },
+    {
+     "do": "Look at the screen while it is on",
+     "check": "The colours are warmer"
+    }
+   ],
+   "usual_mistake": "Mistaking it for brightness or dark mode",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Arrange two monitors in the right order",
+   "needs": "Both screens are connected",
+   "steps": [
+    {
+     "do": "Go to ms-settings:display",
+     "check": "Boxes with numbers show at the top"
+    },
+    {
+     "do": "Press Identify",
+     "check": "Each screen shows its number"
+    },
+    {
+     "do": "If one is missing open Multiple displays and press Detect",
+     "check": "It shows"
+    },
+    {
+     "do": "Drag the boxes to match the desk, if asked, and press Apply",
+     "check": "The boxes stay"
+    },
+    {
+     "do": "Move the mouse over the edge",
+     "check": "It goes to the right screen"
+    }
+   ],
+   "usual_mistake": "Swapping cables, or changing the scale of the wrong screen",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Choose which app opens a kind of file",
+   "needs": "The ending, such as .pdf, and the app",
+   "steps": [
+    {
+     "do": "Go to ms-settings:defaultapps",
+     "check": "A search box is at the top"
+    },
+    {
+     "do": "Type the ending with its dot",
+     "check": "The app used now shows"
+    },
+    {
+     "do": "Tell the user what is set now and change it only if that was asked",
+     "check": "The old value was named"
+    },
+    {
+     "do": "Click it, choose the app and confirm",
+     "check": "The new app shows"
+    },
+    {
+     "do": "Open a file of this kind",
+     "check": "It opens in the new app"
+    }
+   ],
+   "usual_mistake": "Changing all file types of an app when only one was asked",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Stop an app from starting with Windows",
+   "needs": "The name of the app",
+   "steps": [
+    {
+     "do": "Go to ms-settings:startupapps",
+     "check": "A list with switches shows"
+    },
+    {
+     "do": "Find the app",
+     "check": "Its switch and effect show"
+    },
+    {
+     "do": "Tell the user what is set now and change it only if that was asked",
+     "check": "The old value was named"
+    },
+    {
+     "do": "If it is not there look in the app's own settings or Task Manager, Startup apps",
+     "check": "It is found or not"
+    },
+    {
+     "do": "Look at the switch again",
+     "check": "It is off"
+    }
+   ],
+   "usual_mistake": "Switching off sound, touchpad or protection programs",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out what fills the disk",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Go to ms-settings:storagesense",
+     "check": "A bar and kinds of files with sizes show"
+    },
+    {
+     "do": "Open the largest kind",
+     "check": "Details show"
+    },
+    {
+     "do": "Open Cleanup recommendations",
+     "check": "Temporary files, Large or unused files and Unused apps show with sizes"
+    },
+    {
+     "do": "For other drives open Advanced storage settings",
+     "check": "Storage used on other drives shows"
+    },
+    {
+     "do": "Tell the user the largest parts and stop",
+     "check": "Nothing was removed"
+    }
+   ],
+   "usual_mistake": "Removing what is ticked there without asking the user",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Silence notifications of one app",
+   "needs": "The app",
+   "steps": [
+    {
+     "do": "Go to ms-settings:notifications",
+     "check": "Apps with switches show below"
+    },
+    {
+     "do": "Find the app",
+     "check": "Its switch shows"
+    },
+    {
+     "do": "Tell the user what is set now and change it only if that was asked",
+     "check": "The old value was named"
+    },
+    {
+     "do": "To keep it but without sound click the app's name",
+     "check": "Its own page has a sound switch"
+    },
+    {
+     "do": "Go back",
+     "check": "The app shows off or changed"
+    }
+   ],
+   "usual_mistake": "Switching off the main switch, which silences every app",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change when the screen turns off or the PC sleeps",
+   "needs": "The minutes",
+   "steps": [
+    {
+     "do": "Go to ms-settings:powersleep",
+     "check": "The power page shows"
+    },
+    {
+     "do": "Open Screen, sleep & hibernate timeouts",
+     "check": "Lists for screen and sleep show"
+    },
+    {
+     "do": "Read the times for plugged in and for battery",
+     "check": "Both are known"
+    },
+    {
+     "do": "Tell the user what is set now and change it only if that was asked",
+     "check": "The old value was named"
+    },
+    {
+     "do": "Read the lists again",
+     "check": "The right one has the new time"
+    }
+   ],
+   "usual_mistake": "Changing only battery while the laptop is plugged in",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Move the taskbar icons to the left or hide the taskbar",
+   "needs": "Which of the two",
+   "steps": [
+    {
+     "do": "Go to ms-settings:taskbar",
+     "check": "The page Taskbar shows"
+    },
+    {
+     "do": "Open Taskbar behaviors",
+     "check": "Taskbar alignment and Automatically hide the taskbar show"
+    },
+    {
+     "do": "Tell the user what is set now and change it only if that was asked",
+     "check": "The old value was named"
+    },
+    {
+     "do": "Look at the taskbar",
+     "check": "It has moved or hides when the mouse is away"
+    }
+   ],
+   "usual_mistake": "Expecting a place at the top or side when this Windows has no such setting yet",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make the mouse slower, faster or easier to see",
+   "needs": "What is wrong with it",
+   "steps": [
+    {
+     "do": "For speed, buttons and wheel go to ms-settings:mousetouchpad",
+     "check": "Mouse pointer speed shows"
+    },
+    {
+     "do": "For size and colour go to ms-settings:easeofaccess-mousepointer",
+     "check": "Size and Style show"
+    },
+    {
+     "do": "For double-click speed open Additional mouse settings",
+     "check": "A small old window opens"
+    },
+    {
+     "do": "Tell the user what is set now and change it only if that was asked",
+     "check": "The old value was named"
+    },
+    {
+     "do": "Move the mouse",
+     "check": "It behaves as wished"
+    }
+   ],
+   "usual_mistake": "Changing Primary mouse button, which swaps the clicks",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change the speaker or microphone in use",
+   "needs": "The name of the device",
+   "steps": [
+    {
+     "do": "Go to ms-settings:sound",
+     "check": "Output and Input show"
+    },
+    {
+     "do": "Read which device is marked in each",
+     "check": "Both are known"
+    },
+    {
+     "do": "Tell the user what is set now and change it only if that was asked",
+     "check": "The old value was named"
+    },
+    {
+     "do": "Play a sound or speak",
+     "check": "The bar of that device moves"
+    }
+   ],
+   "usual_mistake": "Changing the volume when the wrong device is chosen",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Pair a Bluetooth device such as headphones or a mouse",
+   "needs": "The device, switched on and in pairing mode",
+   "steps": [
+    {
+     "do": "Go to ms-settings:bluetooth and see that Bluetooth is on",
+     "check": "The switch is on"
+    },
+    {
+     "do": "Choose Add device, then Bluetooth",
+     "check": "A list of nearby devices shows"
+    },
+    {
+     "do": "Click the device by its name and follow what is asked",
+     "check": "It says that the device is ready"
+    },
+    {
+     "do": "Choose Done",
+     "check": "The device is listed on the page"
+    }
+   ],
+   "usual_mistake": "Searching before the device is in pairing mode",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/hardware/bluetooth/pair-a-bluetooth-device-in-windows"
+  },
+  {
+   "goal": "Connect to a Wi-Fi network",
+   "needs": "The network name; its password from the user",
+   "steps": [
+    {
+     "do": "Press win+a and choose Manage Wi-Fi connections",
+     "check": "A list of networks shows"
+    },
+    {
+     "do": "Choose the network and Connect; refresh the list if it is missing",
+     "check": "A password box or Connected shows"
+    },
+    {
+     "do": "If a password is asked, use the one the user gave or let the user type it",
+     "check": "The network shows as connected"
+    }
+   ],
+   "usual_mistake": "Choosing a network with a similar name",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/connect-to-a-wi-fi-network-in-windows"
+  },
+  {
+   "goal": "Add a printer",
+   "needs": "The printer, on and connected by cable or to the same network",
+   "steps": [
+    {
+     "do": "Go to ms-settings:printers",
+     "check": "Printers already installed show"
+    },
+    {
+     "do": "If it is not listed, choose Add device and wait",
+     "check": "The printer appears in the list"
+    },
+    {
+     "do": "Choose Add device next to the printer's name",
+     "check": "It is listed as installed"
+    }
+   ],
+   "usual_mistake": "Adding it again when it is already listed",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/hardware/printer/add-or-install-a-printer-in-windows"
+  },
+  {
+   "goal": "Set the default printer",
+   "needs": "The name of the printer",
+   "steps": [
+    {
+     "do": "Go to ms-settings:printers",
+     "check": "The printers show"
+    },
+    {
+     "do": "Turn off Let Windows manage my default printer",
+     "check": "The switch is off"
+    },
+    {
+     "do": "Click the printer, then Set as default",
+     "check": "Its printer status says Default"
+    }
+   ],
+   "usual_mistake": "Looking for Set as default while Windows still manages the default",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows"
+  },
+  {
+   "goal": "Uninstall or remove an app",
+   "needs": "The exact name of the app; only if the user asked",
+   "steps": [
+    {
+     "do": "Go to ms-settings:appsfeatures",
+     "check": "The page Installed apps shows"
+    },
+    {
+     "do": "Find the app and open its three dots",
+     "check": "Uninstall is offered; if it is grey, look in Programs and Features of Control Panel"
+    },
+    {
+     "do": "Choose Uninstall and confirm",
+     "check": "The app is gone from the list"
+    }
+   ],
+   "usual_mistake": "Removing a different app with a similar name",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-4b55f974-2cc6-2d2b-d092-5905080eaf98"
+  },
+  {
+   "goal": "Add a keyboard layout",
+   "needs": "The language of the layout",
+   "steps": [
+    {
+     "do": "Go to ms-settings:regionlanguage",
+     "check": "Preferred languages show"
+    },
+    {
+     "do": "Open the three dots of the language and choose Language options",
+     "check": "The part Keyboards shows"
+    },
+    {
+     "do": "Choose Add a keyboard and pick the layout",
+     "check": "The layout is listed under Keyboards"
+    }
+   ],
+   "usual_mistake": "Changing the display language instead of the keyboard",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows"
+  },
+  {
+   "goal": "Change the desktop wallpaper",
+   "needs": "The picture or the colour",
+   "steps": [
+    {
+     "do": "Go to ms-settings:personalization-background",
+     "check": "Personalize your background shows"
+    },
+    {
+     "do": "Choose Picture, then a shown picture or browse to the file",
+     "check": "The preview changes"
+    },
+    {
+     "do": "Pick a fit such as Fill or Fit if it looks wrong",
+     "check": "The desktop shows the picture well"
+    }
+   ],
+   "usual_mistake": "Changing the lock screen instead",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/personalization/change-the-desktop-background-in-windows"
+  }
+ ]
+}

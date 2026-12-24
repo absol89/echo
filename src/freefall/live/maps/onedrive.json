@@ -1,0 +1,377 @@
+{
+ "format": 1,
+ "app": "onedrive",
+ "name": "Microsoft OneDrive",
+ "seen_version": null,
+ "docs_version": "OneDrive for Windows (Files On-Demand is standard since build 23.066) and onedrive.com, help pages read 2026-12-22",
+ "note": "OneDrive is mostly a folder in Windows Explorer: files are moved and renamed there with normal file commands. The program itself is a cloud near the clock. Sharing and deleting for good are left to the user.",
+ "screens": {
+  "web": {
+   "kind": "main",
+   "mark": [
+    "window OneDrive",
+    "item Recycle bin"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "web_bin": {
+   "kind": "page",
+   "mark": [
+    "text Recycle bin",
+    "button Restore"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "A blue cloud beside a file means it is only online and opens only with internet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file that is only online is downloaded when it is opened and then stays on the PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A green circle with a white tick means the file is always kept on this PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A locally available file opens without internet; Free up space makes it online only again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right click and Always keep on this device downloads a file or folder for use without internet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right click and Free up space removes only the copy on the PC; the file stays online.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting is not a way to save space on the PC: it removes the file from the cloud too. Use Free up space.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A folder set to Always keep on this device also downloads new files that come into it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With Storage Sense on, Windows can make files that were not used for some time online only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Searching for words inside a file does not work for files that are only online; their names are found.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A red circle with a white cross means that a file or folder cannot be synchronized.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A grey cloud with a line through it means that nobody is signed in or the setup is not finished.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A yellow triangle on the cloud means that the account needs attention; a click on the cloud shows why.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A pause sign on the cloud means that nothing is being synchronized; new files are then not online yet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pausing is in the menu of the cloud near the clock: 2, 8 or 24 hours, then it goes on by itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "OneDrive pauses by itself in battery saver mode and on metered networks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A work OneDrive and a personal one have separate clouds and folders and are paused separately.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings are behind the cloud near the clock, then the gear; Files On-Demand is in Sync and back up, Advanced settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleted files can be brought back for 30 days with a personal account and mostly 93 days with a work account.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files that were only online do not go to the PC's recycle bin; look in the recycle bin on onedrive.com.",
+   "screen": "web_bin",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "What was deleted from the recycle bin on onedrive.com cannot be brought back.",
+   "screen": "web_bin",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only files of the user's own OneDrive can be restored, not files that somebody else shared.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With Microsoft 365 a file's older version, or the whole OneDrive of the last 30 days, can be restored.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Restoring the whole OneDrive takes back every change since that day, not only the wrong one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files are private until they are shared; Add people names persons and Copy link gives a link.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "People who are added have access at once, even if no mail is sent to them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a shared folder, people who can edit can also move, share and delete what is in it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Stop backing up Desktop or Documents: Settings, Sync and backup, Manage backup, turn it off, choose where files stay. Ask first.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/onedrive/back-up-your-folders-with-onedrive"
+  },
+  {
+   "text": "To take the account off this PC: Settings, Account, Unlink this PC, Unlink account; no files are lost. Ask first.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/onedrive/turn-off-disable-or-uninstall-onedrive"
+  }
+ ],
+ "programs": {
+  "open_onedrive_web": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://onedrive.com\"",
+    "wait 8",
+    "read"
+   ],
+   "after": {
+    "window": "OneDrive"
+   },
+   "changes": "none",
+   "note": "If a sign-in page shows, only the user signs in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_web_recycle_bin": {
+   "args": [],
+   "needs": {
+    "window": "OneDrive"
+   },
+   "lines": [
+    "click @\"Recycle bin\"",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "screen": "web_bin"
+   },
+   "changes": "none",
+   "note": "Only shows the deleted files. English name.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Bring back a deleted file",
+   "needs": "its name and about when it was deleted",
+   "steps": [
+    {
+     "do": "Look in the PC's recycle bin first",
+     "check": "it is there, or not"
+    },
+    {
+     "do": "If it is there, restore it",
+     "check": "it is in its old folder"
+    },
+    {
+     "do": "If not, open onedrive.com and Recycle bin",
+     "check": "deleted files show"
+    },
+    {
+     "do": "Find it by name and date and tick its circle",
+     "check": "only this file is ticked"
+    },
+    {
+     "do": "Click Restore",
+     "check": "it is gone from the list"
+    },
+    {
+     "do": "Look in its old folder",
+     "check": "it is there and opens"
+    }
+   ],
+   "usual_mistake": "Giving up because the PC's recycle bin is empty: online files never go there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Free space on the PC without losing files",
+   "needs": "how much space is needed",
+   "steps": [
+    {
+     "do": "Look at the sign beside the cloud near the clock",
+     "check": "it does not say paused or show an error"
+    },
+    {
+     "do": "Find large folders that are not used now",
+     "check": "names and sizes are known"
+    },
+    {
+     "do": "Tell the user which ones",
+     "check": "the user agrees"
+    },
+    {
+     "do": "Right click a folder and choose Free up space",
+     "check": "the sign changes to a blue cloud"
+    },
+    {
+     "do": "Look at the free space of the drive",
+     "check": "there is more"
+    },
+    {
+     "do": "Open one small file",
+     "check": "it is downloaded and opens"
+    }
+   ],
+   "usual_mistake": "Deleting the files, which removes them everywhere.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Have files ready for a journey without internet",
+   "needs": "which folders",
+   "steps": [
+    {
+     "do": "Look whether the drive has enough space",
+     "check": "the folders are smaller than the free space"
+    },
+    {
+     "do": "Right click each folder and choose Always keep on this device",
+     "check": "a sign for working shows"
+    },
+    {
+     "do": "Wait until it is done",
+     "check": "a green circle with a white tick shows"
+    },
+    {
+     "do": "Open one file of each folder",
+     "check": "it opens"
+    }
+   ],
+   "usual_mistake": "Leaving before the download is finished.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why a file is not online",
+   "needs": "the file",
+   "steps": [
+    {
+     "do": "Look at the sign beside the file in Explorer",
+     "check": "it is known: cloud, tick, arrows or red cross"
+    },
+    {
+     "do": "Look at the cloud near the clock",
+     "check": "paused, not signed in, or a warning is seen"
+    },
+    {
+     "do": "If it is paused, click it and choose Resume syncing",
+     "check": "the pause sign goes away"
+    },
+    {
+     "do": "If it is a red cross or a triangle, click the cloud and read the message",
+     "check": "the reason is known"
+    },
+    {
+     "do": "Read the message to the user; signing in is for the user",
+     "check": "the user knows what to do"
+    }
+   ],
+   "usual_mistake": "Moving the file out of the OneDrive folder and in again before reading the reason.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare sharing",
+   "needs": "the file, the exact person, and view or edit",
+   "steps": [
+    {
+     "do": "Find the file on onedrive.com and tick it",
+     "check": "name and folder are right"
+    },
+    {
+     "do": "Click Share and write the full address in Add people",
+     "check": "the right person shows"
+    },
+    {
+     "do": "Choose Can view or Can edit",
+     "check": "it is what the user said"
+    },
+    {
+     "do": "Read file, person and right to the user",
+     "check": "the user has heard all three"
+    },
+    {
+     "do": "Stop and ask the user: only the user clicks Share",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Sharing a whole folder when only one file was meant.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "names": {
+  "Manage backup": {
+   "es": "Administrar copia de seguridad",
+   "from": "docs"
+  },
+  "Unlink this PC": {
+   "es": "Desvincular este equipo",
+   "from": "docs"
+  }
+ }
+}

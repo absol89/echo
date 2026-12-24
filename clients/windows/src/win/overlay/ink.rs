@@ -2,11 +2,24 @@
 //! only when the list changes or an annotation is fading.
 use super::*;
 
+const FADE: f64 = 0.35;
+
 #[derive(Default)]
 pub(super) struct Layer {
-    entries: Vec<(Ink, f64)>,
+    /// (what, when it goes, since when it is there)
+    entries: Vec<(Ink, f64, f64)>,
+    drawn_at: f64,
     window: Option<(HWND, Surface)>,
     dirty: bool,
+    /// The X of the drawing under the pointer.
+    cross: cards::Cross,
+    hot: Option<Hot>,
+}
+
+/// The drawing the pointer is on.
+struct Hot {
+    id: String,
+    x: (f32, f32),
 }
 
 impl Layer {
@@ -20,29 +33,42 @@ impl Layer {
     }
 
     pub fn add(&mut self, ink: Ink, now: f64) {
-        if self
+        if ink.shape != "erase"
+            && self
             .entries
             .first()
-            .is_some_and(|(i, _)| i.mapping.region != ink.mapping.region)
+            .is_some_and(|(i, ..)| i.mapping.region != ink.mapping.region)
         {
             self.clear();
         }
         let a = &ink.args;
         self.dirty = true;
+        let mut born = now;
         if let Some(id) = a["id"].as_str() {
-            self.entries.retain(|(i, _)| i.args["id"] != id);
+            if ink.shape == "erase" {
+                // A drawing fades away.
+                for (i, end, _) in &mut self.entries {
+                    if i.shape == "sketch" && (i.args["id"] == id || id.eq_ignore_ascii_case("all")) {
+                        *end = end.min(now + FADE);
+                    }
+                }
+            } else if self.entries.iter().any(|(i, ..)| i.shape == "sketch" && i.args["id"] == id) {
+                born = now - 60.; // changed: shown at once, not drawn from the start again
+            }
+            let gone = ink.shape == "erase";
+            self.entries.retain(|(i, ..)| i.args["id"] != id || gone && i.shape == "sketch");
         }
         if ink.shape == "erase" {
             if a["id"].as_str().is_some_and(|s| s.eq_ignore_ascii_case("all"))
                 || (a["id"].is_null() && !a["x"].is_number())
             {
-                self.entries.clear();
+                self.entries.retain(|(i, end, _)| i.shape == "sketch" && *end <= now + FADE);
                 return;
             }
             if a["x"].is_number() {
                 let x = num(a, "x");
                 let y = num(a, "y");
-                self.entries.retain(|(i, _)| {
+                self.entries.retain(|(i, ..)| {
                     let b = &i.args;
                     let (u, v) = if b["x2"].is_number() {
                         (num(b, "x2"), num(b, "y2"))
@@ -62,16 +88,59 @@ impl Layer {
         } else {
             now + ink.ttl_ms as f64 / 1000.
         };
-        self.entries.push((ink, end));
+        self.entries.push((ink, end, born));
+    }
+
+    /// The X at the corner of the drawing under the pointer, like the one of a card. Not while Echo clicks.
+    pub fn point(&mut self, now: f64, pointer: (f64, f64), k: f32, acting: bool) {
+        self.hot = if acting { None } else { self.under(now, pointer, k) };
+        let spot = self.hot.as_ref().map(|h| h.x);
+        if self.cross.tick(spot, k, pointer)
+            && let Some(hot) = self.hot.take()
+        {
+            for (_, end, _) in self.entries.iter_mut().filter(|(i, ..)| i.shape == "sketch" && i.args["id"] == hot.id.as_str()) {
+                *end = end.min(now + FADE);
+            }
+            self.dirty = true;
+            self.cross.tick(None, k, pointer);
+        }
+    }
+
+    fn under(&self, now: f64, pointer: (f64, f64), k: f32) -> Option<Hot> {
+        let p = (pointer.0 as f32, pointer.1 as f32);
+        let there = |id: &str| self.entries.iter().any(|(i, end, _)| i.shape == "sketch" && i.args["id"] == id && *end > now + FADE);
+        // Still on the same one, on its X, or on the way there: no other drawing takes over.
+        if let Some(h) = &self.hot
+            && there(&h.id)
+        {
+            let (x, y) = h.x;
+            let way = p.0 >= x - 40. * k && p.0 <= x + 14. * k && p.1 >= y - 14. * k && p.1 <= y + 34. * k;
+            if way || cards::Cross::on(h.x, k, pointer) {
+                return Some(Hot { id: h.id.clone(), x: h.x });
+            }
+        }
+        self.entries.iter().rev().filter(|(i, end, _)| i.shape == "sketch" && *end > now + FADE).find_map(|(i, ..)| {
+            let [l, t, r, b] = bounds(i)?;
+            let edge = 6. * k;
+            if p.0 < l - edge || p.0 > r + edge || p.1 < t - edge || p.1 > b + edge {
+                return None;
+            }
+            let [left, top, w, _] = i.mapping.region.map(|n| n as f32);
+            let d = (cards::Cross::R + 4.) * k;
+            let x = ((r + 6. * k).min(left + w - d), (t - 8. * k).max(top + d));
+            Some(Hot { id: i.args["id"].as_str().unwrap_or_default().into(), x })
+        })
     }
 
     pub fn tick(&mut self, now: f64) {
-        if !self.dirty && !self.entries.iter().any(|(_, end)| *end - now < 0.35) {
+        let moving = |(i, end, born): &(Ink, f64, f64)| *end - now < FADE || i.shape == "sketch" && now - born < drawing_s(i) + 0.1;
+        if !self.dirty && (!self.entries.iter().any(moving) || now - self.drawn_at < 0.03) {
             return;
         }
+        self.drawn_at = now;
         self.dirty = false;
-        self.entries.retain(|(_, end)| *end > now);
-        let Some((ink, _)) = self.entries.first() else {
+        self.entries.retain(|(_, end, _)| *end > now);
+        let Some((ink, ..)) = self.entries.first() else {
             self.close();
             return;
         };
@@ -93,8 +162,13 @@ impl Layer {
         if let Some((hwnd, surface)) = &mut self.window {
             let result = surface
                 .draw(|pen| {
-                    for (i, end) in &self.entries {
-                        render_ink(pen, i, ((*end - now) / 0.35).clamp(0., 1.) as f32)?;
+                    for (i, end, born) in &self.entries {
+                        let alpha = ((*end - now) / FADE).clamp(0., 1.) as f32;
+                        if i.shape == "sketch" {
+                            render_sketch(pen, i, alpha, now - born)?;
+                        } else {
+                            render_ink(pen, i, alpha)?;
+                        }
                     }
                     Ok(())
                 })
@@ -145,7 +219,7 @@ fn canvas(w: i32, h: i32) -> Result<(HWND, Surface), String> {
             None,
         )
         .map_err(|e| e.to_string())?;
-        // Demo recordings only (ECHO_SHOW_OVERLAY_IN_CAPTURE=1): notes show in captures.
+        // Demo recordings only (ECHO_SHOW_OVERLAY_IN_CAPTURE=1): drawings show in captures.
         if crate::win::overlay::show_overlay_in_capture() {
         } else if let Err(e) = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE) {
             let _ = DestroyWindow(hwnd);
@@ -153,6 +227,153 @@ fn canvas(w: i32, h: i32) -> Result<(HWND, Surface), String> {
         }
         Ok((hwnd, surface))
     }
+}
+
+/// Where a drawing is on the screen: left, top, right, bottom.
+fn bounds(i: &Ink) -> Option<[f32; 4]> {
+    let k = i.mapping.region[2] / 1280.;
+    let mut b = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
+    let mut take = |x: f64, y: f64| b = [b[0].min(x), b[1].min(y), b[2].max(x), b[3].max(y)];
+    for s in i.args["shapes"].as_array()? {
+        if let Some(words) = s["text"].as_str() {
+            let (x, y, size) = (s["at"][0].as_f64()?, s["at"][1].as_f64()?, s["size"].as_f64()?);
+            let w = 0.55 * size * words.chars().count() as f64; // near enough for the pointer
+            let x = x - match s["anchor"].as_str() {
+                Some("middle") => w / 2.,
+                Some("end") => w,
+                _ => 0.,
+            };
+            take(x, y - size * 0.8);
+            take(x + w, y + size * 0.25);
+            continue;
+        }
+        let half = s["width"].as_f64().unwrap_or(0.) / 2.;
+        for q in s["parts"].as_array()?.iter().filter_map(|l| l[0].as_array()).flatten() {
+            let (x, y) = (q[0].as_f64()?, q[1].as_f64()?);
+            take(x - half, y - half);
+            take(x + half, y + half);
+        }
+    }
+    // A shape may reach past the screen: its corner is where one can point.
+    let [left, top, w, h] = i.mapping.region;
+    let to = |v: f64, from: f64, size: f64| (from + (v * k).clamp(0., size)) as f32;
+    (b[0] <= b[2]).then(|| [to(b[0], left, w), to(b[1], top, h), to(b[2], left, w), to(b[3], top, h)])
+}
+
+/// How long a drawing takes to appear, shape by shape.
+fn drawing_s(i: &Ink) -> f64 {
+    let n = i.args["shapes"].as_array().map_or(0, Vec::len) as f64;
+    (0.35 + 0.11 * n).min(2.6)
+}
+
+/// Echo's own drawing (`screen.draw`): outlines are traced, fills come in after them, and a white edge around it all
+/// keeps it readable on any window. Its units are 1280 across the screen.
+fn render_sketch(p: &Pen, i: &Ink, alpha: f32, age: f64) -> Result<(), String> {
+    use windows::Win32::Graphics::Direct2D::Common::{
+        D2D1_FIGURE_BEGIN_FILLED, D2D1_FIGURE_BEGIN_HOLLOW, D2D1_FIGURE_END_CLOSED, D2D1_FIGURE_END_OPEN,
+    };
+    let empty = Vec::new();
+    let shapes = i.args["shapes"].as_array().unwrap_or(&empty);
+    let k = i.mapping.region[2] as f32 / 1280.;
+    let f = |v: &serde_json::Value| v.as_f64().unwrap_or_default() as f32;
+    let paint = |v: &serde_json::Value, a: f32| v[0].as_u64().map(|c| Rgba::hex(c as u32, f(&v[1]) * a));
+    let step = drawing_s(i) / (shapes.len() as f64 + 2.);
+    let done = |n: usize| ((age - n as f64 * step) / (3. * step)).clamp(0., 1.) as f32;
+    for edge in [true, false] {
+        for (n, s) in shapes.iter().enumerate() {
+            let part = done(n);
+            if part <= 0. {
+                break;
+            }
+            if let Some(words) = s["text"].as_str() {
+                let size = f(&s["size"]) * k;
+                let weight = if s["bold"] == true { 700 } else { 500 };
+                let t = paint::text(words, size, weight, 4000., false)?;
+                let x = f(&s["at"][0]) * k
+                    - match s["anchor"].as_str() {
+                        Some("middle") => t.width / 2.,
+                        Some("end") => t.width,
+                        _ => 0.,
+                    };
+                let y = f(&s["at"][1]) * k - t.height * 0.78; // SVG says where the letters stand
+                let ink = paint(&s["fill"], alpha * part).unwrap_or(Rgba::hex(0xffffff, alpha));
+                if edge {
+                    let light = 0.3 * ink.0 + 0.59 * ink.1 + 0.11 * ink.2 > 0.6;
+                    let c = Rgba::hex(if light { 0x14151c } else { 0xffffff }, 0.8 * alpha * part);
+                    let d = 1.6 * k;
+                    for (u, w) in [(-d, 0.), (d, 0.), (0., -d), (0., d), (-d, -d), (d, d), (-d, d), (d, -d)] {
+                        p.text(&t, x + u, y + w, p.solid(c));
+                    }
+                } else {
+                    p.text(&t, x, y, p.solid(ink));
+                }
+                continue;
+            }
+            let width = f(&s["width"]) * k;
+            let lines = s["parts"].as_array().unwrap_or(&empty);
+            let at = |q: &serde_json::Value| v(f(&q[0]) * k, f(&q[1]) * k);
+            let whole = p.path(|g| {
+                for l in lines {
+                    let Some(pts) = l[0].as_array().filter(|q| q.len() > 1) else { continue };
+                    // SAFETY: a sink this pass owns, begun and ended once a figure.
+                    unsafe {
+                        g.BeginFigure(at(&pts[0]), if s["fill"].is_null() { D2D1_FIGURE_BEGIN_HOLLOW } else { D2D1_FIGURE_BEGIN_FILLED });
+                        for q in &pts[1..] {
+                            g.AddLine(at(q));
+                        }
+                        g.EndFigure(if l[1] == true { D2D1_FIGURE_END_CLOSED } else { D2D1_FIGURE_END_OPEN });
+                    }
+                }
+            });
+            let line = paint(&s["line"], alpha);
+            let filled = paint(&s["fill"], alpha * ((part - 0.4) / 0.6).clamp(0., 1.));
+            // The part of the outline that is traced by now.
+            let traced = if part >= 1. {
+                None
+            } else {
+                p.path(|g| {
+                    for l in lines {
+                        let Some(pts) = l[0].as_array().filter(|q| q.len() > 1) else { continue };
+                        let mut q: Vec<_> = pts.iter().map(at).collect();
+                        if l[1] == true {
+                            q.push(q[0]);
+                        }
+                        let far: f32 = q.windows(2).map(|w| (w[1].X - w[0].X).hypot(w[1].Y - w[0].Y)).sum();
+                        let mut left = far * part;
+                        // SAFETY: as above.
+                        unsafe {
+                            g.BeginFigure(q[0], D2D1_FIGURE_BEGIN_HOLLOW);
+                            for w in q.windows(2) {
+                                let d = (w[1].X - w[0].X).hypot(w[1].Y - w[0].Y);
+                                let t = if d > 0. { (left / d).min(1.) } else { 1. };
+                                g.AddLine(v(w[0].X + (w[1].X - w[0].X) * t, w[0].Y + (w[1].Y - w[0].Y) * t));
+                                left -= d;
+                                if left <= 0. {
+                                    break;
+                                }
+                            }
+                            g.EndFigure(D2D1_FIGURE_END_OPEN);
+                        }
+                    }
+                })
+            };
+            let Some(whole) = whole else { continue };
+            let outline = traced.as_ref().unwrap_or(&whole);
+            if edge {
+                let solid = line.map_or(0., |c| c.3).max(filled.map_or(0., |c| c.3));
+                let extra = if line.is_some() { width } else { 0. } + 7. * k;
+                p.stroke(outline, p.solid(Rgba::hex(0xffffff, 0.92 * solid)), extra);
+            } else {
+                if let Some(c) = filled {
+                    p.fill(&whole, p.solid(c));
+                }
+                if let Some(c) = line {
+                    p.stroke(outline, p.solid(c), width);
+                }
+            }
+        }
+    }
+    Ok(())
 }
 
 fn num(a: &serde_json::Value, k: &str) -> f32 {
@@ -169,7 +390,6 @@ fn render_ink(p: &Pen, i: &Ink, alpha: f32) -> Result<(), String> {
     let mut x = (num(a, "x") + 0.5) * sx;
     let mut y = (num(a, "y") + 0.5) * sy;
     let color_name = a["color"].as_str().unwrap_or("").trim().to_ascii_lowercase();
-    let use_echo_gradient = color_name.is_empty() || color_name == "echo" || color_name == "gradient";
     let color = match color_name.as_str() {
         "red" => 0xe5484d,
         "green" => 0x20cf81,
@@ -192,99 +412,6 @@ fn render_ink(p: &Pen, i: &Ink, alpha: f32) -> Result<(), String> {
     let white = Rgba::hex(0xffffff, alpha);
     let weight = if a["width"].is_number() { num(a, "width") } else { 3. } * k;
     let label = a["label"].as_str().or(a["text"].as_str()).unwrap_or("").to_string();
-    if i.shape == "note" {
-        if label.is_empty() {
-            return Ok(());
-        }
-        let font_pt = if a["font_size"].is_number() {
-            num(a, "font_size").clamp(12., 48.)
-        } else {
-            18.
-        };
-        let max_w = ((font_pt / 18.) * 440. * k).clamp(240. * k, (w * 0.72).max(240. * k));
-        let text = paint::text(&label, font_pt * k, 600, max_w, true)?;
-        let pad_x = (16. + (font_pt - 18.).max(0.) * 0.35) * k;
-        let pad_y = (12. + (font_pt - 18.).max(0.) * 0.25) * k;
-        let bar_w = 4.5 * k;
-        let radius = 14. * k;
-        let tw = (text.width + pad_x * 2. + bar_w + 6. * k).min(w - 24. * k);
-        let th = (text.height + pad_y * 2.).min(h - 24. * k);
-        // Anchor x,y as the card's center (or top-left clamped nicely inside the screen).
-        let margin = 18. * k;
-        let left = (x - tw / 2.).clamp(margin, (w - tw - margin).max(margin));
-        let top = (y - th / 2.).clamp(margin, (h - th - margin).max(margin));
-
-        // Optional pointer arrow from nearest card edge to (arrow_x, arrow_y).
-        if a["arrow_x"].is_number() && a["arrow_y"].is_number() {
-            let ax = (num(a, "arrow_x") + 0.5) * sx;
-            let ay = (num(a, "arrow_y") + 0.5) * sy;
-            let sx0 = ax.clamp(left + radius, left + tw - radius);
-            let sy0 = ay.clamp(top + radius, top + th - radius);
-            // Push start point to the nearest border of the card.
-            let (px, py) = if ax < left {
-                (left, sy0)
-            } else if ax > left + tw {
-                (left + tw, sy0)
-            } else if ay < top {
-                (sx0, top)
-            } else if ay > top + th {
-                (sx0, top + th)
-            } else {
-                (sx0, sy0)
-            };
-            let dist = (ax - px).hypot(ay - py);
-            if dist > 12. * k {
-                let angle = (ay - py).atan2(ax - px);
-                let head = 14. * k;
-                for (c, sw) in [(Rgba::hex(0x000000, 0.45 * alpha), 6. * k), (ink, 3. * k)] {
-                    p.line(v(px, py), v(ax, ay), c, sw);
-                    for d in [-0.48_f32, 0.48_f32] {
-                        p.line(
-                            v(ax, ay),
-                            v(ax - head * (angle + d).cos(), ay - head * (angle + d).sin()),
-                            c,
-                            sw,
-                        );
-                    }
-                }
-                p.circle(ax, ay, 5. * k, p.solid(ink));
-            }
-        }
-
-        // Skydive-inspired dark glass card in Echo's style.
-        p.shadow(left, top, tw, th, radius, k);
-        p.round_rect(left, top, tw, th, radius, p.solid(dark));
-        p.round_rect_line(left, top, tw, th, radius, Rgba::hex(0xffffff, 0.14 * alpha), 1.2 * k);
-
-        // Left vertical accent bar (Echo peach->pink->purple gradient by default, or chosen color).
-        let bx = left + 8. * k;
-        let by = top + 9. * k;
-        let bh = (th - 18. * k).max(12. * k);
-        if use_echo_gradient {
-            let pal = paint::Palette::new(true);
-            p.round_rect(
-                bx,
-                by,
-                bar_w,
-                bh,
-                bar_w / 2.,
-                p.linear(
-                    v(bx, by),
-                    v(bx, by + bh),
-                    &[
-                        (0.0, pal.canopy_hi.alpha(alpha)),
-                        (0.5, pal.canopy.alpha(alpha)),
-                        (1.0, pal.canopy_deep.alpha(alpha)),
-                    ],
-                ),
-            );
-        } else {
-            p.round_rect(bx, by, bar_w, bh, bar_w / 2., p.solid(ink));
-        }
-
-        p.text(&text, left + pad_x + bar_w + 2. * k, top + pad_y, p.solid(white));
-        return Ok(());
-    }
     match i.shape.as_str() {
         "circle" => {
             let r = num(a, "r") * sx;
@@ -398,66 +525,93 @@ mod tests {
     }
 
     #[test]
-    fn render_multiple_agent_notes_and_arrow_offscreen() {
+    fn a_drawing_is_traced_and_fades_when_rubbed_out() {
         let _ = super::super::super::init();
+        let ink = Ink {
+            shape: "sketch".into(),
+            args: serde_json::json!({"id":"sun","shapes":[
+                {"parts":[[[[400,200],[800,200],[800,500],[400,500]],true]],"fill":[0xffc83d,1.0],"line":[0,1.0],"width":6},
+                {"text":"Hi","at":[640,600],"size":40,"bold":true,"anchor":"middle","fill":[0xff0000,1.0]}]}),
+            mapping: freefall_client_core::plan::Mapping { frame: [960, 540], region: [0., 0., 640., 360.] },
+            ttl_ms: 5000,
+        };
         let mut s = Surface::new_software(640, 360).unwrap();
-        let mapping = freefall_client_core::plan::Mapping {
-            frame: [640, 360],
-            region: [0., 0., 640., 360.],
+        let mut seen = |age: f64| {
+            s.draw(|pen| render_sketch(pen, &ink, 1., age)).unwrap();
+            s.pixels().chunks(4).filter(|p| p[3] > 0).count()
         };
-        let n1 = Ink {
-            shape: "note".into(),
-            args: serde_json::json!({
-                "id": "steps",
-                "text": "1. Open Settings\n2. Click Display\n3. Pick 100%",
-                "x": 470, "y": 110, "font_size": 18, "color": "echo",
-                "arrow_x": 180, "arrow_y": 140, "keep": true
-            }),
-            mapping,
-            ttl_ms: 60000,
-        };
-        let n2 = Ink {
-            shape: "note".into(),
-            args: serde_json::json!({
-                "id": "warn",
-                "text": "Click Save when ready",
-                "x": 200, "y": 290, "font_size": 24, "color": "red", "keep": true
-            }),
-            mapping,
-            ttl_ms: 60000,
-        };
-        s.draw(|pen| {
-            render_ink(pen, &n1, 1.)?;
-            render_ink(pen, &n2, 1.)
-        })
-        .unwrap();
-        assert!(s.pixels().iter().any(|b| *b != 0));
+        let (none, some, all) = (seen(0.), seen(0.1), seen(9.));
+        assert!(none == 0 && some > 0 && all > 2 * some, "{none} {some} {all}");
+        // ECHO_SKETCH=file.json (the brain's params) draws that one, to look at.
+        if let Ok(file) = std::env::var("ECHO_SKETCH") {
+            let mut ink = ink.clone();
+            ink.args = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+            ink.mapping.region = [0., 0., 1280., 720.];
+            let mut s = Surface::new_software(1280, 720).unwrap();
+            let age = std::env::var("ECHO_SKETCH_AGE").ok().and_then(|a| a.parse().ok()).unwrap_or(9.);
+            let b = bounds(&ink).unwrap();
+            let mut seen = Layer::default();
+            seen.add(ink.clone(), 0.);
+            let x = seen.under(1., ((b[0] + b[2]) as f64 / 2., (b[1] + b[3]) as f64 / 2.), 1.).unwrap().x;
+            s.draw(|pen| {
+                render_sketch(pen, &ink, 1., age)?;
+                cards::draw_x(pen, x.0, x.1, cards::Cross::R, 1., false);
+                Ok(())
+            })
+            .unwrap();
+            paint::save_png(&s, &std::path::Path::new(&file).with_extension("png")).unwrap();
+        }
+        // The X: at the top right corner, once the pointer is on the drawing, and gone with it.
         let mut layer = Layer::default();
-        layer.add(n1, 0.0);
-        layer.add(n2, 0.0);
-        assert_eq!(layer.entries.len(), 2);
-        // Hide one by id
-        layer.add(
-            Ink {
-                shape: "erase".into(),
-                args: serde_json::json!({"id": "warn"}),
-                mapping,
-                ttl_ms: 100,
-            },
-            0.1,
-        );
-        assert_eq!(layer.entries.len(), 1);
-        // Hide all
-        layer.add(
-            Ink {
-                shape: "erase".into(),
-                args: serde_json::json!({"id": "all"}),
-                mapping,
-                ttl_ms: 100,
-            },
-            0.2,
-        );
-        assert_eq!(layer.entries.len(), 0);
+        layer.add(ink.clone(), 0.);
+        assert!(layer.under(1., (20., 20.), 1.).is_none(), "beside it");
+        let hot = layer.under(1., (300., 200.), 1.).unwrap();
+        assert!((hot.x.0 - 407.5).abs() < 2. && (hot.x.1 - 90.5).abs() < 2., "{:?}", hot.x);
+        let x = (hot.x.0 as f64 + 12., hot.x.1 as f64 - 10.);
+        assert!(layer.under(1., x, 1.).is_none(), "not from outside");
+        layer.hot = Some(hot);
+        assert!(layer.under(1., x, 1.).is_some(), "but on the way to its X");
+        assert!(layer.under(4.9, (300., 200.), 1.).is_none(), "fading already");
+
+        let mut layer = Layer::default();
+        layer.add(ink.clone(), 0.);
+        layer.add(ink, 1.);
+        assert!(layer.entries.len() == 1 && layer.entries[0].2 < 0., "changed: not drawn from the start again");
+        layer.add(Ink { shape: "erase".into(), args: serde_json::json!({"id":"all"}), ..layer.entries[0].0.clone() }, 2.);
+        assert!(layer.active() && layer.entries[0].1 <= 2. + FADE);
+        layer.entries.retain(|(_, end, _)| *end > 3.);
+        assert!(!layer.active());
+    }
+
+    /// A real press on the X's own window, far outside every screen: nothing shows and the mouse stays where it is.
+    #[test]
+    fn a_click_on_the_x_takes_only_that_drawing_away() {
+        use windows::Win32::UI::WindowsAndMessaging::{SendMessageW, WM_LBUTTONDOWN, WM_LBUTTONUP};
+        let _ = super::super::super::init();
+        let ink = |id: &str, x: i32| Ink {
+            shape: "sketch".into(),
+            args: serde_json::json!({"id":id,"shapes":[{"parts":[[[[x,200],[x+100,200],[x+100,300]],true]],"fill":[0xffc83d,1.0],"line":null,"width":0}]}),
+            mapping: freefall_client_core::plan::Mapping { frame: [1280, 720], region: [-30000., -30000., 1280., 720.] },
+            ttl_ms: 60_000,
+        };
+        let mut layer = Layer::default();
+        layer.add(ink("a", 100), 0.);
+        layer.add(ink("b", 600), 0.);
+        let on_b = (-30000. + 650., -30000. + 250.);
+        layer.point(5., on_b, 1., true);
+        assert!(layer.hot.is_none(), "Echo is clicking");
+        layer.point(5., on_b, 1., false);
+        let hwnd = layer.cross.hwnd().expect("an X");
+        let on_x = layer.hot.as_ref().map(|h| (h.x.0 as f64, h.x.1 as f64)).unwrap();
+        // SAFETY: this thread's own window.
+        unsafe { SendMessageW(hwnd, WM_LBUTTONDOWN, None, None) };
+        cards::Cards::default().tick(5.05, 0.016, on_x, false);
+        // SAFETY: as above.
+        unsafe { SendMessageW(hwnd, WM_LBUTTONUP, None, None) };
+        layer.point(5.1, on_x, 1., false);
+        let left = |l: &Layer, id: &str| l.entries.iter().find(|(i, ..)| i.args["id"] == id).unwrap().1;
+        assert!(left(&layer, "b") < 6. && left(&layer, "a") > 50.);
+        assert!(layer.cross.hwnd().is_none() && layer.dirty);
     }
 
     #[test]

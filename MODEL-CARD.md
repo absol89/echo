@@ -25,7 +25,9 @@ pipeline_tag: image-text-to-text
 |---|---:|---:|---|
 | `echo-vision-1-Q8_0.gguf` | 8.11 GB | ~10.6 GB (with `mmproj-F16`) | GPUs with **>= 12 GB VRAM** (default on 16 GB RX 7800 XT / RTX 4070 Ti+ / 4080 / 4090) |
 | `echo-vision-1-Q4_K_M.gguf` | 4.68 GB | ~7.1 GB (with `mmproj-F16`) | GPUs with **8–10 GB VRAM** (fast, compact) |
-| `echo-vision-1-mmproj-F16.gguf` | 1.02 GB | Included above | Required multimodal vision projector for both quantizations |
+| `echo-vision-1-IQ4_XS.gguf` | 4.25 GB | ~5.6 GB with `mmproj-Q8_0`, clicks + stream (`-c 8192 -kvu -np 3`) | GPUs with **8–11 GB VRAM** (Echo's "Light" since 1.0.5) |
+| `echo-vision-1-mmproj-F16.gguf` | 1.02 GB | Included above | Vision projector for `Q8_0` and `Q4_K_M` |
+| `echo-vision-1-mmproj-Q8_0.gguf` | 0.70 GB | Included above | Smaller vision projector, used with `IQ4_XS` |
 
 ## Benchmark Results (72 Real Windows 11 Desktop Targets)
 
@@ -35,6 +37,7 @@ Evaluated locally on an **AMD Radeon RX 7800 XT (16 GB VRAM)** using `llama.cpp`
 |---|---:|---:|---:|---:|---:|---:|---|
 | **Echo Vision 1 (`Q8_0`)** | 8.11 GB | 5.16 s | **56 / 72 (77.8%)** | 345 ms (p90 365 ms) | **60 / 72 (83.3%)** | 1,142 ms (p90 1,286 ms) | Preserved (coherent desktop VQA) |
 | **Echo Vision 1 (`Q4_K_M`)** | 4.68 GB | 5.23 s | 51 / 72 (70.8%) | **220 ms** (p90 236 ms) | 58 / 72 (80.6%) | **825 ms** (p90 965 ms) | Preserved (coherent desktop VQA) |
+| **Echo Vision 1 (`IQ4_XS` + `mmproj-Q8_0`, llama.cpp b13593)** | 4.25 GB | 3.8 s | 56 / 72 (77.8%) | 209 ms | 59 / 72 (81.9%) | **779 ms** | Preserved (28 / 32 screen questions) |
 | Reference: GUI-Owl-1.5-8B (`Q6_K`, zoom) | 7.34 GB | — | — | — | 57 / 72 (79.2%) | ~1,500 ms | — |
 
 **Key takeaway**: Merging into **`Q8_0`** preserves virtually 100% of the F16 LoRA precision (**+7.0 pp** single-pass over `Q4_K_M`, **+2.7 pp** with Echo's confidence-gated native crop zoom), matching the unmerged F16 LoRA (`83.3%`) while running locally in ~10.6 GB VRAM on consumer 12–16 GB GPUs. `Q4_K_M` remains an excellent compact option for 8 GB GPUs (`80.6%` zoom accuracy at `825 ms` median).
@@ -47,6 +50,7 @@ The same file also answers questions about a live screen stream (one 1024 px fra
 |---|---:|---:|---:|---:|
 | Echo Vision 1 `Q8_0` | 28 / 32 | 0.77 s | 0.29 s | 10.1 GB |
 | Echo Vision 1 `Q4_K_M` | 29 / 32 | 0.72 s | 0.23 s | 6.9 GB |
+| Echo Vision 1 `IQ4_XS` + `mmproj-Q8_0` | 28 / 32 | 0.61 s | 0.20 s | 5.6 GB (`-c 8192 -kvu -np 3`) |
 | MiniCPM-o 4.5 `Q8_0` (not fine-tuned) | 29 / 32 | 0.75 s | 0.28 s | - |
 
 ## Usage with `llama.cpp`

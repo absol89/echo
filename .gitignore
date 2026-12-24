@@ -27,3 +27,6 @@ local-ai/voices/
 release/
 installer/stage/
 EchoSetup.exe
+
+# Test runs
+runs/

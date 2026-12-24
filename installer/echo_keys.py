@@ -87,6 +87,9 @@ def load_keys(path: Path | None = None) -> dict[str, str]:
 
 
 def has_required_key(path: Path | None = None) -> bool:
-    if os.environ.get("ANTHROPIC_API_KEY", "").strip():
+    """One planner key is enough, whichever it is."""
+    planners = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "DEEPSEEK_API_KEY")
+    if any(os.environ.get(name, "").strip() for name in planners):
         return True
-    return bool(load_keys(path).get("ANTHROPIC_API_KEY"))
+    saved = load_keys(path)
+    return any(saved.get(name) for name in planners)

@@ -1,0 +1,747 @@
+{
+ "format": 1,
+ "app": "pycharm64",
+ "name": "PyCharm",
+ "seen_version": "PyCharm 2026.3 help pages, default Windows keymap, new UI",
+ "ui_languages": "en",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "find_in_files": {
+   "kind": "dialog",
+   "mark": [
+    "window Find in Files",
+    "button Open in Find Window"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "dialog",
+   "mark": [
+    "window Settings",
+    "item Appearance & Behavior",
+    "item Keymap"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "rename": {
+   "kind": "dialog",
+   "mark": [
+    "window Rename",
+    "button Refactor",
+    "button Preview"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "All shortcuts here are the default Windows keymap. Another keymap (VS Code, Emacs) or a changed one makes them do other things.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On a keyboard without English layout some shortcuts may not be detected; use Find Action or the menu then.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+a opens Find Action: type the name of any command or setting. It works for commands that have no shortcut or menu entry.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pressing shift twice opens Search Everywhere for files, classes, commands and settings; tab switches between the kinds.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+n finds a file by name, ctrl+n a class, ctrl+alt+shift+n a function or other symbol.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+e lists the files opened recently, the quickest way back to one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the new UI the main menu is hidden behind the button with three lines at the top left; alt+backslash opens it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The program works on a project, which is a folder. File > Open takes the folder, not single files inside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A project's own settings are in its hidden folder .idea; do not rename or remove that folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files are saved by themselves, for example before every run. A file is not lost when ctrl+s was forgotten.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+s saves all changed files, not only the one in front.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tool windows are the panels at the sides and bottom. alt+1 opens or hides Project (the file tree), alt+4 Run, alt+5 Debug.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+6 Problems, alt+9 Git, alt+0 Commit, alt+f12 Terminal. Pressing the key again while the panel has the focus hides it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape moves from a tool window back to the code; f4 on a search result or problem opens its place in the code.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+f12 hides all panels to give the code the whole window; the same key brings them back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+f10 runs what the Run widget at the top shows, which need not be the file in front; look at its name first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+f10 runs the file or test at the cursor and makes a temporary run configuration for it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+f10 lets you choose what to run; ctrl+f5 runs the last one again; ctrl+f2 stops it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A temporary run configuration disappears after a few newer ones; Save Configuration in its menu keeps it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The green triangle beside a line of code runs that function, class or test.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+f9 debugs what the Run widget shows. Without a breakpoint it simply runs to the end.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f8 or a click beside the line number sets a breakpoint; ctrl+shift+f8 lists all of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While paused: f8 runs the line, f7 goes into the call, shift+f8 leaves the function, f9 continues.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The highlighted line in the debugger has not run yet; it is the next one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Values are in the Threads & Variables tab of the Debug panel, the program's output in its Console tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+f8 while paused calculates any expression with the present values.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A breakpoint can have a condition, or only log a value: right-click beside the line, Add Conditional or Add Logging Breakpoint.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+enter on underlined code offers fixes, such as adding the missing import.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f2 jumps to the next error or warning in the file, shift+f2 to the one before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The sign at the top right of the code shows the state of the file: green is fine, yellow warnings, red errors. A click lists them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+l formats the whole file, or only the selection when there is one; ctrl+alt+o removes unused imports.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+y deletes the line here; it does not redo. Redo is ctrl+shift+z.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+d duplicates the line; alt+shift+up and alt+shift+down move it; ctrl+slash comments it out or in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+r is Replace in the file, ctrl+f Find; ctrl+shift+f searches the whole project, ctrl+shift+r replaces in it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Find in Files searches only what its buttons In Project, Module, Directory or Scope say, and the File mask if it is ticked.",
+   "screen": "find_in_files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+f6 renames the thing at the cursor everywhere it is used; press it again for a window with options and a preview.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Renaming a file in the Project panel with shift+f6 also corrects the places in the code that refer to it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+b goes to where something is defined, alt+f7 lists all its uses, ctrl+alt+left goes back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+q shows the documentation of what is under the cursor, ctrl+p the parameters inside a call.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f12 lists the functions and classes of the open file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+insert in the Project panel makes a new file or folder in the selected folder; in the code it generates code.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pressing ctrl+space twice or three times widens the suggestions beyond the obvious ones.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+k opens Commit with all changes selected. Commit stays on this PC; Commit and Push or ctrl+shift+k sends to the server.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only ticked files go into a commit. Amend changes the last commit instead of making a new one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The branch name at the top opens the branch list; an arrow with a number there means commits not yet fetched or not yet pushed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Local History (right-click a file or folder) brings back earlier text and deleted files even without Git, for a few days.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Local History is cleared when a new version of the program is installed, so it is no backup.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For screen readers and tools like Echo there is Support screen readers in Settings > Appearance & Behavior > Accessibility; only the user sets it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings: ctrl+alt+s. Type in its search box; the pages left over hold the match. Nothing changes until OK or Apply.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The launcher pycharm64.exe can open a project folder, or a file at a given line with its --line option.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Terminal panel opens in the project folder; ctrl+shift+t opens another tab in it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shown at the bottom right is the Python interpreter of the project. Every project can have its own; click it to change it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "'No module named ...' in PyCharm, while it works elsewhere, usually means the package is missing in this project's interpreter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Packages: the Python Packages panel searches PyPI and shows what is installed in the present interpreter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Recreate Environment deletes the environment with all its packages; never choose it without the user's yes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To run just the open file, choose Current File in the Run widget, or right-click in the code and choose Run.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New project: the project name comes from the folder in Location; by default an own environment is made for it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New Python file: right-click the folder in the Project panel, New, Python File, then the name without a path.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "pycharm64.exe format -allowDefaults and a file formats it without the window; PyCharm must be closed for that.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Test results get their own tab in the Run panel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Light or dark theme: Settings (ctrl+alt+s) > Appearance & Behavior > Appearance, the Theme list.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://www.jetbrains.com/help/idea/user-interface-themes.html"
+  },
+  {
+   "text": "Plugins: Settings (ctrl+alt+s) > Plugins, search the Marketplace and click Install; restart if asked. Installing is the user's decision.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://www.jetbrains.com/help/idea/managing-plugins.html"
+  }
+ ],
+ "programs": {
+  "go_to_file": {
+   "does": "Opens a file of the project by its name",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "pycharm64"
+   },
+   "lines": [
+    "press ctrl+shift+n",
+    "wait 1",
+    "type \"{name}\"",
+    "wait 2",
+    "press enter"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_in_project": {
+   "does": "Lists the places with this text in the project; changes nothing",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "pycharm64"
+   },
+   "lines": [
+    "press ctrl+shift+f",
+    "wait for \"Find in Files\" 4",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "wait 2"
+   ],
+   "after": {
+    "window_any": [
+     "Find in Files"
+    ],
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_action": {
+   "does": "Looks up a command or setting by name; does not start it",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "pycharm64"
+   },
+   "lines": [
+    "press ctrl+shift+a",
+    "wait 1",
+    "type \"{name}\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_settings_for": {
+   "does": "Opens Settings filtered by a word; changes nothing",
+   "args": [
+    "topic"
+   ],
+   "needs": {
+    "app": "pycharm64"
+   },
+   "lines": [
+    "press ctrl+alt+s",
+    "wait for \"Settings\" 6",
+    "type \"{topic}\"",
+    "wait 2"
+   ],
+   "after": {
+    "window": "Settings",
+    "see": "{topic}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_line": {
+   "does": "Puts the cursor on this line of the open file",
+   "args": [
+    "line"
+   ],
+   "needs": {
+    "app": "pycharm64"
+   },
+   "lines": [
+    "press ctrl+g",
+    "wait 1",
+    "type \"{line}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": "{line}:"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "close_dialog": {
+   "does": "Closes the search window",
+   "args": [],
+   "needs": {
+    "screen": "find_in_files"
+   },
+   "lines": [
+    "press escape",
+    "wait gone \"Find in Files\" 3"
+   ],
+   "after": {
+    "gone": "Find in Files"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_problems": {
+   "does": "Shows the errors and warnings of the open file",
+   "args": [],
+   "needs": {
+    "app": "pycharm64"
+   },
+   "lines": [
+    "press alt+6",
+    "wait for \"Problems\" 4"
+   ],
+   "after": {
+    "see": "Problems"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Run a script or program and report what it says",
+   "needs": "The project is open",
+   "steps": [
+    {
+     "do": "Open the file, for example with ctrl+shift+n and its name",
+     "check": "Its tab is in front"
+    },
+    {
+     "do": "Right-click in the code and choose Run with the name of the file",
+     "check": "The Run panel opens at the bottom"
+    },
+    {
+     "do": "Wait for the line \"Process finished with exit code\"",
+     "check": "The line is there with a number"
+    },
+    {
+     "do": "Read the output above it",
+     "check": "Exit code 0 means no error; else a traceback with a line number"
+    }
+   ],
+   "usual_mistake": "Using shift+f10 while the Run widget still shows another program",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why a value is wrong",
+   "needs": "The program can be started",
+   "steps": [
+    {
+     "do": "Click beside the number of the line where the value is used",
+     "check": "A red dot"
+    },
+    {
+     "do": "Choose Debug from the green triangle, not Run",
+     "check": "The Debug panel opens and a line is highlighted"
+    },
+    {
+     "do": "Read Threads & Variables",
+     "check": "The value is readable"
+    },
+    {
+     "do": "Press f8 line by line and watch it",
+     "check": "The line that makes it wrong is found"
+    },
+    {
+     "do": "Stop with ctrl+f2 and click the red dot away",
+     "check": "No dot, no running process"
+    }
+   ],
+   "usual_mistake": "Expecting the highlighted line to have run already",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Rename something everywhere",
+   "needs": "The name and the new name",
+   "steps": [
+    {
+     "do": "Put the cursor in the name and press shift+f6",
+     "check": "The name gets a frame"
+    },
+    {
+     "do": "Press shift+f6 again for the window with Preview",
+     "check": "The window Rename"
+    },
+    {
+     "do": "Enter the new name and choose Preview",
+     "check": "The list of places to change"
+    },
+    {
+     "do": "Look through the list and choose Do Refactor",
+     "check": "The list closes, the new name is in the code"
+    },
+    {
+     "do": "Look at Problems",
+     "check": "No new errors"
+    }
+   ],
+   "usual_mistake": "Replacing the text instead, which changes equal words with another meaning",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Replace a text in the whole project",
+   "needs": "Old and new text",
+   "steps": [
+    {
+     "do": "Press ctrl+shift+r",
+     "check": "The window Replace in Files"
+    },
+    {
+     "do": "Enter both texts and look at the scope and the file mask",
+     "check": "They say what the user wants"
+    },
+    {
+     "do": "Read the number of places found and tell the user",
+     "check": "The user agreed"
+    },
+    {
+     "do": "Choose Replace All",
+     "check": "The list is empty"
+    },
+    {
+     "do": "Look at Problems and run the program once",
+     "check": "No new errors"
+    }
+   ],
+   "usual_mistake": "Forgetting a file mask from an earlier search, so places are missed",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring back code that was changed or deleted by mistake",
+   "needs": "File or folder name",
+   "steps": [
+    {
+     "do": "Right-click the file, or its folder if the file is gone, and choose Local History > Show History",
+     "check": "A window with times at the left"
+    },
+    {
+     "do": "Click the last time at which it was still right",
+     "check": "The difference is shown"
+    },
+    {
+     "do": "Tell the user what would come back and ask",
+     "check": "The user agreed"
+    },
+    {
+     "do": "Right-click that time and choose Revert",
+     "check": "The code shows the old text"
+    }
+   ],
+   "usual_mistake": "Reverting the whole folder when only one file was meant",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Commit the changes on this PC",
+   "needs": "A commit message",
+   "steps": [
+    {
+     "do": "Press ctrl+k",
+     "check": "The Commit panel with ticked files"
+    },
+    {
+     "do": "Read the list; untick files the user did not mean",
+     "check": "Only wanted files are ticked"
+    },
+    {
+     "do": "Enter the message",
+     "check": "It stands in the box"
+    },
+    {
+     "do": "Stop and ask, then choose Commit, not Commit and Push",
+     "check": "A message says how many files were committed"
+    }
+   ],
+   "usual_mistake": "Choosing Commit and Push, which sends the code to the server",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Clean up a file",
+   "needs": "The file is open",
+   "steps": [
+    {
+     "do": "Press ctrl+alt+l",
+     "check": "A short message says what was formatted"
+    },
+    {
+     "do": "Press ctrl+alt+o",
+     "check": "Unused imports are gone"
+    },
+    {
+     "do": "Go through the rest with f2 and look at alt+enter for each",
+     "check": "The sign at the top right turns green or only weak warnings stay"
+    }
+   ],
+   "usual_mistake": "Pressing ctrl+alt+l with a selection: then only the selection is formatted",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Create a new Python project with one file",
+   "needs": "Name and folder",
+   "steps": [
+    {
+     "do": "Choose File > New Project",
+     "check": "The New Project window"
+    },
+    {
+     "do": "Set Location to the wanted folder",
+     "check": "The path ends with the project name"
+    },
+    {
+     "do": "Keep the preset environment unless the user wants another, then Create",
+     "check": "The project opens; the interpreter appears at the bottom right"
+    },
+    {
+     "do": "Right-click the project folder, New, Python File, enter the name",
+     "check": "An empty file opens"
+    },
+    {
+     "do": "Write the code and run it",
+     "check": "Exit code 0"
+    }
+   ],
+   "usual_mistake": "Answering the question about this window or a new one without looking: This Window closes the present project",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Solve \"No module named ...\"",
+   "needs": "The error text",
+   "steps": [
+    {
+     "do": "Read the module name in the error",
+     "check": "The exact name"
+    },
+    {
+     "do": "Look at the interpreter at the bottom right",
+     "check": "It is the environment of this project"
+    },
+    {
+     "do": "Open Python Packages and search the name",
+     "check": "It is under installed, or only under PyPI"
+    },
+    {
+     "do": "If it is not installed, tell the user and ask before Install",
+     "check": "The user said yes"
+    },
+    {
+     "do": "Run the file again",
+     "check": "The error is gone"
+    }
+   ],
+   "usual_mistake": "Package and module can have different names (for example Pillow gives PIL)",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

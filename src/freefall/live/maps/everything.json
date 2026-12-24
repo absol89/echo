@@ -1,0 +1,382 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "everything",
+ "name": "Everything (voidtools)",
+ "seen_version": "Everything 1.4 and 1.5 documentation, December 2026",
+ "ui_languages": "en",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {},
+ "links": [],
+ "facts": [
+  {
+   "text": "Everything finds files and folders by name on the whole PC at once; it does not look into them unless told so.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Type part of the name; several words with spaces must all be in the name, in any order.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "*.pdf finds one type; ext:pdf;docx several types.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "| means or, ! means not: report !draft finds names with report but without draft.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "\\downloads\\ in the search limits it to folders of that name; a full path such as C:\\Work\\ to this folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The backslash at the end matters: C:\\Work also finds C:\\Workshop, C:\\Work\\ does not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A path with spaces goes in double quotes, otherwise each part is searched as a word of its own.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "d: shows only drive D, !e: leaves out drive E.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "size:>100mb finds large files; ctrl+3 sorts by size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "dm:today finds files changed today, dm:thisyear those of this year.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "content:word looks inside files and is slow; limit it first by type and folder, for example *.pdf \\downloads content:invoice.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Finding duplicates by right-clicking a column heading exists only from version 1.5.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a file is missing, look at the options at the right of the status bar: match case, whole words, path or Regex may be on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A filter such as Audio, Image or Document in the Search menu can hide results; choose Everything there to see all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Network and FAT drives are not included by themselves; they are added in Tools > Options > Folders.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f3 or ctrl+f puts the cursor into the search box; the arrow down goes to the list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "enter opens the selected file, ctrl+enter its folder, alt+enter its properties.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+c copies the full path of the selection, ctrl+c the file itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f2 renames; delete moves to the Recycle Bin; shift+delete deletes for good. Never use these without a yes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting here affects the real files on the disk, not just the list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 sorts by name, ctrl+2 by path, ctrl+3 size, ctrl+4 extension, ctrl+6 date modified.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+s saves the list of results as a file, for example CSV for a spreadsheet; it does not copy the files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+n opens another search window, alt+p shows a preview, escape closes the window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+d stores the present search as a bookmark.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+r switches Regex on or off, ctrl+u the search in the path, ctrl+i upper and lower case.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Everything.exe -search \"text\" opens the window with this search, -path \"folder\" limits it to a folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "es.exe is a separate small program from the same maker that prints the results in a terminal.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "es.exe can sort, for example with -sort size-descending.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New and changed files appear at once; the list of a PC with a million files is made in about a minute.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "search": {
+   "does": "Lists files whose name has these words; the text may use *.pdf, size: and so on",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "everything"
+   },
+   "lines": [
+    "press f3",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "largest_files": {
+   "does": "Lists files over 1 GB by size; ctrl+3 again turns the order round",
+   "args": [],
+   "needs": {
+    "app": "everything"
+   },
+   "lines": [
+    "press f3",
+    "press ctrl+a",
+    "type \"size:>1gb\"",
+    "press ctrl+3",
+    "wait 1"
+   ],
+   "after": {
+    "see": "size:>1gb"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "changed_today": {
+   "does": "Lists what was changed today",
+   "args": [],
+   "needs": {
+    "app": "everything"
+   },
+   "lines": [
+    "press f3",
+    "press ctrl+a",
+    "type \"dm:today\"",
+    "press ctrl+6",
+    "wait 1"
+   ],
+   "after": {
+    "see": "dm:today"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "files_of_type": {
+   "does": "Lists files of one type with a word in the name",
+   "args": [
+    "extension",
+    "text"
+   ],
+   "needs": {
+    "app": "everything"
+   },
+   "lines": [
+    "press f3",
+    "press ctrl+a",
+    "type \"*.{extension} {text}\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": "*.{extension}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_results": {
+   "does": "Saves the list of results, for example as .csv. Use a name that does not exist yet",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "everything"
+   },
+   "lines": [
+    "press ctrl+s",
+    "wait 1",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "press enter",
+    "wait 2"
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Find a lost file",
+   "needs": "What the user still knows: part of the name, type, about when",
+   "steps": [
+    {
+     "do": "Press f3 and enter one sure word",
+     "check": "A list"
+    },
+    {
+     "do": "Too many: add the type, such as *.docx, or a second word",
+     "check": "A short list"
+    },
+    {
+     "do": "Too few: use a shorter part of the word, no accents",
+     "check": "More results"
+    },
+    {
+     "do": "Sort by date with ctrl+6",
+     "check": "The newest are together"
+    },
+    {
+     "do": "Read name, folder and date of the best ones to the user",
+     "check": "The user recognises the file"
+    },
+    {
+     "do": "Press ctrl+enter to open its folder",
+     "check": "File Explorer shows it"
+    }
+   ],
+   "usual_mistake": "Searching for words from inside the file as if they were in the name",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find what fills the disk",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Search size:>1gb",
+     "check": "Large files only"
+    },
+    {
+     "do": "Sort by size",
+     "check": "The largest are at the top"
+    },
+    {
+     "do": "Note name, folder and size of the first ten",
+     "check": "A list"
+    },
+    {
+     "do": "Mark those in Windows or Program Files as not to be touched",
+     "check": "The user is warned"
+    },
+    {
+     "do": "Give the user the list and stop",
+     "check": "Nothing was deleted"
+    }
+   ],
+   "usual_mistake": "Deleting system files such as pagefile.sys or parts of a game",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Search a word inside documents",
+   "needs": "Word, type, folder",
+   "steps": [
+    {
+     "do": "Enter the folder with a backslash at the end",
+     "check": "Only files of this folder"
+    },
+    {
+     "do": "Add the type, such as *.docx",
+     "check": "Fewer results"
+    },
+    {
+     "do": "Add content: and the word",
+     "check": "The search runs; it can take a while"
+    },
+    {
+     "do": "Open the first result and look for the word",
+     "check": "It is in there"
+    }
+   ],
+   "usual_mistake": "Using content: on the whole PC: this takes very long",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a list of files for a spreadsheet",
+   "needs": "Which files",
+   "steps": [
+    {
+     "do": "Make the search",
+     "check": "The list is right"
+    },
+    {
+     "do": "Press ctrl+s and choose CSV",
+     "check": "The window for saving"
+    },
+    {
+     "do": "Enter a new name in the user's folder",
+     "check": "No question about replacing"
+    },
+    {
+     "do": "Open the file",
+     "check": "Names and folders in columns"
+    }
+   ],
+   "usual_mistake": "Thinking that the files themselves were copied",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

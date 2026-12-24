@@ -1,0 +1,1894 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "blender",
+ "name": "Blender",
+ "seen_version": null,
+ "docs_version": "Blender 5.2 LTS: manual 5.1/5.2, Python API, and the keymap and menus of the installed 5.2 files, read 2026-12-22",
+ "note": "Shortcuts are Blender's default keymap with left-click select. The Industry Compatible keymap, Emulate Numpad, the spacebar setting or the user's own keymap change them. Menu names follow the interface language; Python names never do. Blender draws its own window and Windows reports almost no controls in it, so most targets must be found in the picture. Lines that click File, Import or Export need Blender in English.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Blender 5.2|Blender 5.3|Blender 5.1|Blender 5.0",
+    "button Minimize|Minimizar",
+    "button Close|Cerrar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "file_view": {
+   "kind": "dialog",
+   "mark": [
+    "window Blender File View|Visor de archivos de Blender",
+    "button Close|Cerrar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "render_window": {
+   "kind": "dialog",
+   "mark": [
+    "window Blender Render",
+    "button Close|Cerrar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "preferences": {
+   "kind": "dialog",
+   "mark": [
+    "window Preferences|Preferencias",
+    "button Close|Cerrar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "viewport": {
+   "kind": "page",
+   "mark": [
+    "menu View|Vista",
+    "menu Add|Agregar",
+    "menu Object|Objeto"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "properties": {
+   "kind": "page",
+   "mark": [
+    "tab Material",
+    "tab Render",
+    "field Search"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "outliner": {
+   "kind": "page",
+   "mark": [
+    "text Scene Collection",
+    "field Search"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "scripting": {
+   "kind": "page",
+   "mark": [
+    "text PYTHON INTERACTIVE CONSOLE",
+    "tab Scripting"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "shading": {
+   "kind": "page",
+   "mark": [
+    "text Principled BSDF",
+    "text Material Output"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search": {
+   "kind": "menu",
+   "mark": [
+    "text Search",
+    "text Menu Search"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Open..."
+   ],
+   "key": "ctrl+o",
+   "to": "file_view",
+   "names": {
+    "en": [
+     "File",
+     "Open..."
+    ],
+    "es": [
+     "Archivo",
+     "Abrir..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Save As..."
+   ],
+   "key": "ctrl+shift+s",
+   "to": "file_view",
+   "names": {
+    "en": [
+     "File",
+     "Save As..."
+    ],
+    "es": [
+     "Archivo",
+     "Guardar como..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Save Copy..."
+   ],
+   "to": "file_view",
+   "names": {
+    "en": [
+     "File",
+     "Save Copy..."
+    ],
+    "es": [
+     "Archivo",
+     "Guardar copia..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Import",
+    "item FBX (.fbx)"
+   ],
+   "to": "file_view",
+   "names": {
+    "en": [
+     "File",
+     "Import",
+     "FBX (.fbx)"
+    ],
+    "es": [
+     "Archivo",
+     "Importar",
+     "FBX (.fbx)"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Import",
+    "item Wavefront (.obj)"
+   ],
+   "to": "file_view",
+   "names": {
+    "en": [
+     "File",
+     "Import",
+     "Wavefront (.obj)"
+    ],
+    "es": [
+     "Archivo",
+     "Importar",
+     "Wavefront (.obj)"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Export",
+    "item STL (.stl)"
+   ],
+   "to": "file_view",
+   "names": {
+    "en": [
+     "File",
+     "Export",
+     "STL (.stl)"
+    ],
+    "es": [
+     "Archivo",
+     "Exportar",
+     "STL (.stl)"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Export",
+    "item FBX (.fbx)"
+   ],
+   "to": "file_view",
+   "names": {
+    "en": [
+     "File",
+     "Export",
+     "FBX (.fbx)"
+    ],
+    "es": [
+     "Archivo",
+     "Exportar",
+     "FBX (.fbx)"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Export",
+    "item glTF 2.0 (.glb/.gltf)"
+   ],
+   "to": "file_view",
+   "names": {
+    "en": [
+     "File",
+     "Export",
+     "glTF 2.0 (.glb/.gltf)"
+    ],
+    "es": [
+     "Archivo",
+     "Exportar",
+     "glTF 2.0 (.glb/.gltf)"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Preferences..."
+   ],
+   "key": "ctrl+comma",
+   "to": "preferences",
+   "names": {
+    "en": [
+     "Edit",
+     "Preferences..."
+    ],
+    "es": [
+     "Editar",
+     "Preferencias..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Menu Search..."
+   ],
+   "key": "f3",
+   "to": "search",
+   "names": {
+    "en": [
+     "Edit",
+     "Menu Search..."
+    ],
+    "es": [
+     "Editar",
+     "Buscar en menús..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Render",
+    "item Render Image"
+   ],
+   "key": "f12",
+   "to": "render_window",
+   "names": {
+    "en": [
+     "Render",
+     "Render Image"
+    ],
+    "es": [
+     "Procesar",
+     "Procesar imagen"
+    ]
+   },
+   "risk": "slow",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Render",
+    "item View Render"
+   ],
+   "key": "f11",
+   "to": "render_window",
+   "names": {
+    "en": [
+     "Render",
+     "View Render"
+    ],
+    "es": [
+     "Procesar",
+     "Ver imagen procesada"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "render_window",
+   "how": [
+    "menu Image",
+    "item Save As..."
+   ],
+   "to": "file_view",
+   "names": {
+    "en": [
+     "Image",
+     "Save As..."
+    ],
+    "es": [
+     "Imagen",
+     "Guardar como..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Shading"
+   ],
+   "to": "shading",
+   "names": {
+    "en": [
+     "Shading"
+    ],
+    "es": [
+     "Sombreado"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Scripting"
+   ],
+   "to": "scripting",
+   "names": {
+    "en": [
+     "Scripting"
+    ],
+    "es": [
+     "Scripts"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "A shortcut goes to the editor under the mouse pointer, not to the last one clicked: move the pointer over the 3D view first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keys such as g, s or x do other things over the Outliner, Timeline or a number field than over the 3D view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Windows sees almost none of Blender's buttons: use shortcuts, F3 search, Python or a click found in the picture, and check in the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Put text into Blender through the clipboard, not by typing: it reads raw keys and seems to ignore the characters Echo types.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+v works in Blender's text and number fields, Text Editor and Python console, and for the number while moving or scaling.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For most jobs on a saved file, blender.run (Python without a window) is surer than clicking; it cannot see unsaved work in an open window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F3 opens Menu Search: enter part of a command's name, look at the first hit, press enter. It lists commands of the editor under the mouse.",
+   "screen": "search",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/interface/operators.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Menu Search shows names in the interface language, so a Spanish Blender lists Spanish command names.",
+   "screen": "search",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The status bar at the bottom shows what keys and mouse buttons do right now, progress, and messages such as a finished save.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Workspace tabs (Layout, Modeling, Shading, Scripting...) change only the arrangement of editors; the scene stays the same.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+space makes the editor under the mouse fill the window; ctrl+space again brings the others back.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+f5 turns the area under the mouse into a 3D view, shift+f3 nodes, shift+f4 Python console, shift+f11 text, shift+f7 properties.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right after an action, f9 shows its settings (size, vertices, angle...). The next action closes that chance for good.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/interface/undo_redo.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+z undoes, ctrl+shift+z redoes; the undo history is gone after closing the file.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Click a number field to edit it, enter confirms, tab goes to the next field, escape leaves it as it was.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With the mouse over a field, not clicked: ctrl+c copies its value, ctrl+v puts one in, backspace resets it to the default.",
+   "screen": "properties",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/interface/keymap/blender_default.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+f over the Properties editor searches settings by name and jumps to the tab that has them; alt+f clears the search.",
+   "screen": "properties",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/editors/properties_editor.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The Properties tabs belong to the active object: click the object first, then look for its Material or Modifiers tab.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Object Mode moves whole objects; Edit Mode (tab) changes the shape inside the active one. The mode is shown at the top left of the 3D view.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Menus and shortcuts of the 3D view change with the mode; if Object > Apply or Join is missing, go back to Object Mode with tab.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several objects can be selected but only one is active (the last clicked, lighter outline); most settings show only the active one.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clicking the name in the Outliner is the safe way to select an object that is small or hidden behind others.",
+   "screen": "outliner",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Edit Mode, 1, 2 and 3 choose vertices, edges or faces; in Object Mode the same keys do something else.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/editors/3dview/modes.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Edit Mode tools act on the selected parts only: select first (a for everything).",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "slash shows only the selected objects (Local View) and slash again shows all: if everything vanished, this is a likely reason.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/editors/3dview/navigate/local_view.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "g moves, r rotates, s scales the selection; then x, y or z for the axis, the number, enter. escape puts it back.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After g, r or s every key belongs to that action until enter or escape; do not start another command before.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Exact position, rotation, scale and Dimensions of the active object: press n over the 3D view, tab Item.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scale should read 1 before thickness, modifiers or export; if not: Object > Apply > Scale (ctrl+a). The object looks the same afterwards.",
+   "screen": "viewport",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An object turns and scales around its origin (small orange dot); Object > Set Origin > Origin to Geometry puts it back in the middle.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New objects appear at the 3D cursor (red and white ring), not at the mouse; shift+c puts the cursor back in the centre.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+d copies the selection and starts moving the copy; escape leaves the copy exactly on top of the original, it does not remove it.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/scene_layout/object/editing/duplicate.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+d makes a linked copy: editing the shape of one changes the other. shift+d makes an independent mesh.",
+   "screen": "viewport",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+j joins the selected objects into the active one; the modifiers of the others are lost, so apply them before.",
+   "screen": "viewport",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/scene_layout/object/editing/join.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "For a parent: select the children first, the parent last, then ctrl+p > Object.",
+   "screen": "viewport",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/scene_layout/object/editing/parent.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The view keys are on the number pad (1 front, 3 right, 7 top, 0 camera). Without it use View > Viewpoint; the upper 1 is another key.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "home shows the whole scene; View > Frame Selected zooms to the selection.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A render shows what the active camera sees, not what the 3D view shows. Check with View > Viewpoint > Camera.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/editors/3dview/navigate/camera_view.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Solid shading does not show material colours made with nodes; press z and choose Material Preview or Rendered to see them.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+z turns X-ray on or off; without it a box selection in solid view misses the parts at the back.",
+   "screen": "viewport",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+a over the 3D view opens Add (Mesh, Curve, Text, Light, Camera...). In Edit Mode it adds to the same object instead of a new one.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/primitives.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In Edit Mode m > By Distance merges points lying on each other; a message says how many were removed.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+n in Edit Mode turns the selected faces outwards: the first cure for dark or inside-out looking surfaces.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Smooth shading changes only the look and adds no faces: Object > Shade Smooth, or Shade Auto Smooth to keep sharp edges.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/scene_layout/object/editing/shading.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+1 to ctrl+5 in Object Mode add or set a Subdivision Surface modifier of that level.",
+   "screen": "viewport",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Modifiers change the result but not the mesh; they run from top to bottom and a new one goes to the end of the list.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Applying a modifier (Object Mode, ctrl+a over it) makes it permanent; applying one that is not first ignores the order.",
+   "screen": "properties",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A Boolean modifier goes on the object to be cut; hide the cutter afterwards or it still covers the hole.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Boolean needs closed meshes for a reliable result; the Manifold solver works only on closed ones, Exact copes with more.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text objects: tab to edit the words, tab again to leave. Meanwhile letters go into the text and most shortcuts do not work.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text and curves must become a mesh (Object > Convert > Mesh) before mesh tools work on them. Keep a copy: the words can't be edited after.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An image as a flat picture in the scene: Add > Image > Mesh Plane.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/import_images_as_planes.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A material's colour is Base Color of the Principled BSDF in the Material tab; New creates a material when there is none.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two objects can share one material: a change shows on both. The number beside its name is how many use it; click it to separate.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Different materials on one object: add a slot, choose its material, then in Edit Mode select faces and press Assign.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/render/materials/assignment.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "An image texture needs a UV map; in Edit Mode select all (a) and press u to unwrap. Smart UV Project works without seams.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Missing image files: File > External Data > Find Missing Files, and choose the folder where they are now.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Blender's file window is its own, not the Windows dialog: alt+n does nothing there. The folder is at the top, the name at the bottom.",
+   "screen": "file_view",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the file window ctrl+l edits the folder; the full path of an existing file put there also fills in its name.",
+   "screen": "file_view",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The name box takes a name only, not a full path: set the folder first with ctrl+l, then the name.",
+   "screen": "file_view",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A red file name means that name exists and will be overwritten: choose another one.",
+   "screen": "file_view",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/files/blend/open_save.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+s on a new scene opens the file window; on a saved one it writes over the file at once.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/files/blend/open_save.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The previous version is kept beside the file as name.blend1; a copy renamed to .blend opens normally.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Save Copy writes another file and you go on in the old one; Save As goes on in the new one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The title bar shows the file name; a * or (Unsaved) at the start means there are unsaved changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After a crash: File > Recover > Auto Save. Work done inside Edit or Sculpt Mode is not in those copies.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f12 renders one picture and shows it, but does not save it: in that window use Image > Save As.",
+   "screen": "render_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Render Animation (ctrl+f12) writes every frame to the path in the Output tab by itself; check path and frame range first.",
+   "screen": "properties",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/render/output/properties/output.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "For an MP4: Output tab, Media Type Video, then Encoding > Container MPEG-4. Media Type Image gives one picture per frame.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For long animations render pictures, not a video: a stopped render can then go on where it stopped.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/render/output/introduction.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Picture size is Resolution X and Y times the percentage below them; 50% gives half the width and height.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The eye icon in the Outliner hides only in the 3D view; the camera icon decides whether an object is rendered.",
+   "screen": "outliner",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A transparent background: Render tab > Film > Transparent, and save in a format with RGBA, such as PNG.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "EEVEE is fast, Cycles is more realistic and slower. Render Engine is at the top of the Render tab.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Cycles needs the graphics card chosen twice: Preferences > System > Cycles Render Devices (AMD: HIP) and Device in the Render tab.",
+   "screen": "preferences",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "i over the 3D view sets keyframes for the selected objects at the current frame. Order: change the frame, pose, then i.",
+   "screen": "viewport",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "space plays and stops the animation; shift+left goes to the first frame, up and down jump between keyframes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new scene runs from frame 1 to 250. Length in seconds = number of frames / Frame Rate (Output tab).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Video Sequencer edits its own Sequencer Scene: press New in its header first if there is none.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export writes the whole scene unless Selected Objects (STL: Selection Only) is ticked in the panel on the right of the file window.",
+   "screen": "file_view",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "glTF (.glb) keeps simple Principled materials and their images; STL keeps only the shape.",
+   "screen": "file_view",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "glTF exports only meshes and simple materials: turn curves and text into meshes, bake complicated node materials to images.",
+   "screen": "file_view",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "STL has no units: the export writes the number of Blender units times Scale, so a 0.05 m part needs Scale 1000 to be 50.",
+   "screen": "file_view",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Import adds to the open scene; File > Open replaces it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Append copies an object or material from another .blend; Link keeps it tied to that file and not editable here at first.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/files/linked_libraries/link_append.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Python console: tab Scripting, click the empty last line, put a line in with ctrl+v, enter. C is bpy.context, D is bpy.data.",
+   "screen": "scripting",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Python paths use / instead of \\. Saving from Python overwrites an existing file without a question: use a new name.",
+   "screen": "scripting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "bpy.ops commands act on the selection, the mode and the active object; 'context is incorrect' means one of them is wrong.",
+   "screen": "scripting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Edit Mode Python sees the mesh as it was before; leave Edit Mode before reading or changing mesh data.",
+   "screen": "scripting",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/api/current/info_gotchas_meshes.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Text Editor: alt+p with the mouse over it runs the open script; save the .blend first.",
+   "screen": "scripting",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/editors/text_editor.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Python 5.x: engine names are 'BLENDER_EEVEE' and 'CYCLES'; scene.node_tree is gone, use scene.compositing_node_group.",
+   "screen": "scripting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python 5.x: action.fcurves is gone (F-curves sit in channelbags); obj.keyframe_insert('location', frame=1) works.",
+   "screen": "scripting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Principled BSDF inputs in Python: 'Base Color', 'Metallic', 'Roughness', 'Alpha', 'Transmission Weight', 'Emission Color'.",
+   "screen": "scripting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python, colour: m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (r, g, b, 1), values from 0 to 1.",
+   "screen": "scripting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python, fewer faces: m = ob.modifiers.new('Less', 'DECIMATE') and m.ratio = 0.5 keeps about half; it stays editable.",
+   "screen": "scripting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python, cut: m = a.modifiers.new('Cut', 'BOOLEAN'), m.operation = 'DIFFERENCE', m.object = b, then b.hide_render = True.",
+   "screen": "scripting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python, save the shown render: bpy.data.images['Render Result'].save_render('C:/new/name.png').",
+   "screen": "scripting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python, export the selection: bpy.ops.export_scene.gltf(filepath='C:/new/name.glb', use_selection=True).",
+   "screen": "scripting",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/api/current/bpy.ops.export_scene.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Command line: blender -b file.blend -o //frame_#### -F PNG -x 1 -f 1 renders frame 1; -a renders all. -f or -a must come last.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.blender.org/manual/en/latest/advanced/command_line/render.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "blender.run's render() keeps a camera already in the file, but gives a nearly black world a light sky; for the exact look use f12.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_file": {
+   "args": [
+    "path",
+    "file_name"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"{path}\"",
+    "wait for \"{file_name}\" 30"
+   ],
+   "after": {
+    "window": "{file_name}"
+   },
+   "changes": "none",
+   "note": "path ends in .blend; file_name is the name without .blend. Opens a second Blender when one is running, so unsaved work there is safe.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "work_on_copy": {
+   "args": [
+    "original",
+    "copy",
+    "copy_name"
+   ],
+   "needs": {
+    "file": "{original}"
+   },
+   "lines": [
+    "file.copy \"{original}\" \"{copy}\"",
+    "open \"{copy}\"",
+    "wait for \"{copy_name}\" 30"
+   ],
+   "after": {
+    "file": "{copy}",
+    "window": "{copy_name}"
+   },
+   "changes": "file",
+   "note": "copy is a new .blend path, copy_name its name without .blend. The original is not touched.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_save_as": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "blender"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"Blender File View\" 5",
+    "click @\"file name box at the bottom of the file window\"",
+    "press ctrl+a",
+    "paste \"{name}\""
+   ],
+   "after": {
+    "screen": "file_view"
+   },
+   "changes": "none",
+   "note": "Only for a file that was saved before: it lands in the same folder. name ends in .blend. It stops before saving: if the name is red it exists already, choose another; else press enter until the window closes and check that the file exists. In Spanish the window is called Visor de archivos de Blender.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_export_window": {
+   "args": [
+    "format_item"
+   ],
+   "needs": {
+    "app": "blender"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Export\"",
+    "click @\"{format_item}\"",
+    "wait for \"Blender File View\" 5"
+   ],
+   "after": {
+    "screen": "file_view"
+   },
+   "changes": "none",
+   "note": "format_item as in the menu: STL (.stl), FBX (.fbx), glTF 2.0 (.glb/.gltf), Wavefront (.obj). Then set the options on the right, the folder and a new name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "put_file_name": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "file_view"
+   },
+   "lines": [
+    "click @\"file name box at the bottom of the file window\"",
+    "press ctrl+a",
+    "paste \"{name}\""
+   ],
+   "after": {
+    "screen": "file_view"
+   },
+   "changes": "none",
+   "note": "For a save or export window that is open and already shows the right folder. It stops before saving: if the name is red it exists already, choose another; else press enter until the window closes and check that the file exists.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_folder": {
+   "args": [
+    "folder"
+   ],
+   "needs": {
+    "screen": "file_view"
+   },
+   "lines": [
+    "press ctrl+l",
+    "press ctrl+a",
+    "paste \"{folder}\"",
+    "press enter"
+   ],
+   "after": {
+    "screen": "file_view"
+   },
+   "changes": "none",
+   "note": "The mouse must be over the file window. A folder that does not exist brings a question to create it. Check the path at the top in the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "import_model": {
+   "args": [
+    "format_item",
+    "path"
+   ],
+   "needs": {
+    "app": "blender"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Import\"",
+    "click @\"{format_item}\"",
+    "wait for \"Blender File View\" 5",
+    "press ctrl+l",
+    "paste \"{path}\"",
+    "press enter",
+    "press enter"
+   ],
+   "after": {
+    "screen": "main",
+    "gone": "Blender File View"
+   },
+   "changes": "document",
+   "note": "path is the full path of an existing file: it is split into folder and name by itself. New objects are then selected in the Outliner.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "render_picture": {
+   "args": [],
+   "needs": {
+    "app": "blender"
+   },
+   "lines": [
+    "press f12",
+    "wait for \"Blender Render\" 20"
+   ],
+   "after": {
+    "window": "Blender Render"
+   },
+   "changes": "none",
+   "note": "Shows the picture, does not save it. A long render is still running when the window opens: watch the progress bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_last_render": {
+   "args": [],
+   "needs": {
+    "app": "blender"
+   },
+   "lines": [
+    "press f11",
+    "wait for \"Blender Render\" 5"
+   ],
+   "after": {
+    "window": "Blender Render"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_preferences": {
+   "args": [],
+   "needs": {
+    "app": "blender"
+   },
+   "lines": [
+    "press ctrl+comma",
+    "wait for \"Preferences\" 5"
+   ],
+   "after": {
+    "screen": "preferences"
+   },
+   "changes": "none",
+   "note": "Changes there are saved by themselves when the window is closed (Auto-Save Preferences).",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Render the open scene and save the picture",
+   "needs": "a scene with a camera and light",
+   "steps": [
+    {
+     "do": "View > Viewpoint > Camera to see what will be in the picture",
+     "check": "a frame is around the subject"
+    },
+    {
+     "do": "Output tab: set Resolution X, Y and 100 %",
+     "check": "the fields show the wanted size"
+    },
+    {
+     "do": "Press f12 with the mouse over the 3D view",
+     "check": "a render window opens and fills with the picture"
+    },
+    {
+     "do": "Wait until the progress in the status bar is gone",
+     "check": "nothing changes any more"
+    },
+    {
+     "do": "In that window Image > Save As",
+     "check": "Blender's file window opens"
+    },
+    {
+     "do": "ctrl+l, put in the folder, enter; then a new name in the box at the bottom",
+     "check": "the name is not red"
+    },
+    {
+     "do": "Press the save button at the bottom right",
+     "check": "the window closes and the file is in the folder"
+    }
+   ],
+   "usual_mistake": "Closing after f12: the picture was only shown, not saved.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Render an animation as an MP4",
+   "needs": "an animated scene",
+   "steps": [
+    {
+     "do": "Save the .blend first",
+     "check": "the title has no *"
+    },
+    {
+     "do": "Output tab: check Start, End and Frame Rate",
+     "check": "(End - Start + 1) / rate is the wanted length"
+    },
+    {
+     "do": "Output panel: set a new output path",
+     "check": "the path shows the right folder and a new name"
+    },
+    {
+     "do": "Media Type: Video; then Encoding > Container: MPEG-4",
+     "check": "an Encoding panel is visible"
+    },
+    {
+     "do": "Go to a frame in the middle and press f12 for one test picture",
+     "check": "subject, light and camera are right"
+    },
+    {
+     "do": "Render > Render Animation (ctrl+f12)",
+     "check": "the frame number counts up"
+    },
+    {
+     "do": "Wait for the last frame, then look in the folder",
+     "check": "one .mp4 is there with a sensible size"
+    }
+   ],
+   "usual_mistake": "Leaving Media Type on Image: hundreds of pictures instead of a video.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn a finished series of pictures into a video",
+   "needs": "numbered pictures in one folder",
+   "steps": [
+    {
+     "do": "Open or add the Video Editing workspace (+ behind the tabs)",
+     "check": "a Sequencer with tracks is at the bottom"
+    },
+    {
+     "do": "Press New in the Sequencer header if there is no sequencer scene",
+     "check": "a scene name stands in the header"
+    },
+    {
+     "do": "Mouse over the tracks, shift+a > Image/Sequence, choose the folder, a for all pictures",
+     "check": "one long strip appears"
+    },
+    {
+     "do": "Set End to the length of the strip, and the same resolution and frame rate as the pictures",
+     "check": "the strip ends at End"
+    },
+    {
+     "do": "Media Type Video, Container MPEG-4, a new output path",
+     "check": "the Encoding panel shows MPEG-4"
+    },
+    {
+     "do": "Render > Render Sequencer Animation",
+     "check": "the .mp4 is in the folder"
+    }
+   ],
+   "usual_mistake": "Choosing Render Animation, which renders the 3D scene instead of the sequencer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give an object a colour or a shiny look",
+   "needs": "the object is a mesh",
+   "steps": [
+    {
+     "do": "Click its name in the Outliner",
+     "check": "it is outlined in the 3D view"
+    },
+    {
+     "do": "Properties > Material tab; press New if there is no material",
+     "check": "a Surface panel with Principled BSDF"
+    },
+    {
+     "do": "Click Base Color and enter the colour (Hex or RGB)",
+     "check": "the field has the new colour"
+    },
+    {
+     "do": "Metal: Metallic 1. Shiny: low Roughness. Dull: high Roughness",
+     "check": "the fields show the values"
+    },
+    {
+     "do": "Press z over the 3D view > Material Preview",
+     "check": "the object shows the colour"
+    }
+   ],
+   "usual_mistake": "Changing the colour under Viewport Display, which a render ignores.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a picture on an object",
+   "needs": "an image file and a mesh",
+   "steps": [
+    {
+     "do": "Select the object, tab for Edit Mode, a for everything",
+     "check": "the whole mesh is highlighted"
+    },
+    {
+     "do": "Press u > Smart UV Project, confirm",
+     "check": "no error in the status bar"
+    },
+    {
+     "do": "tab back to Object Mode, open the Material tab, New if needed",
+     "check": "Principled BSDF is shown"
+    },
+    {
+     "do": "Click the dot beside Base Color > Image Texture, then Open and choose the file",
+     "check": "the file name is in the field"
+    },
+    {
+     "do": "z > Material Preview",
+     "check": "the picture is on the object"
+    },
+    {
+     "do": "If it should travel with the file: File > External Data > Pack Resources, save",
+     "check": "the status bar says it is packed"
+    }
+   ],
+   "usual_mistake": "No UV map: the picture is one flat colour or smeared.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Cut a hole or a shape out of an object",
+   "needs": "two closed meshes that overlap",
+   "steps": [
+    {
+     "do": "Place the cutter so that it goes all the way through",
+     "check": "it sticks out on both sides"
+    },
+    {
+     "do": "Select the object to be cut, Modifiers tab > Add Modifier > Generate > Boolean",
+     "check": "a Boolean panel"
+    },
+    {
+     "do": "Operation Difference; Object: the cutter",
+     "check": "the cutter's name is in the field"
+    },
+    {
+     "do": "Hide the cutter with the eye and the camera icon in the Outliner",
+     "check": "the hole is visible"
+    },
+    {
+     "do": "If faces are missing: Solver Exact, and shift+n in Edit Mode on both",
+     "check": "clean edges"
+    },
+    {
+     "do": "Apply the modifier in Object Mode only if the result is final",
+     "check": "the panel is gone and the hole stays"
+    }
+   ],
+   "usual_mistake": "Thinking it failed because the visible cutter still fills the hole.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare a model for 3D printing",
+   "needs": "a mesh and the wanted size in millimetres",
+   "steps": [
+    {
+     "do": "n over the 3D view, tab Item: set Dimensions",
+     "check": "the numbers are the real size"
+    },
+    {
+     "do": "Object > Apply > Scale (ctrl+a)",
+     "check": "Scale reads 1 on all axes"
+    },
+    {
+     "do": "Edit Mode, a, m > By Distance, then shift+n",
+     "check": "the status bar says how many points were removed"
+    },
+    {
+     "do": "Clear the selection, vertex mode, Select > Select All by Trait > Non Manifold",
+     "check": "nothing gets selected: the mesh is closed"
+    },
+    {
+     "do": "Object Mode, only this object selected: File > Export > STL",
+     "check": "the file window opens"
+    },
+    {
+     "do": "On the right: Selection Only on, Scale 1000 when sizes are in metres; new name; export",
+     "check": "the file exists"
+    },
+    {
+     "do": "Open it in the slicer and read its size",
+     "check": "the millimetres are right"
+    }
+   ],
+   "usual_mistake": "Changing the display unit to millimetres and thinking that the exported numbers change too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Send a model to a game engine or the web",
+   "needs": "meshes with materials",
+   "steps": [
+    {
+     "do": "Save the .blend, then ctrl+a > Rotation & Scale on the meshes",
+     "check": "Rotation 0 and Scale 1 in the sidebar"
+    },
+    {
+     "do": "Object > Convert > Mesh for text and curves",
+     "check": "only meshes are left to export"
+    },
+    {
+     "do": "Select what should go out",
+     "check": "the names are highlighted in the Outliner"
+    },
+    {
+     "do": "File > Export > glTF 2.0 for the web, or FBX when the engine asks for it",
+     "check": "the file window opens"
+    },
+    {
+     "do": "On the right, Include > Limit to > Selected Objects",
+     "check": "the box is ticked"
+    },
+    {
+     "do": "Set folder and a new name, export",
+     "check": "the file exists"
+    },
+    {
+     "do": "Import it into a new empty scene as a test",
+     "check": "shape, size and textures are right"
+    }
+   ],
+   "usual_mistake": "Exporting everything, with camera, lights and helper objects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Let an object move from one place to another",
+   "needs": "an object, two positions, a time",
+   "steps": [
+    {
+     "do": "Select the object; shift+left goes to the first frame",
+     "check": "the frame number is 1"
+    },
+    {
+     "do": "Put it at the start and press i over the 3D view",
+     "check": "a diamond appears in the Timeline"
+    },
+    {
+     "do": "Set the current frame to the end time (seconds x frame rate)",
+     "check": "the frame number is right"
+    },
+    {
+     "do": "Put it at the goal and press i again",
+     "check": "a second diamond"
+    },
+    {
+     "do": "Set End of the scene to that frame or later",
+     "check": "End shows it"
+    },
+    {
+     "do": "shift+left, then space",
+     "check": "the object moves; space stops it"
+    }
+   ],
+   "usual_mistake": "Moving the object and changing the frame before pressing i: the move is thrown away.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Let something spin evenly in a loop",
+   "needs": "an object",
+   "steps": [
+    {
+     "do": "Frame 1: i with the mouse over Rotation Z in the sidebar",
+     "check": "the field changes colour"
+    },
+    {
+     "do": "One frame after the last: Rotation Z 360, i over it again",
+     "check": "a second key"
+    },
+    {
+     "do": "Mouse over the Timeline or Dope Sheet: a, then t > Linear",
+     "check": "no slowing down at the ends"
+    },
+    {
+     "do": "Set End to the frame before the second key",
+     "check": "the loop has no double picture"
+    },
+    {
+     "do": "Play with space",
+     "check": "an even turn without a jump"
+    }
+   ],
+   "usual_mistake": "Leaving the soft start and stop: the turn slows down once in every loop.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Light a scene quickly",
+   "needs": "an object on a floor",
+   "steps": [
+    {
+     "do": "World tab: Color dot > Environment Texture > open an .hdr or .exr, or choose a plain colour",
+     "check": "the background changes in Rendered view"
+    },
+    {
+     "do": "shift+a > Light > Area; put it above and in front of the object, turned to it",
+     "check": "its line points to the object"
+    },
+    {
+     "do": "Light tab: raise Power until the object is clear",
+     "check": "the object has a bright and a dark side"
+    },
+    {
+     "do": "z > Rendered to judge it",
+     "check": "no black areas where something should be seen"
+    },
+    {
+     "do": "f12 for a test",
+     "check": "the same as in the 3D view"
+    }
+   ],
+   "usual_mistake": "Judging the light in Solid view, which ignores the lights of the scene.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Point the camera at the subject",
+   "needs": "a scene with a camera",
+   "steps": [
+    {
+     "do": "Turn the 3D view until it looks right",
+     "check": "the subject is where it should be"
+    },
+    {
+     "do": "View > Align View > Align Active Camera to View",
+     "check": "the view now has the camera frame"
+    },
+    {
+     "do": "n > View tab: Camera to View on, adjust the view, then off again",
+     "check": "the frame follows while you move"
+    },
+    {
+     "do": "Select the camera, Camera tab: Focal Length (higher = closer)",
+     "check": "the frame shows more or less"
+    },
+    {
+     "do": "f12 as a test",
+     "check": "nothing is cut off"
+    }
+   ],
+   "usual_mistake": "Leaving Camera to View on: the next look around moves the camera away.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make solid 3D words",
+   "needs": "the words",
+   "steps": [
+    {
+     "do": "shift+a > Text in Object Mode",
+     "check": "the word Text lies on the floor"
+    },
+    {
+     "do": "tab, remove the old word with backspace, put in the new one with ctrl+v, tab",
+     "check": "the new words are shown"
+    },
+    {
+     "do": "Data tab > Geometry: Extrude for thickness, Bevel > Depth for round edges",
+     "check": "the text has depth"
+    },
+    {
+     "do": "Font panel: load a .ttf for another font",
+     "check": "the letters change"
+    },
+    {
+     "do": "r, x, 90, enter to stand it up",
+     "check": "it faces the front view"
+    },
+    {
+     "do": "Material tab: colour",
+     "check": "visible in Material Preview"
+    }
+   ],
+   "usual_mistake": "Using shortcuts while the words are being edited: every letter goes into the text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a rough shape look round and clean",
+   "needs": "a mesh",
+   "steps": [
+    {
+     "do": "Select it in Object Mode, ctrl+2",
+     "check": "a Subdivision modifier with level 2"
+    },
+    {
+     "do": "Edges that should stay firm: Edit Mode, ctrl+r near the edge, click, slide, click",
+     "check": "the edge gets tighter"
+    },
+    {
+     "do": "Object > Shade Smooth",
+     "check": "no visible facets"
+    },
+    {
+     "do": "Dark spots: Edit Mode, a, shift+n, m > By Distance",
+     "check": "the spots are gone"
+    }
+   ],
+   "usual_mistake": "Raising the subdivision level again and again: every level multiplies the number of faces.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring a downloaded model into the scene",
+   "needs": "a .glb, .fbx, .obj or .stl file",
+   "steps": [
+    {
+     "do": "File > Import > the fitting format",
+     "check": "Blender's file window opens"
+    },
+    {
+     "do": "ctrl+l, put in the full path of the file, enter",
+     "check": "the name appears in the box at the bottom"
+    },
+    {
+     "do": "Press the import button at the bottom right",
+     "check": "new selected names in the Outliner"
+    },
+    {
+     "do": "View > Frame Selected",
+     "check": "the model is in view"
+    },
+    {
+     "do": "Too big or small: s, factor, enter, then ctrl+a > Scale",
+     "check": "Dimensions in the sidebar are sensible"
+    },
+    {
+     "do": "z > Material Preview",
+     "check": "textures are there"
+    }
+   ],
+   "usual_mistake": "Thinking the import failed because the model is far too large or tiny to see.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Get back work after a crash or a bad save",
+   "needs": "the file name",
+   "steps": [
+    {
+     "do": "Do not save over the file",
+     "check": "the file date is unchanged"
+    },
+    {
+     "do": "File > Recover > Auto Save",
+     "check": "a file window with the temporary folder"
+    },
+    {
+     "do": "Open the newest copy with the right name",
+     "check": "the scene looks as before"
+    },
+    {
+     "do": "File > Save As under a new name at once",
+     "check": "the title has the new name"
+    },
+    {
+     "do": "Nothing there: copy name.blend1 beside the file to a new .blend name",
+     "check": "it opens"
+    }
+   ],
+   "usual_mistake": "Working on in the recovered copy without Save As.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Run a longer Python script inside the open Blender",
+   "needs": "a script the user wants to run",
+   "steps": [
+    {
+     "do": "Save the .blend first",
+     "check": "no * in the title"
+    },
+    {
+     "do": "Tab Scripting, New in the Text Editor header",
+     "check": "an empty text"
+    },
+    {
+     "do": "Click in the text and put the script in with ctrl+v",
+     "check": "the lines are there with their indents"
+    },
+    {
+     "do": "Mouse over the text, alt+p",
+     "check": "the 3D view changes or a message appears"
+    },
+    {
+     "do": "On an error read the message, fix that line, undo, run again",
+     "check": "no error"
+    },
+    {
+     "do": "Check the objects in the Outliner",
+     "check": "the expected names"
+    }
+   ],
+   "usual_mistake": "Typing the script key by key instead of putting it in from the clipboard.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a scene lighter and its file smaller",
+   "needs": "a heavy .blend, saved",
+   "steps": [
+    {
+     "do": "Turn on Statistics in the overlay menu of the 3D view",
+     "check": "face counts are shown"
+    },
+    {
+     "do": "Click the big objects one by one",
+     "check": "the one with most faces is found"
+    },
+    {
+     "do": "Add Modifier > Generate > Decimate, lower Ratio",
+     "check": "the face count in the statistics falls and the shape still holds"
+    },
+    {
+     "do": "File > Save As under a new name, with Compress on",
+     "check": "the title has the new name"
+    },
+    {
+     "do": "File > Clean Up > Purge Unused Data, save again",
+     "check": "a message says what was removed; the new file is smaller"
+    }
+   ],
+   "usual_mistake": "Purging the only copy: it cannot be undone.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

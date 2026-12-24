@@ -1,0 +1,1663 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "adobe premiere pro",
+ "name": "Adobe Premiere Pro",
+ "seen_version": null,
+ "docs_version": "Premiere 26.2.2 program files; Adobe online help for Premiere 26.x (read December 2026)",
+ "note": "Shortcuts are the Windows defaults in English. A changed shortcut set, another keyboard layout or language can alter them: see Edit > Keyboard Shortcuts. Menus were being reorganised around 25.6 to 26.x, so shortcuts are preferred to menu paths. Program lines use the English names on screen; the Spanish names are in links and marks.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Adobe Premiere Pro",
+    "menu Sequence|Secuencia",
+    "menu Markers|Marcadores",
+    "menu File|Archivo"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "page",
+   "mark": [
+    "button Send to Media Encoder|Enviar a Media Encoder",
+    "text Match Source|Hacer coincidir con origen",
+    "button Export|Exportar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_project": {
+   "kind": "dialog",
+   "mark": [
+    "checkbox Skip import mode|Omitir el modo de importación",
+    "button Create|Crear",
+    "field Project name|Nombre del proyecto"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "speed": {
+   "kind": "dialog",
+   "mark": [
+    "window Clip speed / duration|Velocidad/duración del clip",
+    "checkbox Reverse speed|Invertir velocidad"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "gain": {
+   "kind": "dialog",
+   "mark": [
+    "window Audio Gain|Ganancia de audio",
+    "radio Set Gain to:|Definir ganancia a:",
+    "radio Adjust Gain by:|Ajustar ganancia en:"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_frame": {
+   "kind": "dialog",
+   "mark": [
+    "window Export Frame|Exportar fotograma",
+    "checkbox Import into project|Importar en el proyecto",
+    "field Name:|Nombre:"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "auto_reframe": {
+   "kind": "dialog",
+   "mark": [
+    "window Auto Reframe Sequence|Secuencias de Auto Reframe",
+    "text Target Aspect Ratio|Relación de aspecto objetivo",
+    "button Create|Crear"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "scene_detect": {
+   "kind": "dialog",
+   "mark": [
+    "window Scene Edit Detection|Detección de edición de escena",
+    "checkbox Apply a cut at each detected cut point|Aplicar un corte a cada punto de corte detectado"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_sequence": {
+   "kind": "dialog",
+   "mark": [
+    "window New Sequence|Secuencia nueva",
+    "field Sequence Name:|Nombre de secuencia:"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "paste_attributes": {
+   "kind": "dialog",
+   "mark": [
+    "window Paste Attributes|Pegar atributos",
+    "text Video Attributes|Atributos de vídeo"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "link_media": {
+   "kind": "dialog",
+   "mark": [
+    "window Link Media|Vincular medios",
+    "button Locate|Localizar",
+    "checkbox Relink others automatically|Volver a vincular otros automáticamente"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "nest": {
+   "kind": "dialog",
+   "mark": [
+    "window Nested Sequence Name|Nombre de secuencia anidada",
+    "field Name:|Nombre:"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "project_manager": {
+   "kind": "dialog",
+   "mark": [
+    "window Project Manager|Administrador de proyectos",
+    "button OK|Aceptar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "media_cache_delete": {
+   "kind": "dialog",
+   "mark": [
+    "window Delete Media Cache Files|Eliminar los archivos de la caché de medios",
+    "radio Delete unused media cache files.|Eliminar los archivos no usados de la caché de medios"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "key": "ctrl+m",
+   "to": "export",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Export",
+    "item Media..."
+   ],
+   "to": "export",
+   "names": {
+    "en": [
+     "File",
+     "Export",
+     "Media..."
+    ],
+    "es": [
+     "Archivo",
+     "Exportar",
+     "Medios..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "key": "ctrl+alt+n",
+   "to": "new_project",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "key": "ctrl+r",
+   "to": "speed",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "key": "g",
+   "to": "gain",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "key": "ctrl+shift+e",
+   "to": "export_frame",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item New",
+    "item Sequence..."
+   ],
+   "key": "ctrl+n",
+   "to": "new_sequence",
+   "names": {
+    "en": [
+     "File",
+     "New",
+     "Sequence..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "key": "ctrl+alt+v",
+   "to": "paste_attributes",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Sequence",
+    "item Auto Reframe Sequence..."
+   ],
+   "to": "auto_reframe",
+   "names": {
+    "en": [
+     "Sequence",
+     "Auto Reframe Sequence..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Project Manager..."
+   ],
+   "to": "project_manager",
+   "names": {
+    "en": [
+     "File",
+     "Project Manager..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Clip",
+    "item Nest..."
+   ],
+   "to": "nest",
+   "names": {
+    "en": [
+     "Clip",
+     "Nest..."
+    ],
+    "es": [
+     "Clip",
+     "Anidar..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Link Media..."
+   ],
+   "to": "link_media",
+   "names": {
+    "en": [
+     "File",
+     "Link Media..."
+    ],
+    "es": [
+     "Archivo",
+     "Vincular medios..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Keys act on the panel in focus: press shift+3 for the Timeline before editing keys, shift+1 for Project, shift+5 for Effect Controls.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Panel keys: shift+2 Source Monitor, shift+4 Program Monitor, shift+6 Audio Track Mixer, shift+7 Effects, shift+8 Media Browser, shift+9 Audio Clip Mixer.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "While a text or number box is active, letters go into the box and no shortcut works; leave the box first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shortcuts can differ per user: Edit > Keyboard Shortcuts (ctrl+alt+k) shows the active set and lets you search a command.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Mode keys: alt+1 Import, alt+2 Edit, alt+3 Color, alt+4 Export; use alt+2 to get back to the timeline.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If panels are missing or moved, alt+shift+0 puts the workspace back to its saved layout.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The backtick key makes the panel in focus fill the window and brings it back; ctrl+backtick is full screen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A clip must be selected before speed, gain, enable or delete keys act; d selects the clip under the playhead on targeted tracks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+k cuts at the playhead on targeted tracks; ctrl+shift+k cuts all tracks. Cutting by key needs no change of tool.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "If ctrl+k, paste or up/down seem to do nothing, look at the highlighted track labels left in the Timeline: only targeted tracks react.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two kinds of track buttons exist: source patching (left column) decides where new media lands; track targeting decides where keys and paste act.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "q removes from the previous cut to the playhead, w from the playhead to the next cut; both close the gap.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "backspace or delete leaves a gap; shift+delete, or alt+backspace in the Timeline, removes the clip and closes the gap.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Up and down arrows jump between cuts on targeted tracks; shift+up and shift+down use every track.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "home and end go to the start and end of the sequence; shift+home and shift+end go to the start and end of the selected clip.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "i and o set the In and Out points, ctrl+shift+x clears both, x marks the clip under the playhead, slash marks the selection.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "With In and Out set, semicolon lifts the range and leaves a gap; the apostrophe key extracts it and closes the gap.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "comma inserts the source clip and pushes later clips on; period overwrites what is there.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Dragging media to the Timeline overwrites by default; hold ctrl while dragging to insert and move later clips instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tool keys: v selection, c razor, b ripple edit, n rolling edit, r rate stretch, y slip, u slide, p pen, t type. Press v when done.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "s turns snapping on or off; ctrl+l links or unlinks the picture and sound of the selected clip.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "shift+e turns the selected clip on or off; a disabled clip stays in place but is not shown or exported.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Alt+left and alt+right move the selected clip by one frame; alt+up and alt+down move it to another track.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "minus and equal zoom the Timeline out and in; backslash fits the whole sequence in view, the fastest way to see everything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+z undoes and ctrl+shift+z redoes; undo at once when an edit hit the wrong track.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "New media goes into the Project panel, not the Timeline: after ctrl+i the clip still has to be put in a sequence.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A sequence made from a clip takes the clip's size and frame rate: use New Sequence From Clip instead of guessing a preset.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Set the right frame rate when making a sequence; Sequence Settings can change the timebase later, but that may disturb playback and edits.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Adding a clip that does not match an empty sequence asks to keep the existing settings or change the sequence to fit the clip.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A transition needs spare frames (handles) beyond the cut in both clips; without them Premiere repeats frames and warns of insufficient media.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/add-video-effects/apply-video-transitions/clip-handles-settings.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Diagonal bars on a transition mean repeated, frozen frames: trim the clips a little so that they have handles.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+d puts the default video transition at the nearest cut, ctrl+shift+d the default audio one, shift+d both on the selection.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Another default transition: right-click it in Effects and choose Set Selected as Default Transition; transitions already placed do not change.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/add-video-effects/apply-video-transitions/set-and-apply-default-transitions.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The default transition length is in Edit > Preferences > Timeline and only counts for transitions added afterwards.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/add-video-effects/apply-video-transitions/set-and-apply-default-transitions.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Effects are dragged onto a clip, or double-clicked while the clip is selected; their settings then appear in Effect Controls.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Effect Controls the stopwatch starts animation; once it is on, each new value at another time makes a keyframe by itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Turning a stopwatch off deletes all keyframes of that property; use Add/Remove Keyframe to take out a single one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click a keyframe for Ease In and Ease Out: this makes movement start or stop gently.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An adjustment layer passes its effects to every clip on the tracks below it, for as long as it lasts; edit one place instead of many.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Speed/Duration (ctrl+r): 200 is twice as fast, 50 is half speed; Ripple edit moves the later clips so no gap or cut-off is left.",
+   "screen": "speed",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/mena_en/premiere-pro/using/keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Without Ripple edit a slowed clip cannot grow over the next clip, so its end is cut off.",
+   "screen": "speed",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Speed/Duration has Maintain audio pitch: tick it to keep voices natural after a speed change.",
+   "screen": "speed",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Speed that changes inside one clip is Time Remapping, set with keyframes on the clip's speed line, not in the Speed/Duration box.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/edit-projects/change-clip-speed/change-clip-speed-and-duration-using-time-remapping.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "To freeze a moment put the playhead on it and use Add Frame Hold, in the clip's right-click menu or the Clip menu.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/edit-projects/change-clip-speed/freeze-a-video-frame-for-the-duration-of-a-clip.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The gain dialog (g) shows the peak of the clip; Set Gain gives a fixed value, Adjust Gain adds to the present one.",
+   "screen": "gain",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Normalize Max Peak to -1 dB is a quick way to make a quiet clip as loud as it can be without clipping.",
+   "screen": "gain",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several clips with different levels: select all of them, press g and use Normalize All Peaks, which treats each one separately.",
+   "screen": "gain",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Essential Sound tools appear only after the clip got a type: Dialogue, Music, SFX or Ambience.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ducking lowers music under speech: tag voices as Dialogue and music as Music, tick Ducking on the music, press Generate Keyframes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Generate Keyframes for ducking replaces volume keyframes made by hand on that music clip.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With Auto-update keyframes on (newer versions), ducking follows later edits; without it press Generate Keyframes again after each change.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Enhance Speech in Essential Sound works on clips tagged Dialogue and cleans up voice recordings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Remix fits music to a length: the result is usually within 1 second and at most about 5 seconds off the target.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Captions from speech need a transcript first: Window > Text, transcribe the sequence, then Create captions from transcript.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/auto-transcribe-video-using-speech-to-text.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A sidecar caption file (.srt) can be switched on by the viewer; burned-in captions are part of the picture for good. Ask which is wanted.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A transcript can be exported as a text file from the Text panel; captions as .srt come from the caption track or the Export page.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-transcripts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Deleting words in the transcript also cuts that part of the sequence: text-based editing is real editing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The transcript filter finds pauses and filler words, and can delete all of them at once; the shortest pause to look for can be set.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On-screen text: t or ctrl+t, write in the Program Monitor, then set font, size, colour and alignment in the Properties panel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Warp Stabilizer only works when the clip has the same size as the sequence; if not, nest the clip and put the effect on the nest.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/add-video-effects/commonly-used-effects/stabilize-shaky-footage-using-warp-stabilizer.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Warp Stabilizer analyses in the background: wait until the banner over the picture is gone before judging or exporting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Auto Reframe Sequence makes a copy in the new shape; the original sequence stays as it was.",
+   "screen": "auto_reframe",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Nesting clips in Auto Reframe keeps hand-made motion but removes transitions; not nesting replaces the motion settings.",
+   "screen": "auto_reframe",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In 26.x colour is in Window > Lumetri Color: it changes the selected clip under the playhead; Auto in Basic Correction is a quick first pass.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "From version 27.0 the Lumetri Color panel is gone and colour is done in Color mode; check the version before looking for it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Green screen: put the clip on the track above the new background, add Ultra Key and pick the green with the Key Color eyedropper.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ultra Key: set Setting to Aggressive for a dirty edge, and Output to Alpha Channel to see holes in the mask.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A mask follows a moving face or object only after tracking: use the track buttons beside Mask Path in Effect Controls.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/add-video-effects/work-with-masks/track-masks.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Scale to Frame Size resamples a picture and loses detail when zooming in later; Fit to frame only changes the scale and keeps the pixels.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A picture bigger than the frame looks cropped when it is not scaled; right-click it and use Fit to frame.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Red Media Offline means the file was moved or renamed, not lost: use Link Media, Locate, and leave Relink others automatically on.",
+   "screen": "link_media",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Proxies are light copies for smooth playback; the Toggle Proxies button is blue when they are shown. Exports use the full files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Choppy playback: lower the Playback Resolution in the Program Monitor to 1/2 or 1/4; this does not change the export.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export: ctrl+m, set file name, location and format; H.264 gives an .mp4. The Range setting decides whether all or only In to Out is written.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-video.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Preset Match Source - Adaptive High Bitrate keeps the size and frame rate of the sequence and is a safe default.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export renders at once inside Premiere; Send to Media Encoder puts the job in that program's queue. Wait for the file either way.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clear In and Out (ctrl+shift+x) before exporting a whole video, or only the marked part may be written.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scene Edit Detection finds the cuts in a finished video and can cut the clip, add markers or make subclips; linked sound is cut too.",
+   "screen": "scene_detect",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/premiere/desktop/edit-projects/change-clip-sequence/detect-edit-points-using-scene-edit-detection.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Multicam: select the clips of all cameras, Create Multi-Camera Source Sequence, sync by audio; then number keys cut while it plays.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Generative Extend lengthens a shot by up to 2 seconds and room sound by up to 10; it is a cloud service that needs an Adobe sign-in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Premiere auto-saves every 5 minutes and keeps 20 versions in an Auto-Save folder beside the project: look there after a crash.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clearing the media cache (Edit > Preferences > Media Cache) is safe for footage; the files are built again, so the next opening is slower.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Project Manager copies a project with all its media to a new folder; After Effects comps linked by Dynamic Link are not copied.",
+   "screen": "project_manager",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Premiere has no ready command line for scripts; its scripting runs inside panels. A Final Cut Pro XML file is the way to hand it a timeline.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "import_media": {
+   "does": "Imports one file into the Project panel. path is the full path, name is the file name as it will show",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "press shift+1",
+    "press ctrl+i",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "click @\"Open\"",
+    "wait for \"{name}\" 20"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "join_two_clips": {
+   "does": "Makes a timeline of two clips one after the other and imports it. xml: new file such as Videos\\\\Trip.xml, name: Trip; a clip may be \"file | from second | to second\"",
+   "args": [
+    "xml",
+    "name",
+    "clip1",
+    "clip2"
+   ],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "premiere.timeline \"{xml}\" \"{clip1}\" \"{clip2}\"",
+    "press ctrl+i",
+    "wait 2",
+    "press alt+n",
+    "type \"%USERPROFILE%\\\\{xml}\"",
+    "click @\"Open\"",
+    "wait for \"{name}\" 20",
+    "double @\"{name}\""
+   ],
+   "after": {
+    "file": "{xml}",
+    "see": "{name}"
+   },
+   "changes": "file",
+   "note": "A project must be open. xml is a path inside the user folder and must not exist yet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_project": {
+   "does": "Makes a new project in the folder the dialog shows and opens the editing screen",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "press ctrl+alt+n",
+    "wait for \"Skip import mode\" 10",
+    "fill \"Project name\" \"{name}\"",
+    "click @\"Create\"",
+    "wait gone \"Skip import mode\" 20"
+   ],
+   "after": {
+    "gone": "Skip import mode",
+    "window": "{name}"
+   },
+   "changes": "file",
+   "note": "If Skip import mode is not ticked, Import mode opens first: alt+2 leaves it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_project": {
+   "does": "Opens a project file, for example Documents\\\\Trip.prproj; name is Trip",
+   "args": [
+    "file",
+    "name"
+   ],
+   "lines": [
+    "open \"{file} in Premiere Pro\"",
+    "wait 10"
+   ],
+   "after": {
+    "app": "adobe premiere pro",
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "Slow on the first start: wait until the menus are there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_project_as": {
+   "does": "Saves the project under a new full path ending in .prproj",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "file",
+   "note": "The path must be a new file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_sequence": {
+   "does": "Makes an empty sequence with the preset that is chosen in the dialog",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait for \"Sequence Name:\" 10",
+    "fill \"Sequence Name:\" \"{name}\"",
+    "click @\"OK\"",
+    "wait gone \"Sequence Name:\" 10"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "document",
+   "note": "For a sequence that fits a clip use New Sequence From Clip instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_clip_speed": {
+   "does": "Sets the speed in percent of the selected clip and moves the later clips along",
+   "args": [
+    "percent"
+   ],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "press ctrl+r",
+    "wait for \"Reverse speed\" 5",
+    "fill \"Speed:\" \"{percent}\"",
+    "click @\"Ripple edit (shift trailing clips)\"",
+    "click @\"OK\"",
+    "wait gone \"Reverse speed\" 5"
+   ],
+   "after": {
+    "reopen": "speed",
+    "equals": {
+     "Speed:": "{percent}"
+    }
+   },
+   "changes": "document",
+   "note": "A clip must be selected in the Timeline. The Ripple box is switched by the click: leave that line out if it is already ticked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_clip_gain": {
+   "does": "Sets the gain in dB of the selected clips, for example -6",
+   "args": [
+    "db"
+   ],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "press g",
+    "wait for \"Set Gain to:\" 5",
+    "click @\"Set Gain to:\"",
+    "fill \"Set Gain to:\" \"{db}\"",
+    "click @\"OK\"",
+    "wait gone \"Set Gain to:\" 5"
+   ],
+   "after": {
+    "reopen": "gain",
+    "equals": {
+     "Set Gain to:": "{db}"
+    }
+   },
+   "changes": "document",
+   "note": "A clip with sound must be selected in the Timeline.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "normalize_clip_peak": {
+   "does": "Makes the loudest point of the selected clip reach the given dB, for example -1",
+   "args": [
+    "db"
+   ],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "press g",
+    "wait for \"Normalize Max Peak to:\" 5",
+    "click @\"Normalize Max Peak to:\"",
+    "fill \"Normalize Max Peak to:\" \"{db}\"",
+    "click @\"OK\"",
+    "wait gone \"Normalize Max Peak to:\" 5"
+   ],
+   "after": {
+    "gone": "Normalize Max Peak to:"
+   },
+   "changes": "document",
+   "note": "The check only sees that the box closed; reopen it with g and read Peak Amplitude to be sure.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "nest_selection": {
+   "does": "Puts the selected clips into a nested sequence with a name",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "click @\"Clip\"",
+    "click @\"Nest...\"",
+    "wait for \"Nested Sequence Name\" 5",
+    "fill \"Name:\" \"{name}\"",
+    "click @\"OK\"",
+    "wait gone \"Nested Sequence Name\" 5"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_frame": {
+   "does": "Saves the picture under the playhead as an image, in the folder and format the dialog shows",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "press ctrl+shift+e",
+    "wait for \"Import into project\" 5",
+    "fill \"Name:\" \"{name}\"",
+    "click @\"OK\"",
+    "wait gone \"Import into project\" 10"
+   ],
+   "after": {
+    "gone": "Import into project"
+   },
+   "changes": "file",
+   "note": "Read Path in the dialog first: that is where the picture goes. Use a new name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_export": {
+   "does": "Opens the Export page for the sequence in front, without exporting",
+   "args": [],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "press alt+2",
+    "press shift+3",
+    "press ctrl+m",
+    "wait for \"Send to Media Encoder\" 15"
+   ],
+   "after": {
+    "screen": "export"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "paste_all_attributes": {
+   "does": "Gives the selected clips the effects and settings of the clip copied before",
+   "args": [],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "press ctrl+alt+v",
+    "wait for \"Paste Attributes\" 5",
+    "click @\"OK\"",
+    "wait gone \"Paste Attributes\" 5"
+   ],
+   "after": {
+    "gone": "Paste Attributes"
+   },
+   "changes": "document",
+   "note": "Copy the source clip with ctrl+c first, then select the targets.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_default_transition": {
+   "does": "Puts the default video transition at the cut nearest to the playhead",
+   "args": [],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "press shift+3",
+    "press ctrl+d",
+    "wait 1"
+   ],
+   "after": {
+    "gone": "Insufficient media"
+   },
+   "changes": "document",
+   "note": "Fails the check when the clips have no spare frames at the cut.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "reset_panels": {
+   "does": "Brings lost panels back to the saved layout of this workspace",
+   "args": [],
+   "needs": {
+    "app": "adobe premiere pro"
+   },
+   "lines": [
+    "press alt+2",
+    "press alt+shift+0",
+    "wait 3"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "app-setting",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Join clips into one video and export it as mp4",
+   "needs": "The video files and the order the user wants",
+   "steps": [
+    {
+     "do": "Make a new project, or open the one the user named",
+     "check": "The window title shows the project name"
+    },
+    {
+     "do": "Make the timeline file from the clips in order with Echo's Premiere timeline command, and import it",
+     "check": "A sequence with that name is in the Project panel"
+    },
+    {
+     "do": "Open that sequence with a double-click",
+     "check": "The Timeline shows the clips one after the other"
+    },
+    {
+     "do": "Press backslash to see the whole sequence and look for gaps",
+     "check": "No empty space between clips"
+    },
+    {
+     "do": "Press ctrl+shift+x to clear In and Out",
+     "check": "No marked range is left on the time ruler"
+    },
+    {
+     "do": "Open Export with ctrl+m, set a new file name, the folder and format H.264",
+     "check": "The Export page shows the new name and the right folder"
+    },
+    {
+     "do": "Press Export and wait",
+     "check": "The progress window closes and the new .mp4 is in the folder"
+    }
+   ],
+   "usual_mistake": "Exporting while Project or another sequence is in focus, so that the wrong one is written.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Remove a part from the middle of a clip",
+   "needs": "The start and end time of the part",
+   "steps": [
+    {
+     "do": "Focus the Timeline with shift+3 and make sure the clip's tracks are targeted",
+     "check": "The track labels are highlighted"
+    },
+    {
+     "do": "Put the playhead at the start of the part and press ctrl+shift+k",
+     "check": "A cut line shows on all tracks"
+    },
+    {
+     "do": "Put the playhead at the end of the part and press ctrl+shift+k again",
+     "check": "A second cut line shows"
+    },
+    {
+     "do": "Put the playhead between the cuts and select the piece",
+     "check": "Only the piece is highlighted"
+    },
+    {
+     "do": "Press shift+delete",
+     "check": "The piece is gone and the rest moved up with no gap"
+    },
+    {
+     "do": "Play over the join",
+     "check": "Picture and sound go on without a black moment"
+    }
+   ],
+   "usual_mistake": "Using backspace, which leaves a black gap, or cutting only the picture so that sound goes out of step.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a vertical 9:16 version of a finished video",
+   "needs": "A finished horizontal sequence",
+   "steps": [
+    {
+     "do": "Select the sequence in the Project panel",
+     "check": "It is highlighted there"
+    },
+    {
+     "do": "Choose Auto Reframe Sequence in the Sequence menu",
+     "check": "The dialog shows Target Aspect Ratio"
+    },
+    {
+     "do": "Pick 9:16 and a motion setting; use Slower Motion for talking people",
+     "check": "The choices show the picked values"
+    },
+    {
+     "do": "Keep Don't nest clips when the video has transitions, then press Create",
+     "check": "A new sequence appears in the bin Auto Reframe Sequences"
+    },
+    {
+     "do": "Open the new sequence and look at each clip",
+     "check": "The main subject stays inside the narrow picture"
+    },
+    {
+     "do": "Correct a wrong clip with its Position in Effect Controls",
+     "check": "The subject is in view"
+    },
+    {
+     "do": "Export the new sequence under a new name",
+     "check": "The new file plays in vertical format"
+    }
+   ],
+   "usual_mistake": "Changing the frame size in Sequence Settings of the original instead of working on a copy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add captions made from speech",
+   "needs": "A sequence with clear speech and the spoken language",
+   "steps": [
+    {
+     "do": "Open Window > Text and go to Transcript",
+     "check": "The Text panel shows the transcript side"
+    },
+    {
+     "do": "Start the transcription with the right language",
+     "check": "Text with times fills the panel when it is done"
+    },
+    {
+     "do": "Read it and correct names and wrong words",
+     "check": "The words match what is said"
+    },
+    {
+     "do": "Press Create captions from transcript and accept the settings",
+     "check": "A caption track appears above the video"
+    },
+    {
+     "do": "Play a part",
+     "check": "Captions show in step with the voice"
+    },
+    {
+     "do": "In Export choose Burn Captions Into Video, or Create Sidecar File for an .srt",
+     "check": "The Captions part of the page shows the choice"
+    },
+    {
+     "do": "Export under a new name",
+     "check": "The file shows the captions, or an .srt lies beside it"
+    }
+   ],
+   "usual_mistake": "Making captions before the transcript is corrected, so that the errors must be fixed in two places.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Lower the music under the voice",
+   "needs": "Voice and music on separate tracks",
+   "steps": [
+    {
+     "do": "Select the voice clips and mark them as Dialogue in Essential Sound",
+     "check": "The panel shows the Dialogue tools"
+    },
+    {
+     "do": "Select the music clip and mark it as Music",
+     "check": "The panel shows the Music tools"
+    },
+    {
+     "do": "Tick Ducking and choose that it ducks against dialogue",
+     "check": "The ducking settings can be changed"
+    },
+    {
+     "do": "Set the amount and press Generate Keyframes",
+     "check": "Keyframe points show on the music clip"
+    },
+    {
+     "do": "Play a part with and without speech",
+     "check": "Music goes down under the voice and comes back after it"
+    },
+    {
+     "do": "Change Duck Amount or Fades if needed and generate again",
+     "check": "The new level is heard"
+    }
+   ],
+   "usual_mistake": "Editing the cut afterwards without Auto-update keyframes on and not generating the keyframes again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Clean and level a voice recording",
+   "needs": "A clip with speech",
+   "steps": [
+    {
+     "do": "Select the clip and open Essential Sound",
+     "check": "The panel asks for a sound type"
+    },
+    {
+     "do": "Choose Dialogue",
+     "check": "The dialogue tools show"
+    },
+    {
+     "do": "Use Auto-Match in Loudness",
+     "check": "The level is written below the button"
+    },
+    {
+     "do": "Turn on Enhance Speech and wait until it is ready",
+     "check": "The tool shows no more progress"
+    },
+    {
+     "do": "Listen and lower the amount if the voice sounds artificial",
+     "check": "The voice is clear and natural"
+    }
+   ],
+   "usual_mistake": "Tagging the clip as Music, which hides the voice tools.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Zoom in slowly on a clip",
+   "needs": "The clip and the length of the zoom",
+   "steps": [
+    {
+     "do": "Select the clip and open Effect Controls with shift+5",
+     "check": "Motion with Position and Scale is listed"
+    },
+    {
+     "do": "Put the playhead at the start of the zoom and press the stopwatch of Scale",
+     "check": "The stopwatch is on and one keyframe shows"
+    },
+    {
+     "do": "Move the playhead to the end of the zoom",
+     "check": "The playhead is at the new time"
+    },
+    {
+     "do": "Set a larger Scale value, for example 115",
+     "check": "A second keyframe appears by itself"
+    },
+    {
+     "do": "Right-click the keyframes and choose Ease Out for the first and Ease In for the last",
+     "check": "The keyframe icons change shape"
+    },
+    {
+     "do": "Play the part",
+     "check": "The picture grows evenly and stops gently"
+    }
+   ],
+   "usual_mistake": "Changing Scale without the stopwatch on, which only makes the whole clip bigger.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a title over the video",
+   "needs": "The words and when they should show",
+   "steps": [
+    {
+     "do": "Put the playhead where the title begins and press ctrl+t",
+     "check": "A text clip appears on a track above the video"
+    },
+    {
+     "do": "Edit the text in the Program Monitor and write the words",
+     "check": "The words show in the picture"
+    },
+    {
+     "do": "Leave text editing with escape and set font, size and alignment in Properties",
+     "check": "The look changes in the Program Monitor"
+    },
+    {
+     "do": "Drag the end of the text clip to the wanted length",
+     "check": "The clip ends at the right time"
+    },
+    {
+     "do": "Play over it",
+     "check": "The title comes and goes at the right moments"
+    }
+   ],
+   "usual_mistake": "Typing while no text box is active: every letter is then a shortcut that changes tool or timeline.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Replace a green background",
+   "needs": "The green screen clip and a new background",
+   "steps": [
+    {
+     "do": "Put the background on V1 and the green clip on V2 above it",
+     "check": "The Program Monitor shows the green clip"
+    },
+    {
+     "do": "Find Ultra Key in Effects and put it on the green clip",
+     "check": "Ultra Key is listed in Effect Controls"
+    },
+    {
+     "do": "Take the Key Color eyedropper and click the green near the person",
+     "check": "The background shows through"
+    },
+    {
+     "do": "Set Output to Alpha Channel",
+     "check": "The person is white and the rest black"
+    },
+    {
+     "do": "Correct with Setting Aggressive or the matte settings",
+     "check": "No grey holes in the person and no grey haze outside"
+    },
+    {
+     "do": "Set Output back to Composite",
+     "check": "The person stands in front of the new background"
+    }
+   ],
+   "usual_mistake": "Leaving Output on Alpha Channel, which exports a black and white picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Steady a shaky shot",
+   "needs": "The clip in a sequence",
+   "steps": [
+    {
+     "do": "Compare the clip size with the sequence size",
+     "check": "Both sizes are known"
+    },
+    {
+     "do": "If they differ, nest the clip first",
+     "check": "The clip in the Timeline is a nested sequence"
+    },
+    {
+     "do": "Put Warp Stabilizer on it",
+     "check": "A banner says that it analyses"
+    },
+    {
+     "do": "Wait until both banners are gone",
+     "check": "The picture is steady without a banner"
+    },
+    {
+     "do": "Play it and lower Smoothness if the edges bend",
+     "check": "The picture looks natural"
+    }
+   ],
+   "usual_mistake": "Exporting during the analysis.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find missing media again",
+   "needs": "The folder where the files are now",
+   "steps": [
+    {
+     "do": "Open the project; if the Link Media box does not come, select the offline clips and use File > Link Media",
+     "check": "The box lists the missing clips"
+    },
+    {
+     "do": "Leave Relink others automatically on",
+     "check": "The box is ticked"
+    },
+    {
+     "do": "Press Locate and go to the folder",
+     "check": "The missing file shows in the list"
+    },
+    {
+     "do": "Choose the exact file and confirm",
+     "check": "Its clip is marked as processed"
+    },
+    {
+     "do": "Look at the Timeline",
+     "check": "The red Media Offline picture is gone"
+    }
+   ],
+   "usual_mistake": "Picking a file with a similar name but another length.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Cut out pauses and filler words",
+   "needs": "A sequence with a talking person; work on a copy",
+   "steps": [
+    {
+     "do": "Duplicate the sequence in Project and open the copy",
+     "check": "The copy's name is on the Timeline tab"
+    },
+    {
+     "do": "Transcribe it in the Text panel",
+     "check": "The words show with times"
+    },
+    {
+     "do": "Choose the filter for pauses or filler words",
+     "check": "The found places are marked and counted"
+    },
+    {
+     "do": "Look through the found places",
+     "check": "Nothing important is marked"
+    },
+    {
+     "do": "Delete them, one by one or all",
+     "check": "The sequence gets shorter and no gaps are left"
+    },
+    {
+     "do": "Play some joins",
+     "check": "Speech is not cut off"
+    }
+   ],
+   "usual_mistake": "Deleting all without looking: short pauses are often wanted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Copy a look or effect to many clips",
+   "needs": "One clip that already looks right",
+   "steps": [
+    {
+     "do": "Select the finished clip and copy it with ctrl+c",
+     "check": "It is highlighted"
+    },
+    {
+     "do": "Select the other clips",
+     "check": "They are all highlighted"
+    },
+    {
+     "do": "Press ctrl+alt+v",
+     "check": "The Paste Attributes box opens"
+    },
+    {
+     "do": "Tick only what should be copied",
+     "check": "Unwanted attributes are off"
+    },
+    {
+     "do": "Confirm and look at a few clips",
+     "check": "They have the same look"
+    }
+   ],
+   "usual_mistake": "Using plain paste, which puts a second copy of the clip in the Timeline.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare smooth editing of heavy 4K files",
+   "needs": "The clips in Project and Adobe Media Encoder installed",
+   "steps": [
+    {
+     "do": "Select the clips in Project, right-click, choose Proxy and Create Proxies",
+     "check": "The box shows format and preset"
+    },
+    {
+     "do": "Choose a preset and confirm",
+     "check": "Media Encoder starts and shows the jobs"
+    },
+    {
+     "do": "Wait for all jobs",
+     "check": "The queue is done"
+    },
+    {
+     "do": "Turn on Toggle Proxies",
+     "check": "The button is blue"
+    },
+    {
+     "do": "Play the Timeline",
+     "check": "It plays without stops"
+    }
+   ],
+   "usual_mistake": "Thinking the export is low quality: exports use the full files unless Use Proxies is chosen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Hand over a project with all its files",
+   "needs": "A new empty folder on a drive with enough space",
+   "steps": [
+    {
+     "do": "Save the project with ctrl+s",
+     "check": "No question about unsaved changes comes later"
+    },
+    {
+     "do": "Open File > Project Manager",
+     "check": "The sequences are listed"
+    },
+    {
+     "do": "Tick the sequences, also nested ones, which are not ticked by themselves",
+     "check": "All needed ones are ticked"
+    },
+    {
+     "do": "Choose Collect Files and Copy to New Location",
+     "check": "The choice is marked"
+    },
+    {
+     "do": "Choose the new folder and look at the disk space",
+     "check": "There is enough space"
+    },
+    {
+     "do": "Confirm and wait",
+     "check": "The new folder has the project file and the media"
+    },
+    {
+     "do": "Open the copied project",
+     "check": "No clip is offline"
+    }
+   ],
+   "usual_mistake": "Forgetting After Effects comps linked by Dynamic Link, which must be copied by hand.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

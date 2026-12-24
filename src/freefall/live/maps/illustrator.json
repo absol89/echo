@@ -1,0 +1,1072 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "illustrator",
+ "name": "Adobe Illustrator",
+ "seen_version": null,
+ "docs_version": "Adobe web help for 30.x and 31.0, read 2026-12-22; the app itself was not available",
+ "note": "Shortcuts are the Windows defaults in Adobe's own list; Edit > Keyboard Shortcuts can change them. Echo has no script line for Illustrator: use menus, shortcuts and number boxes.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Object",
+    "menu Type",
+    "menu Select",
+    "menu Effect"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_document": {
+   "kind": "dialog",
+   "mark": [
+    "window New Document",
+    "text Preset Details",
+    "button Create"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_screens": {
+   "kind": "dialog",
+   "mark": [
+    "window Export for Screens",
+    "tab Artboards",
+    "tab Assets"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "drop_shadow": {
+   "kind": "dialog",
+   "mark": [
+    "window Drop Shadow",
+    "field Opacity",
+    "field X Offset",
+    "field Y Offset",
+    "field Blur"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "move": {
+   "kind": "dialog",
+   "mark": [
+    "window Move",
+    "field Horizontal",
+    "field Vertical",
+    "field Angle"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "rotate": {
+   "kind": "dialog",
+   "mark": [
+    "window Rotate",
+    "field Angle",
+    "checkbox Transform Objects"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_font": {
+   "kind": "dialog",
+   "mark": [
+    "window Find/Replace Font",
+    "button Change",
+    "button Change All"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "package": {
+   "kind": "dialog",
+   "mark": [
+    "window Package",
+    "field Location",
+    "field Folder Name",
+    "checkbox Copy Links"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "recolor": {
+   "kind": "dialog",
+   "mark": [
+    "window Recolor Artwork",
+    "list Color Library"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item New..."
+   ],
+   "to": "new_document",
+   "key": "ctrl+n",
+   "names": {
+    "en": [
+     "File",
+     "New..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Export",
+    "item Export for Screens..."
+   ],
+   "to": "export_screens",
+   "key": "ctrl+alt+e",
+   "names": {
+    "en": [
+     "File",
+     "Export",
+     "Export for Screens..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Effect",
+    "item Stylize",
+    "item Drop Shadow..."
+   ],
+   "to": "drop_shadow",
+   "names": {
+    "en": [
+     "Effect",
+     "Stylize",
+     "Drop Shadow..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Object",
+    "item Transform",
+    "item Move..."
+   ],
+   "to": "move",
+   "names": {
+    "en": [
+     "Object",
+     "Transform",
+     "Move..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Object",
+    "item Transform",
+    "item Rotate..."
+   ],
+   "to": "rotate",
+   "names": {
+    "en": [
+     "Object",
+     "Transform",
+     "Rotate..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Type",
+    "item Find/Replace Font..."
+   ],
+   "to": "find_font",
+   "names": {
+    "en": [
+     "Type",
+     "Find/Replace Font..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Package..."
+   ],
+   "to": "package",
+   "key": "ctrl+alt+shift+p",
+   "names": {
+    "en": [
+     "File",
+     "Package..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Edit Colors",
+    "item Recolor Artwork..."
+   ],
+   "to": "recolor",
+   "names": {
+    "en": [
+     "Edit",
+     "Edit Colors",
+     "Recolor Artwork..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Everything is an object: select it first, then change color, size or effect. With nothing selected, most commands are grey or only set the next object's style.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "V is the Selection tool for whole objects, A the Direct Selection tool for single points and parts. Escape text editing first, or the letters are typed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click with the Selection tool picks a whole group; double-click goes inside it. Escape leaves this isolation mode.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If everything except one object looks faded and cannot be selected, isolation mode is on: escape leaves it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+a selects all, ctrl+shift+a selects nothing, ctrl+6 repeats the last selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Select > Same picks every object with the same fill color, stroke or opacity as the selected one: the quick way to change a color everywhere.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Object cannot be clicked: it may be locked or hidden. Ctrl+alt+2 unlocks everything, ctrl+alt+3 shows everything hidden.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+2 locks the selected object so it stays put while you work around it; ctrl+3 hides it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fill is the inside color and stroke is the outline color; each object has both. A color change goes to the one that is active in the toolbar.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "X switches between fill and stroke, shift+x swaps their colors, D goes back to the default colors, / sets none. Not while typing text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A double-click on the Fill or Stroke box opens the Color Picker, where a hex color can be typed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Properties panel changes with the selection: position, size and color of an object, font for text, artboard size when nothing is selected.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Number boxes take a unit typed without a space, such as 10mm, 5in or 25pt, and convert it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Transform panel, X, Y, W and H set position and size exactly; the small grid sets which point of the object they measure from.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The link icon between W and H in the Transform panel keeps the proportions when one of them is changed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging a corner of the frame stretches the object; hold shift to keep its proportions.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If no handles show around a selected object, the bounding box is hidden: ctrl+shift+b shows it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Object > Transform > Rotate a positive angle turns counterclockwise and a negative one clockwise.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Object > Transform > Move, a positive Vertical value moves down and a negative one up.",
+   "screen": "move",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Object > Transform > Transform Again repeats the last move, turn or copy: good for even rows and circles of copies.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Arrow keys move the selection by the step set in Preferences > General; shift moves ten times as far.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+f pastes exactly in front of the copied object and ctrl+b behind it; plain ctrl+v pastes in the middle of the window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New objects lie on top of older ones. If something is missing it may be behind another object or on a layer below.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+shift+] brings the selection to the front and ctrl+shift+[ sends it to the back, only within its own layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An artboard is one page or picture size; one file can have many, each with its own size.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+o is the Artboard tool, escape leaves it. Artboard size is also in Artboard Options, opened from the Artboards panel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing the artboard size leaves the artwork as it is, unless Scale artwork with Artboard is on in the Properties panel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Align (Window > Align) works on two or more selected objects; it can also align to the artboard or to one key object.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To space objects by an exact distance, select them, click one again as the key object and type the value in Distribute Spacing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text: a click with the type tool makes a free line; click inside a closed shape with the area type tool to fill that shape with text.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A small mark at the end of a text box or path means there is more text than fits: make the area larger or the text smaller.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With area text, dragging the frame changes how the lines break. Set the size of the letters in the Character panel instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Type > Create Outlines turns text into shapes so no font is needed, but the words can never be edited again: do it on a copy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text on a missing font is highlighted and shown in a default font; Type > Find/Replace Font changes it everywhere.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text typed on a path removes the path's own fill and stroke.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A clipping mask needs the mask shape on top of the other objects; select all of them before making it. Hidden parts are not deleted.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The shape used as a clipping mask loses its own fill and outline.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Object > Clipping Mask > Edit Mask changes the mask shape; click outside when done.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pathfinder (Window > Pathfinder) changes the original shapes for good and groups the pieces; copy them first if they are needed later.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shape Builder (shift+m) joins the overlapping areas you drag across and removes areas you alt+click; all shapes must be selected first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+8 makes a compound path, so an inner shape becomes a hole.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+j joins two open ends into one path; select the paths first and make sure their layer is not locked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Effects from the Effect menu stay editable: open them again in the Appearance panel, not in the menu, or a second one is added.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If Object > Expand is grey, the object has effects: use Object > Expand Appearance first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To give text or a shape a second outline, use Add New Stroke in the Appearance panel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image Trace turns a picture into shapes; it needs a selected, unlocked picture that is not inside a clipping group.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A traced picture cannot be recolored or edited until Expand is pressed; after that the tracing sliders no longer work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tracing works for logos and simple drawings with clear edges; a photo gives thousands of shapes.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A linked picture stays in its own file: if that is moved or renamed, the Links panel says Missing Link. Embed it there before sending the design.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Package copies the document, its linked pictures and fonts into one new folder for a print shop.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Place loads the picture on the pointer: nothing shows until you click or drag on the artboard.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Export > Export As with Use Artboards ticked saves each artboard as its own file; Range picks some of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export for Screens (ctrl+alt+e) exports several artboards or collected assets at once in PNG, JPEG, SVG, PDF or WebP and in several sizes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save as AI keeps everything editable; SVG and PDF suit sharing; PNG and JPEG are only pictures of the artwork.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save As PDF makes the PDF the open document; Save a Copy keeps the AI file open instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving as SVG keeps only the active artboard, and gradient meshes become pictures.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A question about cloud or computer can come first when saving: choose On your computer for a normal file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+y shows only outlines without color; press it again to go back. It is a view, the colors are not lost.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Undo is ctrl+z, step by step; after the document is closed, nothing can be undone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For print, let backgrounds run past the page edge as bleed, or a white line can show after cutting.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Script files (.jsx) run from File > Scripts; Illustrator warns before it runs one from elsewhere.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "new_document": {
+   "args": [
+    "width",
+    "height"
+   ],
+   "needs": {
+    "app": "illustrator"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait for \"New Document\" 15",
+    "fill \"Width\" \"{width}\" \"Height\" \"{height}\"",
+    "click @\"Create\"",
+    "wait gone \"Preset Details\" 15"
+   ],
+   "after": {
+    "window": "Untitled"
+   },
+   "changes": "document",
+   "note": "In the unit shown in Preset Details; the unit can be typed with the number, such as 1080px.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as_ai": {
+   "args": [
+    "full_path"
+   ],
+   "needs": {
+    "app": "illustrator"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"Save As\" 15",
+    "press alt+n",
+    "type \"{full_path}\"",
+    "click @\"Save\"",
+    "wait for \"Illustrator Options\" 15",
+    "click @\"OK\"",
+    "wait gone \"Illustrator Options\" 30"
+   ],
+   "after": {
+    "file": "{full_path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "A new name ending in .ai. If a cloud question comes first, choose On your computer and run it again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_export_for_screens": {
+   "args": [],
+   "needs": {
+    "app": "illustrator"
+   },
+   "lines": [
+    "press ctrl+alt+e",
+    "wait for \"Export for Screens\" 20"
+   ],
+   "after": {
+    "screen": "export_screens"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "drop_shadow": {
+   "args": [
+    "opacity",
+    "x_offset",
+    "y_offset",
+    "blur"
+   ],
+   "needs": {
+    "app": "illustrator"
+   },
+   "lines": [
+    "click @\"Effect\"",
+    "click @\"Stylize\"",
+    "click @\"Drop Shadow...\"",
+    "wait for \"Drop Shadow\" 10",
+    "fill \"Opacity\" \"{opacity}\" \"X Offset\" \"{x_offset}\" \"Y Offset\" \"{y_offset}\" \"Blur\" \"{blur}\"",
+    "click @\"OK\"",
+    "wait gone \"Drop Shadow\" 20"
+   ],
+   "after": {
+    "gone": "Drop Shadow"
+   },
+   "changes": "document",
+   "note": "Select the object first. The effect is then listed in the Appearance panel; look at the picture too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "rotate_selection": {
+   "args": [
+    "angle"
+   ],
+   "needs": {
+    "app": "illustrator"
+   },
+   "lines": [
+    "click @\"Object\"",
+    "click @\"Transform\"",
+    "click @\"Rotate...\"",
+    "wait for \"Rotate\" 10",
+    "fill \"Angle\" \"{angle}\"",
+    "click @\"OK\""
+   ],
+   "after": {
+    "reopen": "rotate",
+    "equals": {
+     "Angle": "{angle}"
+    }
+   },
+   "changes": "document",
+   "note": "Select the object first. A negative angle turns clockwise. The check relies on the window keeping the last angle; close it with escape.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "move_selection": {
+   "args": [
+    "right",
+    "down"
+   ],
+   "needs": {
+    "app": "illustrator"
+   },
+   "lines": [
+    "click @\"Object\"",
+    "click @\"Transform\"",
+    "click @\"Move...\"",
+    "wait for \"Move\" 10",
+    "fill \"Horizontal\" \"{right}\" \"Vertical\" \"{down}\"",
+    "click @\"OK\""
+   ],
+   "after": {
+    "reopen": "move",
+    "equals": {
+     "Horizontal": "{right}",
+     "Vertical": "{down}"
+    }
+   },
+   "changes": "document",
+   "note": "Select the object first. Negative numbers move left and up. The check relies on the window keeping the last values; close it with escape.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "package_document": {
+   "args": [
+    "parent_folder",
+    "folder_name"
+   ],
+   "needs": {
+    "app": "illustrator"
+   },
+   "lines": [
+    "press ctrl+alt+shift+p",
+    "wait for \"Folder Name\" 15",
+    "fill \"Location\" \"{parent_folder}\" \"Folder Name\" \"{folder_name}\"",
+    "click @\"Package\"",
+    "wait 10"
+   ],
+   "after": {
+    "file": "{parent_folder}\\{folder_name}"
+   },
+   "changes": "file",
+   "note": "The document must be saved first. parent_folder is a full path. A note about font licences may follow: the user reads it.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a simple logo with text",
+   "needs": "the name; the style; colors",
+   "steps": [
+    {
+     "do": "Make a new document with a square artboard",
+     "check": "one empty artboard shows"
+    },
+    {
+     "do": "Draw the simple shape with the rectangle (M) or ellipse (L) tool and set its fill, no outline",
+     "check": "the shape has the right color"
+    },
+    {
+     "do": "Add the name with the type tool (T), press escape, set font and size in the Properties panel",
+     "check": "the name reads correctly"
+    },
+    {
+     "do": "Select both and align them with the Align panel",
+     "check": "they are centered to each other"
+    },
+    {
+     "do": "Save as AI under a new name",
+     "check": "the AI file exists"
+    },
+    {
+     "do": "Make a copy of the artboard, use Type > Create Outlines there, and export SVG and PNG",
+     "check": "both files exist and look the same"
+    }
+   ],
+   "usual_mistake": "Turning the only copy of the text into outlines: it cannot be edited later.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn a picture into vector shapes",
+   "needs": "the picture; how many colors",
+   "steps": [
+    {
+     "do": "Place the picture with File > Place and click on the artboard",
+     "check": "the picture is visible and selected"
+    },
+    {
+     "do": "Open Window > Image Trace and choose a preset near the wish",
+     "check": "the result looks like the picture"
+    },
+    {
+     "do": "Lower the number of colors until only the needed ones are left",
+     "check": "shapes are clean"
+    },
+    {
+     "do": "Press Expand",
+     "check": "blue outlines show around the shapes"
+    },
+    {
+     "do": "Double-click into the group and delete the background shape",
+     "check": "the artboard shows through"
+    },
+    {
+     "do": "Save as SVG or AI under a new name",
+     "check": "the file exists"
+    }
+   ],
+   "usual_mistake": "Trying to change colors before Expand.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change one color everywhere in a design",
+   "needs": "old and new color",
+   "steps": [
+    {
+     "do": "Save under a new name",
+     "check": "the title shows it"
+    },
+    {
+     "do": "Click one object that has the old color",
+     "check": "it is selected"
+    },
+    {
+     "do": "Choose Select > Same > Fill Color",
+     "check": "all objects with this color are selected"
+    },
+    {
+     "do": "Double-click the Fill box and type the new hex color, OK",
+     "check": "all of them change together"
+    },
+    {
+     "do": "Repeat with Stroke Color if outlines use it too",
+     "check": "the old color is gone from the design"
+    }
+   ],
+   "usual_mistake": "Forgetting outlines, gradients and linked pictures: they keep the old color.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a photo inside a shape",
+   "needs": "the photo; the shape",
+   "steps": [
+    {
+     "do": "Place the photo and click on the artboard",
+     "check": "the photo is visible"
+    },
+    {
+     "do": "Draw the shape over the part to keep",
+     "check": "the shape covers that part"
+    },
+    {
+     "do": "Bring the shape to the front with ctrl+shift+]",
+     "check": "it is on top"
+    },
+    {
+     "do": "Select both, right-click and choose Group",
+     "check": "one frame surrounds both"
+    },
+    {
+     "do": "Select this group in the Layers panel and press Make/Release Clipping Mask below",
+     "check": "the photo shows only inside the shape"
+    }
+   ],
+   "usual_mistake": "The shape lies under the photo, or something else is selected too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export a design as PNG",
+   "needs": "which artboards; size",
+   "steps": [
+    {
+     "do": "Save the design first",
+     "check": "the title shows no unsaved mark"
+    },
+    {
+     "do": "Open File > Export > Export for Screens",
+     "check": "all artboards show as small pictures"
+    },
+    {
+     "do": "Tick only the wanted artboards",
+     "check": "the right number is selected"
+    },
+    {
+     "do": "Choose the folder, format PNG and the scale",
+     "check": "they are shown on the right"
+    },
+    {
+     "do": "Press Export Artboards",
+     "check": "new files are in the folder"
+    },
+    {
+     "do": "Open one and look",
+     "check": "nothing is cut and the size is right"
+    }
+   ],
+   "usual_mistake": "Exporting before saving the AI file: the picture alone cannot be edited later.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a business card ready for print",
+   "needs": "text; size; print shop's rules",
+   "steps": [
+    {
+     "do": "Create a document from the Print category in the card's size with bleed",
+     "check": "a red bleed line shows around the page"
+    },
+    {
+     "do": "Let the background run to the bleed line and keep text well inside",
+     "check": "nothing important is near the edge"
+    },
+    {
+     "do": "Check names, numbers and spelling with the user",
+     "check": "all correct"
+    },
+    {
+     "do": "Save a Copy as Adobe PDF with a print preset and marks and bleed on",
+     "check": "the PDF exists"
+    },
+    {
+     "do": "Open the PDF and look",
+     "check": "page size, bleed and text are right"
+    }
+   ],
+   "usual_mistake": "Sending a design whose background stops exactly at the page edge.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Cut a hole or combine shapes",
+   "needs": "which shapes",
+   "steps": [
+    {
+     "do": "Place the shapes so that they overlap",
+     "check": "the overlap is as wanted"
+    },
+    {
+     "do": "Select all of them with the Selection tool",
+     "check": "all show as selected"
+    },
+    {
+     "do": "Press shift+m for Shape Builder",
+     "check": "the pointer changes"
+    },
+    {
+     "do": "Drag across parts to join them; alt+click parts to remove them",
+     "check": "the new shape appears"
+    },
+    {
+     "do": "Press V and move the result a little",
+     "check": "it is one piece, leftovers can be deleted"
+    }
+   ],
+   "usual_mistake": "Only one shape is selected, so nothing can be joined.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Write text along a circle or curve",
+   "needs": "the words; the curve",
+   "steps": [
+    {
+     "do": "Draw the circle or path",
+     "check": "the path is there"
+    },
+    {
+     "do": "Choose the Type on a Path tool, behind the Type tool",
+     "check": "the pointer shows a wavy line"
+    },
+    {
+     "do": "Click on the outline of the path",
+     "check": "a text cursor blinks on it"
+    },
+    {
+     "do": "Type the words and choose the Selection tool",
+     "check": "the text follows the curve"
+    },
+    {
+     "do": "If a small mark shows at the end, make the text smaller",
+     "check": "all words are visible"
+    }
+   ],
+   "usual_mistake": "Clicking inside the circle: the text then fills the area instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Arrange objects evenly in a row",
+   "needs": "which objects; distance",
+   "steps": [
+    {
+     "do": "Select all objects of the row",
+     "check": "all show as selected"
+    },
+    {
+     "do": "Open Window > Align and align their centers",
+     "check": "they are on one line"
+    },
+    {
+     "do": "Click one of them again to make it the key object",
+     "check": "it gets a blue outline"
+    },
+    {
+     "do": "Show the panel's options, type the distance and press Horizontal Distribute Space",
+     "check": "the gaps are equal"
+    },
+    {
+     "do": "Group them with ctrl+g",
+     "check": "they move together"
+    }
+   ],
+   "usual_mistake": "Clicking the key object with shift held: that removes it from the selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Fix missing pictures in a file",
+   "needs": "where the pictures are now",
+   "steps": [
+    {
+     "do": "Open Window > Links",
+     "check": "missing files have a warning mark"
+    },
+    {
+     "do": "Select a missing file and choose Relink",
+     "check": "a file window opens"
+    },
+    {
+     "do": "Pick the right file",
+     "check": "the picture shows and the mark is gone"
+    },
+    {
+     "do": "Repeat, or take all missing ones from the same folder when asked",
+     "check": "no warning marks are left"
+    },
+    {
+     "do": "Embed the pictures if the file will be sent alone",
+     "check": "they show as embedded"
+    }
+   ],
+   "usual_mistake": "Picking another picture with a similar name: compare it with the design.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

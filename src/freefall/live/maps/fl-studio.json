@@ -1,0 +1,977 @@
+{
+ "format": 1,
+ "app": "fl-studio",
+ "exe": [
+  "fl64.exe",
+  "fl.exe"
+ ],
+ "name": "FL Studio",
+ "seen_version": null,
+ "docs_version": "FL Studio 2026.2.2 (11 December 2026), Image-Line online manual with its What's New page",
+ "sends_with_enter": false,
+ "note": "Image-Line draws its own windows, so few controls may have names for Windows: prefer keys. Keys are the Windows defaults; since 2026.2 some can be changed in the shortcut editor. Editions differ: Fruity Edition has no Audio Clips.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Patterns",
+    "menu View",
+    "menu Options",
+    "menu Tools"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "dialog",
+   "mark": [
+    "button Start",
+    "text Leave remainder",
+    "text Split mixer tracks",
+    "text WAV bit depth"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "audio_settings": {
+   "kind": "dialog",
+   "mark": [
+    "window Settings",
+    "text Sample rate",
+    "text Auto close"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Options",
+    "item Audio settings"
+   ],
+   "to": "audio_settings",
+   "names": {
+    "en": [
+     "Options",
+     "Audio settings"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "The usual order: put sounds in the Channel Rack, make patterns, arrange them in the Playlist, balance in the Mixer, export.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A pattern holds the notes of ALL instruments in the Channel Rack, not of one: one pattern can be drums and bass together.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new pattern is silent in the song until it is placed as a clip in the Playlist.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Left-click a step in the Channel Rack turns it on, right-click turns it off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click a Channel button to open its Piano roll; left-click opens the instrument itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dropping an instrument on a Playlist track header links channel, Playlist track and Mixer track, with one name and colour for all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An instrument dropped on the Channel Rack goes to the Master track; link it to its own Mixer track before adding effects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To change an instrument but keep its notes, right-click its Channel button and use Replace.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Audio dropped on the Playlist becomes an Audio Clip; dropped on the Channel Rack it becomes a Sampler that needs notes or steps.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fruity Edition has no Audio Clips in the Playlist: there a Sampler channel must be triggered from a pattern.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Loop Starter, an icon in the Channel Rack, fills the rack with loops of a genre; its dice change them, a right-click locks one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The number shown as -- at the top left of the Channel Rack sets how many steps the pattern has, 4 to 64.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Windows: F5 Playlist, F6 Channel Rack, F7 Piano roll, F9 Mixer, Alt+F8 Browser. Each key also hides its window again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Space starts and stops; Ctrl+Space pauses. L changes between playing the pattern and the whole song.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+N is Save new version here, NOT a new project; a new one is in File > New.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Z only goes back and forth between the last change and before it; Ctrl+Alt+Z goes back step by step.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+T turns the PC keyboard into a piano: while it is on, letter keys play notes; use Shift+letter for the tools.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Letter keys for tools work in the window that has the focus: click an empty part of the Playlist or Piano roll title first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Playlist and Piano roll tools: P draw, B paint, D delete, T mute, C slice, E select; S is slip in the Playlist and slide in the Piano roll.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F4 goes to the next empty pattern and asks for its name; F2 renames the selected pattern; Ctrl+Shift+C copies the pattern.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+B repeats the selection right behind itself, in the Playlist and in the Piano roll.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+4 in the Playlist shows the whole song; Page Up and Page Down zoom.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F12 closes all windows and Ctrl+Shift+H puts them back in order: useful when the screen is a mess.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+H stops all sound at once when a note hangs. Ctrl+M switches the metronome.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+L in the Channel Rack sends the selected channels to a free Mixer track.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F8 opens the Plugin Picker, from which plugins can be dragged to a track.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click deletes at once in the Playlist and Piano roll: never right-click a clip or note to see a menu.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Del in the Playlist removes the selected clips; Ctrl+D takes the selection away.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mixer: F2 renames the track, S solos it, Shift+E puts Edison in a free slot ready to record.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tempo is the large number in the toolbar, 10 to 522 BPM: right-click it and use Type in value for an exact tempo.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click the tempo and choose Tap to find the speed of a song by clicking along.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Hint Bar under the menus shows the name and value of the control under the pointer: read it to be sure.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Song or Pattern mode decides what Space plays: if only a loop repeats, it is in Pattern mode.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+F11 hides the whole toolbar; the same key brings it back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click with the draw tool places the clip that is chosen in the clip source selector or Picker, not a new empty one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Playlist tracks are not tied to a Mixer track: moving a clip to another track does not change its effects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hold Alt while moving a clip or note to ignore the grid.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl and drag in the bar numbers at the top selects a time: it plays in a loop, and only that part is exported.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+T adds a time marker. The mute light of a track silences everything on it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Arrangements, on the Playlist title bar, hold other versions of the song; clone one before a big change.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Piano roll: Ctrl+Q lines notes up with the grid, Alt+Q opens the finer Quantizer. Without a selection all notes change.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Piano roll: Shift+Up or Down moves notes by a semitone, Ctrl+Up or Down by an octave.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Piano roll tools: Alt+A arpeggio, Alt+S strum, Alt+R random, Alt+U chop, Ctrl+L joins notes to legato.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+P opens the Chord Progression tool; the Stamp tool places a whole chord with one click, from its menu.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click the note icon (Snap to scale) and choose a scale, then a root note: wrong notes are then moved to the scale.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Piano roll shows one channel; choose another in the Target channel menu of its title bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slide notes only work with FL Studio's own instruments, not with VST plugins.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+M in the Piano roll imports a MIDI file into this channel; Ctrl+Shift+M there exports only this Piano roll.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Import MIDI in the File menu brings in the whole file, with its tracks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Delete in the Piano roll without a selection removes ALL notes: select first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Effects go into the slots of the selected Mixer track, on the right; since 2026.2 a track can have up to 25 slots.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Red peaks on insert tracks do no harm; only the Master clips. Keep the Master under 0 dB before exporting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Mixer left-click the light to mute a track, right-click it to solo.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Nothing on a Mixer track moves? The channel is routed elsewhere: check the track number beside the Channel button.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Export makes the sound file; Save only keeps the .flp project, which other people cannot play.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mode Full song or Pattern: a song that exports only one loop was in Pattern mode.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Leave remainder keeps the echo after the last bar; Cut remainder ends sharply; Wrap remainder is for loops.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For sharing choose MP3 of 224 kbit/s or more; for CD or release WAV 16 bit; for more mixing WAV 32 bit float.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Split mixer tracks makes one WAV for each Mixer track (stems); it does not work for MP3, and muted tracks are left out.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The button Start turns into Abort while exporting: the file is ready only when it is Start again or the window closes.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The sample rate is not here but in Options > Audio settings.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line in the program's folder: FL.exe /R /Emp3 with the project's path renders without clicks; several formats as /Emp3,wav.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: /F with a folder renders all its projects and /O sets where the files go.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To send a project to someone use File > Export > Zipped loop package (.zip): an .flp does not contain the samples it uses.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save new version writes name_2, name_3 and leaves the older file alone: do this before big changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Lost work: File > Revert to last backup (or last autosave), or the Backup folder in the Browser.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the trial, a saved project cannot be opened again with its trial plugins working until they are bought.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Recording a microphone needs Producer Edition or higher and an ASIO driver; without ASIO the Mixer's input list is empty.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Choose the microphone as input of an insert Mixer track, not of the Master, which would record the whole song as well.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Voice only on one side: choose the microphone from the lower, mono list of the input menu.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A recording that stops after one bar means Loop recording is on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The small menu at the top left of an Audio Clip holds its commands, such as Chop and Extract stems from sample.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging the end of an Audio Clip only cuts it, unless Stretch clips is on: then it changes speed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing one Audio Clip changes all its copies; Make unique first to change only this one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Extract stems splits a song into drums, bass, instruments and vocals; needs Producer Edition, and FL Studio is busy for minutes.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_project": {
+   "does": "Opens a project. path is the full path, name the file name without ending",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "fl-studio"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 8"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "The title bar shows the project's name. If a question about saving the old project comes, ask the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as_new_file": {
+   "does": "Saves the project under a new name. path is the full path with .flp or .zip",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "fl-studio"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "With .zip the samples are packed too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_wav": {
+   "does": "Exports the song to a new WAV file with the settings of the last export. path is the full path",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "fl-studio"
+   },
+   "lines": [
+    "press ctrl+r",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"Start\" 10",
+    "click @\"Start\"",
+    "wait 20"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": [
+     "Confirm Save As",
+     "Abort"
+    ]
+   },
+   "changes": "file",
+   "note": "Set Song mode first. Long songs need more than 20 seconds: wait until Abort is gone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_mp3": {
+   "does": "Exports the song to a new MP3 file with the settings of the last export. path is the full path",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "fl-studio"
+   },
+   "lines": [
+    "press ctrl+shift+r",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"Start\" 10",
+    "click @\"Start\"",
+    "wait 20"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": [
+     "Confirm Save As",
+     "Abort"
+    ]
+   },
+   "changes": "file",
+   "note": "Set Song mode first. Long songs need more than 20 seconds: wait until Abort is gone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_midi": {
+   "does": "Exports all notes of the project to a new MIDI file. path is the full path",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "fl-studio"
+   },
+   "lines": [
+    "press ctrl+shift+m",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 3",
+    "click @\"Start\"",
+    "wait 5"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "The Piano roll must not have the focus: there the key exports only that Piano roll.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "audio_settings": {
+   "does": "Opens the settings; the driver and the sample rate are under Audio",
+   "args": [],
+   "needs": {
+    "app": "fl-studio"
+   },
+   "lines": [
+    "press f10",
+    "wait for \"Settings\" 5"
+   ],
+   "after": {
+    "window": "Settings"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_named_pattern": {
+   "does": "Goes to the next empty pattern and names it",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "fl-studio"
+   },
+   "lines": [
+    "press f4",
+    "wait 1",
+    "type \"{name}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{name}",
+    "gone": "Rename"
+   },
+   "changes": "document",
+   "note": "Typing keyboard to piano (ctrl+t) should be off.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a simple drum beat",
+   "needs": "The speed, for example 90 BPM",
+   "steps": [
+    {
+     "do": "Set the tempo: right-click the big number and type it in",
+     "check": "The toolbar shows the tempo"
+    },
+    {
+     "do": "Open the Channel Rack with F6",
+     "check": "Rows with squares show"
+    },
+    {
+     "do": "Drag a kick, a clap and a hat from the Browser (Alt+F8) to the rack, if they are not there",
+     "check": "Each has its own row"
+    },
+    {
+     "do": "Turn on steps 1, 5, 9 and 13 of the kick with left clicks",
+     "check": "These squares are lit"
+    },
+    {
+     "do": "Turn on 5 and 13 of the clap and every second step of the hat",
+     "check": "The squares are lit"
+    },
+    {
+     "do": "Choose Pattern mode with L and press Space",
+     "check": "The beat repeats"
+    },
+    {
+     "do": "Name the pattern with F2",
+     "check": "The name shows in the pattern selector"
+    }
+   ],
+   "usual_mistake": "Right-clicking a step, which turns it off, or leaving Song mode on, so nothing is heard.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Write a melody",
+   "needs": "An instrument in the Channel Rack",
+   "steps": [
+    {
+     "do": "Right-click the instrument's Channel button and choose Piano roll",
+     "check": "The Piano roll shows its name"
+    },
+    {
+     "do": "Right-click the note icon and choose Major or Minor, then the root note",
+     "check": "The scale is marked in the grid"
+    },
+    {
+     "do": "Choose the draw tool with P",
+     "check": "The pencil is active"
+    },
+    {
+     "do": "Click to place notes; drag their end for the length",
+     "check": "The notes show"
+    },
+    {
+     "do": "Press Space in Pattern mode and listen",
+     "check": "The melody is heard"
+    },
+    {
+     "do": "Press Ctrl+Q if the notes are off the grid",
+     "check": "They start on the grid lines"
+    },
+    {
+     "do": "Repeat it with Ctrl+B after selecting it",
+     "check": "The copy stands right behind it"
+    }
+   ],
+   "usual_mistake": "Drawing in the Piano roll of another channel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn patterns into a full song",
+   "needs": "At least two patterns",
+   "steps": [
+    {
+     "do": "Open the Playlist with F5",
+     "check": "Its tracks show"
+    },
+    {
+     "do": "Choose a pattern in the Picker or clip source selector",
+     "check": "Its name is marked"
+    },
+    {
+     "do": "Click in the first track at bar 1 with the draw tool",
+     "check": "A clip with the pattern's name shows"
+    },
+    {
+     "do": "Place it again, or select it and press Ctrl+B",
+     "check": "The clips follow without gaps"
+    },
+    {
+     "do": "Place the other patterns on tracks below",
+     "check": "They stand under each other where they should play together"
+    },
+    {
+     "do": "Press L for Song mode and then Space",
+     "check": "The play line runs through the whole song"
+    },
+    {
+     "do": "Zoom out with Shift+4",
+     "check": "The whole song is seen, with no unwanted hole"
+    }
+   ],
+   "usual_mistake": "Listening in Pattern mode and thinking the arrangement does not work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export the song as MP3 or WAV",
+   "needs": "The finished arrangement and where to save it",
+   "steps": [
+    {
+     "do": "Take away any time selection in the Playlist with Ctrl+D",
+     "check": "No bars are marked"
+    },
+    {
+     "do": "Play the loudest part and watch the Master",
+     "check": "It stays under 0 dB"
+    },
+    {
+     "do": "Choose File > Export > mp3 file (Ctrl+Shift+R) or Wave file (Ctrl+R)",
+     "check": "A window for the name opens"
+    },
+    {
+     "do": "Give a new name and folder",
+     "check": "The export window opens"
+    },
+    {
+     "do": "Set the mode to full song, and the quality: MP3 224 kbit/s or more",
+     "check": "The length shown is that of the song"
+    },
+    {
+     "do": "Click Start",
+     "check": "It changes to Abort and a progress shows"
+    },
+    {
+     "do": "Wait until it is over, then look in the folder",
+     "check": "The new file is there and has the right length"
+    }
+   ],
+   "usual_mistake": "A leftover time selection or Pattern mode, so only some bars are exported.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put effects on one instrument",
+   "needs": "The instrument and the effect, for example reverb",
+   "steps": [
+    {
+     "do": "Select the channel with the small light beside its button",
+     "check": "The light is on"
+    },
+    {
+     "do": "Open the Mixer with F9 and click an empty insert track",
+     "check": "The track is marked"
+    },
+    {
+     "do": "Press Ctrl+L",
+     "check": "The track gets the channel's name"
+    },
+    {
+     "do": "Click an empty effect slot on the right and choose the effect",
+     "check": "Its window opens and its name is in the slot"
+    },
+    {
+     "do": "Play the song",
+     "check": "This track's meter moves"
+    },
+    {
+     "do": "Turn the mix level of the slot",
+     "check": "The effect gets stronger or weaker"
+    }
+   ],
+   "usual_mistake": "Adding the effect to the Master, where it changes the whole song.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Record a voice",
+   "needs": "Microphone, Producer Edition or higher, headphones",
+   "steps": [
+    {
+     "do": "Open Options > Audio settings and choose an ASIO driver of the sound device",
+     "check": "The driver's name shows"
+    },
+    {
+     "do": "Open the Mixer and choose an empty insert track, not the Master",
+     "check": "The track is marked"
+    },
+    {
+     "do": "Choose the microphone in its input menu, from the mono list",
+     "check": "The meter moves when speaking"
+    },
+    {
+     "do": "Arm the track with its record switch",
+     "check": "The switch is red"
+    },
+    {
+     "do": "Right-click the record button and let audio be recorded",
+     "check": "Audio is ticked"
+    },
+    {
+     "do": "Choose Song mode, place the play line, press record and Space",
+     "check": "The time runs and a clip grows after the count"
+    },
+    {
+     "do": "Press Space to stop",
+     "check": "An Audio Clip with the voice is in the Playlist"
+    }
+   ],
+   "usual_mistake": "No ASIO driver, so the microphone is not in the list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export every track on its own (stems)",
+   "needs": "A song whose instruments have their own Mixer tracks",
+   "steps": [
+    {
+     "do": "Rename every used Mixer track with F2",
+     "check": "No used track is still called Insert"
+    },
+    {
+     "do": "Check that no wanted track is muted",
+     "check": "Their lights are on"
+    },
+    {
+     "do": "Choose File > Export > Wave file and give a name in a new folder",
+     "check": "The export window opens"
+    },
+    {
+     "do": "Tick Split mixer tracks and choose full song",
+     "check": "The box is ticked"
+    },
+    {
+     "do": "Click Start and wait",
+     "check": "Abort is gone"
+    },
+    {
+     "do": "Look in the folder",
+     "check": "There is one WAV for each track"
+    }
+   ],
+   "usual_mistake": "Choosing MP3, for which splitting does not work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take the voice out of a song",
+   "needs": "Producer Edition or higher and the song as a file",
+   "steps": [
+    {
+     "do": "Drag the song into the Playlist",
+     "check": "An Audio Clip with a waveform shows"
+    },
+    {
+     "do": "Open the menu at the clip's top left corner and choose Extract stems from sample",
+     "check": "A window with a model shows"
+    },
+    {
+     "do": "Choose 4 Stems and tick what is wanted",
+     "check": "The boxes are ticked"
+    },
+    {
+     "do": "Choose Mute source clip under When done",
+     "check": "It shows"
+    },
+    {
+     "do": "Start it and wait some minutes; the first time a model must be fetched, ask the user",
+     "check": "New tracks for each stem show"
+    },
+    {
+     "do": "Mute the vocals track",
+     "check": "Only the music is heard"
+    }
+   ],
+   "usual_mistake": "Leaving the original clip on, so the voice is still heard.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a volume fade or other movement of a knob",
+   "needs": "The control that should move",
+   "steps": [
+    {
+     "do": "Right-click the knob or fader and choose Create automation clip",
+     "check": "A clip with a line shows in the Playlist"
+    },
+    {
+     "do": "Zoom to this clip",
+     "check": "Its points can be seen"
+    },
+    {
+     "do": "Right-click on the line to add a point",
+     "check": "A new point shows"
+    },
+    {
+     "do": "Drag the points to the wanted heights",
+     "check": "The line has the wanted form"
+    },
+    {
+     "do": "Play this part in Song mode",
+     "check": "The knob moves by itself"
+    }
+   ],
+   "usual_mistake": "Turning the knob later by hand: the clip moves it back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Send the project to a friend",
+   "needs": "The open project",
+   "steps": [
+    {
+     "do": "Save it once as usual with Ctrl+S",
+     "check": "The title bar shows its name"
+    },
+    {
+     "do": "Choose File > Export > Zipped loop package",
+     "check": "The save window opens"
+    },
+    {
+     "do": "Give a new name",
+     "check": "The name ends in .zip"
+    },
+    {
+     "do": "Save and look at the size in the folder",
+     "check": "It is larger than the .flp because the samples are inside"
+    },
+    {
+     "do": "Tell the user which plugins the friend needs too",
+     "check": "The list is said"
+    }
+   ],
+   "usual_mistake": "Sending only the .flp, which opens without its samples.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

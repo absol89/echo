@@ -1,0 +1,1678 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "winword",
+ "name": "Microsoft Word",
+ "seen_version": null,
+ "docs_version": "Word for Microsoft 365, 2024, 2021, 2019 and 2016 on Windows",
+ "status": "unverified",
+ "from": "docs",
+ "note": "Shortcuts are for the US keyboard layout. Spanish names come from Microsoft's own Spanish pages; where none is given, no source showed one.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Word",
+    "tab References|Referencias",
+    "tab Mailings|Correspondencia"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_tab": {
+   "kind": "page",
+   "mark": [
+    "window Word",
+    "button Cover Page",
+    "button Page Number"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "layout_tab": {
+   "kind": "page",
+   "mark": [
+    "window Word",
+    "button Orientation",
+    "button Hyphenation"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "references_tab": {
+   "kind": "page",
+   "mark": [
+    "window Word",
+    "button Table of Contents",
+    "button Insert Footnote"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "mailings_tab": {
+   "kind": "page",
+   "mark": [
+    "window Word",
+    "button Start Mail Merge",
+    "button Select Recipients"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "review_tab": {
+   "kind": "page",
+   "mark": [
+    "window Word",
+    "button Track Changes",
+    "button Reviewing Pane"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "view_tab": {
+   "kind": "page",
+   "mark": [
+    "window Word",
+    "button Print Layout",
+    "button Draft"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_replace": {
+   "kind": "dialog",
+   "mark": [
+    "window Find and Replace",
+    "field Find what",
+    "tab Replace|Go To"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as": {
+   "kind": "dialog",
+   "mark": [
+    "window Save As|Guardar como",
+    "button Save|Guardar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_table": {
+   "kind": "dialog",
+   "mark": [
+    "window Insert Table",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_picture": {
+   "kind": "dialog",
+   "mark": [
+    "window Insert Picture",
+    "button Insert"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "page_number_format": {
+   "kind": "dialog",
+   "mark": [
+    "window Page Number Format",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "compare_documents": {
+   "kind": "dialog",
+   "mark": [
+    "window Compare Documents",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "font": {
+   "kind": "dialog",
+   "mark": [
+    "window Font|Fuente",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "word_count": {
+   "kind": "dialog",
+   "mark": [
+    "window Word Count",
+    "text Words"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "tab Insert"
+   ],
+   "to": "insert_tab",
+   "names": {
+    "en": [
+     "Insert"
+    ],
+    "es": [
+     "Insertar"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Layout"
+   ],
+   "to": "layout_tab",
+   "names": {
+    "en": [
+     "Layout"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab References"
+   ],
+   "to": "references_tab",
+   "names": {
+    "en": [
+     "References"
+    ],
+    "es": [
+     "Referencias"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Mailings"
+   ],
+   "to": "mailings_tab",
+   "names": {
+    "en": [
+     "Mailings"
+    ],
+    "es": [
+     "Correspondencia"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Review"
+   ],
+   "to": "review_tab",
+   "names": {
+    "en": [
+     "Review"
+    ],
+    "es": [
+     "Revisar"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab View"
+   ],
+   "to": "view_tab",
+   "names": {
+    "en": [
+     "View"
+    ],
+    "es": [
+     "Vista"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "to": "save_as",
+   "key": "f12",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "to": "find_replace",
+   "key": "ctrl+h",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "ui_language": "en",
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Insert",
+    "button Table",
+    "item Insert Table"
+   ],
+   "to": "insert_table",
+   "names": {
+    "en": [
+     "Insert",
+     "Table",
+     "Insert Table"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Insert",
+    "button Pictures",
+    "item This Device"
+   ],
+   "to": "insert_picture",
+   "names": {
+    "en": [
+     "Insert",
+     "Pictures",
+     "This Device"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Insert",
+    "button Page Number",
+    "item Format Page Numbers"
+   ],
+   "to": "page_number_format",
+   "names": {
+    "en": [
+     "Insert",
+     "Page Number",
+     "Format Page Numbers"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Review",
+    "button Compare",
+    "item Compare"
+   ],
+   "to": "compare_documents",
+   "names": {
+    "en": [
+     "Review",
+     "Compare",
+     "Compare"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Review",
+    "button Word Count"
+   ],
+   "to": "word_count",
+   "names": {
+    "en": [
+     "Review",
+     "Word Count"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "A new letter, list or report is quicker without the screen: Echo's python script tool save_docx writes a .docx from headings, lists and tables.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Echo reads .docx from the file (body text and tables, not headers, footers or comments); the old .doc has to be opened in Word.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Swapping one text for another in a closed .docx is safer with Echo's replace_text, which keeps the old version, than on the screen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tracked changes, comments, a table of contents, page numbers, sections and a document open with unsaved work are jobs for Word itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Typing replaces whatever is selected, unless that option is off. Click or press an arrow key first to drop a selection.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+home and ctrl+end go to the start and the end of the document; with shift held they select up to there.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+arrow selects word by word, or paragraph by paragraph with up and down.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+f5 jumps back to the last place that was changed, also right after opening a document.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+f opens the Navigation pane at the side, not a window; ctrl+h opens the window that replaces.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "f5 opens the go-to window for a page, section, bookmark, footnote or comment.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Paste text without its old look: ctrl+shift+v takes the text only.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+alt+c copies the look of the selected text and ctrl+alt+v puts it on other text.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Shift+f12 saves the document in English and Spanish Word; f12 opens Save As.",
+   "safe_unverified": false,
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Spanish Word: bold ctrl+n, italic ctrl+k, new ctrl+u, open ctrl+a, find ctrl+b, select all ctrl+e, center ctrl+t, left ctrl+q.",
+   "lang": "es",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "English letter shortcuts do other things in Spanish Word: ctrl+b searches instead of bold, ctrl+n is bold instead of new.",
+   "lang": "es",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Real headings come from the styles Heading 1 to 3: ctrl+alt+1, 2 and 3 in English and Spanish. Big bold text is not a heading for Word.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Headings feed the table of contents and the Navigation pane, so set them before either is needed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+n puts a paragraph back to the Normal style, in English and Spanish.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+space takes manual formatting off the selected letters, ctrl+q off the paragraph (in Spanish ctrl+q is align left).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+shift+s opens the Styles pane; changing a style there changes every paragraph that uses it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "shift+f1 opens Reveal Formatting, which lists where the look of the selected text comes from.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Paragraph marks, tabs, spaces and breaks become visible with ctrl+shift+8; do that when a layout behaves oddly.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Never line text up with rows of spaces or empty paragraphs: use indents, tabs, spacing before and after, or a page break.",
+   "advice": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+enter starts a new page and shift+enter a new line in the same paragraph.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keep with next on a heading stops it from standing alone at the bottom of a page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+f3 changes the selected text between small letters, capitals and capitals at the start.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Orientation, margins, columns, headers, footers and page numbers belong to a section, not to a single page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Orientation on Layout turns the whole current section. For one sideways page put a section break before and after it first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new section takes over the header and footer of the one before (Same as Previous); switch that off before changing only one of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting a section break gives the text before it the page settings of the section after it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The header area opens with Insert, Header, Edit Header, and the tab Header & Footer is there as long as the cursor is in it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Headers and footers are not shown in Draft view, but they are still in the document.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Page numbers: Insert, Page Number, then the place. Format Page Numbers sets the start number and the kind of number.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A number typed into a footer is the same on every page; only the Page Number command or alt+shift+p puts in one that counts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "No number on the title page: turn on a different first page for the header and footer, instead of deleting the number there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A table of contents does not follow changes by itself: right-click it, Update field, Update entire table, or Update Table on References.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The usual table of contents takes heading levels 1 to 3; Custom Table of Contents sets other levels.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f9 refreshes only the fields inside the selection, so select all first to refresh the whole text.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+f9 shows field codes in braces instead of their results; press it again when the document suddenly looks full of codes.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+f9 turns a field into plain text for good; it never updates again.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A caption made with Insert Caption counts by itself and can be listed with Insert Table of Figures; typed numbers cannot.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Cross-reference on References points to a heading, figure or page and is a link; it changes only when fields are updated.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Footnotes: ctrl+alt+f, endnotes ctrl+alt+d. They renumber themselves when text is moved.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Bookmark names are one word of letters, digits and underscores and at most 40 characters.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "tab goes to the next cell and in the last cell adds a row; ctrl+tab puts a real tab into a cell.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The tabs Table Design and Table Layout are only there while the cursor is in a table.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+up or down moves the table row, or the paragraph, with the cursor in it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A header row that repeats on every page needs Repeat Header Rows on the table's Layout tab, with the cursor in the first row.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert, Table, Convert Text to Table turns lines with tabs or commas into a table.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sorting a table with a header row must be told that there is one, or the header is sorted in with the rest.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A picture put in line with text moves like a letter; pick a style under Wrap Text to place it freely.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Picture and shape commands need the picture selected first; only then the tab Picture Format is there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+f10 opens the Selection pane, which lists pictures and shapes, also hidden ones or ones under others.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In the find and replace window ^p stands for a paragraph mark and ^t for a tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If text that is plainly there is not found, clear the formatting and the ticks in the find window first: they narrow the search.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Replace All also changes parts of longer words unless Find whole words only is ticked; count the hits before replacing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Track Changes is ctrl+shift+e in English and Spanish. While it is on every edit is marked, also Echo's own.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Simple Markup and No Markup only hide the changes; they stay in the file until each one is accepted or rejected.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Accept and Reject on Review have commands for all changes in the document and for only the changes shown.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+m adds a comment to the selected text, in English and Spanish.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A new comment may need a click on its post button or ctrl+enter before it counts; escape throws the draft away.",
+   "note": "From the part of the page about Word for the web.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Compare on Review shows the differences of two files, Combine merges the changes of several people.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a protected document commands such as Accept, Reject and Compare are greyed out; the pane Restrict Editing shows the rules.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Word Count is on Review and shows pages, words and characters of the document.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f7 starts the spelling and grammar check; in newer versions it opens at the side as the Editor.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Mail merge order: Start Mail Merge, Select Recipients, Insert Merge Field, Preview Results, Finish & Merge. Earlier steps enable later ones.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit Individual Documents under Finish & Merge gives one new document to check. Send E-mail Messages mails everyone at once: never use it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Merged amounts, percentages and postal codes from Excel can lose their format, such as 0.5 instead of 50%.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PDF: f12, choose PDF in Save as type, give a new name and Save. The Word document stays as it is.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Print to PDF loses information that screen readers need; Save As with type PDF can keep it: Options, structure tags for accessibility.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If typing does nothing, the document may be protected so that only some regions or form fields can be edited; see Restrict Editing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Line spacing: select the paragraphs, open the Paragraph box from the Home tab, tab Indents and Spacing. Page margins: Layout, Margins.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/word/adjust-indents-and-spacing-in-word",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Open password: File, Info, Protect Document, Encrypt with Password. A lost password cannot be recovered, so only use one the user gave.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/office/protect-a-document-with-a-password-05084cc3-300d-4c1a-8416-38d3e37d6826",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A document closed without saving may come back: File, Info, Manage Document, Recover Unsaved Documents.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/office/troubleshoot/word/recover-lost-document"
+  }
+ ],
+ "programs": {
+  "add_text_at_end": {
+   "does": "Adds a paragraph at the end of the document.",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "press ctrl+end",
+    "press enter",
+    "type \"{text}\""
+   ],
+   "after": {
+    "see": "{text}",
+    "window": "Word"
+   },
+   "changes": "document",
+   "note": "Weak check: the text is also visible in a wrong field. A table at the very end keeps the cursor inside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_heading_1": {
+   "does": "Adds a heading of level 1 at the end of the document.",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "press ctrl+end",
+    "press enter",
+    "press ctrl+alt+1",
+    "type \"{text}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": "{text}",
+    "window": "Word"
+   },
+   "changes": "document",
+   "any_language": true,
+   "note": "Weak check: the text is also visible in a wrong field. Read the end of the page. Normal text follows after enter, as set in the style.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_heading_2": {
+   "does": "Adds a heading of level 2 at the end of the document.",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "press ctrl+end",
+    "press enter",
+    "press ctrl+alt+2",
+    "type \"{text}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": "{text}",
+    "window": "Word"
+   },
+   "changes": "document",
+   "any_language": true,
+   "note": "Weak check: the text is also visible in a wrong field. Read the end of the page. Normal text follows after enter, as set in the style.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_heading_3": {
+   "does": "Adds a heading of level 3 at the end of the document.",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "press ctrl+end",
+    "press enter",
+    "press ctrl+alt+3",
+    "type \"{text}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": "{text}",
+    "window": "Word"
+   },
+   "changes": "document",
+   "any_language": true,
+   "note": "Weak check: the text is also visible in a wrong field. Read the end of the page. Normal text follows after enter, as set in the style.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_document_as": {
+   "does": "Saves the document under a new name.",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "press f12",
+    "wait for \"Save As\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 20"
+   ],
+   "after": {
+    "file": "{path}",
+    "window": "{name}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .docx; name: the file name for the title. Stops at the question if the name is taken.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_document_as_es": {
+   "does": "The same for Word and Windows in Spanish.",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "press f12",
+    "wait for \"Guardar como\" 10",
+    "press alt+m",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Guardar\"",
+    "wait gone \"Nombre\" 20"
+   ],
+   "after": {
+    "file": "{path}",
+    "window": "{name}",
+    "gone": "Confirmar Guardar como"
+   },
+   "changes": "file",
+   "ui_language": "es",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as_pdf": {
+   "does": "Saves the document as a new PDF.",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "press f12",
+    "wait for \"Save As\" 10",
+    "fill \"Save as type\" \"PDF\"",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 40"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .pdf. Refresh the table of contents first.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "replace_everywhere": {
+   "does": "Replaces a text in the whole document.",
+   "args": [
+    "old",
+    "new"
+   ],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "press ctrl+home",
+    "press ctrl+h",
+    "wait for \"Find and Replace\" 5",
+    "fill \"Find what\" \"{old}\" \"Replace with\" \"{new}\"",
+    "click @\"Replace All\"",
+    "wait 2",
+    "press escape",
+    "press escape"
+   ],
+   "after": {
+    "see": "{new}",
+    "gone": "Find and Replace"
+   },
+   "changes": "document",
+   "note": "The first escape closes the message with the number of replacements, the second the window. Old formats and ticks in the window count too.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_table_of_contents_box": {
+   "does": "Opens the box for a table of contents at the start of the document.",
+   "args": [],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "press ctrl+home",
+    "click @\"References\"",
+    "click @\"Table of Contents\"",
+    "click @\"Custom Table of Contents\"",
+    "wait for \"Show levels\" 5"
+   ],
+   "after": {
+    "window": "Table of Contents"
+   },
+   "changes": "none",
+   "note": "Needs text with heading styles. OK in the box then puts the table in front of the first line.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "refresh_fields": {
+   "does": "Refreshes the table of contents, page references and other fields in the text.",
+   "args": [],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "press ctrl+a",
+    "press f9",
+    "wait 2",
+    "press ctrl+home"
+   ],
+   "after": {
+    "gone": [
+     "Error!"
+    ]
+   },
+   "changes": "document",
+   "note": "A question about page numbers or the entire table may come: entire table. Not for headers and footers.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_page_break": {
+   "does": "Starts a new page at the end of the document.",
+   "args": [],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "press ctrl+end",
+    "click @\"Insert\"",
+    "click @\"Page Break\"",
+    "wait 1"
+   ],
+   "after": {
+    "app": "winword"
+   },
+   "changes": "document",
+   "note": "Weak check: look at the page number in the status bar.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_insert_picture": {
+   "does": "Opens the window for putting in a picture from this PC at the cursor.",
+   "args": [],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "click @\"Insert\"",
+    "click @\"Pictures\"",
+    "click @\"This Device\"",
+    "wait for \"Insert Picture\" 10"
+   ],
+   "after": {
+    "window": "Insert Picture"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_picture": {
+   "does": "Puts a picture from this PC in line at the end of the document.",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "press ctrl+end",
+    "click @\"Insert\"",
+    "click @\"Pictures\"",
+    "click @\"This Device\"",
+    "wait for \"Insert Picture\" 10",
+    "type \"{path}\"",
+    "press enter",
+    "wait gone \"File name\" 15"
+   ],
+   "after": {
+    "see": "Picture Format",
+    "gone": "File name"
+   },
+   "changes": "document",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "track_changes_view": {
+   "does": "Opens Review, where tracking, accepting and comparing are.",
+   "args": [],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "click @\"Review\"",
+    "wait for \"Track Changes\" 5"
+   ],
+   "after": {
+    "screen": "review_tab"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_compare": {
+   "does": "Opens the box that compares two versions of a document.",
+   "args": [],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "click @\"Review\"",
+    "click @\"Compare\"",
+    "click @\"Compare...\"",
+    "wait for \"Compare Documents\" 5"
+   ],
+   "after": {
+    "window": "Compare Documents"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_word_count": {
+   "does": "Shows the number of pages, words and characters.",
+   "args": [],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "click @\"Review\"",
+    "click @\"Word Count\"",
+    "wait for \"Words\" 5"
+   ],
+   "after": {
+    "window": "Word Count"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_page_number_format": {
+   "does": "Opens the box for the kind of page number and the start number.",
+   "args": [],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "click @\"Insert\"",
+    "click @\"Page Number\"",
+    "click @\"Format Page Numbers\"",
+    "wait for \"Page Number Format\" 5"
+   ],
+   "after": {
+    "window": "Page Number Format"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "copy_before_edit": {
+   "does": "Makes a copy of a document before something risky is done to it.",
+   "args": [
+    "path",
+    "copy"
+   ],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "file.copy \"{path}\" \"{copy}\"",
+    "wait 1"
+   ],
+   "after": {
+    "file": "{copy}"
+   },
+   "changes": "file",
+   "note": "copy: the full path of the new file. Copies the saved state on disk, not unsaved work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "read_document": {
+   "does": "Reads a .docx from the file, without the screen.",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "winword"
+   },
+   "lines": [
+    "file.read \"{path}\"",
+    "wait 1"
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "none",
+   "note": "Body text and tables only; not for .doc.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Put in a table of contents",
+   "needs": "which texts are headings",
+   "steps": [
+    {
+     "do": "Look at the headings in the Navigation pane (View, Navigation Pane)",
+     "check": "every heading is listed at the right level"
+    },
+    {
+     "do": "Give missing ones the style Heading 1, 2 or 3 with ctrl+alt+1, 2 or 3",
+     "check": "they appear in the pane"
+    },
+    {
+     "do": "Put the cursor where the table shall stand",
+     "check": "the cursor is on an empty line of its own"
+    },
+    {
+     "do": "Choose References, Table of Contents and one of the built-in ones",
+     "check": "a list with page numbers appears"
+    },
+    {
+     "do": "Compare it with the pane",
+     "check": "no heading is missing and none is too many"
+    },
+    {
+     "do": "After later changes right-click the table, Update field, Update entire table",
+     "check": "new headings and pages are in the list"
+    }
+   ],
+   "usual_mistake": "Typing the list by hand, or making headings only big and bold: Word then has nothing to collect.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Number the pages, starting after the title page",
+   "needs": "where the number stands and whether page 2 shows 1 or 2",
+   "steps": [
+    {
+     "do": "Choose Insert, Page Number, Bottom of Page and a design",
+     "check": "every page has a number and the header area is open"
+    },
+    {
+     "do": "Switch on the different first page for headers and footers",
+     "check": "the first page has no number any more"
+    },
+    {
+     "do": "Open Insert, Page Number, Format Page Numbers and set the start number if needed",
+     "check": "the box closes and page 2 shows the wanted number"
+    },
+    {
+     "do": "Leave the footer with escape or a double click in the text",
+     "check": "the text is black again and the numbers are grey"
+    },
+    {
+     "do": "Go through the pages",
+     "check": "the numbers rise without a gap"
+    }
+   ],
+   "usual_mistake": "Deleting the number on page 1 by hand: it then goes from all pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn one page sideways in an upright document",
+   "needs": "which page or table",
+   "steps": [
+    {
+     "do": "Put the cursor before the content that shall be sideways and choose Layout, Breaks, the section break that starts on the next page",
+     "check": "the content starts on a new page"
+    },
+    {
+     "do": "Put another one of the same kind behind the content",
+     "check": "the text after it starts on a new page too"
+    },
+    {
+     "do": "Click into the part between the two",
+     "check": "the cursor is in the middle section"
+    },
+    {
+     "do": "Choose Layout, Orientation, Landscape",
+     "check": "only this part lies sideways"
+    },
+    {
+     "do": "Look at the pages before and after",
+     "check": "they are still upright"
+    },
+    {
+     "do": "Check the header and footer there",
+     "check": "they still fit or were unlinked from the previous section"
+    }
+   ],
+   "usual_mistake": "Using a page break instead of a section break: the whole document then turns.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give a long document one consistent look",
+   "needs": "the wanted font, sizes and colours",
+   "steps": [
+    {
+     "do": "Save a copy under a new name",
+     "check": "the title shows the new name"
+    },
+    {
+     "do": "Make sure that headings and text use styles and not manual formats",
+     "check": "the Styles pane shows the style of each paragraph clicked"
+    },
+    {
+     "do": "Change the look of one Heading 1, right-click its style and choose Update Heading to Match Selection",
+     "check": "all headings of that level change"
+    },
+    {
+     "do": "Do the same for the other levels and for Normal",
+     "check": "text and headings look alike everywhere"
+    },
+    {
+     "do": "Take leftover manual formats off with ctrl+space",
+     "check": "no paragraph stands out"
+    },
+    {
+     "do": "Go through all pages",
+     "check": "no heading is alone at the bottom of a page"
+    }
+   ],
+   "usual_mistake": "Formatting paragraph by paragraph: later ones look different again and the contents miss them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Work with tracked changes in a text that somebody sent",
+   "needs": "whether to mark changes, or to accept or reject them",
+   "steps": [
+    {
+     "do": "Choose Review and look at Track Changes",
+     "check": "it is known whether marking is on"
+    },
+    {
+     "do": "Set the display to All Markup",
+     "check": "old and new text are both visible"
+    },
+    {
+     "do": "Turn marking on with ctrl+shift+e when own changes shall be visible",
+     "check": "a test letter is marked and is then undone"
+    },
+    {
+     "do": "Go from change to change with Next and use Accept or Reject as the user says",
+     "check": "each change gets black or goes away"
+    },
+    {
+     "do": "Open the Reviewing Pane",
+     "check": "it lists what is left"
+    },
+    {
+     "do": "Save under a new name",
+     "check": "the title shows the new name"
+    }
+   ],
+   "usual_mistake": "Thinking that No Markup removes the changes: it only hides them, and the receiver sees them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Compare two versions of a document",
+   "needs": "both files, and which one is the older",
+   "steps": [
+    {
+     "do": "Choose Review, Compare, Compare",
+     "check": "the box Compare Documents is open"
+    },
+    {
+     "do": "Pick the older file as original and the newer one as revised",
+     "check": "both names are in the right box"
+    },
+    {
+     "do": "Set the result to a new document and confirm",
+     "check": "a third document with marked changes is open"
+    },
+    {
+     "do": "Read the Reviewing Pane",
+     "check": "it lists every difference"
+    },
+    {
+     "do": "Save the result under a new name if it is wanted",
+     "check": "both originals are unchanged"
+    }
+   ],
+   "usual_mistake": "Swapping the two files: added text then looks deleted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Write the same letter to many people from an Excel list",
+   "needs": "the letter, the Excel file with one header row, and whether to print",
+   "steps": [
+    {
+     "do": "Check the list: one row for each person, clear column names, no empty rows",
+     "check": "the first row holds only names of columns"
+    },
+    {
+     "do": "Open the letter and choose Mailings, Start Mail Merge, Letters",
+     "check": "nothing visible changes"
+    },
+    {
+     "do": "Choose Select Recipients, Use an Existing List, pick the file and the sheet",
+     "check": "Insert Merge Field is no longer grey"
+    },
+    {
+     "do": "Put in the fields where name and address belong",
+     "check": "they stand between double angle marks"
+    },
+    {
+     "do": "Choose Preview Results and look at several records",
+     "check": "names, amounts and postal codes are right"
+    },
+    {
+     "do": "Choose Finish & Merge, Edit Individual Documents",
+     "check": "a new document with one letter for each person is open"
+    },
+    {
+     "do": "Save it under a new name; print only when the user says so",
+     "check": "the new file exists"
+    }
+   ],
+   "usual_mistake": "Choosing Send E-mail Messages: it mails everybody at once. And amounts can lose their format on the way from Excel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a table that stays readable over several pages",
+   "needs": "the columns and the data",
+   "steps": [
+    {
+     "do": "Choose Insert, Table, Insert Table and give columns and rows",
+     "check": "an empty table is there"
+    },
+    {
+     "do": "Fill the first row with the names of the columns",
+     "check": "every column has a name"
+    },
+    {
+     "do": "Fill in the rest with tab from cell to cell",
+     "check": "a new row comes after the last cell"
+    },
+    {
+     "do": "Click into the first row and choose Repeat Header Rows on the table's Layout tab",
+     "check": "the names are also at the top of the next page"
+    },
+    {
+     "do": "Keep rows from being split across pages in the table's properties",
+     "check": "no row is cut by a page end"
+    },
+    {
+     "do": "Look at the last page",
+     "check": "no empty row is left"
+    }
+   ],
+   "usual_mistake": "Copying the header row by hand to each page: it moves when text is added.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a picture beside the text with a caption",
+   "needs": "the picture file and where it belongs",
+   "steps": [
+    {
+     "do": "Click where the picture belongs",
+     "check": "the cursor is in the right paragraph"
+    },
+    {
+     "do": "Choose Insert, Pictures, This Device and pick the file",
+     "check": "the picture is there and selected"
+    },
+    {
+     "do": "Drag a corner or set the size on Picture Format",
+     "check": "it fits and is not distorted"
+    },
+    {
+     "do": "Choose Wrap Text, Square",
+     "check": "the text runs around it"
+    },
+    {
+     "do": "With it selected choose References, Insert Caption",
+     "check": "a line with Figure and a number is under it"
+    },
+    {
+     "do": "Describe it for blind readers with Alt Text",
+     "check": "the description is saved"
+    },
+    {
+     "do": "Look at the page and the one after",
+     "check": "nothing jumped to another page"
+    }
+   ],
+   "usual_mistake": "Pulling a picture that is in line with the text: it only jumps from line to line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Replace a name in the whole document without damage",
+   "needs": "the old and the new text",
+   "steps": [
+    {
+     "do": "Save a copy under a new name",
+     "check": "the title shows the new name"
+    },
+    {
+     "do": "Search for the old text in the Navigation pane",
+     "check": "the number of hits is known"
+    },
+    {
+     "do": "Open the replace window with ctrl+h and clear old formats and ticks",
+     "check": "no format is written under the boxes"
+    },
+    {
+     "do": "Fill in both texts and tick Find whole words only if it could be part of other words",
+     "check": "both boxes are right"
+    },
+    {
+     "do": "Replace the first one and look at it",
+     "check": "it reads well"
+    },
+    {
+     "do": "Replace all",
+     "check": "the message gives about the number that was found before"
+    },
+    {
+     "do": "Check headers, footers and text boxes too",
+     "check": "the old name is nowhere left"
+    }
+   ],
+   "usual_mistake": "Replacing a short word everywhere: parts of longer words change too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a finished document as PDF",
+   "needs": "the name of the PDF",
+   "steps": [
+    {
+     "do": "Refresh contents and fields: select all, then f9",
+     "check": "no Error! text is in the document"
+    },
+    {
+     "do": "Look at the marks of changes and comments and ask if they may be seen",
+     "check": "none are left, or the user wants them"
+    },
+    {
+     "do": "Press f12 and choose PDF as the type",
+     "check": "Save as type shows PDF"
+    },
+    {
+     "do": "Give a new name and choose Save",
+     "check": "the window closes without asking to replace a file"
+    },
+    {
+     "do": "Look at the PDF",
+     "check": "pages, pictures and links are right"
+    }
+   ],
+   "usual_mistake": "Exporting with tracked changes still in the text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put captions, a list of figures and references to them into a report",
+   "needs": "pictures and tables in the text",
+   "steps": [
+    {
+     "do": "Select each picture or table and choose References, Insert Caption",
+     "check": "each has a label and a number"
+    },
+    {
+     "do": "Replace typed mentions such as see figure 3 with References, Cross-reference",
+     "check": "a click on it with ctrl leads to the figure"
+    },
+    {
+     "do": "Put the cursor where the list belongs and choose Insert Table of Figures",
+     "check": "the list has every caption with its page"
+    },
+    {
+     "do": "Move one figure as a test, select all and press f9",
+     "check": "numbers and mentions changed with it"
+    },
+    {
+     "do": "Undo the test",
+     "check": "the old order is back"
+    }
+   ],
+   "usual_mistake": "Typing numbers by hand: they are wrong as soon as a picture is added.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

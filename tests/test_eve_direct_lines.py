@@ -47,7 +47,26 @@ CHANGES = [
     r'file.move "Desktop\\a.txt" "Documents"', r'file.rename "Desktop\\a.txt" "b.txt"',
     r'''blender.run "new" "Documents\\c.blend" "import bpy"''', r'''photoshop.run "savePng('Pictures/c.png');"''',
     r'''aftereffects.run "new" "Documents\\t.aep" "addText('HI');"''', r'premiere.timeline "Videos\\t.xml" "Videos\\b.mp4"',
+    r'file.zip "Desktop\\z.zip" "Desktop\\a.txt" "Documents"', r'file.unzip "Desktop\\z.zip"', "file.undo",
+    r"""python.run "rows = table('Documents/a.csv')\nsave_xlsx('Documents/a.xlsx', rows)\nmove('Desktop/b.txt', 'Documents')" """,
+    r"""python.run "f = rename\nfor x in find('Desktop/*.txt'): f(x, 'y')" """,
 ]
+LOOKS = ['file.list "Desktop"', r'file.read "Documents\\a.pdf"', 'file.find "invoice"', 'web.read "https://example.com"', "pc.info",
+         r"""python.run "print(sum(r[1] for r in rows('Documents/a.csv')))" """, 'python.run "print(2**64)"']
+
+
+@pytest.mark.parametrize("line", LOOKS)
+def test_a_line_that_only_looks_never_asks(line):
+    a = agent(Session(False))
+    assert asyncio.run(a._file_line_allowed(line)) and a.s.asked == []
+
+
+def test_every_helper_that_is_not_known_to_only_look_asks():
+    from freefall.live import pybox, pyrun
+
+    assert pyrun.LOOKS < set(pybox.HELPERS)
+    for name in set(pybox.HELPERS) - pyrun.LOOKS:
+        assert pyrun.writes(f'python.run "x = {name}"') == [name]
 
 
 @pytest.mark.parametrize("answer", [False, None])
@@ -98,6 +117,9 @@ def test_the_question_names_the_files():
         r'Move "Desktop\a.txt" to "Documents"', r'Rename "Desktop\a.txt" to "b.txt"',
         r'Run a script in Blender and save "Documents\c.blend"', 'Run a script in Photoshop and save "Pictures/c.png"',
         r'Run a script in After Effects and save "Documents\t.aep"', r'Write a video timeline "Videos\t.xml"',
+        r'Zip "Desktop\a.txt", "Documents" into "Desktop\z.zip"', r'Unpack "Desktop\z.zip"', "Put the last moved or changed files back",
+        'Run a script to make a spreadsheet and move files: "Documents/a.csv", "Documents/a.xlsx", "Desktop/b.txt"',
+        'Run a script to rename files: "Desktop/*.txt"',
     ]
 
 

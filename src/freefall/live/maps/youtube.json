@@ -1,0 +1,640 @@
+{
+ "format": 1,
+ "app": "youtube",
+ "site": [
+  "youtube.com",
+  "www.youtube.com"
+ ],
+ "sends_with_enter": true,
+ "search_fields": [
+  "field Search"
+ ],
+ "name": "YouTube (in the browser)",
+ "docs_version": "YouTube on the web for a computer, YouTube Help read 2026-12-22 with the new player and the search filters of January 2026 (the site has no version number)",
+ "note": "Runs in a browser tab. YouTube often tests other layouts, so a button can stand elsewhere. Single letters are commands of the player when no text box has the cursor. Commenting, live chat, subscribing, liking and uploading are seen by others or change the account: they are done only when the user asks for them.",
+ "seen_version": null,
+ "screens": {
+  "home": {
+   "kind": "main",
+   "mark": [
+    "item You",
+    "item History",
+    "field Search"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "watch": {
+   "kind": "page",
+   "mark": [
+    "button Share",
+    "button Settings",
+    "button Closed captions"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "results": {
+   "kind": "page",
+   "mark": [
+    "button Filter|Filters",
+    "field Search"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "share": {
+   "kind": "dialog",
+   "mark": [
+    "button Copy",
+    "checkbox Start at",
+    "button Embed"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "watch",
+   "how": [
+    "button Share"
+   ],
+   "to": "share",
+   "names": {
+    "en": [
+     "Share"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Click the player once before using its keys; else a key can act on the page or on the button used last.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "k stops and goes on; space does so only when no button was used last, else it presses that button.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "j and l go back and forward 10 seconds, the arrow keys 5 seconds, 0 to the start and 1 to 9 to 10 to 90 percent.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f is full screen, i the small player, m sound off, c subtitles; the same key ends each of them.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "up and down change the sound by 5 percent while the player is in focus; elsewhere they scroll the page.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "> makes the video faster and < slower; ctrl+right and ctrl+left go to the next and the last chapter.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A stopped video goes one picture on with . and one back with ,",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+n goes to the next video, shift+p to the one before, the latter only in a playlist.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "/ puts the cursor in the search box; shift+? shows all shortcuts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Letters typed when no text box has the cursor stop, mute or jump the video.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filter at the top of the results opens the choices for kind, length and upload date; choose Playlist or Channel there to find those.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In January 2026 the choices Last hour and Sort by rating went away; Popularity finds much-watched videos.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The first results can be advertising with a small label; the real ones come after them.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Read channel, date and length before opening a result: copies and old versions often have the same title.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The gear in the player holds Quality, Speed, Subtitles/CC, Audio track and Ambient mode; it shows when the mouse is over the video.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Speed is in the gear; holding the mouse button down on the video plays it at double speed until it is let go.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Quality in the gear holds for this video; the highest number shown is the best the video has.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new video may at first have only low quality because YouTube is still working on it.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Subtitles: the button with CC or c; when it is missing or grey the video has none.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Subtitles in another language: gear, Subtitles/CC; their size and colour are under Options there.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Another spoken language, where there is one, is Audio track in the gear.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Languages that shall not be translated are set in the profile picture, Settings, Playback & Performance.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Show transcript in the video's description gives all spoken words as text: the fastest way to know what is said in a long video.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The description is short at first; click it or its More to see all of it with Show transcript and the chapters.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click on a line of the transcript jumps to that place.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only videos with subtitles have a transcript.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Chapters are the parts of the bar under the video; their names are in the description too.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "You at the left holds History, Playlists, Watch later, Liked videos and Your videos; without a sign-in it is almost empty.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save, for playlists and Watch later, can be hidden in the three dots under the video.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pointing at a video's picture shows small buttons for Watch later and Add to queue.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The queue is lost when the browser closes; for later use Watch later or a playlist.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new playlist is Private, Unlisted or Public: Unlisted is open to all who have the link, Public to everybody.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Videos marked as made for kids cannot be saved to playlists or Watch later.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting a playlist does not delete its videos, but the list itself does not come back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Share has Copy for the link; tick Start at and write a time such as 2:30 to link to one place in the video.",
+   "screen": "share",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Take the link with Copy, not from the address bar: that one can also hold the playlist.",
+   "screen": "share",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Embed gives the code for an own web page.",
+   "screen": "share",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Watch history can be searched and deleted in Google's My Activity under YouTube History; deleting also takes the searches of that time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With history turned off, or right after deleting it, the start page can be empty and shows few suggestions.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a video stops all the time choose a lower Quality: 1080p needs about 5 Mbps, 4K about 20.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When videos do not play at all, an ad blocker in the browser is a common reason; try a private window.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "This video is unavailable means it was deleted, is private or is not shown in this country; another search may find a copy.",
+   "screen": "watch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Uploading is in YouTube Studio: CREATE, Upload videos. Its Visibility step decides who sees it; closed too early the video stays private.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "search_videos": {
+   "does": "Searches for videos; words joined with +",
+   "args": [
+    "words_with_plus"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://www.youtube.com/results?search_query={words_with_plus}\"",
+    "wait for \"Filter\" 20",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "YouTube",
+    "see": "Filter"
+   },
+   "changes": "none",
+   "note": "If a page about cookies shows first, the user chooses there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_youtube": {
+   "does": "Opens the start page",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://www.youtube.com\"",
+    "wait for \"Search\" 20",
+    "read"
+   ],
+   "after": {
+    "window": "YouTube",
+    "see": "Search"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_result": {
+   "does": "Opens a video of the list by its title",
+   "args": [
+    "title"
+   ],
+   "needs": {
+    "window": "YouTube"
+   },
+   "lines": [
+    "click @\"{title}\"",
+    "wait for \"Share\" 15",
+    "wait 2"
+   ],
+   "after": {
+    "see": "Share"
+   },
+   "changes": "none",
+   "note": "The title exactly as it stands in the list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_transcript": {
+   "does": "Shows the spoken words of the open video as text",
+   "args": [],
+   "needs": {
+    "screen": "watch"
+   },
+   "lines": [
+    "click @\"More\"",
+    "wait 1",
+    "click @\"Show transcript\"",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "Transcript",
+     "Search transcript"
+    ]
+   },
+   "changes": "none",
+   "note": "If More opens a menu instead, press escape and click the text under the title. No Show transcript means the video has no subtitles.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_studio": {
+   "does": "Opens YouTube Studio for the user's own videos",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://studio.youtube.com\"",
+    "wait for \"Content\" 25",
+    "read"
+   ],
+   "after": {
+    "window": "YouTube Studio"
+   },
+   "changes": "none",
+   "note": "If a sign-in page shows, only the user signs in.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Find and play a certain video",
+   "needs": "title or what it is about, and the channel if known",
+   "steps": [
+    {
+     "do": "Search with the words and the channel's name",
+     "check": "a list of results shows"
+    },
+    {
+     "do": "Leave out entries with an advertising label",
+     "check": "real videos remain"
+    },
+    {
+     "do": "Read title, channel, length and date",
+     "check": "one fits"
+    },
+    {
+     "do": "Click its title",
+     "check": "the video page opens"
+    },
+    {
+     "do": "If an advertisement runs first, wait for it or for Skip",
+     "check": "the video itself starts"
+    },
+    {
+     "do": "Look at the title under the player",
+     "check": "it is the right video"
+    }
+   ],
+   "usual_mistake": "Taking a short clip or a copy from another channel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Tell what is said in a video",
+   "needs": "the video and what the user wants to know",
+   "steps": [
+    {
+     "do": "Open the video and stop it with a click",
+     "check": "it stands still"
+    },
+    {
+     "do": "Open the description under the title fully",
+     "check": "chapters and links show"
+    },
+    {
+     "do": "Click Show transcript",
+     "check": "a list of lines with times shows"
+    },
+    {
+     "do": "Read it with the words that matter",
+     "check": "the places are found"
+    },
+    {
+     "do": "Click a line to hear it",
+     "check": "the video jumps there"
+    },
+    {
+     "do": "Answer with the time of the place",
+     "check": "the user can look for himself"
+    }
+   ],
+   "usual_mistake": "Judging by the title: read the words.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put subtitles on in another language",
+   "needs": "the language",
+   "steps": [
+    {
+     "do": "Open the video and click the player once",
+     "check": "it plays or stops"
+    },
+    {
+     "do": "Click the gear and Subtitles/CC",
+     "check": "the languages show"
+    },
+    {
+     "do": "Choose the language if it is there",
+     "check": "the words show in the picture"
+    },
+    {
+     "do": "If it is missing look for the entry that translates by itself, then the language",
+     "check": "the words change"
+    },
+    {
+     "do": "Make them larger with Options if wanted",
+     "check": "they can be read"
+    }
+   ],
+   "usual_mistake": "Changing the language of the whole site instead of the subtitles.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change speed or quality",
+   "needs": "the wanted value",
+   "steps": [
+    {
+     "do": "Move the mouse over the video",
+     "check": "the buttons show at the bottom"
+    },
+    {
+     "do": "Click the gear",
+     "check": "Speed and Quality show with their present values"
+    },
+    {
+     "do": "Click the one that is asked for",
+     "check": "a list shows"
+    },
+    {
+     "do": "Choose the value",
+     "check": "the list closes"
+    },
+    {
+     "do": "Click the gear again",
+     "check": "the new value stands there"
+    }
+   ],
+   "usual_mistake": "Waiting too long: the buttons hide after some seconds without a movement.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Send someone a link to one place in a video",
+   "needs": "the video and the time",
+   "steps": [
+    {
+     "do": "Open the video and click Share",
+     "check": "a window with Copy shows"
+    },
+    {
+     "do": "Tick Start at and write the time as minutes:seconds",
+     "check": "the link ends with a time"
+    },
+    {
+     "do": "Click Copy",
+     "check": "a short notice says it is copied"
+    },
+    {
+     "do": "Paste it where the user wants",
+     "check": "the link is there; sending it is for the user"
+    }
+   ],
+   "usual_mistake": "Copying before Start at is ticked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Collect videos in a playlist",
+   "needs": "name of the list, who may see it, which videos",
+   "steps": [
+    {
+     "do": "Look whether the user is signed in",
+     "check": "a round picture shows at the top right"
+    },
+    {
+     "do": "Open the first video and click Save; if it is not there, the three dots and Save",
+     "check": "the lists show"
+    },
+    {
+     "do": "Choose the way to make a new list, write the name, choose Private unless the user said something else",
+     "check": "both show"
+    },
+    {
+     "do": "Click Create",
+     "check": "a notice names the list"
+    },
+    {
+     "do": "Open each other video, Save, and choose this list",
+     "check": "a notice comes each time"
+    },
+    {
+     "do": "Open You at the left and the list",
+     "check": "all videos are there"
+    }
+   ],
+   "usual_mistake": "Making the list Public without asking.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find a video the user saw some time ago",
+   "needs": "what it was about, and about when",
+   "steps": [
+    {
+     "do": "Open You at the left and History",
+     "check": "watched videos show, newest first"
+    },
+    {
+     "do": "Search the history with a word",
+     "check": "fitting videos show"
+    },
+    {
+     "do": "If there are none, try other words or the channel",
+     "check": "a video fits"
+    },
+    {
+     "do": "Read title and day to the user",
+     "check": "the user knows it"
+    },
+    {
+     "do": "Click it",
+     "check": "it opens"
+    }
+   ],
+   "usual_mistake": "Searching all of YouTube first, which gives thousands of others.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "format": 1,
+ "about": "Names many apps share. Windows itself says what they are called in the language it shows; no translation is kept here.",
+ "names": {
+  "OK": {
+   "res": "@user32.dll,-800"
+  },
+  "Cancel": {
+   "res": "@user32.dll,-801"
+  },
+  "Retry": {
+   "res": "@user32.dll,-803"
+  },
+  "Yes": {
+   "res": "@user32.dll,-805"
+  },
+  "No": {
+   "res": "@user32.dll,-806"
+  },
+  "Close": {
+   "res": "@user32.dll,-807"
+  },
+  "Help": {
+   "res": "@user32.dll,-808"
+  },
+  "Save": {
+   "res": "@comdlg32.dll,-369"
+  },
+  "Open": {
+   "res": "@comdlg32.dll,-370"
+  },
+  "Print": {
+   "res": "@comdlg32.dll,-371"
+  },
+  "Save as": {
+   "res": "@comdlg32.dll,-385"
+  },
+  "Save as type": {
+   "res": "@comdlg32.dll,-412"
+  },
+  "File name": {
+   "res": "@comdlg32.dll,-433"
+  },
+  "New folder": {
+   "res": "@shell32.dll,-30396"
+  },
+  "Delete": {
+   "res": "@shell32.dll,-33553"
+  },
+  "Properties": {
+   "res": "@shell32.dll,-33555"
+  },
+  "Cut": {
+   "res": "@shell32.dll,-33560"
+  },
+  "Copy": {
+   "res": "@shell32.dll,-33561"
+  },
+  "Paste": {
+   "res": "@shell32.dll,-33562"
+  },
+  "Undo": {
+   "res": "@shell32.dll,-33563"
+  },
+  "Redo": {
+   "res": "@shell32.dll,-33568"
+  },
+  "Name": {
+   "res": "@shell32.dll,-8976"
+  },
+  "Size": {
+   "res": "@shell32.dll,-8978"
+  },
+  "Type": {
+   "res": "@shell32.dll,-8979"
+  },
+  "Date modified": {
+   "res": "@shell32.dll,-8980"
+  }
+ }
+}

@@ -1,0 +1,1100 @@
+{
+ "format": 1,
+ "app": "irfanview",
+ "exe": [
+  "i_view64.exe"
+ ],
+ "name": "IrfanView",
+ "seen_version": null,
+ "docs_version": "IrfanView 4.76 (18 September 2026); names read from the maker's menu and window pictures of January 2026 and the FAQ",
+ "sends_with_enter": false,
+ "note": "Plain viewer with menus File, Edit, Image, Options, View. Most keys are single letters without Ctrl: they work only when a picture has the keyboard, not a text field.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window IrfanView",
+    "menu Image",
+    "menu Options",
+    "menu View"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "thumbnails": {
+   "kind": "main",
+   "mark": [
+    "window IrfanView Thumbnails",
+    "menu Options",
+    "menu View"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "batch": {
+   "kind": "dialog",
+   "mark": [
+    "window Batch conversion",
+    "text Work as:",
+    "button Start Batch"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "batch_advanced": {
+   "kind": "dialog",
+   "mark": [
+    "window Set for all images:",
+    "checkbox RESIZE:",
+    "button Load settings"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "resize": {
+   "kind": "dialog",
+   "mark": [
+    "window Resize/Resample image",
+    "text Current size:",
+    "checkbox Preserve aspect ratio (proportional)"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_options": {
+   "kind": "dialog",
+   "mark": [
+    "window JPEG/GIF save options",
+    "text Save quality:",
+    "checkbox Set file size:"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "capture": {
+   "kind": "dialog",
+   "mark": [
+    "window Capture Setup",
+    "text Capture area:",
+    "text Capture method:"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "slideshow": {
+   "kind": "dialog",
+   "mark": [
+    "window Slideshow",
+    "button Play Slideshow",
+    "button Save slideshow as Video"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "dialog",
+   "mark": [
+    "window Properties/Settings",
+    "text Start / Exit options",
+    "text File Handling"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "multipage_pdf": {
+   "kind": "dialog",
+   "mark": [
+    "window Create multipage PDF file",
+    "button Add images",
+    "button Create PDF image"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "menu Thumbnails"
+   ],
+   "key": "t",
+   "to": "thumbnails",
+   "names": {
+    "en": [
+     "File",
+     "Thumbnails"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "menu Batch Conversion/Rename..."
+   ],
+   "key": "b",
+   "to": "batch",
+   "names": {
+    "en": [
+     "File",
+     "Batch Conversion/Rename..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Image",
+    "menu Resize/Resample..."
+   ],
+   "key": "ctrl+r",
+   "to": "resize",
+   "names": {
+    "en": [
+     "Image",
+     "Resize/Resample..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Options",
+    "menu Capture/Screenshot..."
+   ],
+   "key": "c",
+   "to": "capture",
+   "names": {
+    "en": [
+     "Options",
+     "Capture/Screenshot..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "menu Slideshow..."
+   ],
+   "key": "w",
+   "to": "slideshow",
+   "names": {
+    "en": [
+     "File",
+     "Slideshow..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Options",
+    "menu Properties/Settings..."
+   ],
+   "key": "p",
+   "to": "settings",
+   "names": {
+    "en": [
+     "Options",
+     "Properties/Settings..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Options",
+    "menu Multipage images",
+    "menu Create Multipage PDF... (PlugIn)"
+   ],
+   "to": "multipage_pdf",
+   "names": {
+    "en": [
+     "Options",
+     "Multipage images",
+     "Create Multipage PDF... (PlugIn)"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Space shows the next picture of the folder, Backspace the one before; Ctrl+Home the first, Ctrl+End the last.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Enter switches full screen on and off.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Esc closes the whole program from the normal window: do not press it to leave a menu or a selection.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Del deletes the picture's file; D only clears the display.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Plus and minus zoom; Ctrl+H shows the original size.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changes such as turning or cropping are only on the screen until the picture is saved.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "S is Save as. Give a new name to keep the original.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F2 renames, F7 moves and F8 copies the shown file; Ctrl+F searches for files.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "I shows size, colours and camera data of the picture.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Menu bar gone: Alt+Shift+M brings it back; Alt+Shift+T is for the toolbar.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F5 loads the picture again as it is on the disk; unsaved changes are lost.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A picture looks stretched or resizing seems to do nothing: View > Display options is on a Fit setting.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For the true size choose Fit window to image (1:1, recommended) in View > Display options.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "All pictures are suddenly grey: Load as grayscale is ticked under Properties/Settings > JPG / PCD / GIF.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A see-through PNG looks black: change the window colour under Properties/Settings > Viewing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many Edit commands and the red-eye tool are grey until a rectangle is drawn with the left mouse button.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right-click on a menu entry lets its key be changed or the entry be added to the favourites.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "X marks a file while browsing, Shift+X takes the mark away, Shift+Q shows all marked files in Thumbnails.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Draw a rectangle with the mouse, then Ctrl+Y crops to it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+C sets a selection by exact numbers; Create maximized selection gives fixed ratios such as 3:2.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Shift+Y cuts off one-coloured borders by itself.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "R turns right and L turns left; Ctrl+U turns by any angle to make a horizon level.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving a turned JPG again loses a little quality; Options > JPG Lossless Rotation does not.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Options > JPG Lossless Crop cuts a JPG without new compression; it needs the PlugIns.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text goes into the selected rectangle with Ctrl+T; after saving it cannot be changed or taken out.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F12 opens the Paint tools with arrows, lines, circles and brush; they need the PlugIns.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+G opens colour corrections; Shift+U sets colours by itself; Shift+S sharpens.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit > Paste Special adds the copied picture beside the shown one.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Room for a caption: Image > Change canvas size, only the bottom side; then text into the new strip.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Undo is Ctrl+Z, redo is Ctrl+J here.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keep Preserve aspect ratio ticked and fill in only one side; the other follows.",
+   "screen": "resize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Resample gives the better quality; Resize is only faster.",
+   "screen": "resize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The window has buttons for Half and Double, and fixed sizes such as 1920 x 1080.",
+   "screen": "resize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Quality 75 to 80 is normal for JPG; higher values make the file much larger.",
+   "screen": "save_options",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Set file size makes the JPG as small as the given number of kilobytes.",
+   "screen": "save_options",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The keep boxes for EXIF, IPTC and XMP decide whether camera data and place stay in the new file.",
+   "screen": "save_options",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After turning a picture, Reset EXIF orientation tag should be ticked, or it lies on its side elsewhere.",
+   "screen": "save_options",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The options window is missing: tick Show format options dialog in the save window.",
+   "screen": "save_options",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "First choose the kind of work at the top: conversion, rename, or both at once.",
+   "screen": "batch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add puts marked files into the lower list, Add all the whole folder; only files in this list are worked on.",
+   "screen": "batch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Look at the output folder before starting: the original folder is a risk when names stay the same.",
+   "screen": "batch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "$D as output folder means the folder of each original.",
+   "screen": "batch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a name pattern $N is the old name and each # is one digit of a counter.",
+   "screen": "batch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The button Advanced opens sizes, turning, text and more for all files; it counts only if its box is ticked.",
+   "screen": "batch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Run test rename shows the new names without changing anything.",
+   "screen": "batch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Look at Overwrite existing files and Delete original files after conversion: leave both off to be safe.",
+   "screen": "batch_advanced",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Don't enlarge smaller images keeps small pictures as they are.",
+   "screen": "batch_advanced",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The settings stay for the next time; look through all ticks before a new job.",
+   "screen": "batch_advanced",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mark several pictures here, then use the menu File: batch, slideshow, PDF, contact sheet or printing.",
+   "screen": "thumbnails",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "JPG Lossless Operations turns many pictures at once without loss.",
+   "screen": "thumbnails",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Small pictures look blurred: switch off loading the EXIF thumbnail in the Options menu.",
+   "screen": "thumbnails",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For the day a photo was taken choose sorting by EXIF date.",
+   "screen": "thumbnails",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Press Start and then the key shown at Hot key, or use the timer; Esc ends the choice of an object.",
+   "screen": "capture",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After the capture says where the picture goes: into the window, the clipboard, the printer or a file.",
+   "screen": "capture",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "It shows only the files in the lower list; sound files in the list are played as music.",
+   "screen": "slideshow",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save slideshow as Video makes a film; as EXE makes a program, which mail services often block.",
+   "screen": "slideshow",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Each picture becomes one page, in the order of the list; Move files up and down change it.",
+   "screen": "multipage_pdf",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Options > Multipage images holds all for TIF and PDF; Extract all pages takes a file apart.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PDF, text recognition, lossless JPG and Paint need the free PlugIns package of the same version, 32 or 64 bit.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Opening PDF also needs Ghostscript, and HEIC pictures need two Windows extensions from the Microsoft Store.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Free for private use only; a business needs a licence.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: i_view64.exe has /convert, /thumbs, /slideshow and /print; /file= or /filelist= must stand last.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_picture": {
+   "does": "Opens a picture. path is the full path, name the file name",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"File\"",
+    "wait 1",
+    "click @\"Open...\"",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_copy_as": {
+   "does": "Saves the shown picture under a new name. path is a full new path with its ending",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"File\"",
+    "wait 1",
+    "click @\"Save as...\"",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "The kind of file follows the list Save as type; choose it first if the ending differs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_resize": {
+   "does": "Opens the window for the picture's size",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+r",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "resize"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_batch": {
+   "does": "Opens the window for changing many files",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"File\"",
+    "wait 1",
+    "click @\"Batch Conversion/Rename...\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "batch"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_thumbnails": {
+   "does": "Shows the pictures of the folder as small pictures",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"File\"",
+    "wait 1",
+    "click @\"Thumbnails\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "IrfanView Thumbnails"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "picture_info": {
+   "does": "Reads size, date and camera data",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Image\"",
+    "wait 1",
+    "click @\"Information...\"",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "Original size",
+     "Current size",
+     "File size"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "next_picture": {
+   "does": "Shows the next picture of the folder",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press space",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_slideshow": {
+   "does": "Opens the window for a slideshow",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"File\"",
+    "wait 1",
+    "click @\"Slideshow...\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "slideshow"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make many photos smaller",
+   "needs": "The folder, the size, and a new folder for the results",
+   "steps": [
+    {
+     "do": "Press B",
+     "check": "The window Batch conversion opens"
+    },
+    {
+     "do": "Choose Batch conversion at the top",
+     "check": "It is marked"
+    },
+    {
+     "do": "Go to the folder and press Add all",
+     "check": "The number at Input files is right"
+    },
+    {
+     "do": "Choose JPG as output format",
+     "check": "It shows"
+    },
+    {
+     "do": "Tick Use advanced options and press Advanced",
+     "check": "The window Set for all images opens"
+    },
+    {
+     "do": "Tick RESIZE and set the long side, for example to 1920",
+     "check": "It shows"
+    },
+    {
+     "do": "Leave Preserve aspect ratio and Don't enlarge smaller images ticked",
+     "check": "They are ticked"
+    },
+    {
+     "do": "See that Overwrite existing files and Delete original files are off, then OK",
+     "check": "They are off"
+    },
+    {
+     "do": "Choose a new empty output folder",
+     "check": "It shows"
+    },
+    {
+     "do": "Press Start Batch",
+     "check": "A list with no errors shows"
+    },
+    {
+     "do": "Open one result",
+     "check": "It has the new size"
+    }
+   ],
+   "usual_mistake": "Using the original folder as output, which can replace the photos.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Convert one picture to JPG or PNG",
+   "needs": "The picture",
+   "steps": [
+    {
+     "do": "Open it",
+     "check": "Its name is in the title"
+    },
+    {
+     "do": "Press S",
+     "check": "The save window opens"
+    },
+    {
+     "do": "Choose the format in the list Save as type",
+     "check": "The ending changes"
+    },
+    {
+     "do": "Tick Show format options dialog if quality matters",
+     "check": "The options show"
+    },
+    {
+     "do": "Set the quality to about 80 for JPG",
+     "check": "It shows"
+    },
+    {
+     "do": "Give a new name and save",
+     "check": "The new file is in the folder"
+    }
+   ],
+   "usual_mistake": "Only changing the ending in Explorer, which does not convert anything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Get a picture under a certain file size",
+   "needs": "The limit, for example 500 KB",
+   "steps": [
+    {
+     "do": "Open the picture and press Ctrl+R",
+     "check": "The size window opens"
+    },
+    {
+     "do": "Set the long side smaller if it is far above the need",
+     "check": "It shows"
+    },
+    {
+     "do": "Press S and choose JPG",
+     "check": "The options window shows"
+    },
+    {
+     "do": "Tick Set file size and enter the kilobytes",
+     "check": "It shows"
+    },
+    {
+     "do": "Save under a new name",
+     "check": "The file is there"
+    },
+    {
+     "do": "Look at the size with I",
+     "check": "It is under the limit"
+    },
+    {
+     "do": "Look at the picture at original size",
+     "check": "It is still good enough"
+    }
+   ],
+   "usual_mistake": "Lowering only the quality of a huge picture, which makes it ugly.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Crop a photo for printing",
+   "needs": "The format, such as 10 x 15 cm",
+   "steps": [
+    {
+     "do": "Open the photo",
+     "check": "It shows"
+    },
+    {
+     "do": "Choose Edit > Create maximized selection > 3 : 2, or 2 : 3 for upright",
+     "check": "A frame shows"
+    },
+    {
+     "do": "Move the frame with the right mouse button",
+     "check": "The important part is inside"
+    },
+    {
+     "do": "Press Ctrl+Y",
+     "check": "Only this part is left"
+    },
+    {
+     "do": "Press S and save under a new name",
+     "check": "The new file is there"
+    },
+    {
+     "do": "JPG without loss: use Options > JPG Lossless Crop instead",
+     "check": "It asks where to save"
+    }
+   ],
+   "usual_mistake": "Letting the photo shop cut it, which can cut off heads.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Rename many pictures with numbers",
+   "needs": "The files and the new name",
+   "steps": [
+    {
+     "do": "Press B and choose Batch rename",
+     "check": "It is marked"
+    },
+    {
+     "do": "Add the files in the right order; Sort files helps",
+     "check": "The order is right"
+    },
+    {
+     "do": "Write a name pattern such as holiday_###",
+     "check": "It shows"
+    },
+    {
+     "do": "Open the rename settings and leave it on copying to the output folder",
+     "check": "It is marked"
+    },
+    {
+     "do": "Choose the output folder",
+     "check": "It shows"
+    },
+    {
+     "do": "Press Run test rename",
+     "check": "The new names are listed"
+    },
+    {
+     "do": "Press Start Batch",
+     "check": "No errors are listed"
+    }
+   ],
+   "usual_mistake": "Renaming the originals directly; there is no undo.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put several pictures into one PDF",
+   "needs": "The pictures and the PlugIns package",
+   "steps": [
+    {
+     "do": "Choose Options > Multipage images > Create Multipage PDF",
+     "check": "The window opens"
+    },
+    {
+     "do": "Press Add images and choose them",
+     "check": "They are in the list"
+    },
+    {
+     "do": "Set the order with Move files up and Move files down",
+     "check": "It is right"
+    },
+    {
+     "do": "Choose the folder and the file name",
+     "check": "They show"
+    },
+    {
+     "do": "Press Create PDF image",
+     "check": "It says it is ready"
+    },
+    {
+     "do": "Open the PDF in a reader",
+     "check": "All pages are there"
+    },
+    {
+     "do": "It asks for a password: open Options there and switch off security",
+     "check": "The new file opens without one"
+    }
+   ],
+   "usual_mistake": "The entry is grey or gives an error because the PlugIns are missing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Write a line of text on a picture",
+   "needs": "The text and the place",
+   "steps": [
+    {
+     "do": "Open the picture",
+     "check": "It shows"
+    },
+    {
+     "do": "Draw a rectangle where the text should be",
+     "check": "The frame shows"
+    },
+    {
+     "do": "Press Ctrl+T",
+     "check": "The text window opens"
+    },
+    {
+     "do": "Type the text and choose font, size and colour",
+     "check": "The preview is right"
+    },
+    {
+     "do": "Press OK",
+     "check": "The text is on the picture"
+    },
+    {
+     "do": "Wrong: press Ctrl+Z and try again",
+     "check": "It is gone"
+    },
+    {
+     "do": "Save with S under a new name",
+     "check": "The original has no text"
+    }
+   ],
+   "usual_mistake": "Saving over the original; the text can never be taken out again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Play photos as a slideshow",
+   "needs": "The folder",
+   "steps": [
+    {
+     "do": "Press W",
+     "check": "The window Slideshow opens"
+    },
+    {
+     "do": "Go to the folder and press Add all",
+     "check": "The files are in the list"
+    },
+    {
+     "do": "Set the seconds for each picture",
+     "check": "It shows"
+    },
+    {
+     "do": "Tick Loop slideshow if it should not end",
+     "check": "It is ticked"
+    },
+    {
+     "do": "Press Play Slideshow",
+     "check": "The first picture fills the screen"
+    },
+    {
+     "do": "Press Esc at the end",
+     "check": "The normal window is back"
+    }
+   ],
+   "usual_mistake": "An empty list: files must be added first.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

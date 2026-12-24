@@ -1,0 +1,903 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "lightroom",
+ "name": "Adobe Lightroom Classic",
+ "seen_version": null,
+ "docs_version": "Adobe web help for Lightroom Classic 16.x (16.1 is the latest in its release notes), read 2026-12-22; the app itself was not available",
+ "note": "For Lightroom Classic, whose program file is Lightroom.exe; the cloud app called Lightroom is a different program with other menus. Shortcuts are the Windows defaults of Adobe's own list. Single-letter shortcuts work only when no text box is active.",
+ "screens": {
+  "library": {
+   "kind": "main",
+   "mark": [
+    "button Library",
+    "button Develop",
+    "button Import...",
+    "button Export..."
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "develop": {
+   "kind": "page",
+   "mark": [
+    "button Library",
+    "button Develop",
+    "text Presets",
+    "text Basic"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "import": {
+   "kind": "dialog",
+   "mark": [
+    "text Source",
+    "text File Handling",
+    "text Destination",
+    "button Import"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "dialog",
+   "mark": [
+    "window Export",
+    "list Export To",
+    "text File Naming",
+    "text Image Sizing"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "edit_photo": {
+   "kind": "dialog",
+   "mark": [
+    "window Edit Photo",
+    "radio Edit A Copy With Lightroom Classic Adjustments"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "watermark": {
+   "kind": "dialog",
+   "mark": [
+    "window Watermark Editor",
+    "text Watermark Style"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "library",
+   "how": [
+    "menu File",
+    "item Import Photos and Video..."
+   ],
+   "to": "import",
+   "key": "ctrl+shift+i",
+   "names": {
+    "en": [
+     "File",
+     "Import Photos and Video..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "library",
+   "how": [
+    "menu File",
+    "item Export..."
+   ],
+   "to": "export",
+   "key": "ctrl+shift+e",
+   "names": {
+    "en": [
+     "File",
+     "Export..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "develop",
+   "how": [
+    "menu File",
+    "item Export..."
+   ],
+   "to": "export",
+   "key": "ctrl+shift+e",
+   "names": {
+    "en": [
+     "File",
+     "Export..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "library",
+   "how": [
+    "button Develop"
+   ],
+   "to": "develop",
+   "key": "ctrl+alt+2",
+   "names": {
+    "en": [
+     "Develop"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "develop",
+   "how": [
+    "button Library"
+   ],
+   "to": "library",
+   "key": "ctrl+alt+1",
+   "names": {
+    "en": [
+     "Library"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "library",
+   "how": [
+    "menu Photo",
+    "item Edit in Photoshop"
+   ],
+   "to": "edit_photo",
+   "key": "ctrl+e",
+   "names": {
+    "en": [
+     "Photo",
+     "Edit in Photoshop"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "library",
+   "how": [
+    "menu Edit",
+    "item Edit Watermarks..."
+   ],
+   "to": "watermark",
+   "names": {
+    "en": [
+     "Edit",
+     "Edit Watermarks..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "There is no save command for photos: edits are kept in the catalog at once, and a finished picture comes from an export.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The original photo file is never changed by editing; every edit can be undone later, even after closing.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A photo must be imported before it can be seen or edited; opening a picture file in this app starts an import, not an edit.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The catalog holds only a link to each photo plus its edits, ratings and keywords. The photo files stay in their folders.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Moving, renaming or deleting photo files in File Explorer breaks the link. Do it inside the app instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Photo is missing: click the small warning icon on the photo, choose Locate and point to the file; nearby missing photos can be found too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Library > Find All Missing Photos shows every photo whose file cannot be found.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The app has modules: Library to import, sort and find; Develop to edit; also Map, Book, Slideshow, Print and Web. A tool is missing? Change the module.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+alt+1 opens Library and ctrl+alt+2 Develop. G shows the grid of photos and D opens the photo in Develop, from any module.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "E shows one photo large, G the grid, C compares two, N shows several side by side.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One-letter shortcuts are typed as text when a text box is active: press escape first.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Panels gone? Tab shows or hides the side panels, shift+tab all panels, F5 the module names, T the toolbar under the photo.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Screen dark or only the photo visible? Press L until the lights are back, and F to leave full screen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Grid view a change goes to all selected photos; in Develop it goes only to the photo shown, unless Auto Sync is on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+a selects all photos in the grid, ctrl+d none, ctrl+click adds one, shift+click a row of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Photos seem to have vanished: a filter may be on. Ctrl+l switches filters off and on, and All Photographs in the Catalog panel shows everything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+f searches in Library by text: file name, caption, keywords and camera data.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The filter bar (backslash key in Library) filters by Text, Attribute such as stars and flags, and Metadata such as date or camera; None turns it off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Stars: keys 1 to 5, 0 removes them. Color labels: 6 to 9. With shift the next photo comes up at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "P marks a photo as a pick, X as rejected, U removes the flag. Rejecting deletes nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When deleting, Remove only takes the photo out of the catalog; Delete from Disk also sends the file to the Recycle Bin.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A collection groups photos without copying them; one photo can be in many collections. Taking it out does not delete the photo.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A smart collection fills itself by rules such as five stars or a date; matching photos come in by themselves.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "B puts a photo in the Quick Collection, a temporary pile; there is only one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keywords: select the photos, ctrl+k, type the words with commas between them and press enter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the import window, Add leaves files where they are, Copy puts them in a new folder, Move takes them from the old place.",
+   "screen": "import",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For a camera or memory card use Copy; Add would link to files on the card, which are missing once it is taken out.",
+   "screen": "import",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Don't Import Suspected Duplicates skips photos already in the catalog: same name, capture time and size.",
+   "screen": "import",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Work through the import window from left to right: source, how to add, then destination and options; then press Import.",
+   "screen": "import",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rename photos with F2 in Library; dragging a photo to another folder in the Folders panel moves the real file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Develop, the Basic panel holds Exposure, Contrast, Highlights, Shadows, Whites, Blacks, Vibrance and Saturation.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A double-click on a slider's name sets it back; ctrl+shift+r resets all edits of the photo.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Vibrance raises weak colors more and protects skin; Saturation raises all colors the same.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+u is automatic tone in Develop, ctrl+shift+u automatic white balance, V black and white.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Develop, Y shows before and after side by side and the backslash key switches between them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "R opens the crop tool; X turns the frame between wide and tall, A keeps the shape. Enter or R again closes it, ctrl+alt+r resets it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+w opens Masking: Select Subject or Select Sky make a mask, then the sliders change only that part. O shows the mask in color.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Q opens the Remove tool for spots and objects. Its generative AI option needs the internet; Remove, Heal and Clone work offline.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copy edits with ctrl+shift+c and paste them on another photo with ctrl+shift+v; a window asks which settings to take.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To give many photos the same edit: edit one, select it first and then the others, press Sync in Develop and choose the settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Presets are in the left panel of Develop; pointing at one previews it, and the Amount slider makes it weaker or stronger.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A virtual copy (ctrl+') gives a second version of the edit without a second file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A snapshot (ctrl+n in Develop) stores the present state of the edit under a name; in Library the same keys make a collection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+e sends the photo to Photoshop; choose to edit a copy with the Lightroom adjustments, or the edits are not included.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After Photoshop, save there with ctrl+s and not under another name, so that the new version comes back into the catalog.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export (ctrl+shift+e) works on the selected photos: check how many are selected before you start.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the export window, Resize to Fit sets the largest size and Limit File Size To the largest file.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a file with this name exists, choose a new name for the exported file in the export window, never overwrite.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+alt+shift+e exports again with the last settings and shows no window, so check these settings first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Export with Preset has ready settings for JPEG and DNG. For Email opens a message window: that only the user sends.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Panorama is ctrl+m and HDR ctrl+h on several selected photos of the same scene; the result is a new photo in the catalog.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The catalog backup offered when closing holds only the catalog, not the photos: they need their own backup.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the edit tools are locked with a message about a subscription, the plan has ended: only the user can renew it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The photo files can be on a drive that is switched off: then the photo shows as missing. Connect the drive and it is back.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "go_to_library": {
+   "args": [],
+   "needs": {
+    "app": "lightroom"
+   },
+   "lines": [
+    "press ctrl+alt+1",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "library"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_develop": {
+   "args": [],
+   "needs": {
+    "app": "lightroom"
+   },
+   "lines": [
+    "press ctrl+alt+2",
+    "wait 3"
+   ],
+   "after": {
+    "screen": "develop"
+   },
+   "changes": "none",
+   "note": "Opens the photo that is selected now.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_export": {
+   "args": [],
+   "needs": {
+    "app": "lightroom"
+   },
+   "lines": [
+    "press ctrl+shift+e",
+    "wait for \"Export To\" 15"
+   ],
+   "after": {
+    "screen": "export"
+   },
+   "changes": "none",
+   "note": "Select the photos first. Nothing is exported until Export is pressed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_import": {
+   "args": [],
+   "needs": {
+    "app": "lightroom"
+   },
+   "lines": [
+    "press ctrl+shift+i",
+    "wait for \"Destination\" 30"
+   ],
+   "after": {
+    "screen": "import"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_collection": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "lightroom",
+    "screen": "library"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait for \"Create Collection\" 10",
+    "type \"{name}\"",
+    "click @\"Create\"",
+    "wait gone \"Create Collection\" 10"
+   ],
+   "after": {
+    "see": "{name}",
+    "gone": "Create Collection"
+   },
+   "changes": "document",
+   "note": "With photos selected, Include selected photos puts them in at once.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Import photos from a camera card",
+   "needs": "the card or folder; where to keep them",
+   "steps": [
+    {
+     "do": "Press ctrl+shift+i",
+     "check": "the import window opens"
+    },
+    {
+     "do": "Choose the card on the left under Source",
+     "check": "its photos show in the middle"
+    },
+    {
+     "do": "Choose Copy at the top",
+     "check": "the right side shows a destination"
+    },
+    {
+     "do": "Tick Don't Import Suspected Duplicates and check the ticked photos",
+     "check": "only new photos are ticked"
+    },
+    {
+     "do": "Set the folder under Destination",
+     "check": "the folder is the wanted one"
+    },
+    {
+     "do": "Press Import and wait for the progress bar at the top left",
+     "check": "the new photos show in the grid"
+    }
+   ],
+   "usual_mistake": "Choosing Add for a memory card: the photos are missing as soon as the card is out.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Edit a photo to look better",
+   "needs": "the photo; the wished look",
+   "steps": [
+    {
+     "do": "Select the photo and press D",
+     "check": "the photo shows large with sliders on the right"
+    },
+    {
+     "do": "Press ctrl+u for automatic tone",
+     "check": "the sliders moved"
+    },
+    {
+     "do": "Correct Exposure, then Highlights and Shadows",
+     "check": "no important part is pure white or black"
+    },
+    {
+     "do": "Set the white balance with Temp until white things look white",
+     "check": "skin and white look natural"
+    },
+    {
+     "do": "Raise Vibrance a little",
+     "check": "colors are fresh, not loud"
+    },
+    {
+     "do": "Press Y to compare before and after",
+     "check": "the new version is better"
+    }
+   ],
+   "usual_mistake": "Pushing every slider far: the photo looks artificial.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give many photos the same edit",
+   "needs": "the photos",
+   "steps": [
+    {
+     "do": "Edit one photo completely in Develop",
+     "check": "it looks right"
+    },
+    {
+     "do": "Select it first in the Filmstrip, then ctrl+click or shift+click the others",
+     "check": "the edited one is highlighted brightest"
+    },
+    {
+     "do": "Press Sync",
+     "check": "a window with a list of settings opens"
+    },
+    {
+     "do": "Tick what should be the same; leave crop and spot removal out",
+     "check": "the ticks are right"
+    },
+    {
+     "do": "Press Synchronize",
+     "check": "all thumbnails change"
+    },
+    {
+     "do": "Look at a few of them and correct brightness one by one",
+     "check": "no photo is too dark or too bright"
+    }
+   ],
+   "usual_mistake": "Selecting another photo last or first: its settings are then copied to all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export photos for sharing",
+   "needs": "which photos; largest size; folder",
+   "steps": [
+    {
+     "do": "In the grid select the photos",
+     "check": "the number of selected photos is right"
+    },
+    {
+     "do": "Press ctrl+shift+e",
+     "check": "the export window opens"
+    },
+    {
+     "do": "Set Export To to Hard Drive and a new subfolder",
+     "check": "the folder name shows"
+    },
+    {
+     "do": "Set Image Format JPEG, color space sRGB",
+     "check": "both are shown"
+    },
+    {
+     "do": "Tick Resize to Fit and give the long edge in pixels, if a size was asked",
+     "check": "the number is right"
+    },
+    {
+     "do": "Choose a new name for files that already exist, then press Export",
+     "check": "the progress bar ends"
+    },
+    {
+     "do": "Count the files in the folder",
+     "check": "as many as selected"
+    }
+   ],
+   "usual_mistake": "Only one photo is selected although the whole set was wanted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Sort out the best photos",
+   "needs": "the photos",
+   "steps": [
+    {
+     "do": "Open the first photo with E in Library",
+     "check": "it shows large"
+    },
+    {
+     "do": "Press shift+P for good and shift+X for bad photos, arrow keys to skip",
+     "check": "the next photo comes and the flag shows"
+    },
+    {
+     "do": "Press ctrl+l or use the filter bar to show only picks",
+     "check": "only flagged photos are left"
+    },
+    {
+     "do": "Select all with ctrl+a and make a collection with ctrl+n",
+     "check": "the collection shows the same number"
+    },
+    {
+     "do": "Turn the filter off",
+     "check": "all photos are back"
+    }
+   ],
+   "usual_mistake": "Deleting the rejected ones without asking the user: rejected is only a mark.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find photos of a day or a camera",
+   "needs": "date, camera or words",
+   "steps": [
+    {
+     "do": "Choose All Photographs in the Catalog panel",
+     "check": "the count at the bottom is the whole catalog"
+    },
+    {
+     "do": "Press G, then the backslash key",
+     "check": "the filter bar is above the photos"
+    },
+    {
+     "do": "Click Metadata and pick the date or camera in the columns",
+     "check": "only matching photos show"
+    },
+    {
+     "do": "Add Text or stars if there are too many",
+     "check": "the list is short enough"
+    },
+    {
+     "do": "Click None at the end",
+     "check": "all photos are back"
+    }
+   ],
+   "usual_mistake": "Searching while a folder is chosen: only that folder is searched.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change only the sky or the person",
+   "needs": "the photo; the change",
+   "steps": [
+    {
+     "do": "Open the photo in Develop and press shift+w",
+     "check": "the Masking choices show"
+    },
+    {
+     "do": "Choose Select Sky or Select Subject and wait",
+     "check": "the part is covered by a color"
+    },
+    {
+     "do": "Move the sliders of the mask panel, for example Exposure",
+     "check": "only that part changes"
+    },
+    {
+     "do": "Press O to hide the color and look at the edges",
+     "check": "no visible border"
+    },
+    {
+     "do": "Close Masking",
+     "check": "the edit stays"
+    }
+   ],
+   "usual_mistake": "Using the sliders of the Basic panel instead: they change the whole photo.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Remove spots or an object",
+   "needs": "what to remove",
+   "steps": [
+    {
+     "do": "Open the photo in Develop and press Q",
+     "check": "the tool's options show on the right"
+    },
+    {
+     "do": "Set the size a little larger than the spot",
+     "check": "the circle covers it"
+    },
+    {
+     "do": "Click the spot, or paint over the object",
+     "check": "the area is filled"
+    },
+    {
+     "do": "Zoom in with Z and look",
+     "check": "no repeated pattern shows"
+    },
+    {
+     "do": "If it looks wrong, choose another variation or move the source",
+     "check": "it looks natural"
+    },
+    {
+     "do": "Press Q again",
+     "check": "the tool is closed"
+    }
+   ],
+   "usual_mistake": "Painting too small: a dark edge stays.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Edit a photo further in Photoshop",
+   "needs": "the photo; what to do there",
+   "steps": [
+    {
+     "do": "Select the photo and press ctrl+e",
+     "check": "a question or Photoshop opens"
+    },
+    {
+     "do": "For JPEG, TIFF or PSD choose Edit a Copy with Lightroom Classic Adjustments",
+     "check": "Photoshop shows the edited look"
+    },
+    {
+     "do": "Do the work in Photoshop",
+     "check": "the change is visible"
+    },
+    {
+     "do": "Save there with ctrl+s and close it",
+     "check": "Photoshop has no open document"
+    },
+    {
+     "do": "Go back to Library",
+     "check": "a second photo with the change is beside the first"
+    }
+   ],
+   "usual_mistake": "Using Save As with another name in Photoshop: the result does not come back by itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find missing photos again",
+   "needs": "where the photos are now",
+   "steps": [
+    {
+     "do": "Choose Library > Find All Missing Photos",
+     "check": "the missing photos show in the grid"
+    },
+    {
+     "do": "Check that the drive with the photos is connected",
+     "check": "the drive is in File Explorer"
+    },
+    {
+     "do": "Click the warning icon on one photo",
+     "check": "the last known place shows"
+    },
+    {
+     "do": "Press Locate, choose the file and tick Find nearby missing photos",
+     "check": "the icon is gone"
+    },
+    {
+     "do": "Repeat for other folders",
+     "check": "no missing photos are left"
+    }
+   ],
+   "usual_mistake": "Importing the photos again: that makes new entries without the edits.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

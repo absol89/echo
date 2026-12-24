@@ -10,6 +10,6 @@ def test_questions_want_an_answer():
 
 
 def test_plain_actions_do_not():
-    assert not asks_answer("Open Edge and look up the Ray-Ban Meta glasses on Wikipedia")
+    assert not asks_answer("Open Edge and look up the Eiffel Tower on Wikipedia")
     assert not asks_answer("Create a new folder on my Desktop called Echo Test")
     assert not asks_answer("Show me the weather in Madrid in Edge")

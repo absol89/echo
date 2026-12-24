@@ -1,0 +1,741 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "adobe audition",
+ "name": "Adobe Audition",
+ "seen_version": null,
+ "docs_version": "Adobe Audition online help (read December 2026; pages dated between about 6 months and several years)",
+ "note": "Shortcuts are the defaults on Windows and can be changed in Edit > Keyboard Shortcuts. Many keys work only in the Waveform Editor. The program was not at hand, so no dialog labels beyond those in the help are given.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Adobe Audition",
+    "menu Multitrack",
+    "menu Effects",
+    "menu Favorites"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "match_loudness": {
+   "kind": "page",
+   "mark": [
+    "tab Match Loudness",
+    "button Scan",
+    "button Run"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "diagnostics": {
+   "kind": "page",
+   "mark": [
+    "tab Diagnostics",
+    "button Scan",
+    "button Repair All"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "convert_sample_type": {
+   "kind": "dialog",
+   "mark": [
+    "window Convert Sample Type",
+    "text Sample Rate"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Window",
+    "item Match Loudness"
+   ],
+   "to": "match_loudness",
+   "names": {
+    "en": [
+     "Window",
+     "Match Loudness"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Window",
+    "item Diagnostics"
+   ],
+   "to": "diagnostics",
+   "names": {
+    "en": [
+     "Window",
+     "Diagnostics"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Convert Sample Type..."
+   ],
+   "key": "shift+t",
+   "to": "convert_sample_type",
+   "names": {
+    "en": [
+     "Edit",
+     "Convert Sample Type..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Audition has two editors: Waveform changes one sound file itself, Multitrack arranges many clips. Look which is in front first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "1 switches between the Waveform and the Multitrack Editor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Waveform edits become permanent when the file is saved; until then undo takes them back. Work on a copy of the original.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Multitrack edits never touch the source files, so clips can always be brought back to their full length.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A session file (.sesx) holds no sound, only where the files are: keep it in one folder with them and never send it alone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Double-click a clip in the Multitrack Editor to open its file in the Waveform Editor; changes there touch the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "All files of one session must have the same sample rate: choose the rate when making the session.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For a podcast 44100 Hz is the advised rate, 48000 Hz when it goes with video.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Space starts and stops playback.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Equal and minus zoom in and out in time; with alt they zoom the height.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "m puts a marker at the playhead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit > Keyboard Shortcuts shows all keys; its Default Set brings the original ones back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+p takes a noise print from the selection, in the Waveform Editor only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Noise print: select at least half a second of pure noise; if Capture Noise Print is grey, the selection is too short.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After the noise print select all that shall be cleaned, open Noise Reduction (process) and apply.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Noise Reduction is for steady noise such as hum, hiss or fans; clicks need DeClicker or the healing brush.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Raise Noise Reduction and Reduce By little by little; too much damages the voice.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Adaptive Noise Reduction needs no noise print: it learns from the first seconds, so begin the selection with noise only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Adaptive Noise Reduction works well with Reduce By between 6 and 30 dB.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "DeReverb lessens the echo of a room; the result can be quieter, which Auto Gain or the output gain evens out.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Effects with the word process work only in the Waveform Editor, one at a time, and are not in the Effects Rack.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Waveform Editor the Effects Rack changes nothing for good until Apply is pressed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The power button of the rack compares the sound with and without effects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Effects Rack holds up to 16 effects; a whole chain can be saved as a rack preset.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Multitrack a clip and a track each have their own Effects Rack: choose Clip Effects or Track Effects at its top first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pre-render Track lowers the load when playback stutters because of many effects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Diagnostics: choose the effect, press Scan, then Repair, Delete or Mark what was found.",
+   "screen": "diagnostics",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Diagnostics can find and delete silence, which shortens a recording with long pauses.",
+   "screen": "diagnostics",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "DeClicker: a lower threshold finds more clicks, but also takes wanted sound; it begins at 30.",
+   "screen": "diagnostics",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Spot Healing Brush repairs single clicks at once; its selection may be at most 4 seconds.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Match Loudness: drag files into the panel, Scan, choose the standard in Match To, then Run.",
+   "screen": "match_loudness",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "EBU R128 aims at -23 LUFS; for podcasts Adobe advises about -18 LUFS, between -20 and -16.",
+   "screen": "match_loudness",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clip > Split cuts the selected clips at the playhead; with nothing selected, all clips there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Razor tool has a mode for the clip clicked and one for all clips; shift switches between them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Where clips overlap without a crossfade only the upper one is heard.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fades: drag the small squares at the top corners of a clip; overlapping clips on one track get a crossfade.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clip gain in the Properties panel is separate from the volume of the track.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift with a click on Mute, Solo or Arm for Record sets it for all tracks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+comma and alt+period nudge the selected clip left and right.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One finished sound file from a session: File > Export > Multitrack Mixdown. Saving the session makes none.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A mixdown has the volume, pan and effects as they are at that moment: listen to the whole session first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Multitrack > Bounce to New Track joins clips to a new track inside the session.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save As asks for name, place, format, sample type and format settings: change the settings before pressing OK.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Convert Sample Type (shift+t) really changes the rate; Interpret Sample Rate only plays it differently.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Open Append puts another file at the end of the present one or in a new one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save All Audio as Batch Process and the Batch Process panel do the same work on many open files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Essential Sound first wants a type, such as Dialogue or Music; only then its tools for that sound show.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For an MP3 copy: File > Export > File, choose MP3 Audio as format; Change beside Format Settings sets the bitrate.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/audition/using/saving-exporting-files1.html"
+  },
+  {
+   "text": "File > Save Selection As saves only the selected part of the sound as a new file.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/audition/using/saving-exporting-files1.html"
+  }
+ ],
+ "programs": {
+  "open_file": {
+   "does": "Opens one sound file or session. path is the full path, name the file name",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "adobe audition"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Open...\"",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"{name}\" 20"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_match_loudness": {
+   "does": "Shows the Match Loudness panel; changes nothing",
+   "args": [],
+   "needs": {
+    "app": "adobe audition"
+   },
+   "lines": [
+    "click @\"Window\"",
+    "click @\"Match Loudness\"",
+    "wait for \"Scan\" 5"
+   ],
+   "after": {
+    "see": [
+     "Match Loudness",
+     "Scan"
+    ]
+   },
+   "changes": "none",
+   "note": "If the panel was open already, the click may close it: then run it again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_diagnostics": {
+   "does": "Shows the Diagnostics panel; changes nothing",
+   "args": [],
+   "needs": {
+    "app": "adobe audition"
+   },
+   "lines": [
+    "click @\"Window\"",
+    "click @\"Diagnostics\"",
+    "wait for \"Scan\" 5"
+   ],
+   "after": {
+    "see": [
+     "Diagnostics",
+     "Scan"
+    ]
+   },
+   "changes": "none",
+   "note": "If the panel was open already, the click may close it: then run it again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "scan_loudness": {
+   "does": "Measures the files that are in the Match Loudness panel; changes nothing",
+   "args": [],
+   "needs": {
+    "screen": "match_loudness"
+   },
+   "lines": [
+    "click @\"Scan\"",
+    "wait for \"LUFS\" 60"
+   ],
+   "after": {
+    "see": "LUFS"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_convert_sample_type": {
+   "does": "Opens the box for sample rate and channels; changes nothing yet",
+   "args": [],
+   "needs": {
+    "app": "adobe audition"
+   },
+   "lines": [
+    "press shift+t",
+    "wait for \"Convert Sample Type\" 5"
+   ],
+   "after": {
+    "screen": "convert_sample_type"
+   },
+   "changes": "none",
+   "note": "Works only in the Waveform Editor.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Clean steady noise from a voice",
+   "needs": "A recording with half a second or more of only noise",
+   "steps": [
+    {
+     "do": "Open the file and look that it is in the Waveform Editor",
+     "check": "One big wave shows"
+    },
+    {
+     "do": "Save it under a new name",
+     "check": "The new name is on the tab"
+    },
+    {
+     "do": "Select a part with only noise",
+     "check": "No speech is in it"
+    },
+    {
+     "do": "Press shift+p",
+     "check": "The noise print is taken without a warning"
+    },
+    {
+     "do": "Select the whole file",
+     "check": "All is highlighted"
+    },
+    {
+     "do": "Open Noise Reduction (process) and listen with moderate values",
+     "check": "Noise is lower and the voice natural"
+    },
+    {
+     "do": "Apply and listen again",
+     "check": "The file is cleaner"
+    },
+    {
+     "do": "Save",
+     "check": "The mark for changes at the name is gone"
+    }
+   ],
+   "usual_mistake": "Taking the noise print and applying to the same short selection only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring several files to the same loudness",
+   "needs": "The files and the target, such as a podcast",
+   "steps": [
+    {
+     "do": "Open Match Loudness from the Window menu",
+     "check": "The panel shows"
+    },
+    {
+     "do": "Drag copies of the files into it",
+     "check": "They are listed"
+    },
+    {
+     "do": "Press Scan",
+     "check": "Each file shows its present loudness"
+    },
+    {
+     "do": "Choose the standard in Match To and look at the target",
+     "check": "The right LUFS value shows"
+    },
+    {
+     "do": "Press Run",
+     "check": "Each file shows the new value"
+    },
+    {
+     "do": "Save or export under new names",
+     "check": "The new files are there"
+    }
+   ],
+   "usual_mistake": "Running it on the only copy of the originals.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Mix a podcast from voice and music",
+   "needs": "Voice files, music and a name",
+   "steps": [
+    {
+     "do": "Make a new multitrack session with the podcast template in a new folder",
+     "check": "Named tracks show"
+    },
+    {
+     "do": "Import the files",
+     "check": "They are in the Files panel"
+    },
+    {
+     "do": "Drag voices and music to their own tracks",
+     "check": "Each is on its own track"
+    },
+    {
+     "do": "Move the clips and set fades at the corners",
+     "check": "Starts and ends are soft"
+    },
+    {
+     "do": "Lower the music where there is speech",
+     "check": "Words can be understood"
+    },
+    {
+     "do": "Play it whole once",
+     "check": "Nothing is missing"
+    },
+    {
+     "do": "Export the mixdown of the entire session under a new name",
+     "check": "One sound file is in the folder"
+    }
+   ],
+   "usual_mistake": "Saving only the session, which others cannot play.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take clicks out of a recording",
+   "needs": "The recording in the Waveform Editor",
+   "steps": [
+    {
+     "do": "Open Diagnostics and choose DeClicker",
+     "check": "Threshold and Scan show"
+    },
+    {
+     "do": "Press Scan",
+     "check": "A list of found clicks shows"
+    },
+    {
+     "do": "Listen to some of them",
+     "check": "They really are clicks"
+    },
+    {
+     "do": "Press Repair All",
+     "check": "The list shows them as repaired"
+    },
+    {
+     "do": "Listen to the voice",
+     "check": "S and T sounds are still clear"
+    },
+    {
+     "do": "Save under a new name",
+     "check": "The new file is there"
+    }
+   ],
+   "usual_mistake": "A very low threshold, which repairs parts of the speech.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Shorten the pauses",
+   "needs": "A recording in the Waveform Editor",
+   "steps": [
+    {
+     "do": "Save it under a new name",
+     "check": "The new name is on the tab"
+    },
+    {
+     "do": "Open Diagnostics and choose the effect for deleting silence",
+     "check": "Its settings show"
+    },
+    {
+     "do": "Press Scan",
+     "check": "The found pauses are listed"
+    },
+    {
+     "do": "Look at some in the wave",
+     "check": "They hold no speech"
+    },
+    {
+     "do": "Press Delete for those or for all",
+     "check": "The file is shorter"
+    },
+    {
+     "do": "Listen to some joins",
+     "check": "No word is cut"
+    }
+   ],
+   "usual_mistake": "Deleting before looking at what was found.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Join two recordings",
+   "needs": "The two files and their order",
+   "steps": [
+    {
+     "do": "Open the first file",
+     "check": "Its wave shows"
+    },
+    {
+     "do": "Use Open Append and the choice To New or To Current",
+     "check": "A file choice opens"
+    },
+    {
+     "do": "Choose the second file",
+     "check": "Its sound stands after the first"
+    },
+    {
+     "do": "Listen over the join",
+     "check": "The change is clean"
+    },
+    {
+     "do": "Save as a new file",
+     "check": "The new file has both"
+    }
+   ],
+   "usual_mistake": "Saving over the first original.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Split and tidy clips in a session",
+   "needs": "A session",
+   "steps": [
+    {
+     "do": "Put the playhead where to cut and select the clip",
+     "check": "The clip is highlighted"
+    },
+    {
+     "do": "Use Clip > Split",
+     "check": "The clip is two clips"
+    },
+    {
+     "do": "Delete the part that is not wanted",
+     "check": "A gap shows"
+    },
+    {
+     "do": "Move the later clips up to it",
+     "check": "No gap is left"
+    },
+    {
+     "do": "Overlap them a little for a crossfade",
+     "check": "A cross shows at the overlap"
+    },
+    {
+     "do": "Listen",
+     "check": "The join is soft"
+    }
+   ],
+   "usual_mistake": "Splitting with nothing selected, which cuts the clips of all tracks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change the sample rate",
+   "needs": "A file and the wanted rate",
+   "steps": [
+    {
+     "do": "Save the file under a new name",
+     "check": "The new name is on the tab"
+    },
+    {
+     "do": "Press shift+t",
+     "check": "Convert Sample Type opens"
+    },
+    {
+     "do": "Set the rate, for example 48000",
+     "check": "The value shows"
+    },
+    {
+     "do": "Confirm and wait",
+     "check": "The status line shows the new rate"
+    },
+    {
+     "do": "Play it",
+     "check": "Pitch and speed are as before"
+    }
+   ],
+   "usual_mistake": "Using Interpret Sample Rate, which makes the sound faster or slower.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

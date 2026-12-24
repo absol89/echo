@@ -29,8 +29,8 @@ def test_foreground_ignores_editor_dirty_markers_but_catches_real_title_changes(
     "text, expected_url",
     [
         (
-            "Open Edge and look up the Ray-Ban Meta glasses on Wikipedia",
-            "https://en.wikipedia.org/w/index.php?search=Ray-Ban+Meta+glasses",
+            "Open Edge and look up the Eiffel Tower on Wikipedia",
+            "https://en.wikipedia.org/w/index.php?search=Eiffel+Tower",
         ),
         (
             "In Edge, search YouTube for lo-fi hip hop music",
@@ -114,7 +114,7 @@ def test_instant_browser_and_windows_only_guards():
 
 
 def test_owl_plan_supports_up_to_12_lines():
-    text = "\n".join(f'type "line{i}"' for i in range(25))
+    text = "\n".join(f'type "line{i}"' for i in range(50))
     lines, end, said = owl_plan.parse(text)
     assert len(lines) == owl_plan.MAX_LINES
     assert owl_plan.MAX_LINES >= 12

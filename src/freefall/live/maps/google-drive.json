@@ -1,0 +1,766 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "google drive",
+ "site": ["drive.google.com"],
+ "name": "Google Drive (in the browser)",
+ "seen_version": null,
+ "docs_version": "Google Drive on the web, help pages read 2026-12-22 (the site has no version number)",
+ "note": "Runs in a browser tab. Shortcuts are for Windows; in Drive some are two steps, such as alt+c and then f. Sharing, inviting and emptying the trash are never programs.",
+ "screens": {
+  "files": {
+   "kind": "main",
+   "mark": [
+    "button New",
+    "item My Drive",
+    "item Trash",
+    "item Storage"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_folder": {
+   "kind": "dialog",
+   "mark": [
+    "text New folder",
+    "button Create"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "trash": {
+   "kind": "page",
+   "mark": [
+    "button Empty trash",
+    "item Trash"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "files",
+   "how": [
+    "item Trash"
+   ],
+   "to": "trash",
+   "names": {
+    "en": [
+     "Trash"
+    ],
+    "es": [
+     "Papelera"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "enter opens the marked file and ctrl+enter opens it in a new tab.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two-step shortcuts are pressed one after the other: alt+c, then the letter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+c then f makes a folder, t a document, s a spreadsheet and p a presentation.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+c then u uploads a file and i a folder; a Windows file window opens.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "/ puts the cursor in the search field.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f2 changes the name of the marked file.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+m moves the marked files; ctrl+alt+r makes a shortcut to them.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+s puts a star on the marked file or takes it away.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+a opens sharing: do not press it to mark all, that is ctrl+a.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+l copies the address of the marked file.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+p shows a preview and escape closes it.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+v then l changes between list and grid; alt+v then d shows or hides the details.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The delete key puts the marked file in the trash at once; ctrl+z takes the last action back.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+/ shows the list of all shortcuts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Search also looks at the text inside files, not only at names.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "title: before a word looks only at names, for example title:invoice.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "type: limits the kind, for example type:pdf, type:spreadsheet, type:document or type:folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Quotation marks find exact words and a minus sign leaves a word out.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "before: and after: take the date of the last change as year-month-day, such as after:2026-01-31.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "createdbefore: and createdafter: look at the day a file was made.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "owner:me finds the user's own files; to:me finds files that others shared with the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "is:starred finds files with a star and is:trashed files in the trash.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file that vanished from a shared folder may be found with is:unorganized owner:me.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filters such as Type, People and Modified stay until they are removed; look at them when files are missing.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Storage at the left lists files by size, which shows what fills the account.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files in the trash are deleted for good after 30 days.",
+   "screen": "trash",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files in the trash still take up storage and people with access can still open them.",
+   "screen": "trash",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Empty trash deletes everything in it for ever: only the user decides that.",
+   "screen": "trash",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For files of other people the menu says Remove instead of Move to trash.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Everything in a shared folder can be seen by those who may see the folder, so moving a file there shares it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A single file cannot get fewer rights than its folder; put it into another folder instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Editors of a file can also change who has access, unless this was switched off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right click and Download saves the marked files on the PC.",
+   "screen": "files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Google documents can be saved in another format from the document itself: File, Download.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A Word or Excel file opens with a double click and can be edited without converting it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Macros of Office files do not run in Google's editors.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Old versions of a PDF or picture go after 30 days or 100 newer ones, unless Keep forever is chosen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new version is uploaded in More, File information, Manage versions.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files are open without internet only if offline access was switched on before, in Chrome or Edge.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drive for desktop shows the files in Windows Explorer; then normal file commands work on them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With Drive for desktop, changes on the PC also change the files in Drive.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_drive": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://drive.google.com\"",
+    "wait for \"My Drive\" 20"
+   ],
+   "after": {
+    "window": "Google Drive"
+   },
+   "changes": "none",
+   "note": "If a sign-in page shows, only the user signs in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_files": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "window": "Google Drive"
+   },
+   "lines": [
+    "press /",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "press enter",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "note": "text may hold words such as type:pdf or after:2026-01-31. The list of files must have the focus, not a text field.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_folder": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "window": "Google Drive"
+   },
+   "lines": [
+    "press alt+c",
+    "press f",
+    "wait 2",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "click @\"Create\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "file",
+   "note": "Made in the folder that is open. In a shared folder others see it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_upload_window": {
+   "args": [],
+   "needs": {
+    "window": "Google Drive"
+   },
+   "lines": [
+    "press alt+c",
+    "press u",
+    "wait 3"
+   ],
+   "after": {
+    "window": "Open"
+   },
+   "changes": "none",
+   "note": "Opens only the Windows file window; its name depends on the language.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "rename_selected": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "window": "Google Drive"
+   },
+   "lines": [
+    "press f2",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "press enter",
+    "wait 2"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "file",
+   "note": "Exactly one file must be marked. Keep the ending such as .pdf in the name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_move_window": {
+   "args": [],
+   "needs": {
+    "window": "Google Drive"
+   },
+   "lines": [
+    "press ctrl+alt+m",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see": "Move"
+   },
+   "changes": "none",
+   "note": "Mark the files first; choosing the folder is the next step.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "preview_selected": {
+   "args": [],
+   "needs": {
+    "window": "Google Drive"
+   },
+   "lines": [
+    "press ctrl+alt+p",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "window": "Google Drive"
+   },
+   "changes": "none",
+   "note": "escape closes it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "toggle_star": {
+   "args": [],
+   "needs": {
+    "window": "Google Drive"
+   },
+   "lines": [
+    "press ctrl+alt+s",
+    "wait 1"
+   ],
+   "after": {
+    "window": "Google Drive"
+   },
+   "changes": "document",
+   "note": "The same key takes the star away.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "switch_list_grid": {
+   "args": [],
+   "needs": {
+    "window": "Google Drive"
+   },
+   "lines": [
+    "press alt+v",
+    "press l",
+    "wait 1"
+   ],
+   "after": {
+    "window": "Google Drive"
+   },
+   "changes": "app-setting",
+   "note": "The same keys go back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_details": {
+   "args": [],
+   "needs": {
+    "window": "Google Drive"
+   },
+   "lines": [
+    "press alt+v",
+    "press d",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "Google Drive"
+   },
+   "changes": "none",
+   "note": "The same keys hide it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_trash": {
+   "args": [],
+   "needs": {
+    "window": "Google Drive"
+   },
+   "lines": [
+    "click @\"Trash\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "trash"
+   },
+   "changes": "none",
+   "note": "In Spanish Papelera.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_shortcut_list": {
+   "args": [],
+   "needs": {
+    "window": "Google Drive"
+   },
+   "lines": [
+    "press ctrl+/",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "Google Drive"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Find a file whose name is not known",
+   "needs": "what it was about, kind and time",
+   "steps": [
+    {
+     "do": "Open drive.google.com",
+     "check": "My Drive shows at the left"
+    },
+    {
+     "do": "Press / and write a word with type: and after: or before:",
+     "check": "files that fit show"
+    },
+    {
+     "do": "If there are too many, put exact words in quotation marks",
+     "check": "the list is shorter"
+    },
+    {
+     "do": "If there are none, take away one condition after the other",
+     "check": "files show"
+    },
+    {
+     "do": "Try is:trashed",
+     "check": "files in the trash show too"
+    },
+    {
+     "do": "Look at a hit with ctrl+alt+p",
+     "check": "it is the right one"
+    }
+   ],
+   "usual_mistake": "Forgetting a filter from the last search, which still hides files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Upload a file to the right folder",
+   "needs": "the full path and the folder",
+   "steps": [
+    {
+     "do": "Open the folder in Drive",
+     "check": "its name is at the top"
+    },
+    {
+     "do": "Look whether the folder is shared",
+     "check": "the user knows who will see the file"
+    },
+    {
+     "do": "Press alt+c and then u",
+     "check": "a Windows file window opens"
+    },
+    {
+     "do": "Write the full path and open it",
+     "check": "a box shows the progress"
+    },
+    {
+     "do": "Wait until it is finished",
+     "check": "the file is in the list"
+    }
+   ],
+   "usual_mistake": "Closing the tab before the upload has finished.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put files in order in folders",
+   "needs": "the rule, for example one folder for each year",
+   "steps": [
+    {
+     "do": "Read the list of files",
+     "check": "names and number are known"
+    },
+    {
+     "do": "Tell the user the plan",
+     "check": "the user agrees"
+    },
+    {
+     "do": "Make each folder with alt+c and then f",
+     "check": "the folders show"
+    },
+    {
+     "do": "Mark the files for one folder with ctrl and clicks",
+     "check": "only these are marked"
+    },
+    {
+     "do": "Press ctrl+alt+m, choose the folder and Move",
+     "check": "the files are gone from the list"
+    },
+    {
+     "do": "Open the folder",
+     "check": "the number of files is right"
+    },
+    {
+     "do": "Do the same for the other folders",
+     "check": "no file is left over"
+    }
+   ],
+   "usual_mistake": "Moving files into a shared folder: they are then shared as well.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring back a deleted file",
+   "needs": "its name or a word",
+   "steps": [
+    {
+     "do": "Press ctrl+z if it was deleted just now",
+     "check": "the file is back"
+    },
+    {
+     "do": "Else open Trash at the left",
+     "check": "files from the last 30 days show"
+    },
+    {
+     "do": "Find the file and right click it",
+     "check": "a menu with Restore shows"
+    },
+    {
+     "do": "Choose Restore",
+     "check": "it is gone from the trash"
+    },
+    {
+     "do": "Search for its name",
+     "check": "it is in its folder again"
+    }
+   ],
+   "usual_mistake": "Clicking Empty trash, which is at the top of the same page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save files on the PC",
+   "needs": "which files",
+   "steps": [
+    {
+     "do": "Mark them, more than one with ctrl and clicks",
+     "check": "the number of marked files is right"
+    },
+    {
+     "do": "Right click and choose Download",
+     "check": "the browser shows a download"
+    },
+    {
+     "do": "Wait until it is finished",
+     "check": "a new file is in the Downloads folder"
+    },
+    {
+     "do": "Open it",
+     "check": "the content is there"
+    }
+   ],
+   "usual_mistake": "Ignoring a warning about a suspicious file: tell the user first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare sharing a file",
+   "needs": "the file, the exact address, and view, comment or edit",
+   "steps": [
+    {
+     "do": "Mark the file and look at name and place",
+     "check": "it is the right one"
+    },
+    {
+     "do": "Look whether it lies in a folder that is shared already",
+     "check": "the user knows who has access now"
+    },
+    {
+     "do": "Press ctrl+alt+a and write the address",
+     "check": "the right person shows"
+    },
+    {
+     "do": "Choose the right: viewer, commenter or editor",
+     "check": "it is what the user said"
+    },
+    {
+     "do": "Read file, person and right to the user",
+     "check": "the user has heard all three"
+    },
+    {
+     "do": "Stop and ask the user: only the user sends it",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Choosing the first person in the list with a similar name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "See what fills the storage",
+   "needs": "nothing",
+   "steps": [
+    {
+     "do": "Click Storage at the left",
+     "check": "files with their sizes show"
+    },
+    {
+     "do": "Look that the largest are first",
+     "check": "sizes go down"
+    },
+    {
+     "do": "Read the ten largest to the user",
+     "check": "names and sizes are clear"
+    },
+    {
+     "do": "Ask the user which may go",
+     "check": "the user has named them"
+    },
+    {
+     "do": "Move only these to the trash",
+     "check": "they are gone from the list"
+    },
+    {
+     "do": "Say that the space is free only after the trash is emptied",
+     "check": "the user knows it"
+    }
+   ],
+   "usual_mistake": "Emptying the trash without the user looking through it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Replace a PDF and keep its address",
+   "needs": "the file in Drive and the new file",
+   "steps": [
+    {
+     "do": "Mark the file and choose More, File information, Manage versions",
+     "check": "a list of versions opens"
+    },
+    {
+     "do": "Compare the name with the wanted file",
+     "check": "it is the same document"
+    },
+    {
+     "do": "Click Upload new version and choose the new file",
+     "check": "a new line shows at the top"
+    },
+    {
+     "do": "Close the window and open the file",
+     "check": "the new content shows"
+    }
+   ],
+   "usual_mistake": "Uploading it as a second file: old links then still show the old one.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

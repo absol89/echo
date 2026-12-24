@@ -3,7 +3,11 @@
 //! ```text
 //! freefall-windows --fake [--brain ws://127.0.0.1:8765/v1/session] [--text "..."]
 //!                  [--mode dry-run|background|drive] [--private NAME] [--seconds N]
+//!                  [--show-password-managers]
 //! ```
+//!
+//! Password manager windows are blacked out of every frame unless
+//! `--show-password-managers` is given.
 //!
 //! Dry-run is the default. `--fake` uses the fake backends (fixture frame,
 //! scripted accessibility tree, input recorder): nothing on this machine is
@@ -47,6 +51,9 @@ pub struct Args {
     /// Accept the recipients the run names without being asked (real runs
     /// ask in the terminal before the first frame).
     pub yes: bool,
+    /// Send password manager windows as they are (`--show-password-managers`);
+    /// by default every frame blacks them out.
+    pub show_password_managers: bool,
 }
 
 pub fn parse_args(args: &[String]) -> Result<Args, String> {
@@ -63,6 +70,7 @@ pub fn parse_args(args: &[String]) -> Result<Args, String> {
         speak: false,
         serve: false,
         yes: false,
+        show_password_managers: false,
     };
     let mut it = args.iter();
     while let Some(flag) = it.next() {
@@ -79,6 +87,7 @@ pub fn parse_args(args: &[String]) -> Result<Args, String> {
             "--speak" => a.speak = true,
             "--serve" => a.serve = true,
             "--yes" => a.yes = true,
+            "--show-password-managers" => a.show_password_managers = true,
             "--help" | "-h" => return Err(USAGE.into()),
             other => return Err(format!("unknown argument {other}\n{USAGE}")),
         }
@@ -106,7 +115,7 @@ pub fn parse_args(args: &[String]) -> Result<Args, String> {
     Ok(a)
 }
 
-pub const USAGE: &str = "usage: --fake [--brain URL] [--text TEXT | --live [--live-provider SPEC] [--speak] | --serve] [--mode dry-run|background|guide|drive] [--private NAME] [--seconds N] [--yes]
+pub const USAGE: &str = "usage: --fake [--brain URL] [--text TEXT | --live [--live-provider SPEC] [--speak] | --serve] [--mode dry-run|background|guide|drive] [--private NAME] [--seconds N] [--yes] [--show-password-managers]
 drive needs the owner launcher (FREEFALL_OWNER_TOKEN in the environment).";
 const DRIVE_NEEDS_OWNER: &str =
     "drive mode needs the owner launcher: start Freefall with echo-pc\\freefall.ps1 (it sets FREEFALL_OWNER_TOKEN)";
@@ -117,9 +126,10 @@ pub const FAKE_TARGET: TargetBinding = TargetBinding {
     start_time: 1,
 };
 const TASK_TIMEOUT: &str = "timed out before the task ended";
-/// Brain errors that refuse the request itself: the model has no key, or a
-/// scripted demo model was asked to act outside dry-run.
-const REFUSED_REQUEST: [&str; 2] = ["missing_key", "dry_run_only"];
+/// Brain errors that refuse the request itself: the model has no key, a
+/// scripted demo model was asked to act outside dry-run, or the model spec
+/// can never work (a vendor with no model, public #2487).
+const REFUSED_REQUEST: [&str; 3] = ["missing_key", "dry_run_only", "bad_config"];
 /// What a run without `--text` prints: it captured nothing.
 pub const NO_SCREEN_SENT: &str = "connected, no screen sent (no --text: connection check only)";
 /// Printed for a brain this launch did not start: it holds no token we
@@ -277,6 +287,7 @@ pub fn run_with_output(
     // Echo: the launcher is the user's consent to Drive; the brain grants it
     // only to the session that proves the token.
     cfg.drive_consent = a.mode == Mode::Drive && verified;
+    cfg.hide_password_managers = !a.show_password_managers;
     if let Some(name) = &a.private {
         // Select once. Capture still checks the bound instance on every frame.
         let display = if cfg.platform.as_deref() == Some("windows") {
@@ -476,17 +487,82 @@ fn run_live<T: Transport>(
     result
 }
 
+/// In what `Hooks::hotkey` returns, beside the presses: the key is down now.
+pub const HOTKEY_DOWN: u32 = 1 << 31;
+/// A shorter press of the talk key is a tap.
+const TAP: Duration = Duration::from_millis(350);
+/// Push to talk ends by itself after this long, should a release be missed.
+const TALK_LONGEST: Duration = Duration::from_secs(60);
+const TALK_SILENCE_MS: u64 = 1200;
+
+/// RMS of PCM16; None without sound data.
+fn loudness(pcm: &[u8]) -> Option<f64> {
+    let n = pcm.len() / 2;
+    let sum: f64 = pcm.chunks_exact(2).map(|b| (i16::from_le_bytes([b[0], b[1]]) as f64).powi(2)).sum();
+    (n > 0).then(|| (sum / n as f64).sqrt())
+}
+
+/// One spoken request by push to talk.
+struct Talk {
+    began: Instant,
+    /// While a key is held; else up to a pause after speech.
+    hold: bool,
+    open: bool,
+    end: bool,
+    dropped: bool,
+    heard: bool,
+    quiet: Option<Instant>,
+    /// Heard, and not sent yet.
+    waiting: Vec<u8>,
+    /// The brain knows that this is push to talk.
+    told: bool,
+}
+
+impl Talk {
+    fn new(hold: bool, now: Instant) -> Self {
+        Talk { began: now, hold, open: true, end: false, dropped: false, heard: false, quiet: None, waiting: Vec::new(), told: false }
+    }
+
+    fn hear(&mut self, rms: f64, now: Instant) {
+        // Speech is anything louder than this (a quiet room measured 10).
+        const SPEECH_RMS: f64 = 400.0;
+        if rms > SPEECH_RMS {
+            self.heard = true;
+            self.quiet = None;
+        } else if self.heard && self.quiet.is_none() {
+            self.quiet = Some(now);
+        }
+    }
+
+    /// Ends by itself: always after the longest time, and without a held key
+    /// at a pause after speech, or when nothing is said.
+    fn over(&self, now: Instant) -> bool {
+        let quiet = self.quiet.is_some_and(|q| now - q >= Duration::from_millis(1200));
+        now - self.began >= TALK_LONGEST
+            || !self.hold && (quiet || !self.heard && now - self.began >= Duration::from_secs(8))
+    }
+
+    /// Whether there is something to send. With a held key also what was very
+    /// quiet: the brain decides then.
+    fn said(&self) -> bool {
+        !self.dropped && (self.heard || self.hold)
+    }
+}
+
 /// Echo: `--serve`, the Echo service's one long session (as the macOS app
 /// keeps one). Requests, one JSON object per stdin line:
 ///   {"op":"task","text":"..."}   start a task (one at a time)
 ///   {"op":"stop"}                stop the task (the session stays)
-///   {"op":"confirm","confirm_id":"...","approved":true}   the phone's answer
+///   {"op":"confirm","confirm_id":"...","approved":true}   an answer from elsewhere
 ///   {"op":"live","on":true,"speak":false,"provider":null}  Live mode on/off
 ///   {"op":"live_text","text":"..."}  a typed request for Live (Live must be on)
 ///   {"op":"voice","on":true}     voice commands (the hotkey records a request)
 ///   {"op":"forget"}              forget the earlier requests
-///   {"op":"talk"}                record one spoken request now (a mic button)
-///   {"op":"live","on":true,"source":"phone"}  Live with the phone's microphone:
+///   {"op":"talk"}                hear one spoken request now, up to a pause (a mic button)
+///   {"op":"talk","on":true,"hold":true}, {"op":"talk","on":false}  the same for as long
+///   as a key is held; "drop":true with off: it was only a tap. The request
+///   goes to Live, which the service opens for it without a microphone.
+///   {"op":"live","on":true,"source":"phone"}  Live with another client's microphone:
 ///   {"op":"audio","pcm":"<hex>"}  its PCM16 24 kHz mono audio, as it comes
 /// Live with speak on also emits {"ev":"voice_out","pcm":"<hex>"} (the agent's
 /// voice) and {"ev":"interrupted"} when the user talks over it.
@@ -505,16 +581,10 @@ fn run_serve<T: Transport>(
     output: &mut impl FnMut(String),
 ) -> Result<(), String> {
     use serde_json::{Value, json};
-    // Push to talk: speech is anything louder than this RMS (a quiet room
-    // measured 10); a pause this long after speech ends the request.
-    const SPEECH_RMS: f64 = 400.0;
-    const END_PAUSE: Duration = Duration::from_millis(1200);
-    const NOTHING_SAID: Duration = Duration::from_secs(8);
-    const LONGEST: Duration = Duration::from_secs(30);
     let mut voice = false;
     c.action_points = Some(Vec::new());
-    let mut talk = false; // the Echo bar's mic button: one request, voice commands on or off
-    let mut recording: Option<(Instant, bool, Option<Instant>)> = None; // start, heard, quiet since
+    let mut talk: Option<Talk> = None;
+    let mut key_talks = false;
     use std::sync::mpsc::TryRecvError;
     let (tx, rx) = std::sync::mpsc::channel::<String>();
     std::thread::spawn(move || {
@@ -531,7 +601,7 @@ fn run_serve<T: Transport>(
     let mut live = false;
     let mut mic_open = false;
     let mut local_voice = false;
-    let mut phone_audio = false; // Live hears the phone, not this PC's microphone
+    let mut phone_audio = false; // Live hears another client, not this PC's microphone
     let mut seen_confirms = c.confirms.len();
     let mut last_frame: Option<Instant> = None;
     let mut idle_since: Option<Instant> = Some(Instant::now());
@@ -633,14 +703,36 @@ fn run_serve<T: Transport>(
                     c.resume_task()?;
                 }
                 "forget" => c.forget_requests()?,
-                "talk" => talk = true,
+                "talk" if req["on"] == json!(false) => {
+                    if let Some(t) = talk.as_mut() {
+                        t.end = true;
+                        if req["drop"] == json!(true) {
+                            t.dropped = true;
+                        }
+                    }
+                }
+                "talk" if live && !phone_audio => {} // Live hears everything already
+                "talk" => {
+                    if let Some(t) = talk.as_mut().filter(|t| t.open) {
+                        t.end = !t.hold; // the button again: that was all
+                    } else {
+                        match mic.as_mut().map(|m| m.start()) {
+                            Some(Ok(())) => {
+                                talk = Some(Talk::new(req["hold"] == json!(true), Instant::now()));
+                                c.log.push("push to talk: microphone open".into());
+                                c.overlay_label("Listening");
+                                emit(json!({"ev": "voice", "on": voice, "recording": true, "ptt": true}));
+                            }
+                            Some(Err(e)) => emit(json!({"ev": "error", "message": e})),
+                            None => emit(json!({"ev": "error", "message": "no microphone"})),
+                        }
+                    }
+                }
                 "voice" => {
                     voice = req["on"] == json!(true);
-                    if !voice && let Some((_, heard, _)) = recording.take() {
-                        if let Some(m) = mic.as_mut() {
-                            m.stop();
-                        }
-                        let _ = heard;
+                    if !voice && let Some(t) = talk.as_mut() {
+                        t.dropped = true;
+                        t.end = true;
                     }
                     emit(json!({"ev": "voice", "on": voice, "hotkey": hotkey.is_some()}));
                 }
@@ -658,6 +750,10 @@ fn run_serve<T: Transport>(
             Duration::from_millis(20)
         };
         let event = c.pump(poll)?;
+        // Eve's branch: into Echo's log as it happens. A client that is ended from outside never prints the rest.
+        for line in log_lines("log", c.log.drain(..)) {
+            eprintln!("{line}");
+        }
         if let Some(points) = &mut c.action_points {
             for point in points.drain(..) {
                 emit(point);
@@ -756,72 +852,76 @@ fn run_serve<T: Transport>(
             }
             c.send_audio(&pcm)?;
         }
-        // Voice commands: the hotkey starts a recording; a pause after
-        // speech, the hotkey again, or the time limit ends it.
-        let presses = hotkey.as_mut().map_or(0, |h| h());
-        let pressed = (presses > 0 && voice) || std::mem::take(&mut talk);
-        if pressed && !live && !mic_open {
-            if recording.is_none() && task.is_none() {
-                match mic.as_mut().map(|m| m.start()) {
-                    Some(Ok(())) => {
-                        recording = Some((Instant::now(), false, None));
-                        c.overlay_label("Listening");
-                        emit(json!({"ev": "voice", "on": voice, "recording": true}));
-                    }
-                    Some(Err(e)) => emit(json!({"ev": "error", "message": e})),
-                    None => emit(json!({"ev": "error", "message": "no microphone"})),
-                }
-            } else if let Some(r) = recording.as_mut() {
-                r.0 = Instant::now() - LONGEST; // ends below
-            }
+        // Voice commands: the shortcut where the bar does not have it.
+        let keys = hotkey.as_mut().map_or(0, |h| h());
+        let down = keys & HOTKEY_DOWN != 0;
+        if keys & !HOTKEY_DOWN > 0 && voice && !live {
+            emit(json!({"ev": "talk.key", "on": true}));
+            key_talks = true;
         }
-        if let Some((start, heard, quiet)) = recording.as_mut() {
-            let pcm = mic.as_mut().map(|m| m.read()).unwrap_or_default();
-            if !pcm.is_empty() {
-                let n = pcm.len() / 2;
-                let sum: f64 = pcm
-                    .chunks_exact(2)
-                    .map(|b| (i16::from_le_bytes([b[0], b[1]]) as f64).powi(2))
-                    .sum();
-                let rms = (sum / n.max(1) as f64).sqrt();
-                if last_level_at.elapsed() >= Duration::from_millis(65) {
-                    // The cloud grows with your voice while it records, as in Live.
-                    let lvl = ((rms / 3500.0).clamp(0.0, 1.0) * 100.0).round() / 100.0;
-                    if lvl >= 0.03 || last_level_nonzero {
-                        emit(json!({"ev": "voice.level", "level": lvl}));
-                        last_level_nonzero = lvl >= 0.03;
-                        last_level_at = Instant::now();
+        if key_talks && !down {
+            key_talks = false;
+            emit(json!({"ev": "talk.key", "on": false}));
+        }
+        // Push to talk. The microphone is open from the key going down to it
+        // going up, whether the brain is ready or not: what is said before
+        // that waits here.
+        if let Some(t) = talk.as_mut() {
+            if t.open {
+                let pcm = mic.as_mut().map(|m| m.read()).unwrap_or_default();
+                if let Some(rms) = loudness(&pcm) {
+                    if last_level_at.elapsed() >= Duration::from_millis(65) {
+                        // The cloud grows with your voice while it records, as in Live.
+                        let lvl = ((rms / 3500.0).clamp(0.0, 1.0) * 100.0).round() / 100.0;
+                        if lvl >= 0.03 || last_level_nonzero {
+                            emit(json!({"ev": "voice.level", "level": lvl}));
+                            last_level_nonzero = lvl >= 0.03;
+                            last_level_at = Instant::now();
+                        }
                     }
+                    t.hear(rms, Instant::now());
                 }
-                if rms > SPEECH_RMS {
-                    *heard = true;
-                    *quiet = None;
-                } else if *heard && quiet.is_none() {
-                    *quiet = Some(Instant::now());
+                t.waiting.extend_from_slice(&pcm);
+                if t.over(Instant::now()) {
+                    t.end = true;
                 }
-                c.send_audio(&pcm)?;
             }
-            let done = start.elapsed() >= LONGEST
-                || (*heard && quiet.is_some_and(|q| q.elapsed() >= END_PAUSE))
-                || (!*heard && start.elapsed() >= NOTHING_SAID);
-            if done {
-                let said = *heard;
-                recording = None;
+            if t.end && t.open {
+                t.open = false;
                 if let Some(m) = mic.as_mut() {
+                    t.waiting.extend_from_slice(&m.read());
                     m.stop();
                 }
-                if said {
-                    c.end_audio()?;
-                    c.overlay_label("Thinking");
-                } else {
-                    c.finish_overlay(false);
+                if !t.said() {
+                    t.waiting.clear();
                 }
-                emit(json!({"ev": "voice", "on": voice, "recording": false, "heard": said}));
+                c.log.push(format!("push to talk: microphone closed after {:.1} s", t.began.elapsed().as_secs_f64()));
+                emit(json!({"ev": "voice", "on": voice, "recording": false, "heard": t.said(), "ptt": true}));
+            }
+            // A short tap opens the box to type in, so nothing goes out before it is more than that.
+            if live && phone_audio && (!t.open || t.began.elapsed() >= TAP) && !t.waiting.is_empty() {
+                if !t.told {
+                    t.told = true;
+                    c.live_held()?;
+                }
+                c.send_audio(&std::mem::take(&mut t.waiting))?;
+            }
+            if !t.open {
+                if t.waiting.is_empty() {
+                    if t.told {
+                        for _ in 0..TALK_SILENCE_MS / 100 {
+                            c.send_audio(&[0; 4800])?; // the end of the sentence, for whoever listens for a pause
+                        }
+                    }
+                    talk = None;
+                } else if t.began.elapsed() >= TALK_LONGEST + Duration::from_secs(60) {
+                    talk = None; // Live never came on
+                }
             }
         }
         // Frames only while something runs (and a moment after, for the
         // brain's last look); then the capture closes.
-        let active = task.is_some() || live || recording.is_some() || !c.pending_confirms().is_empty();
+        let active = task.is_some() || live || talk.is_some() || !c.pending_confirms().is_empty();
         if active {
             idle_since = None;
         } else if idle_since.is_none() {
@@ -973,6 +1073,25 @@ fn wait_for_task<T: Transport>(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn push_to_talk_ends_with_the_key_or_a_pause() {
+        let now = Instant::now();
+        let s = Duration::from_secs;
+        let mut held = Talk::new(true, now);
+        held.hear(2000.0, now + s(1));
+        held.hear(5.0, now + s(2));
+        assert!(!held.over(now + s(20)), "a pause does not end it while the key is down");
+        assert!(held.over(now + TALK_LONGEST), "a release that was missed does not leave the microphone open");
+        assert!(held.said());
+        held.dropped = true;
+        assert!(!held.said(), "a tap is no request");
+        let mut click = Talk::new(false, now);
+        assert!(!click.over(now + s(7)) && click.over(now + s(8)) && !click.said());
+        click.hear(2000.0, now + s(1));
+        click.hear(5.0, now + s(2));
+        assert!(!click.over(now + s(3)) && click.over(now + s(4)) && click.said());
+    }
 
     #[test]
     fn log_lines_prefix_each_line_and_count_repeats() {
@@ -1287,6 +1406,11 @@ mod tests {
                 "freefall-linux/0.2",
                 "dry_run_only",
                 "The demo model only runs in dry run.",
+            ),
+            (
+                "freefall-windows/0.2",
+                "bad_config",
+                "provider spec 'gemini' needs a model, e.g. gemini:<model>",
             ),
         ];
         for (client, code, message) in cases {

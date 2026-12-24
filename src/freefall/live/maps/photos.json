@@ -1,0 +1,921 @@
+{
+ "format": 1,
+ "app": "photos",
+ "title": "Microsoft Photos",
+ "seen_version": "2608.1401.21.0 (names in English and Spanish); support pages read 2026-12",
+ "docs_version": "release notes to 2611.1401.6.0 (15 December 2026); support pages read 2026-12-22; names from 2608.1401.21.0",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "viewer": {
+   "kind": "main",
+   "mark": [
+    "button Edit|Editar",
+    "button Rotate|Girar",
+    "button Delete|Eliminar",
+    "button File info|Información del archivo"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "editor": {
+   "kind": "page",
+   "mark": [
+    "button Save options|Opciones para guardar",
+    "button Crop|Recortar",
+    "button Enhance|Mejorar",
+    "button Stylize|Estilizar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "resize": {
+   "kind": "dialog",
+   "mark": [
+    "text Resize|Cambiar tamaño",
+    "field Width|Ancho",
+    "field Height|Altura",
+    "radio Percentage|Porcentaje"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "leave_question": {
+   "kind": "dialog",
+   "mark": [
+    "text Leave without saving?|¿Salir sin guardar?",
+    "button Cancel|Cancelar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "viewer",
+   "how": [
+    "button Edit"
+   ],
+   "names": {
+    "en": [
+     "Edit"
+    ],
+    "es": [
+     "Editar"
+    ]
+   },
+   "key": "ctrl+e",
+   "any_language": true,
+   "to": "editor",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "viewer",
+   "how": [
+    "button Resize image"
+   ],
+   "names": {
+    "en": [
+     "Resize image"
+    ],
+    "es": [
+     "Cambiar el tamaño de la imagen"
+    ]
+   },
+   "to": "resize",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Photos has two parts: Gallery for all pictures and the viewer for one picture; most buttons are in the viewer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Left and right arrow go to the previous and next photo in the same folder.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+e opens the editor; the viewer itself cannot crop or filter.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Editing tools are in four groups: Crop, Enhance, Repair and Stylize.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the editor, Save writes over the original photo; Save as copy under Save options makes a new file.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Leaving the editor with changes asks Leave without saving?; Cancel goes back to the photo and its changes.",
+   "screen": "leave_question",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Revert takes back every change at once, Undo only the last one.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Crop also holds straighten, rotate, flip and the aspect ratios such as Square or Original.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The size in pixels is not in the editor: use Resize image in the viewer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Resize image works in pixels or by percentage and can also change quality and file type.",
+   "screen": "resize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With Maintain aspect ratio on in Resize, one side is enough: the other one follows.",
+   "screen": "resize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Zooming changes only the view, never the photo; ctrl+0 fits the photo to the window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 shows the photo in its real size.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Brightness, exposure, contrast, highlights and shadows are in Enhance under Light.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saturation, warmth, tint and sharpness are in Enhance under Color.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Auto enhance improves a photo with one click; the Intensity slider sets how strong it is.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Blurring, removing or replacing the background is in Enhance under Background, not in Repair.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After removing a background, save as PNG; plain Save gives it a white background.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Unwanted objects are removed with Repair, then Remove objects: brush over the object or circle it.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filters are in Stylize, with an Intensity slider for the filter that is chosen.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Super Resolution in Repair exists only on Copilot+ PCs.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Restyle needs a Microsoft account and the internet; Background, Relight and Remove objects need neither.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+r turns the photo 90 degrees clockwise in the viewer.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+enter or File info shows name, date, size in pixels, file size and folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f5 starts the slideshow and f11 shows the photo in full screen.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The key l alone adds the open photo to the favourites.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Set as background changes the user's desktop: use it only when that was asked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Videos are edited in Clipchamp: trimming, joining clips, text, music and effects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Photos can show pictures from OneDrive and iCloud too, so a picture in Gallery may not be a file on this PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copy as path in the viewer (ctrl+shift+c) copies where the file is, not the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Newer versions save an edited HEIC photo as HEIC again; an older app asks for a copy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In File Explorer a right click, Open with, Photo Viewer opens a picture here when another app is the default.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the viewer Filmstrip is at the lower left and the zoom slider at the lower right.",
+   "screen": "viewer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Info in the viewer's toolbar opens the panel with name, date, size in pixels, file size, folder and histogram.",
+   "screen": "viewer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Info panel also has Resize image, Copy as path, Visual Search and Open Location.",
+   "screen": "viewer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Info shows the camera and a map only when the photo holds these data.",
+   "screen": "viewer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Print, Share, Slideshow and Open with are in the viewer, not in the editor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text on a photo: the pen icon at the upper left of the viewer opens markup, which has a Text tool from version 2611 on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If markup has no Text tool the app is older than version 2611; Paint can write on a picture instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Crop has a Straighten slider for a crooked horizon and ready shapes for social networks.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Vignette, dark or light corners, is in Enhance under Light.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Relight in Enhance has the presets Softbox, Classic portrait, Dramatic, Golden hour and Cyberpunk.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Relight can place up to three lights with their own brightness, softness and colour; all aim at one focus point.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Background finds the subject by itself; the Background brush tool corrects what it marked wrongly.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Replace in Background puts one plain colour behind the subject, not another picture.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Super Resolution enlarges 1x to 8x and shows a slider to compare before and after.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Restyle is in Stylize and needs a style that is chosen from a list.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Gallery shows photos of this PC, OneDrive and iCloud in one timeline; filters choose the place, type or favourites.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Gallery search understands descriptions such as a picnic by the lake, mainly for photos in OneDrive.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On Copilot+ PCs the described search also works for indexed photos in the Pictures folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Albums and People are for photos in OneDrive; photos that are only on the PC are sorted in folders.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "iCloud photos show only after iCloud for Windows was set up with Photos switched on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text in a photo can be marked and copied when the app finds it; ctrl+a marks all of it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The viewer opens JPEG, PNG, HEIC, WebP, SVG and HDR pictures; some need an extra codec.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings has a choice Never, Always or Ask for a visible mark on pictures made or changed by AI; it is off at first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The app was redesigned in autumn 2026 and is given out in steps; if a named button is missing, look at the version first.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_editor": {
+   "args": [],
+   "needs": {
+    "screen": "viewer"
+   },
+   "lines": [
+    "press ctrl+e",
+    "wait 3"
+   ],
+   "after": {
+    "screen": "editor"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_photo_as": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "viewer"
+   },
+   "lines": [
+    "press ctrl+s",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 10"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": [
+     "Confirm Save As",
+     "File name"
+    ]
+   },
+   "changes": "file",
+   "note": "A new file; the original stays.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_edit_as_copy": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Save options\"",
+    "click @\"Save as copy\"",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 10"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": [
+     "Confirm Save As",
+     "File name"
+    ]
+   },
+   "changes": "file",
+   "note": "Keeps the original photo.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_edit_as_copy_es": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Opciones para guardar\"",
+    "click @\"Guardar como copia\"",
+    "wait for \"Nombre\" 10",
+    "press alt+m",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Guardar\"",
+    "wait gone \"Tipo\" 10"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": [
+     "Confirmar Guardar como"
+    ]
+   },
+   "changes": "file",
+   "note": "The same for Windows in Spanish.",
+   "ui_language": "es",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "prepare_resize_width": {
+   "args": [
+    "width"
+   ],
+   "needs": {
+    "screen": "viewer"
+   },
+   "lines": [
+    "click @\"Resize image\"",
+    "wait for \"Percentage\" 5",
+    "click @\"Pixels\"",
+    "fill \"Width\" \"{width}\""
+   ],
+   "after": {
+    "screen": "resize",
+    "equals": {
+     "field Width": "{width}"
+    }
+   },
+   "changes": "none",
+   "note": "Fills the window only; what Save does next with the original is not known yet. If the button is not visible it may be behind the menu with three dots.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_background_tools": {
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Enhance\"",
+    "wait 1",
+    "click @\"Background\"",
+    "wait for \"Blur\" 15"
+   ],
+   "after": {
+    "see": [
+     "Blur",
+     "Remove",
+     "Replace"
+    ]
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_filters": {
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Stylize\"",
+    "wait 1",
+    "click @\"Filters\"",
+    "wait for \"Intensity\" 5"
+   ],
+   "after": {
+    "see": "Intensity"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_object_removal": {
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Repair\"",
+    "wait for \"Remove objects\" 5",
+    "click @\"Remove objects\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "editor",
+    "see": "Remove objects"
+   },
+   "changes": "none",
+   "note": "The brush is then moved by hand or by dragging.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "flip_horizontal": {
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Crop\"",
+    "wait for \"Flip horizontal\" 5",
+    "click @\"Flip horizontal\""
+   ],
+   "after": {
+    "see": "Flip horizontal",
+    "screen": "editor"
+   },
+   "changes": "document",
+   "note": "The check sees only that the tool is open; look at the photo. Nothing is saved.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Crop and straighten a photo",
+   "needs": "The photo and what should stay in it",
+   "steps": [
+    {
+     "do": "Open the photo and press ctrl+e",
+     "check": "Crop, Enhance, Repair and Stylize show"
+    },
+    {
+     "do": "Choose Crop",
+     "check": "A frame with corners is on the photo"
+    },
+    {
+     "do": "Move the Straighten slider",
+     "check": "The horizon is level"
+    },
+    {
+     "do": "Choose an aspect ratio if one is needed",
+     "check": "The frame has this shape"
+    },
+    {
+     "do": "Drag the corners",
+     "check": "Only the wanted part is inside"
+    },
+    {
+     "do": "Open Save options and choose Save as copy with a new name",
+     "check": "The new file exists and the original is unchanged"
+    }
+   ],
+   "usual_mistake": "Pressing Save, which writes over the original",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a dark photo brighter",
+   "needs": "The photo",
+   "steps": [
+    {
+     "do": "Open it and press ctrl+e",
+     "check": "The editor opens"
+    },
+    {
+     "do": "Choose Enhance and try Auto enhance",
+     "check": "The photo changes"
+    },
+    {
+     "do": "Set the Intensity slider",
+     "check": "It looks natural"
+    },
+    {
+     "do": "If that is not enough undo it, open Light and raise Shadows, then Exposure",
+     "check": "Dark parts show detail"
+    },
+    {
+     "do": "Look at bright parts such as the sky",
+     "check": "They are not plain white"
+    },
+    {
+     "do": "Choose Save as copy under Save options",
+     "check": "The new file exists"
+    }
+   ],
+   "usual_mistake": "Raising only Brightness until the sky is white",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Blur or remove what is behind a person",
+   "needs": "A photo with a clear subject",
+   "steps": [
+    {
+     "do": "Open it, press ctrl+e and choose Enhance, then Background",
+     "check": "The background is marked"
+    },
+    {
+     "do": "Correct the marks with the Background brush tool",
+     "check": "Hair and hands are not marked"
+    },
+    {
+     "do": "Choose Blur, Remove or Replace",
+     "check": "The photo shows the effect"
+    },
+    {
+     "do": "For Remove choose Save as copy and PNG",
+     "check": "The file ends in .png"
+    },
+    {
+     "do": "For the others choose Save as copy",
+     "check": "The new file exists"
+    }
+   ],
+   "usual_mistake": "Saving a removed background as JPEG, which makes it white",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Erase an unwanted object or person from a photo",
+   "needs": "What should vanish",
+   "steps": [
+    {
+     "do": "Open the photo and press ctrl+e",
+     "check": "The editor opens"
+    },
+    {
+     "do": "Choose Repair, then Remove objects",
+     "check": "A brush is ready"
+    },
+    {
+     "do": "Brush over the object or draw a circle around it, with its shadow",
+     "check": "It is replaced by background"
+    },
+    {
+     "do": "Zoom in on the place",
+     "check": "No smear or half object is left"
+    },
+    {
+     "do": "If it looks wrong use Undo and mark it again",
+     "check": "It looks natural"
+    },
+    {
+     "do": "Choose Save as copy",
+     "check": "The new file exists"
+    }
+   ],
+   "usual_mistake": "Marking far more than the object",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Resize a photo to a smaller file",
+   "needs": "The size in pixels or percent",
+   "steps": [
+    {
+     "do": "Copy the file first and open the copy in the viewer",
+     "check": "The name in the title is the copy's"
+    },
+    {
+     "do": "Open Info and choose Resize image",
+     "check": "The window Resize opens"
+    },
+    {
+     "do": "Choose Pixels or Percentage and give one side",
+     "check": "The other side follows"
+    },
+    {
+     "do": "Lower Quality a little if the file must be small",
+     "check": "The setting shows"
+    },
+    {
+     "do": "Choose Save",
+     "check": "The window closes"
+    },
+    {
+     "do": "Open Info again",
+     "check": "Pixels and file size are smaller"
+    }
+   ],
+   "usual_mistake": "Working on the only copy; the large original may then be lost",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add text to a photo",
+   "needs": "The words",
+   "steps": [
+    {
+     "do": "Copy the file first and open the copy in the viewer",
+     "check": "The name in the title is the copy's"
+    },
+    {
+     "do": "Choose the pen icon at the upper left",
+     "check": "Markup tools show"
+    },
+    {
+     "do": "Choose the Text tool and click the place",
+     "check": "A text can be typed"
+    },
+    {
+     "do": "Type the words",
+     "check": "They are readable on the photo"
+    },
+    {
+     "do": "Save and open the copy again",
+     "check": "It shows the words"
+    }
+   ],
+   "usual_mistake": "Looking for it in the editor; without the Text tool use Paint",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Convert a HEIC photo to JPG",
+   "needs": "The photo",
+   "steps": [
+    {
+     "do": "Open it in the viewer",
+     "check": "It is visible and not an error"
+    },
+    {
+     "do": "Press ctrl+s",
+     "check": "The save window opens"
+    },
+    {
+     "do": "Choose JPEG as the type and give a new name",
+     "check": "The name ends in .jpg"
+    },
+    {
+     "do": "Choose Save",
+     "check": "The new file exists"
+    },
+    {
+     "do": "Open the new file",
+     "check": "The photo looks the same"
+    }
+   ],
+   "usual_mistake": "Only renaming the file to .jpg",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find an old photo by what is on it",
+   "needs": "A few words, a place or a date",
+   "steps": [
+    {
+     "do": "Open Photos and go to Gallery",
+     "check": "Many pictures show by date"
+    },
+    {
+     "do": "Type a short description in the search",
+     "check": "Hits show"
+    },
+    {
+     "do": "Narrow it with filters for place of storage, photos or videos, favourites",
+     "check": "Fewer pictures are left"
+    },
+    {
+     "do": "If nothing fits scroll the timeline to the month",
+     "check": "The right time shows"
+    },
+    {
+     "do": "Open the picture and look at Info",
+     "check": "Date and folder are right"
+    }
+   ],
+   "usual_mistake": "Expecting descriptions to work for photos that are only on this PC",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out when and where a photo was taken",
+   "needs": "The photo",
+   "steps": [
+    {
+     "do": "Open it in the viewer",
+     "check": "It is visible"
+    },
+    {
+     "do": "Choose Info on the toolbar",
+     "check": "A panel shows"
+    },
+    {
+     "do": "Read date, camera and map",
+     "check": "They are there, or the photo does not hold them"
+    },
+    {
+     "do": "Choose Open Location if the folder is wanted",
+     "check": "File Explorer shows the folder"
+    }
+   ],
+   "usual_mistake": "Taking the date of copying for the date of the photo",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Show photos as a slideshow",
+   "needs": "A folder with the pictures",
+   "steps": [
+    {
+     "do": "Open the first picture of the folder",
+     "check": "It is visible"
+    },
+    {
+     "do": "Choose Slideshow or press f5",
+     "check": "The pictures change by themselves in full screen"
+    },
+    {
+     "do": "Press escape to stop",
+     "check": "The viewer is back"
+    }
+   ],
+   "usual_mistake": "Starting with a single picture from an e-mail or chat, which has no others beside it",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

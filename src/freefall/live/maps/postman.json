@@ -1,0 +1,512 @@
+{
+ "format": 1,
+ "app": "postman",
+ "name": "Postman",
+ "seen_version": "Postman v12 (desktop app)",
+ "ui_languages": "en",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "request": {
+   "kind": "page",
+   "mark": [
+    "tab Params",
+    "tab Authorization",
+    "tab Headers",
+    "tab Body",
+    "button Send"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "Sending a request acts on a real server: GET normally only reads; POST, PUT, PATCH and DELETE can change data there. Ask first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Send sends the request at once without a question.",
+   "screen": "request",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A request is: method (GET, POST ...) at the left, address in the middle, Send at the right; details in the tabs below.",
+   "screen": "request",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+t opens a new tab, ctrl+shift+a searches the open tabs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+k searches collections, requests and environments; ctrl+shift+p opens the list of commands.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Params are the part of the address after ?; editing the table changes the address and the other way round.",
+   "screen": "request",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Values in Params are not encoded automatically: select the text, right-click, EncodeURIComponent.",
+   "screen": "request",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A part such as :id in the address is a path variable; its value is set in the Params tab.",
+   "screen": "request",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Body starts as none. For JSON choose raw and then JSON; the right Content-Type header is then set.",
+   "screen": "request",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A Content-Type header set by hand wins over the automatic one.",
+   "screen": "request",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "form-data is for forms and files, x-www-form-urlencoded for simple pairs; if unsure, the API's documentation decides.",
+   "screen": "request",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sign-in data for the API belongs in the Authorization tab, not in the address.",
+   "screen": "request",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "API keys, tokens and passwords are entered only by the user. Do not read them aloud or copy them into other places.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The answer is in the lower half: status code, time and size, and the tabs Body, Headers and Test Results.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Status 2xx means it worked, 400 a faulty request, 401 not signed in, 403 not allowed, 404 wrong address, 5xx error of the server.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "No answer at all with an error text means the server was not reached: check address, internet, VPN, or whether localhost runs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Console shows exactly what was sent and received: Console at the bottom, or ctrl+alt+c in a window of its own.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Variables are written in double curly brackets, such as {{base_url}}, and work in address, headers and body.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a variable exists in several places, the narrowest wins: local, then data, environment, collection, global.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only one environment is active; it is chosen at the top right. A wrong or no environment is a usual cause of errors.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Values of variables stay on this PC until they are shared; the local value is the one used for sending.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Secrets belong in the Postman Vault, not in plain variables.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A collection is a folder of saved requests; making one needs a Postman account that is signed in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save Response keeps an answer as an example with the request; saving to a file is in the menu beside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only answers of a request saved in a collection can be saved.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Import accepts files, folders, links, raw text and cURL commands; a cURL text from a documentation becomes a ready request.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Code in the bar at the right shows the request as code for cURL, C#, JavaScript, NodeJS and others, with a copy button.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The copied code can contain tokens; warn the user before it is passed on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export of a collection is in the menu of three dots beside its name: More > Export collection; the result is a JSON file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Before the export Postman looks for secrets; Export anyway would put them into the file in plain text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tests are JavaScript in Scripts > Post-response; Snippets offers ready ones, such as Status code: Code is 200.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After sending, Test Results shows which tests passed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Collection Runner sends all requests of a collection one after another, also those that change or delete data.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The runner can repeat with rows from a CSV or JSON file; the column names are the names of the variables.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Bulk Edit in Params and similar tables lets you enter all pairs as plain text, one per line.",
+   "screen": "request",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In form-data choose File beside the name to attach a file from the PC.",
+   "screen": "request",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several requests can be marked with ctrl+click in the sidebar, then moved or deleted together.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Environments are exported separately from collections: Environments, three dots, Export; the file downloads at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A CSV or JSON data file gives values for one run only; they are not kept afterwards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Postman CLI runs a local collection with its tests, without the window: postman collection run and the path.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "new_request_tab": {
+   "does": "Opens an empty request in a new tab",
+   "args": [],
+   "needs": {
+    "app": "postman"
+   },
+   "lines": [
+    "press ctrl+t",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "request"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search": {
+   "does": "Searches requests, collections and environments",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "postman"
+   },
+   "lines": [
+    "press ctrl+k",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_params": {
+   "does": "Shows the parameters of the open request",
+   "args": [],
+   "needs": {
+    "screen": "request"
+   },
+   "lines": [
+    "click @\"Params\"",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "request"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_body": {
+   "does": "Shows the body of the open request",
+   "args": [],
+   "needs": {
+    "screen": "request"
+   },
+   "lines": [
+    "click @\"Body\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": [
+     "none",
+     "raw",
+     "binary"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_import": {
+   "does": "Opens the window for importing; imports nothing",
+   "args": [],
+   "needs": {
+    "app": "postman"
+   },
+   "lines": [
+    "click @\"Import\"",
+    "wait 2"
+   ],
+   "after": {
+    "see_any": [
+     "cURL",
+     "Import"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Read data from an API",
+   "needs": "Address; an API key if needed, entered by the user",
+   "steps": [
+    {
+     "do": "Press ctrl+t",
+     "check": "An empty request"
+    },
+    {
+     "do": "Leave the method on GET and enter the address",
+     "check": "The address has no spaces"
+    },
+    {
+     "do": "Add parameters in Params if needed",
+     "check": "They appear in the address after ?"
+    },
+    {
+     "do": "Let the user fill in Authorization if the API needs it",
+     "check": "The type is chosen"
+    },
+    {
+     "do": "Ask, then click Send",
+     "check": "A status code appears below"
+    },
+    {
+     "do": "Read status and Body",
+     "check": "2xx and the expected data, or the reason for the error"
+    }
+   ],
+   "usual_mistake": "Judging by the body only: many errors also have a body; the status counts",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Send new data as JSON",
+   "needs": "Address, the data, the user's yes to change the server",
+   "steps": [
+    {
+     "do": "Set the method to POST",
+     "check": "POST stands before the address"
+    },
+    {
+     "do": "Body: choose raw and JSON",
+     "check": "The list at the right says JSON"
+    },
+    {
+     "do": "Enter the data with double quotes around names and texts",
+     "check": "No red marks"
+    },
+    {
+     "do": "Check which environment is active",
+     "check": "It is the test one, unless the user said otherwise"
+    },
+    {
+     "do": "Read address and data to the user, stop and ask, then Send",
+     "check": "Status 200 or 201"
+    }
+   ],
+   "usual_mistake": "Sending twice: two entries may be made on the server",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn a cURL example into a request",
+   "needs": "The cURL text is in the clipboard",
+   "steps": [
+    {
+     "do": "Choose Import",
+     "check": "The import window"
+    },
+    {
+     "do": "Paste the text",
+     "check": "Postman recognises a request"
+    },
+    {
+     "do": "Finish the import",
+     "check": "Method, address, headers and body are filled in"
+    },
+    {
+     "do": "Replace example keys: the user does this",
+     "check": "No YOUR_KEY is left"
+    },
+    {
+     "do": "Save it in a collection if wanted",
+     "check": "It is in the sidebar"
+    }
+   ],
+   "usual_mistake": "Sending at once with the example values",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why a request fails",
+   "needs": "The request has been sent once",
+   "steps": [
+    {
+     "do": "Read the status code",
+     "check": "It tells the kind of error"
+    },
+    {
+     "do": "Open the Console with ctrl+alt+c",
+     "check": "The request is the last entry"
+    },
+    {
+     "do": "Open it and look at the real address",
+     "check": "All variables are replaced, no {{ is left"
+    },
+    {
+     "do": "Compare method, headers and body with the API documentation",
+     "check": "The difference is found"
+    },
+    {
+     "do": "Correct one thing and ask before sending again",
+     "check": "The status changed"
+    }
+   ],
+   "usual_mistake": "Changing several things at once",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Use one address for test and real server",
+   "needs": "Both addresses",
+   "steps": [
+    {
+     "do": "Create an environment Test with the variable base_url",
+     "check": "The variable has the test address"
+    },
+    {
+     "do": "Create a second environment with the same variable name",
+     "check": "It has the real address"
+    },
+    {
+     "do": "Begin the addresses of the requests with {{base_url}}",
+     "check": "The variable is not shown as unknown"
+    },
+    {
+     "do": "Choose Test at the top right",
+     "check": "Its name is shown"
+    },
+    {
+     "do": "Hover over the variable",
+     "check": "It shows the test address"
+    }
+   ],
+   "usual_mistake": "Forgetting to look at the active environment before a request that changes data",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a collection to a file",
+   "needs": "Name of the collection",
+   "steps": [
+    {
+     "do": "Open the three dots beside the collection, More, Export collection",
+     "check": "A window about the export"
+    },
+    {
+     "do": "If secrets are found, stop and tell the user",
+     "check": "The user decided"
+    },
+    {
+     "do": "Download the JSON file",
+     "check": "It is in the chosen folder"
+    },
+    {
+     "do": "Look at name and size",
+     "check": "A .json file that is not empty"
+    }
+   ],
+   "usual_mistake": "Choosing Export anyway although tokens are inside",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

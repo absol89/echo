@@ -25,6 +25,19 @@ pub struct FakeCapture {
     pub changes: Rc<RefCell<std::collections::VecDeque<Vec<i64>>>>,
     /// Echo: `window_stamp`, the window in front.
     pub stamp: Rc<RefCell<Option<String>>>,
+    /// Every window `bring_front` was asked for, and whether windows come.
+    pub brought: Rc<RefCell<Vec<String>>>,
+    pub windows_stay: Rc<RefCell<bool>>,
+    /// Echo: what `read_text` finds in every picture. None: not supported.
+    pub words: Rc<RefCell<Option<crate::backend::ReadLines>>>,
+    /// Windows the fake reports as password managers (global points).
+    pub password_managers: Rc<RefCell<Vec<[f64; 4]>>>,
+    /// Every plan `grab` was given, in order.
+    pub plans: Rc<RefCell<Vec<CapturePlan>>>,
+    /// Password manager windows that open while the next grab runs.
+    pub opens_during_grab: Rc<RefCell<Vec<[f64; 4]>>>,
+    /// What each grab blacked out (`CapturePlan::hidden_after_grab`).
+    pub hidden: Rc<RefCell<Vec<Vec<[f64; 4]>>>>,
 }
 
 impl FakeCapture {
@@ -42,6 +55,13 @@ impl FakeCapture {
             grabs: Rc::new(RefCell::new(0)),
             changes: Rc::default(),
             stamp: Rc::default(),
+            brought: Rc::default(),
+            windows_stay: Rc::default(),
+            words: Rc::default(),
+            password_managers: Rc::default(),
+            plans: Rc::default(),
+            opens_during_grab: Rc::default(),
+            hidden: Rc::default(),
         }
     }
 }
@@ -55,6 +75,17 @@ impl Default for FakeCapture {
 impl Capture for FakeCapture {
     fn window_stamp(&self) -> Option<String> {
         self.stamp.borrow().clone()
+    }
+    fn supports_front(&self) -> bool {
+        self.stamp.borrow().is_some()
+    }
+    fn bring_front(&mut self, stamp: &str) -> Result<(), String> {
+        self.brought.borrow_mut().push(stamp.to_string());
+        if *self.windows_stay.borrow() {
+            return Err("gone".into());
+        }
+        *self.stamp.borrow_mut() = Some(stamp.to_string());
+        Ok(())
     }
     fn displays(&self) -> Vec<DisplayInfo> {
         vec![self.display.clone()]
@@ -70,8 +101,16 @@ impl Capture for FakeCapture {
     fn windows(&self) -> Vec<WindowInfo> {
         self.windows.clone()
     }
+    fn password_manager_windows(&self) -> Vec<[f64; 4]> {
+        self.password_managers.borrow().clone()
+    }
     fn grab(&mut self, _display: u32, plan: &CapturePlan) -> Result<Frame, String> {
         *self.grabs.borrow_mut() += 1;
+        self.plans.borrow_mut().push(plan.clone());
+        let opened: Vec<[f64; 4]> = self.opens_during_grab.borrow_mut().drain(..).collect();
+        self.password_managers.borrow_mut().extend(opened);
+        let hidden = plan.hidden_after_grab(|| self.password_manager_windows());
+        self.hidden.borrow_mut().push(hidden);
         // The fixture stands in for whatever the plan allows; Private-mode
         // frames report the owner the test set.
         let owner = if plan.keep.is_some() { self.owner } else { None };
@@ -84,6 +123,14 @@ impl Capture for FakeCapture {
             changed_pixels: None,
         })
     }
+    fn supports_text(&self) -> bool {
+        self.words.borrow().is_some()
+    }
+    fn read_text(&mut self, _: u32, _: u32, _: [u32; 4]) -> Option<std::sync::mpsc::Receiver<crate::backend::ReadLines>> {
+        let (tx, rx) = std::sync::mpsc::channel();
+        tx.send(self.words.borrow().clone()?).ok()?;
+        Some(rx)
+    }
 }
 
 #[derive(Default)]
@@ -93,14 +140,35 @@ pub struct FakeAccessibility {
     pub reads: Rc<RefCell<Vec<TargetBinding>>>,
     /// What `focus` reports (Echo): None by default, as before.
     pub focus: Rc<RefCell<Option<FocusInfo>>>,
+    /// Every tree read fails with this error while it is set (a timeout, a
+    /// dead AT-SPI bus).
+    pub fail: Rc<RefCell<Option<String>>>,
+    /// Eve's branch: the text in the field that has the keyboard, and what it
+    /// was when typing began.
+    pub field: Rc<RefCell<Option<String>>>,
+    before: Option<String>,
 }
 
 impl Accessibility for FakeAccessibility {
+    fn typing_begins(&mut self, _target: TargetBinding) -> bool {
+        self.before = self.field.borrow().clone();
+        self.before.is_some()
+    }
+    fn go_on_after(&mut self, typed: &str) -> Result<(), String> {
+        let now = self.field.borrow().clone();
+        match (&self.before, now) {
+            (Some(b), Some(now)) if crate::backend::left_as_typed(b, typed, &now).is_some() => Ok(()),
+            _ => Err("the text there changed".into()),
+        }
+    }
     fn focus(&mut self, _target: TargetBinding) -> Option<FocusInfo> {
         self.focus.borrow().clone()
     }
     fn tree(&mut self, target: TargetBinding, _region: [f64; 4], _frame: [u32; 2]) -> Result<Vec<AxNode>, String> {
         self.reads.borrow_mut().push(target);
+        if let Some(e) = self.fail.borrow().clone() {
+            return Err(e);
+        }
         Ok(self.tree.borrow().clone())
     }
     fn act(&mut self, _target: TargetBinding, element: &AxElement, action: &AxAction) -> Result<&'static str, String> {
@@ -141,6 +209,12 @@ pub struct FakeInput {
     pub place: Rc<RefCell<crate::backend::TypingPlace>>,
     pub cut_after: Rc<RefCell<Option<(usize, &'static str)>>>,
     pub was_cut: Option<crate::backend::TypingCut>,
+    /// Echo: the note its `open` comes back with.
+    pub open_note: Rc<RefCell<Option<&'static str>>>,
+    /// Eve's branch: the windows that `open` starts, one each time, and the
+    /// window in front, which they become.
+    pub new_windows: Rc<RefCell<std::collections::VecDeque<String>>>,
+    pub stamp: Rc<RefCell<Option<String>>>,
 }
 
 impl Input for FakeInput {
@@ -214,6 +288,9 @@ impl Input for FakeInput {
             return Err("bad_command: this client cannot open apps or folders yet".into());
         }
         self.opened.borrow_mut().push(req.clone());
+        if let Some(w) = self.new_windows.borrow_mut().pop_front() {
+            *self.stamp.borrow_mut() = Some(w);
+        }
         let link = crate::open::link_url(&req.name).ok().flatten();
         Ok(crate::open::OpenResult {
             kind: match &link {
@@ -222,6 +299,7 @@ impl Input for FakeInput {
                 None => "app",
             },
             opened_app: (req.activate && link.is_none()).then(|| req.name.clone()),
+            note: *self.open_note.borrow(),
         })
     }
     fn can_open(&self) -> bool {
@@ -270,11 +348,14 @@ impl ProcessProbe for FakeProbe {
 /// Handles to inspect the fakes after they are boxed into `Backends`.
 pub struct FakeHandles {
     pub stamp: Rc<RefCell<Option<String>>>,
+    pub brought: Rc<RefCell<Vec<String>>>,
+    pub windows_stay: Rc<RefCell<bool>>,
     pub grabs: Rc<RefCell<u32>>,
     pub changes: Rc<RefCell<std::collections::VecDeque<Vec<i64>>>>,
     pub tree: Rc<RefCell<Vec<AxNode>>>,
     pub acted: Rc<RefCell<Vec<(String, AxAction)>>>,
     pub ax_reads: Rc<RefCell<Vec<TargetBinding>>>,
+    pub ax_fail: Rc<RefCell<Option<String>>>,
     pub posted: Rc<RefCell<Vec<(Mode, PlannedEvent)>>>,
     pub held: Rc<RefCell<Held>>,
     pub released: Rc<RefCell<Vec<Vec<String>>>>,
@@ -293,8 +374,17 @@ pub struct FakeHandles {
     pub touch: Rc<RefCell<Option<f64>>>,
     pub place: Rc<RefCell<crate::backend::TypingPlace>>,
     pub cut_after: Rc<RefCell<Option<(usize, &'static str)>>>,
+    pub open_note: Rc<RefCell<Option<&'static str>>>,
+    pub new_windows: Rc<RefCell<std::collections::VecDeque<String>>>,
+    pub field: Rc<RefCell<Option<String>>>,
     /// Echo: the fake probe's front app.
     pub front: Rc<RefCell<Option<TargetBinding>>>,
+    /// Echo: the words the fake reads in a picture.
+    pub words: Rc<RefCell<Option<crate::backend::ReadLines>>>,
+    pub password_managers: Rc<RefCell<Vec<[f64; 4]>>>,
+    pub plans: Rc<RefCell<Vec<CapturePlan>>>,
+    pub opens_during_grab: Rc<RefCell<Vec<[f64; 4]>>>,
+    pub hidden: Rc<RefCell<Vec<Vec<[f64; 4]>>>>,
 }
 
 /// Fake backends. `target` makes the fake capture report frames from that
@@ -312,15 +402,18 @@ pub fn backends(target: Option<TargetBinding>) -> (Backends, FakeHandles) {
         probe.alive.borrow_mut().insert(t.pid, t.start_time);
     }
     let ax = FakeAccessibility::default();
-    let input = FakeInput::default();
+    let input = FakeInput { stamp: capture.stamp.clone(), ..Default::default() };
     let handles = FakeHandles {
         grabs: capture.grabs.clone(),
         changes: capture.changes.clone(),
         stamp: capture.stamp.clone(),
+        brought: capture.brought.clone(),
+        windows_stay: capture.windows_stay.clone(),
         tree: ax.tree.clone(),
         acted: ax.acted.clone(),
         ax_reads: ax.reads.clone(),
         focus: ax.focus.clone(),
+        ax_fail: ax.fail.clone(),
         posted: input.posted.clone(),
         held: input.held.clone(),
         released: input.released.clone(),
@@ -334,7 +427,15 @@ pub fn backends(target: Option<TargetBinding>) -> (Backends, FakeHandles) {
         touch: input.touch.clone(),
         place: input.place.clone(),
         cut_after: input.cut_after.clone(),
+        open_note: input.open_note.clone(),
+        new_windows: input.new_windows.clone(),
+        field: ax.field.clone(),
         front: probe.front.clone(),
+        words: capture.words.clone(),
+        password_managers: capture.password_managers.clone(),
+        plans: capture.plans.clone(),
+        opens_during_grab: capture.opens_during_grab.clone(),
+        hidden: capture.hidden.clone(),
     };
     (
         Backends {
@@ -355,6 +456,8 @@ pub struct FakeConfirmer {
     pub script: Rc<RefCell<Vec<Option<crate::safety::ConfirmAnswer>>>>,
     pub asked: Rc<RefCell<Vec<(String, f64)>>>,
     pub closed: Rc<RefCell<u32>>,
+    /// Which of `asked` came as the question at start.
+    pub at_start: Rc<RefCell<Vec<String>>>,
 }
 
 struct FakePending {
@@ -372,6 +475,10 @@ impl crate::safety::PendingConfirm for FakePending {
 }
 
 impl crate::safety::Confirmer for FakeConfirmer {
+    fn ask_session(&mut self, summary: &str, seconds: f64) -> Result<Box<dyn crate::safety::PendingConfirm>, String> {
+        self.at_start.borrow_mut().push(summary.to_string());
+        self.ask(summary, seconds)
+    }
     fn ask(&mut self, summary: &str, seconds: f64) -> Result<Box<dyn crate::safety::PendingConfirm>, String> {
         self.asked.borrow_mut().push((summary.to_string(), seconds));
         let mut script = self.script.borrow_mut();

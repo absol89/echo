@@ -24,6 +24,7 @@ from io import BytesIO
 import httpx
 from PIL import Image, ImageChops
 
+from ..providers import local_planner
 from . import screen_stream, swoop
 
 STREAM_SLOT = 2           # clicks and checks use slots 0 and 1 (swoop.minicpm_request)
@@ -141,7 +142,7 @@ class OmniStream:
     async def run(self, ring, active) -> None:
         """Feed the newest frame about once a second while `active()` is true."""
         while True:
-            if active():
+            if active() and not local_planner.reading():  # a planner on this PC reads its screen: twice as slow with both
                 try:
                     await self.feed(ring.newest())
                 except Exception:

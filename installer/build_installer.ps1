@@ -32,12 +32,13 @@ $srcPy = "C:\Program Files\Freefall\brain\python"
 $dstPy = Join-Path $stage "brain\python"
 robocopy $srcPy $dstPy /E /XD __pycache__ /XF *.pyc *.pyo /NFL /NDL /NJH /NJS /NC /NS | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "robocopy brain\python failed ($LASTEXITCODE)" }
-# Local speech-to-text (local-ai\stt_server.py) needs these; the Freefall runtime
+# Local speech-to-text (local-ai\stt_server.py) and the document scripts (live\office.py) need these; the Freefall runtime
 # does not ship them. Pinned to the versions Echo is tested with.
 & (Join-Path $dstPy "python.exe") -m pip install --no-cache-dir --disable-pip-version-check --no-warn-script-location `
-  "numpy==2.5.5" "onnxruntime==1.23.2" "onnx-asr==0.13.0" | Out-Host
+  "numpy==2.5.5" "onnxruntime==1.23.2" "onnx-asr==0.13.0" `
+  "openpyxl==3.1.5" "et-xmlfile==2.0.0" "python-docx==1.2.0" "python-pptx==1.0.2" "lxml==6.2.1" "xlsxwriter==3.3.7" "pypdf==7.4.2" | Out-Host
 if ($LASTEXITCODE -ne 0) { throw "pip install of the speech packages failed ($LASTEXITCODE)" }
-& (Join-Path $dstPy "python.exe") -c "import numpy, onnxruntime, onnx_asr; print('speech packages OK')"
+& (Join-Path $dstPy "python.exe") -c "import numpy, onnxruntime, onnx_asr, openpyxl, docx, pptx, lxml, xlsxwriter, pypdf; print('speech packages OK')"
 if ($LASTEXITCODE -ne 0) { throw "speech packages do not import" }
 # pip's compiled files and its launchers in Scripts hold the path of this folder (the builder's user name); Echo needs neither.
 Get-ChildItem $dstPy -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
@@ -49,7 +50,7 @@ robocopy (Join-Path $pubRoot "src") (Join-Path $stage "freefall-src\src") /E /XD
 if ($LASTEXITCODE -ge 8) { throw "robocopy freefall-src failed ($LASTEXITCODE)" }
 
 Write-Host "4/6 Staging scrubbed bridge + relocatable paths..."
-foreach ($f in @("bridge.py", "first_run.py", "VERSION", "freefall_service.py", "killswitch.py", "local_model.py", "screen.py", "tray.py", "echo.ico")) {
+foreach ($f in @("bridge.py", "first_run.py", "VERSION", "freefall_service.py", "killswitch.py", "local_model.py", "local_planner_server.py", "screen.py", "tray.py", "echo.ico")) {
   Copy-Item (Join-Path $pubRoot "bridge\$f") (Join-Path $stage "bridge\$f") -Force
 }
 # Make staged freefall_service.py and local_model.py 100% relocatable (no hardcoded C:\ft or C:\Program Files paths)
@@ -89,7 +90,7 @@ Get-ChildItem $llama -Filter "ggml-cpu-*.dll" | ForEach-Object {
   Copy-Item $_.FullName (Join-Path $stage "local-ai\llama-vk2\$($_.Name)") -Force
 }
 Copy-Item (Join-Path $pubRoot "local-ai\stt_server.py") (Join-Path $stage "local-ai\stt_server.py") -Force
-foreach ($f in @("echo_keys.py", "echo_setup_wizard.py", "models.json")) {
+foreach ($f in @("echo_keys.py", "echo_setup_wizard.py", "models.json", "local_planners.json", "qwen4-35b-a3b-nothink.jinja")) {
   Copy-Item (Join-Path $inst $f) (Join-Path $stage "installer\$f") -Force
 }
 Copy-Item (Join-Path $pubRoot "LICENSE") (Join-Path $stage "LICENSE") -Force

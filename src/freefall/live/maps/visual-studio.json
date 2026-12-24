@@ -1,0 +1,891 @@
+{
+ "format": 1,
+ "app": "devenv",
+ "name": "Visual Studio (the big IDE, not VS Code)",
+ "seen_version": "Visual Studio 2022 and 2026, General settings profile",
+ "ui_languages": [
+  "en",
+  "es"
+ ],
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Microsoft Visual Studio",
+    "menu Build",
+    "menu Debug"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_replace": {
+   "kind": "dialog",
+   "mark": [
+    "window Find and Replace",
+    "button Find All",
+    "button Replace All"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "error_list": {
+   "kind": "page",
+   "mark": [
+    "window Error List",
+    "list Entire Solution"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Find and Replace",
+    "item Find in Files"
+   ],
+   "key": "ctrl+shift+f",
+   "to": "find_replace",
+   "names": {
+    "en": [
+     "Edit",
+     "Find and Replace",
+     "Find in Files"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu View",
+    "item Error List"
+   ],
+   "to": "error_list",
+   "names": {
+    "en": [
+     "View",
+     "Error List"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Visual Studio (devenv.exe) is another program than Visual Studio Code; the shortcuts and menus of VS Code do not apply here.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Work is organised as a solution (.sln, or the newer .slnx) that holds one or more projects; Solution Explorer shows both.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shortcuts listed here are for the General profile; other profiles chosen at setup (C++, Visual Basic) and other keyboards differ.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+q opens Feature Search: type the name of any menu command, setting or window and pick it. Best route when a menu is not found.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+t (or ctrl+comma) opens Code Search for files, types and members of the solution.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Code Search a colon and number jumps to that line of the open file; Order:43 goes to line 43 of the file Order.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+g asks for a line number and goes there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two-step shortcuts such as ctrl+k then ctrl+d must be pressed one after the other, as two presses.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+l opens Solution Explorer, f4 the properties of what is selected, ctrl+alt+x the Toolbox.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+o opens the Output window: build progress and the program's debug messages land there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Error List: menu View, or ctrl+backslash and then e. It holds errors, warnings and messages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Errors in the Error List can come from the last build or from live analysis; the second drop-down says Build, IntelliSense or both.",
+   "screen": "error_list",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The first drop-down of the Error List limits it, for example to the open file; choose Entire Solution to see everything.",
+   "screen": "error_list",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f8 jumps to the next error or search result, shift+f8 to the previous one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Build Solution (ctrl+shift+b) compiles only what changed; Rebuild Solution cleans first and compiles everything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clean Solution deletes the built files (program and temporary files), not the source code.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With several projects the command is called Build Solution, with one project just Build.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A running build shows an icon in the status bar at the bottom; ctrl+break or Build > Cancel stops it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The toolbar's configuration list (Debug or Release) decides what is built and where it goes, such as bin\\Debug or bin\\Release.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Release is the version meant to be given to others; Debug is for finding faults.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the configuration list is missing on the toolbar: Build > Configuration Manager, or search for Configuration.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f5 starts with the debugger, ctrl+f5 starts without it. Both build first when something changed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+f5 stops debugging, ctrl+shift+f5 starts it again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f5 while the debugger is paused does not start anew: it continues to the next breakpoint.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f9 sets or removes a breakpoint on the line of the cursor; ctrl+f9 switches it off without removing it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While paused: f10 runs the line, f11 goes into the called function, shift+f11 runs to the end of the function.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The yellow arrow marks the line that will run next, not the one that just ran.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Values are visible only while paused: hover over a name, or use Autos (this and the last line) and Locals (all in scope).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Locals: ctrl+alt+v then l. Watch 1: ctrl+alt+w then 1. Call stack: ctrl+alt+c. Breakpoints: ctrl+alt+b.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A breakpoint can stop only under a condition or after a number of hits: right-click it, Conditions.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A tracepoint is a breakpoint that writes a message to the Output window without stopping.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f finds in the open file, ctrl+h replaces there; ctrl+shift+f finds in many files, ctrl+shift+h replaces in many.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Check Look in before replacing in files: it can be the open file, the project, the solution or folders.",
+   "screen": "find_replace",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To rename a variable, method or class, use Rename (ctrl+r, ctrl+r), which knows the code; find and replace changes every equal text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rename needs the cursor in the name; type the new name, then enter or Apply. Options there also change comments and texts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+period opens Quick Actions at the cursor: fixes, missing imports and refactorings; the light bulb at the line is the same.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f12 goes to the definition, shift+f12 lists all uses, ctrl+minus goes back to where the cursor was.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+k ctrl+d formats the whole file, ctrl+k ctrl+f only the selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Code Cleanup (ctrl+k ctrl+e) does more than formatting: it also applies the chosen code style rules.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+k ctrl+c comments the selected lines out, ctrl+k ctrl+u brings them back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+up and alt+down move the line; ctrl+d duplicates it; ctrl+shift+l deletes it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+s saves the open file only; ctrl+shift+s saves everything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+n makes a new project, ctrl+shift+o opens a project or solution, ctrl+o a single file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New project takes three pages: template, then name and folder, then extra choices such as the .NET version; then Create.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A template that is missing usually means its workload is not installed; adding one is an installation, so ask the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A folder without a solution can be opened too: File > Open > Folder (ctrl+shift+alt+o).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+a adds a new file to the project, shift+alt+a an existing one; select the project in Solution Explorer first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With several projects, f5 runs the startup project. Change it with a right-click on the solution, Configure Startup Projects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "NuGet packages: Project > Manage NuGet Packages; Browse finds new ones, Installed shows what the project has.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For a library that exists as a NuGet package use NuGet, not Add Reference.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Test Explorer: Test menu, or ctrl+e then t. It stays empty until the test project has been built.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Test Explorer shows failed, passed, skipped and not run tests; select one for its message and stack trace, f12 opens its code.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Git Changes: ctrl+0 then g. Commit stores on this PC only; every command with Push or Sync sends to the server.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When some files are staged, only those go into the commit; with none staged all changes are committed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A closed tool window comes back through the View menu; one that slid to the edge is on Auto Hide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Window > Reset Window Layout puts all panels back to the default places.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "devenv builds a solution without the window: the .sln file, then /Build and Release or Debug; /Rebuild and /Clean work the same way.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "devenv with /Edit opens a file in the Visual Studio already running; with /Diff it compares two files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For builds from a script Microsoft recommends MSBuild over devenv.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Spanish names: Compilar solución (build), Explorador de soluciones, Lista de errores, Explorador de pruebas, Cambios de Git.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_error_list": {
+   "does": "Shows the errors and warnings",
+   "args": [],
+   "needs": {
+    "app": "devenv"
+   },
+   "lines": [
+    "press ctrl+\\",
+    "press e",
+    "wait for \"Error List\" 4"
+   ],
+   "after": {
+    "see_any": [
+     "Error List",
+     "Lista de errores"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "build_solution": {
+   "does": "Builds the solution and shows the Output window; read there how many succeeded and failed",
+   "args": [],
+   "needs": {
+    "app": "devenv"
+   },
+   "lines": [
+    "press ctrl+shift+b",
+    "wait 5",
+    "press ctrl+alt+o"
+   ],
+   "after": {
+    "see_any": [
+     "Output",
+     "Salida"
+    ]
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_output": {
+   "does": "Shows the Output window",
+   "args": [],
+   "needs": {
+    "app": "devenv"
+   },
+   "lines": [
+    "press ctrl+alt+o",
+    "wait 1"
+   ],
+   "after": {
+    "see_any": [
+     "Output",
+     "Salida"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_feature": {
+   "does": "Looks up a menu command, setting or window by name; does not start it",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "devenv"
+   },
+   "lines": [
+    "press ctrl+q",
+    "wait 1",
+    "type \"{name}\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_code": {
+   "does": "Looks up a file, class or method in the solution; does not open it",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "devenv"
+   },
+   "lines": [
+    "press ctrl+t",
+    "wait 1",
+    "type \"{name}\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_in_files": {
+   "does": "Lists every place with this text; check Look in for the scope",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "devenv"
+   },
+   "lines": [
+    "press ctrl+shift+f",
+    "wait for \"Find All\" 4",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "click @\"Find All\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_test_explorer": {
+   "does": "Shows the unit tests",
+   "args": [],
+   "needs": {
+    "app": "devenv"
+   },
+   "lines": [
+    "press ctrl+e",
+    "press t",
+    "wait for \"Test Explorer\" 4"
+   ],
+   "after": {
+    "see_any": [
+     "Test Explorer",
+     "Explorador de pruebas"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_solution_explorer": {
+   "does": "Shows the files of the solution",
+   "args": [],
+   "needs": {
+    "app": "devenv"
+   },
+   "lines": [
+    "press ctrl+alt+l",
+    "wait 1"
+   ],
+   "after": {
+    "see_any": [
+     "Solution Explorer",
+     "Explorador de soluciones"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_git_changes": {
+   "does": "Shows uncommitted changes; commits nothing",
+   "args": [],
+   "needs": {
+    "app": "devenv"
+   },
+   "lines": [
+    "press ctrl+0",
+    "press g",
+    "wait for \"Git Changes\" 4"
+   ],
+   "after": {
+    "see_any": [
+     "Git Changes",
+     "Cambios de Git"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Build a project and report the errors",
+   "needs": "The solution is open",
+   "steps": [
+    {
+     "do": "Save everything with ctrl+shift+s",
+     "check": "No star is left on the file tabs"
+    },
+    {
+     "do": "Check the configuration list on the toolbar (Debug or Release)",
+     "check": "It shows what the user wants"
+    },
+    {
+     "do": "Build with ctrl+shift+b",
+     "check": "The status bar shows a running build, then its result"
+    },
+    {
+     "do": "Open the Error List and set its first drop-down to Entire Solution",
+     "check": "Counts of errors and warnings are readable"
+    },
+    {
+     "do": "Read the first error with its file and line",
+     "check": "A text, a file name and a line number"
+    },
+    {
+     "do": "Tell the user the counts and the first errors",
+     "check": "They match the list"
+    }
+   ],
+   "usual_mistake": "Fixing the last error first: later errors are often caused by the first one",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why a value is wrong",
+   "needs": "The program builds",
+   "steps": [
+    {
+     "do": "Open the file and put the cursor on the line where the value is used",
+     "check": "The right line is current"
+    },
+    {
+     "do": "Set a breakpoint with f9",
+     "check": "A dot in the left margin"
+    },
+    {
+     "do": "Start with f5 and do in the program what causes the fault",
+     "check": "Visual Studio comes to the front, a yellow arrow is on the line"
+    },
+    {
+     "do": "Hover over the names or read Locals",
+     "check": "The values are readable"
+    },
+    {
+     "do": "Step with f10 line by line and watch which value turns wrong",
+     "check": "The first wrong value is found"
+    },
+    {
+     "do": "Stop with shift+f5 and remove the breakpoint with f9",
+     "check": "The dot is gone"
+    }
+   ],
+   "usual_mistake": "Reading a value on the yellow line itself: that line has not run yet",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Rename a method or variable everywhere",
+   "needs": "The project loads without errors",
+   "steps": [
+    {
+     "do": "Put the cursor in the name",
+     "check": "The cursor stands inside the word"
+    },
+    {
+     "do": "Press ctrl+r twice",
+     "check": "A Rename box appears"
+    },
+    {
+     "do": "Type the new name",
+     "check": "The places in view change along; no conflict is shown"
+    },
+    {
+     "do": "Press enter or Apply",
+     "check": "The box is gone"
+    },
+    {
+     "do": "Build and look at the Error List",
+     "check": "No new errors"
+    }
+   ],
+   "usual_mistake": "Using find and replace, which also changes equal words elsewhere",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Create a new console project",
+   "needs": "A name and a folder from the user",
+   "steps": [
+    {
+     "do": "Press ctrl+shift+n",
+     "check": "The page Create a new project"
+    },
+    {
+     "do": "Type console in the search box and choose the template for the language wanted",
+     "check": "The template with the right language tag is selected"
+    },
+    {
+     "do": "Go on and enter project name and location",
+     "check": "Both boxes show what the user asked for"
+    },
+    {
+     "do": "Go on, choose the .NET version if asked, and click Create",
+     "check": "The new code file opens"
+    },
+    {
+     "do": "Build once with ctrl+shift+b",
+     "check": "The build succeeds"
+    }
+   ],
+   "usual_mistake": "Taking a template of the same name for another language (C# or Visual Basic)",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Run all unit tests and report",
+   "needs": "The solution has a test project",
+   "steps": [
+    {
+     "do": "Build the solution",
+     "check": "The build succeeds"
+    },
+    {
+     "do": "Open Test Explorer",
+     "check": "Tests are listed"
+    },
+    {
+     "do": "Click Run All at the left of its toolbar",
+     "check": "Marks appear beside the tests"
+    },
+    {
+     "do": "Read the numbers of passed and failed",
+     "check": "They add up to the number of tests"
+    },
+    {
+     "do": "Select the first failed test and read its message",
+     "check": "The message is readable"
+    }
+   ],
+   "usual_mistake": "Reporting an empty list as \"no tests\" before the first build",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Replace a text in many files",
+   "needs": "The exact old and new text",
+   "steps": [
+    {
+     "do": "Press ctrl+shift+h",
+     "check": "The Find and Replace window with a Replace box"
+    },
+    {
+     "do": "Enter both texts and set Look in",
+     "check": "All three are as wanted"
+    },
+    {
+     "do": "Click Find All first",
+     "check": "The list shows how many places and which"
+    },
+    {
+     "do": "Tell the user the number and ask before replacing",
+     "check": "The user agreed"
+    },
+    {
+     "do": "Click Replace All, then build",
+     "check": "The number replaced fits; no new errors"
+    }
+   ],
+   "usual_mistake": "Replacing without looking at Look in, so other projects change too",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add a NuGet package to a project",
+   "needs": "Name of the package; the project is loaded",
+   "steps": [
+    {
+     "do": "Select the project in Solution Explorer",
+     "check": "It is highlighted"
+    },
+    {
+     "do": "Open Project > Manage NuGet Packages and its Browse tab",
+     "check": "A list of packages"
+    },
+    {
+     "do": "Search the exact name and select it",
+     "check": "The details show the right name and owner"
+    },
+    {
+     "do": "Check the version in the details",
+     "check": "It is the wanted or latest stable one"
+    },
+    {
+     "do": "Stop and ask the user before Install; licence terms are also theirs to accept",
+     "check": "The user said yes"
+    }
+   ],
+   "usual_mistake": "Choosing a package with a similar name from someone else",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Clone a repository",
+   "needs": "Its address and a target folder",
+   "steps": [
+    {
+     "do": "Open Git > Clone Repository",
+     "check": "The window Clone a repository"
+    },
+    {
+     "do": "Enter the address and check the path",
+     "check": "Both are right"
+    },
+    {
+     "do": "Click Clone",
+     "check": "Progress, then the files in Solution Explorer"
+    },
+    {
+     "do": "Choose the solution if a list of solutions is shown",
+     "check": "The projects load"
+    }
+   ],
+   "usual_mistake": "Typing a password: signing in is for the user",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Commit the changes on this PC",
+   "needs": "A commit message",
+   "steps": [
+    {
+     "do": "Open Git Changes",
+     "check": "The list of changed files"
+    },
+    {
+     "do": "Read the list and tell the user if something unexpected is in it",
+     "check": "Only wanted files"
+    },
+    {
+     "do": "Enter the message",
+     "check": "It stands in the message box"
+    },
+    {
+     "do": "Stop and ask, then use Commit All (or Commit Staged), not the ones with Push or Sync",
+     "check": "The list of changes is empty"
+    }
+   ],
+   "usual_mistake": "Choosing Commit All and Push, which sends the code to the server",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Tidy the layout when panels are lost",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Look for the panel in the View menu and choose it",
+     "check": "The panel is back"
+    },
+    {
+     "do": "If the whole layout is a mess, ask the user before Window > Reset Window Layout",
+     "check": "The user agreed"
+    },
+    {
+     "do": "Reset and look",
+     "check": "Solution Explorer is at the side, the editor in the middle"
+    }
+   ],
+   "usual_mistake": "Resetting without asking: the user's own arrangement is lost",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Compare Debug and Release output, or make a build to hand over",
+   "needs": "The solution builds",
+   "steps": [
+    {
+     "do": "Choose Release in the configuration list",
+     "check": "The list shows Release"
+    },
+    {
+     "do": "Build > Rebuild Solution",
+     "check": "The Output window reports success"
+    },
+    {
+     "do": "Open the project's folder and go to bin\\Release",
+     "check": "The files carry the present time"
+    },
+    {
+     "do": "Set the list back to Debug",
+     "check": "The list shows Debug"
+    }
+   ],
+   "usual_mistake": "Handing over the files from bin\\Debug",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -1,0 +1,896 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "libreoffice_impress",
+ "exe": ["soffice.bin", "soffice"],
+ "window_ends": ["LibreOffice Impress"],
+ "name": "LibreOffice Impress",
+ "seen_version": null,
+ "docs_version": "LibreOffice 26.8, the version of the online help read for this map",
+ "status": "unverified",
+ "from": "docs",
+ "note": "On Windows all LibreOffice programs run as soffice.bin, so this map has to be chosen by the window title (it ends in LibreOffice Impress), not by the program. Menu names are English and from the help for 26.8; the ribbon-like tabbed view, which the user can switch on, has other places.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window LibreOffice Impress",
+    "menu Slide",
+    "menu Slide Show"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_replace": {
+   "kind": "dialog",
+   "mark": [
+    "window Find and Replace|Find & Replace",
+    "button Replace All",
+    "button Find Next"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pdf_options": {
+   "kind": "dialog",
+   "mark": [
+    "window PDF Options|Export as PDF",
+    "tab Initial View",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as": {
+   "kind": "dialog",
+   "mark": [
+    "window Save As",
+    "field File name",
+    "button Save"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "slide_sorter": {
+   "kind": "page",
+   "mark": [
+    "window LibreOffice Impress",
+    "text Slide Sorter",
+    "menu Slide Show"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "slide_properties": {
+   "kind": "dialog",
+   "mark": [
+    "window Slide Properties",
+    "tab Background"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "change_master": {
+   "kind": "dialog",
+   "mark": [
+    "window Available Master Slides",
+    "checkbox Exchange background page",
+    "button Load"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "header_footer": {
+   "kind": "dialog",
+   "mark": [
+    "window Header and Footer",
+    "tab Notes and Handouts",
+    "button Apply to All"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "transition_panel": {
+   "kind": "page",
+   "mark": [
+    "window LibreOffice Impress",
+    "text Slide Transition",
+    "button Apply Transition to All Slides"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Find & Replace"
+   ],
+   "to": "find_replace",
+   "key": "ctrl+h",
+   "names": {
+    "en": [
+     "Edit",
+     "Find & Replace"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "any_language": true,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Export As",
+    "item Export as PDF"
+   ],
+   "to": "pdf_options",
+   "names": {
+    "en": [
+     "File",
+     "Export As",
+     "Export as PDF"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Save As"
+   ],
+   "to": "save_as",
+   "key": "ctrl+shift+s",
+   "names": {
+    "en": [
+     "File",
+     "Save As"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "ui_language": "en",
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu View",
+    "item Slide Sorter"
+   ],
+   "to": "slide_sorter",
+   "names": {
+    "en": [
+     "View",
+     "Slide Sorter"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "slide_sorter",
+   "how": [
+    "menu View",
+    "item Normal"
+   ],
+   "to": "main",
+   "names": {
+    "en": [
+     "View",
+     "Normal"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Slide",
+    "item Slide Properties"
+   ],
+   "to": "slide_properties",
+   "names": {
+    "en": [
+     "Slide",
+     "Slide Properties"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Slide",
+    "item Change Slide Master"
+   ],
+   "to": "change_master",
+   "names": {
+    "en": [
+     "Slide",
+     "Change Slide Master"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Insert",
+    "item Page Number"
+   ],
+   "to": "header_footer",
+   "names": {
+    "en": [
+     "Insert",
+     "Page Number"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "A new deck from text is quicker with Echo's python script tool: save_pptx makes the slides, and Impress opens the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save As is ctrl+shift+s.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PowerPoint files open and can be saved here, but some formatting may be lost: save as .odp first, then in the other format.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save As adds the ending of the chosen file type to the name, so set the file type first and then the name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PDF comes from File, Export As, Export as PDF; the Export button then asks for the name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without the screen: soffice --headless --convert-to pdf --outdir FOLDER FILE turns a document into a PDF in another folder.",
+   "route": "CLI",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Echo's open cannot give switches to soffice, so the command line is for other tools; use the export menu.",
+   "route": "CLI",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Echo cannot read .odp files without opening them; for a look without the screen save a copy as .pptx first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+m takes hand-made formatting off the selection. ctrl+m makes a new slide here, unlike in Writer and Calc.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+h opens Find & Replace; ctrl+f only opens the search bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+shift+v pastes text without its formatting; ctrl+shift+v opens the list of ways to paste.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+q closes all of LibreOffice, not only this document; ctrl+f4 closes one document.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A menu shows its shortcuts at the right edge; f10 opens the first menu and escape closes it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without a menu bar at the top, ctrl+alt+shift+home shows or hides it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A command that is grey or missing in a menu needs another selection first: text, a cell, a table or an object.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Escape closes a dialog without keeping the changes.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a dialog, alt+down opens the list that has the focus and space changes a ticked box.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f5 starts the slide show in the full screen; escape ends it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The show starts at the first slide unless Slide Show, Slide Show Settings says otherwise.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a show: a number and enter goes to that slide, b makes the screen black, w white; the next key brings it back.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f2 or enter opens the text of the selected box; escape goes back to the whole box.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+enter jumps to the next text box and after the last one makes a new slide with the same layout.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "tab selects the objects of a slide one after the other, in the order in which they were made.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slide, New Slide adds a slide after the selected one; Slide, Duplicate Slide copies the selected one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the list of slides at the side, enter adds a new slide; in the Slide Sorter it opens the slide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "pageup and pagedown change the slide while no text is being edited.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The arrangement of a slide is changed with Slide, Layout.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Titles and texts belong into the boxes of the layout; the master slide sets their font for all slides.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One change for all slides, such as a logo or font: View, Master Slide, and back with View, Normal.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An edit in the master view changes all slides that use this master; look which view is open before typing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Another design: Slide, Change Slide Master. It is for this slide only unless Exchange background page is ticked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the window with the slide designs, Load brings in more designs from the templates.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Background: Slide, Slide Properties, Background. At the question that follows, choose Yes only if all slides shall get it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A picture as background: Slide, Set Background Image.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The order of slides is changed in View, Slide Sorter, by dragging; with ctrl held a copy is made.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Slide Sorter alt+shift+pagedown and alt+shift+pageup move the selected slide, with end and home to the end or start.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slide, Move has Slide Up, Slide Down, to Start and to End, so nothing has to be dragged.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slide, Hide Slide leaves a slide out of the show but keeps it; its number is crossed out in the Slide Sorter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slides from another file: Slide, Insert Slide from File.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Transitions are set in the panel Slide Transition at the side; No Transition removes one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slides that go on by themselves: Slide Transition, After, a time, then Apply Transition to All Slides.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A show that starts again by itself: Slide Show, Slide Show Settings, Loop and repeat after.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Printing notes or several slides on a sheet: File, Print, General, then Handouts or Notes under Document.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+g groups the selected objects and ctrl+alt+shift+g takes the group apart; PowerPoint uses other keys.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f4 opens position and size of the selected object, for exact numbers instead of dragging.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hold shift while pulling a corner to keep the proportions of an object.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slide, Summary Slide makes a slide with the titles of the slides that follow.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "soffice --show FILE starts a presentation at once, and --show=5 at slide 5.",
+   "route": "CLI",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "save_document_as": {
+   "does": "Saves the document under a new name and goes on with that file.",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"Save As\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 20"
+   ],
+   "after": {
+    "file": "{path}",
+    "window": "{name}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .odp; name: the file name for the title. Stops at the question if the name is taken. Needs the Windows file window, which can be switched off in the options.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_pdf": {
+   "does": "Exports the document as a new PDF.",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Export As\"",
+    "click @\"Export as PDF\"",
+    "click @\"Export\"",
+    "wait for \"File name\" 10",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 60"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .pdf. The name box must have the focus when the file window opens, with the old name selected.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "replace_everywhere": {
+   "does": "Replaces a text in the whole document.",
+   "args": [
+    "old",
+    "new"
+   ],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "press ctrl+h",
+    "wait for \"Find and Replace\" 5",
+    "fill \"Find\" \"{old}\" \"Replace\" \"{new}\"",
+    "click @\"Replace All\"",
+    "wait 2",
+    "press escape"
+   ],
+   "after": {
+    "see": "{new}",
+    "gone": "Replace All"
+   },
+   "changes": "document",
+   "note": "Old ticks in the window, such as Current selection only, still count.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "clear_formatting": {
+   "does": "Takes hand-made formatting off the selected text or cells.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "press ctrl+shift+m",
+    "wait 1"
+   ],
+   "after": {
+    "window": "LibreOffice Impress"
+   },
+   "changes": "document",
+   "any_language": true,
+   "note": "Something has to be selected first. The check is weak: look at the text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_slide": {
+   "does": "Adds a slide after the selected one.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "click @\"Slide\"",
+    "click @\"New Slide\"",
+    "wait 1"
+   ],
+   "after": {
+    "window": "LibreOffice Impress"
+   },
+   "changes": "document",
+   "note": "Weak check: the bar at the bottom shows one slide more.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "duplicate_slide": {
+   "does": "Copies the selected slide.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "click @\"Slide\"",
+    "click @\"Duplicate Slide\"",
+    "wait 1"
+   ],
+   "after": {
+    "window": "LibreOffice Impress"
+   },
+   "changes": "document",
+   "note": "Weak check: the bar at the bottom shows one slide more.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_slide_sorter": {
+   "does": "Shows all slides as small pictures.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "click @\"View\"",
+    "click @\"Slide Sorter\"",
+    "wait 1"
+   ],
+   "after": {
+    "window": "LibreOffice Impress"
+   },
+   "changes": "none",
+   "note": "Weak check: look at the view.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_master_slide": {
+   "does": "Opens the master, where a change counts for all its slides.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "click @\"View\"",
+    "click @\"Master Slide\"",
+    "wait 1"
+   ],
+   "after": {
+    "window": "LibreOffice Impress"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs",
+   "note": "Weak check: the small pictures at the side now show masters. Go back with View, Normal."
+  },
+  "back_to_normal_view": {
+   "does": "Goes back to the normal view for editing.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "click @\"View\"",
+    "click @\"Normal\"",
+    "wait 1"
+   ],
+   "after": {
+    "window": "LibreOffice Impress"
+   },
+   "changes": "none",
+   "note": "Weak check: look at the view.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_slide_properties": {
+   "does": "Opens paper size, direction and background of the slide.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "click @\"Slide\"",
+    "click @\"Slide Properties\"",
+    "wait for \"Background\" 5"
+   ],
+   "after": {
+    "screen": "slide_properties"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_design_list": {
+   "does": "Opens the list of slide designs.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "click @\"Slide\"",
+    "click @\"Change Slide Master\"",
+    "wait for \"Exchange background page\" 5"
+   ],
+   "after": {
+    "screen": "change_master"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "hide_slide": {
+   "does": "Leaves the selected slide out of the show.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "click @\"Slide\"",
+    "click @\"Hide Slide\"",
+    "wait 1"
+   ],
+   "after": {
+    "window": "LibreOffice Impress"
+   },
+   "changes": "document",
+   "note": "Weak check: the menu now offers Show Slide.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_handout_header": {
+   "does": "Opens header, footer and page number for slides, notes and handouts.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Impress"
+   },
+   "lines": [
+    "click @\"Insert\"",
+    "click @\"Page Number\"",
+    "wait for \"Apply to All\" 5"
+   ],
+   "after": {
+    "screen": "header_footer"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Same logo and font on all slides",
+   "needs": "the logo file and the font",
+   "steps": [
+    {
+     "do": "Save a copy under a new name",
+     "check": "the title shows it"
+    },
+    {
+     "do": "Choose View, Master Slide",
+     "check": "the master is open"
+    },
+    {
+     "do": "Change the fonts of title and text there",
+     "check": "the sample text changes"
+    },
+    {
+     "do": "Insert the logo and place it in a corner",
+     "check": "it is on the master"
+    },
+    {
+     "do": "Choose View, Normal",
+     "check": "all slides show logo and font"
+    },
+    {
+     "do": "Look for slides with another master",
+     "check": "they are changed too or left on purpose"
+    }
+   ],
+   "usual_mistake": "Pasting the logo on every slide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Show that runs by itself",
+   "needs": "seconds for each slide",
+   "steps": [
+    {
+     "do": "Open the panel Slide Transition at the side",
+     "check": "it is there"
+    },
+    {
+     "do": "Choose After and type the seconds",
+     "check": "the time is shown"
+    },
+    {
+     "do": "Press Apply Transition to All Slides",
+     "check": "other slides show the same time"
+    },
+    {
+     "do": "Choose Slide Show, Slide Show Settings, Loop and repeat after",
+     "check": "it is chosen with a pause"
+    },
+    {
+     "do": "Start with f5 and wait past the end",
+     "check": "it begins again; escape ends it"
+    }
+   ],
+   "usual_mistake": "Setting the time on one slide only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Handouts with several slides on a page",
+   "needs": "how many slides on a page",
+   "steps": [
+    {
+     "do": "Choose Insert, Page Number and the part Notes and Handouts",
+     "check": "four fields are there"
+    },
+    {
+     "do": "Fill in what is wanted and press Apply to All",
+     "check": "the window is closed"
+    },
+    {
+     "do": "Choose File, Print and Handouts under Document",
+     "check": "the preview shows several slides"
+    },
+    {
+     "do": "Set the number of slides on a page",
+     "check": "the preview follows"
+    },
+    {
+     "do": "Let the user look before printing",
+     "check": "the user starts the print"
+    }
+   ],
+   "usual_mistake": "Printing the slides one by one and wasting paper.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

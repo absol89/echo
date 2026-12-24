@@ -6,12 +6,13 @@
 //! client without UI, Esc twice stops everything.
 
 use std::collections::VecDeque;
+use std::sync::mpsc::{Receiver, TryRecvError};
 use std::time::{Duration, Instant};
 
 use serde::Serialize;
 use serde_json::{Value, json};
 
-use crate::backend::{AxAction, Backends, TypingPlace};
+use crate::backend::{AxAction, Backends, ReadLines, TypingPlace};
 use crate::lines::{self, Line};
 use crate::media::{self, MediaKind};
 use crate::owner;
@@ -20,6 +21,7 @@ use crate::privacy::{self, CaptureScope, FrameGuard, TargetBinding, WindowInfo};
 use crate::protocol::*;
 use crate::safety::{self, ConfirmAnswer, ConfirmPolicy, Confirmer, Decision, InputArbiter, PendingConfirm, UserEvent};
 use crate::transport::{Incoming, Transport};
+use crate::typed::without_typed_text;
 
 #[derive(Debug, Clone)]
 pub struct ClientConfig {
@@ -40,6 +42,9 @@ pub struct ClientConfig {
     /// never pause a task: Echo waits for a short gap, clicks, and puts the
     /// pointer back where the user had it. Only Esc twice stops.
     pub own_cursor: bool,
+    /// Black out password manager windows in every frame (on by default;
+    /// `--show-password-managers` turns it off).
+    pub hide_password_managers: bool,
 }
 
 impl ClientConfig {
@@ -53,6 +58,26 @@ impl ClientConfig {
             platform: platform_of(client_name).map(str::to_string),
             owner_token: None,
             own_cursor: false,
+            hide_password_managers: true,
+        }
+    }
+}
+
+/// Echo: a note from the brain to the Echo app ("[[not a request]]" for overheard talk), never words for the user.
+pub fn is_mark(text: &str) -> bool {
+    let t = text.trim();
+    t.starts_with("[[") && t.ends_with("]]")
+}
+
+#[cfg(test)]
+mod mark_tests {
+    #[test]
+    fn marks_for_the_echo_app_are_not_words_for_the_user() {
+        for m in ["[[not a request]]", " [[needs key]]\n", "[[echo.update]]"] {
+            assert!(super::is_mark(m), "{m}");
+        }
+        for t in ["Done.", "Use [[name]] in the note", "[1, 2]", ""] {
+            assert!(!super::is_mark(t), "{t}");
         }
     }
 }
@@ -89,6 +114,49 @@ fn another_freefall(error: String) -> String {
 
 /// Drains the user's input since the last call (the OS monitor).
 pub type UserMonitor = Box<dyn FnMut() -> Vec<UserEvent>>;
+
+/// A key name as the planner reads it: Return or Space, under any alias.
+fn submit_key(key: &str) -> Option<&'static str> {
+    match key {
+        "return" | "enter" | "ret" | "↩" => Some("return"),
+        "space" | "spacebar" => Some("space"),
+        _ => None,
+    }
+}
+
+/// Lines whose keys go into the focused field: typing, Return with any
+/// modifiers (Ctrl+Return can submit a form), Space with Shift at most
+/// (Ctrl+Space and Win+Space are shortcuts), pressed or held.
+fn into_focused_field(line: &Line) -> bool {
+    match line {
+        Line::Type { .. } => true,
+        Line::Press { keys } => {
+            keys.iter().any(|k| submit_key(k) == Some("return"))
+                || (keys.iter().any(|k| submit_key(k) == Some("space"))
+                    && keys.iter().all(|k| submit_key(k) == Some("space") || k == "shift"))
+        }
+        Line::Hold { key } => submit_key(key).is_some(),
+        _ => false,
+    }
+}
+
+/// Typed text that leaves the field (Tab, backtab, Escape or another control
+/// character but a line break) and then types or presses more.
+fn leaves_field_then_types(line: &Line) -> bool {
+    let Line::Type { text } = line else {
+        return false;
+    };
+    let breaks = ['\n', '\r'];
+    match text
+        .char_indices()
+        .find(|(_, ch)| ch.is_control() && !breaks.contains(ch))
+    {
+        Some((i, ch)) => text[i + ch.len_utf8()..]
+            .chars()
+            .any(|c| breaks.contains(&c) || !c.is_control()),
+        None => false,
+    }
+}
 
 // Echo: settled frames arrive every 30 ms, so 16 lasted under a second while a
 // line waited for focus (2 s): its frame was gone ("no_frame_mapping").
@@ -143,6 +211,37 @@ fn by_the_user(error: &str) -> bool {
         .any(|e| error.starts_with(e))
 }
 
+/// The user's hand is off the mouse once it has not moved for this long.
+const HAND_RESTS_S: f64 = 0.5;
+
+/// Echo, own cursor: the user's hand may move the pointer during the pauses of
+/// a click or a drag, so every press and release goes out together with a move
+/// to its place. While the hand moves, a click has no pause between down and
+/// up: the hand's own moves in there would make it a drag.
+fn with_the_users_hand(events: Vec<plan::PlannedEvent>, moving: bool) -> Vec<plan::PlannedEvent> {
+    use plan::PlannedEvent::*;
+    let mut out: Vec<plan::PlannedEvent> = Vec::with_capacity(events.len() + 2);
+    let mut at = None;
+    for (i, e) in events.iter().enumerate() {
+        match e {
+            MouseMove { x, y } => at = Some((*x, *y)),
+            Sleep { .. }
+                if moving
+                    && matches!(out.last(), Some(MouseDown { .. }))
+                    && matches!(events.get(i + 1), Some(MouseUp { .. })) =>
+            {
+                continue;
+            }
+            MouseDown { .. } | MouseUp { .. } if matches!(out.last(), Some(Sleep { .. })) => {
+                out.extend(at.map(|(x, y)| MouseMove { x, y }));
+            }
+            _ => {}
+        }
+        out.push(e.clone());
+    }
+    out
+}
+
 /// The error for a line typed only in part. The brain reads the numbers
 /// (`typed_part` in live/agent.py).
 fn typed_part(typed: usize, total: usize, why: &str) -> String {
@@ -152,12 +251,14 @@ fn typed_part(typed: usize, total: usize, why: &str) -> String {
 /// Echo, own cursor: a `type` line the user's input cut short. The rest is
 /// typed in the next gap, if the same field still has the keyboard and the
 /// user changed nothing there.
+#[derive(Clone)]
 struct HalfTyped {
     cmd_id: String,
     /// Characters out so far, of all.
     typed: usize,
     total: usize,
-    place: TypingPlace,
+    /// None: it is not sure in which field it stopped.
+    place: Option<TypingPlace>,
     /// When the line's first character went out (`safety::clock`).
     since: f64,
 }
@@ -198,6 +299,19 @@ fn refusal_hint(events: &[plan::PlannedEvent]) -> Option<&'static str> {
     }
 }
 
+/// Echo: words that are being read (`Client::start_reading`), and what decides which of them are told.
+struct Reading {
+    query_id: String,
+    seq: u32,
+    target: TargetBinding,
+    mapping: Mapping,
+    windows: Vec<WindowInfo>,
+    secure: Vec<[i64; 4]>,
+    lines: Receiver<ReadLines>,
+    until: Instant,
+}
+const READ_LIMIT: Duration = Duration::from_millis(1500);
+
 pub struct Client<T: Transport> {
     pub cfg: ClientConfig,
     t: T,
@@ -209,6 +323,10 @@ pub struct Client<T: Transport> {
     frames: VecDeque<(u32, Mapping, Vec<WindowInfo>)>,
     /// Echo: when each kept frame was captured (`safety::clock`), same order.
     frame_times: VecDeque<(u32, f64)>,
+    /// Echo: the picture that is being read for its words (capture.text).
+    reading: Option<Reading>,
+    /// Echo: where the last tree read had password fields. None: not known.
+    secure: Option<Vec<[i64; 4]>>,
     guard: FrameGuard,
     /// Element tables sent, with the app each one was read from (Echo: in
     /// full screen that is the app in front when it was read).
@@ -220,6 +338,13 @@ pub struct Client<T: Transport> {
     live_work: bool,
     /// The mouse movement that was under way when the task began (`safety::Hand`).
     hand: Option<safety::Hand>,
+    /// Echo: how long the user's mouse has been moving (`safety::Going`).
+    going: safety::Going,
+    /// Echo: mouse or keyboard input was sent for this request. Before that there is nothing to
+    /// take over, so the user's mouse moves do not pause it.
+    acted: bool,
+    /// Echo: whether what the user is saying started a request (`Speech`).
+    speech: Speech,
     /// Suppress Live commands already in transit until the brain acknowledges stop.
     awaiting_pause: bool,
     /// Echo, own cursor (times are `safety::clock`): the user's last key
@@ -227,10 +352,22 @@ pub struct Client<T: Transport> {
     /// either kind.
     last_key: f64,
     last_mouse: f64,
+    /// Echo, own cursor: when the user last moved the mouse.
+    last_move: f64,
     last_press: f64,
     /// Presses up to here do not make a typed line stale: Echo has clicked
     /// since, or they answered a confirmation.
     press_floor: f64,
+    /// Eve's branch: the window Echo works in, and the question about it that
+    /// waits for a pause in the user's input.
+    work: crate::front::Work,
+    fronting: Option<(FrontQuery, Instant)>,
+    /// The field where the last `type` line began is remembered (`Accessibility::typing_begins`).
+    field_known: bool,
+    /// A `type` line that waited too long for its rest, should the brain send it again.
+    unfinished: Option<(String, HalfTyped)>,
+    /// What this request opened by name, and its window then.
+    opened: Vec<(String, String)>,
     /// Since when the front command waits for a gap in the user's input.
     gap_since: Option<Instant>,
     /// Echo, own cursor: the front line in the queue is half typed.
@@ -262,6 +399,14 @@ pub struct Client<T: Transport> {
     /// Echo: confirmations settled so far: (confirm_id, approved, by), by is
     /// "pc", "timeout", "phone" or "stop" (for the Echo bridge's confirm.resolved).
     pub confirms: Vec<(String, bool, String)>,
+    /// The last pixel click this client posted, with the frame it was in:
+    /// a password field under it has focus for the `type` after it.
+    clicked: Option<((i64, i64), Mapping)>,
+    /// The last element line acted on a password field (`focus #N`,
+    /// `press #N`, a confirmed `type #N`).
+    secure_focus: bool,
+    /// Echo: the last line typed into a password field with the user's yes.
+    secure_typed: bool,
     /// Local-only notes (never sent to the brain or a model).
     pub log: Vec<String>,
     pub said: Vec<String>,
@@ -286,6 +431,16 @@ pub struct Client<T: Transport> {
     refusals: Vec<InputRefusal>,
 }
 
+/// Echo: a spoken request, from the user's first word to the last.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Speech {
+    None,
+    /// The user talks; no work came of it yet.
+    Heard,
+    /// The work began, maybe before the user finished (early start).
+    Began,
+}
+
 fn window_at(windows: &[WindowInfo], x: f64, y: f64) -> Option<&WindowInfo> {
     windows.iter().find(|w| {
         let [left, top, width, height] = w.rect;
@@ -306,6 +461,8 @@ impl<T: Transport> Client<T> {
             seq: 0,
             frames: VecDeque::new(),
             frame_times: VecDeque::new(),
+            reading: None,
+            secure: None,
             guard,
             tables: VecDeque::new(),
             last_table: None,
@@ -314,11 +471,20 @@ impl<T: Transport> Client<T> {
             thinking: false,
             live_work: false,
             hand: None,
+            going: safety::Going::default(),
+            acted: false,
+            speech: Speech::None,
             awaiting_pause: false,
             last_key: f64::NEG_INFINITY,
             last_mouse: f64::NEG_INFINITY,
+            last_move: f64::NEG_INFINITY,
             last_press: f64::NEG_INFINITY,
             press_floor: f64::NEG_INFINITY,
+            work: Default::default(),
+            fronting: None,
+            field_known: false,
+            unfinished: None,
+            opened: Vec::new(),
             gap_since: None,
             half: None,
             home: None,
@@ -333,6 +499,9 @@ impl<T: Transport> Client<T> {
             pending: Vec::new(),
             action_points: None,
             confirms: Vec::new(),
+            clicked: None,
+            secure_focus: false,
+            secure_typed: false,
             log: Vec::new(),
             said: Vec::new(),
             labels: Vec::new(),
@@ -400,11 +569,20 @@ impl<T: Transport> Client<T> {
         if self.b.input.can_open() {
             capabilities.push("open".to_string()); // Echo: the brain offers `open "Name"`
         }
+        if self.b.ax.can_fill() {
+            capabilities.push("ax.fill".into()); // Echo: form fields by name, in one go
+        }
         // Echo: frames after a batch are marked settled when the screen rests.
         if self.b.capture.supports_crop() {
             capabilities.push(ev::CROP_QUERY.into());
         }
+        if self.b.capture.supports_text() {
+            capabilities.push(ev::CROP_TEXT.into()); // Echo: the words in the picture
+        }
         capabilities.push("settled".to_string());
+        if self.own_cursor() && self.b.capture.supports_front() {
+            capabilities.push(ev::FRONT_QUERY.into());
+        }
         // The brain uses the first display until the frame metadata arrives.
         let mut displays = self.b.capture.displays();
         if self.cfg.platform.as_deref() == Some("windows")
@@ -483,8 +661,17 @@ impl<T: Transport> Client<T> {
         Err(format!("{NOT_OURS} (no session.created from the brain)"))
     }
 
-    pub fn send_text(&mut self, text: &str) -> Result<(), String> {
+    /// Echo: the user asked for something, typed or spoken. The hand that did it may still move, and
+    /// nothing was done for it yet. A request on top of work that goes on changes only the first.
+    fn request_began(&mut self) {
         self.hand = Some(safety::Hand::started(safety::clock()));
+        if !self.live_work {
+            self.acted = false;
+        }
+    }
+
+    pub fn send_text(&mut self, text: &str) -> Result<(), String> {
+        self.request_began();
         self.send(ev::INPUT_TEXT_APPEND, &json!({ "text": text }))
     }
 
@@ -495,7 +682,7 @@ impl<T: Transport> Client<T> {
         self.send(ev::LIVE_START, &json!({ "provider": provider, "speak": speak }))
     }
 
-    /// Echo: stop a task and keep the session (the phone's or tray's Stop).
+    /// Echo: stop a task and keep the session (the bar's or tray's Stop).
     pub fn dismiss_task(&mut self, task_id: &Value) -> Result<(), String> {
         self.send(ev::TASK_DISMISS, &json!({ "task_id": task_id }))
     }
@@ -508,6 +695,7 @@ impl<T: Transport> Client<T> {
     /// Echo: the end of a spoken request (push to talk); the brain
     /// transcribes the audio sent since the last end and runs it as a task.
     pub fn end_audio(&mut self) -> Result<(), String> {
+        self.request_began();
         self.send(ev::INPUT_AUDIO_END, &json!({}))
     }
 
@@ -520,8 +708,14 @@ impl<T: Transport> Client<T> {
 
     /// Echo: a typed request for the live model (one brain for typing and speech).
     pub fn live_text(&mut self, text: &str) -> Result<(), String> {
-        self.hand = Some(safety::Hand::started(safety::clock()));
+        self.request_began();
         self.send(ev::LIVE_TEXT, &json!({ "text": text }))
+    }
+
+    /// Eve's branch: the audio that follows is said while holding the talk key.
+    pub fn live_held(&mut self) -> Result<(), String> {
+        self.request_began();
+        self.send(ev::LIVE_HELD, &json!({}))
     }
 
     /// Echo: forget the user's earlier requests (an empty memory).
@@ -554,7 +748,7 @@ impl<T: Transport> Client<T> {
     /// using the standard `live.text` wire event so PROTOCOL.md stays unchanged.
     pub fn resume_task(&mut self) -> Result<(), String> {
         self.awaiting_pause = false;
-        self.hand = Some(safety::Hand::started(safety::clock()));
+        self.request_began();
         self.send(ev::LIVE_TEXT, &json!({ "text": "continue" }))
     }
 
@@ -576,6 +770,22 @@ impl<T: Transport> Client<T> {
         self.settle.is_some()
     }
 
+    /// Echo: with the whole screen shared, the frames show the display the window in front is on. An app that opened
+    /// on a second monitor was never seen, and was opened again and again (issue #4: 34 windows).
+    fn follow_front(&mut self) {
+        let CaptureScope::FullScreen { display } = self.cfg.scope else { return };
+        let displays = self.b.capture.displays();
+        if displays.len() < 2 && displays.iter().any(|d| d.id == display) {
+            return;
+        }
+        let shown = self.b.capture.front_rect().and_then(|r| privacy::display_showing(r, &displays));
+        // A monitor that was unplugged: back to the first.
+        let still = displays.iter().find(|d| d.id == display).or(displays.first()).map(|d| d.id);
+        if let Some(display) = shown.or(still) {
+            self.cfg.scope = CaptureScope::FullScreen { display };
+        }
+    }
+
     pub fn capture_once(&mut self) -> Result<bool, String> {
         if self.stopped || self.guard.tripped().is_some() {
             return Ok(false);
@@ -583,16 +793,22 @@ impl<T: Transport> Client<T> {
         // Live layout first (#748): bounds, windows and input must agree
         // with the OS right now, not with startup coordinates.
         self.b.capture.refresh();
+        self.follow_front();
         let display = self.cfg.scope.display();
         let bounds = self.b.capture.display_bounds(display).ok_or("unknown display")?;
         let windows = self.b.capture.windows();
-        let plan = match privacy::plan_capture(&self.cfg.scope, bounds, &windows) {
+        let mut plan = match privacy::plan_capture(&self.cfg.scope, bounds, &windows) {
             Ok(p) => p,
             Err(why) => {
                 self.log.push(format!("no frame: {why:?}"));
                 return Ok(false);
             }
         };
+        if self.cfg.hide_password_managers {
+            // Read before the grab; the backend reads again after it (CapturePlan::hidden_after_grab).
+            plan.hide = privacy::hidden_rects(&self.b.capture.password_manager_windows(), plan.region);
+            plan.hide_password_managers = true;
+        }
         // Commands run in this same loop, so every input acknowledged so far
         // was posted before this instant and none during the grab.
         let window = self.b.capture.window_stamp();
@@ -706,8 +922,20 @@ impl<T: Transport> Client<T> {
         Ok(true)
     }
 
+    /// Echo: the target's tree without anything inside a password manager
+    /// window. The picture shows those black, so their names stay here too.
+    fn read_tree(&mut self, target: TargetBinding, region: [f64; 4], frame: [u32; 2]) -> Result<Vec<privacy::AxNode>, String> {
+        let tree = self.b.ax.tree(target, region, frame)?;
+        if !self.cfg.hide_password_managers {
+            return Ok(tree);
+        }
+        let hide = privacy::hidden_rects(&self.b.capture.password_manager_windows(), region);
+        Ok(privacy::without_hidden(tree, &hide, region, frame))
+    }
+
     fn send_table(&mut self, target: TargetBinding, seq: u32, region: [f64; 4], size: [u32; 2]) -> Result<(), String> {
-        let tree = self.b.ax.tree(target, region, size)?;
+        let tree = self.read_tree(target, region, size)?;
+        self.secure = privacy::secure_rects(&tree);
         let (elements, truncated) = privacy::element_table(&tree, target, size);
         if self.last_table.as_ref() == Some(&(target, elements.clone(), size))
             && let Some((table, _, _)) = self.tables.back()
@@ -752,17 +980,29 @@ impl<T: Transport> Client<T> {
         let timeout = self.wake.map_or(timeout, |t| timeout.min(left(t)));
         // Echo: answers given on screen go out before anything else waits.
         self.poll_confirms()?;
+        self.poll_reading()?;
+        self.poll_front()?;
+        let timeout = if self.fronting.is_none() && self.work.window.is_none() {
+            timeout
+        } else {
+            timeout.min(USER_GAP_POLL)
+        };
         let timeout = if self.pending.is_empty() {
             timeout
         } else {
             timeout.min(Duration::from_millis(50))
+        };
+        let timeout = if self.reading.is_none() {
+            timeout
+        } else {
+            timeout.min(Duration::from_millis(10))
         };
         let text = match self.t.recv(timeout)? {
             // Only when nothing has arrived: a stop already sent comes first.
             None => return self.run_queue().map(|_| None),
             Some(Incoming::Binary(b)) => {
                 // Echo: the agent's voice (Live with speak on) waits here for
-                // whoever plays it (the Echo service sends it to the phone).
+                // whoever plays it (the Echo service passes it on).
                 if let Ok((MediaKind::VoiceOut, _, _, pcm)) = media::decode(&b) {
                     if self.voice_out.len() >= VOICE_OUT_MAX {
                         self.voice_out.pop_front();
@@ -822,7 +1062,10 @@ impl<T: Transport> Client<T> {
                     // nothing stays held; the brain forgets its holds here too.
                     // A cancelled tool may have been awaiting a confirmation.
                     // Retire that dialog before a replacement request can run.
-                    while let Some((id, mut dialog)) = self.pending.pop() {
+                    let (at_start, over): (Vec<_>, Vec<_>) =
+                        self.pending.drain(..).partition(|(id, _)| safety::is_session_ok(id));
+                    self.pending = at_start;
+                    for (id, mut dialog) in over.into_iter().rev() {
                         dialog.close();
                         self.settle_confirm(&id, false, "stop")?;
                     }
@@ -835,19 +1078,26 @@ impl<T: Transport> Client<T> {
                 self.labels.push(l.label.clone());
             }
             BrainEvent::Say(s) => self.said.push(s.text.clone()),
-            BrainEvent::Error(e) => self.log.push(format!("brain error {}: {}", e.code, e.message)),
+            BrainEvent::Error(e) => self
+                .log
+                .push(without_typed_text(&format!("brain error {}: {}", e.code, e.message))),
             BrainEvent::Commands(c) => {
                 self.queue.extend(c.cmds.iter().cloned());
                 self.run_queue()?;
             }
-            BrainEvent::ConfirmRequest(r) if self.awaiting_pause => {
+            BrainEvent::ConfirmRequest(r) if self.awaiting_pause && !safety::is_session_ok(&r.confirm_id) => {
                 self.settle_confirm(&r.confirm_id, false, "stop")?;
             }
             BrainEvent::ConfirmRequest(r) if self.confirmer.is_some() && !self.stopped => {
                 // Echo: ask the user on screen; the reply goes out from
                 // poll_confirms once they answer (or the countdown ends).
-                let wait = safety::confirm_wait(r.countdown_s, safety::CONFIRM_LIMIT_S);
-                let asked = self.confirmer.as_mut().map(|c| c.ask(&r.summary, wait));
+                let asked = if safety::is_session_ok(&r.confirm_id) {
+                    let wait = safety::confirm_wait(r.countdown_s, safety::SESSION_OK_LIMIT_S);
+                    self.confirmer.as_mut().map(|c| c.ask_session(&r.summary, wait))
+                } else {
+                    let wait = safety::confirm_wait(r.countdown_s, safety::CONFIRM_LIMIT_S);
+                    self.confirmer.as_mut().map(|c| c.ask(&r.summary, wait))
+                };
                 match asked {
                     Some(Ok(p)) => {
                         self.log.push(format!("confirm asked: {}", r.summary));
@@ -867,8 +1117,12 @@ impl<T: Transport> Client<T> {
                 }
             }
             BrainEvent::ConfirmRequest(r) => {
-                let approved = self.cfg.confirm == ConfirmPolicy::Approve && !self.stopped;
-                self.log.push(format!("confirm {:?}: {}", approved, r.summary));
+                let approved = self.cfg.confirm == ConfirmPolicy::Approve
+                    && !self.stopped
+                    && !safety::is_session_ok(&r.confirm_id);
+                // The summary is the line asked about: a typed value prints as its length.
+                self.log
+                    .push(without_typed_text(&format!("confirm {:?}: {}", approved, r.summary)));
                 self.send(
                     ev::CONFIRM_REPLY,
                     &ConfirmReply {
@@ -877,6 +1131,11 @@ impl<T: Transport> Client<T> {
                     },
                 )?;
             }
+            BrainEvent::FrontQuery(q) => {
+                self.fronting = Some((q.clone(), Instant::now()));
+                self.poll_front()?;
+            }
+            BrainEvent::CropQuery(q) if q.text => self.start_reading(q)?,
             BrainEvent::CropQuery(q) => {
                 let mut answer = brain::CropResult {
                     query_id: q.query_id.clone(),
@@ -884,6 +1143,7 @@ impl<T: Transport> Client<T> {
                     jpeg: None,
                     size: None,
                     rect: None,
+                    lines: None,
                 };
                 if !self.stopped
                     && self.seq == q.seq
@@ -899,10 +1159,12 @@ impl<T: Transport> Client<T> {
                 self.send(ev::CROP_RESULT, &answer)?;
             }
             BrainEvent::AxQuery(q) => {
+                let filled = (!q.fill.is_empty()).then(|| self.fill_fields(&q.fill));
                 // Only the bound target's elements; without one, nothing (no other app is read).
                 let (elements, frame) = match (self.table_target(), self.frames.back().map(|(_, m, _)| *m)) {
                     (Some(target), Some(m)) => {
-                        let tree = self.b.ax.tree(target, m.region, m.frame)?;
+                        let tree = self.read_tree(target, m.region, m.frame)?;
+                        self.secure = privacy::secure_rects(&tree);
                         (privacy::element_table(&tree, target, m.frame).0, Some(m.frame))
                     }
                     _ => (Vec::new(), None),
@@ -918,6 +1180,7 @@ impl<T: Transport> Client<T> {
                         app,
                         elements,
                         frame,
+                        filled,
                     },
                 )?;
             }
@@ -942,15 +1205,32 @@ impl<T: Transport> Client<T> {
                 self.live = Some(s.clone());
             }
             BrainEvent::LiveTranscript(t) if t.role == brain::Speaker::Agent && t.is_final == Some(true) => {
-                if let Some(o) = self.overlay.as_mut() {
+                if let Some(o) = self.overlay.as_mut().filter(|_| !is_mark(&t.text)) {
                     o.say(&t.text);
                 }
                 self.said.push(t.text.clone());
             }
             // Listening releases holds after each line. Live activity spans
             // the entire request, including the gaps between Holo decisions.
-            BrainEvent::LiveActivity(a) if a.who == brain::Speaker::Agent => self.live_work = a.active,
-            BrainEvent::LiveTranscript(_) | BrainEvent::LiveActivity(_) => {}
+            BrainEvent::LiveActivity(a) if a.who == brain::Speaker::Agent => {
+                // Echo: a request the user spoke, as `live_text` for a typed one. Work that starts
+                // without the user's words (a stray tool call) changes nothing.
+                if a.active && self.speech == Speech::Heard {
+                    self.request_began();
+                    self.speech = Speech::Began;
+                }
+                self.live_work = a.active;
+            }
+            BrainEvent::LiveActivity(a) => {
+                if a.active {
+                    self.speech = Speech::Heard;
+                } else if self.speech == Speech::Began {
+                    // The work began during the sentence: the hand gets its moment from the end of it.
+                    self.hand = Some(safety::Hand::started(safety::clock()));
+                    self.speech = Speech::None;
+                }
+            }
+            BrainEvent::LiveTranscript(_) => {}
             BrainEvent::TaskUpdated(_) | BrainEvent::Other(_) => {}
         }
         Ok(())
@@ -995,8 +1275,10 @@ impl<T: Transport> Client<T> {
                     self.wake = Some(now + USER_GAP_POLL);
                     break;
                 }
-                self.log.push(format!("no gap in the user's input: {} not run", c.cmd_id));
+                self.log.push(format!("step {} dropped after {} s: the user went on using the mouse or keyboard",
+                    verb_of(&c.line), self.gap_max(&c).as_secs()));
                 let half = self.half.take().filter(|h| h.cmd_id == c.cmd_id);
+                self.unfinished = half.clone().map(|h| (c.line.clone(), h));
                 CommandResult {
                     cmd_id: c.cmd_id.clone(),
                     ok: false,
@@ -1008,6 +1290,7 @@ impl<T: Transport> Client<T> {
                 }
             } else {
                 let began = *self.gap_since.get_or_insert_with(Instant::now);
+                let started = Instant::now();
                 let result = self.execute(&c);
                 if self.half.is_some() && !result.ok && result.error.as_deref() == Some("stale_target") {
                     // The user's input cut the typing short: the rest waits
@@ -1017,6 +1300,16 @@ impl<T: Transport> Client<T> {
                     break;
                 }
                 self.half = None;
+                // Eve's branch: what ran and why not, by its kind only.
+                let waited = began.elapsed().as_secs_f64() - started.elapsed().as_secs_f64();
+                let verb = verb_of(&c.line);
+                if waited > 0.1 {
+                    self.log.push(format!("step {verb} waited {waited:.1} s for the user's mouse or keyboard to rest"));
+                }
+                self.log.push(match &result.error {
+                    None => format!("step {verb} done in {} ms", started.elapsed().as_millis()),
+                    Some(e) => format!("step {verb} not done: {}", without_typed_text(e.split([':', '(']).next().unwrap_or(""))),
+                });
                 result
             };
             self.gap_since = None;
@@ -1039,11 +1332,118 @@ impl<T: Transport> Client<T> {
             return false;
         }
         let acts = lines::parse(&c.line).is_ok_and(|l| l.posts_input() && !matches!(l, Line::Release { .. }));
+        acts && self.b.input.held().is_empty() && self.user_is_at_it()
+    }
+
+    fn user_is_at_it(&self) -> bool {
         let now = safety::clock();
-        acts && self.b.input.held().is_empty()
-            && (self.b.input.user_busy()
-                || now - self.last_key < TYPING_GAP_S
-                || now - self.last_mouse < MOUSE_GAP_S)
+        self.b.input.user_busy() || now - self.last_key < TYPING_GAP_S || now - self.last_mouse < MOUSE_GAP_S
+    }
+
+    /// Eve's branch: keeps up with the window in front (`front::Work`). Only
+    /// where Echo can bring its own window back.
+    fn track_front(&mut self) -> Option<String> {
+        if !self.own_cursor() || !self.b.capture.supports_front() {
+            return None;
+        }
+        let front = self.b.capture.window_stamp()?;
+        let pressed = self.last_press;
+        let touch = self.b.input.last_touch().unwrap_or(pressed);
+        self.work.follow(&front, pressed, touch);
+        Some(front)
+    }
+
+    /// The user's window comes back, unless they went elsewhere themselves.
+    fn give_front_back(&mut self) {
+        let Some(theirs) = self.work.theirs.take() else {
+            return;
+        };
+        // A click while Echo's window was in front chose what is in front now.
+        if self.track_front().is_none() || !self.work.there || self.last_mouse > self.work.acted.max(self.work.looked) {
+            return;
+        }
+        match self.b.capture.bring_front(&theirs) {
+            Ok(()) => self.work.there = false,
+            Err(e) => self.log.push(format!("the user's window did not come back: {e}")),
+        }
+    }
+
+    /// Answers `window.front`, once the user pauses if their window is in front.
+    fn poll_front(&mut self) -> Result<(), String> {
+        let front = self.track_front();
+        // The user typed while Echo's window was in front: theirs comes back at
+        // once, and Echo looks again before it does anything.
+        if self.work.theirs.is_some() && self.work.there && self.last_key > self.work.acted && self.queue.is_empty() {
+            self.give_front_back();
+        }
+        let Some((q, since)) = self.fronting.clone() else {
+            return Ok(());
+        };
+        let waited = since.elapsed();
+        let mut answer = brain::FrontResult {
+            query_id: q.query_id.clone(),
+            ok: true,
+            moved: false,
+            touched: false,
+            why: None,
+            window: None,
+            waited_ms: waited.as_millis() as u64,
+        };
+        let no = |answer: &mut brain::FrontResult, why: &str| {
+            answer.ok = false;
+            answer.why = Some(why.to_string());
+        };
+        match front {
+            _ if self.stopped => no(&mut answer, "stopped"),
+            None => {} // nothing to keep apart here
+            Some(_) if q.op == FrontOp::Give => {
+                self.give_front_back();
+                if q.fresh {
+                    self.work = Default::default();
+                }
+            }
+            Some(front) => {
+                if q.fresh {
+                    self.work = Default::default();
+                    self.opened.clear();
+                    self.unfinished = None;
+                }
+                if self.work.window.is_none() && !front.is_empty() {
+                    self.work.begin(&front, safety::clock());
+                }
+                if let Some(mine) = self.work.window.clone()
+                    && !self.work.there
+                {
+                    if self.user_is_at_it() {
+                        if waited.as_secs_f64() < q.wait_s {
+                            return Ok(());
+                        }
+                        no(&mut answer, "busy");
+                    } else if let Err(e) = self.b.capture.bring_front(&mine) {
+                        self.log.push(format!("Echo's window did not come forward: {e}"));
+                        no(&mut answer, "gone");
+                    } else {
+                        if !front.is_empty() {
+                            self.work.theirs = Some(front);
+                        }
+                        self.work.there = true;
+                        self.work.acted = safety::clock();
+                        answer.moved = true;
+                    }
+                }
+                answer.touched = self.work.changed_by_user();
+                if q.op == FrontOp::Look && answer.ok {
+                    self.work.looked = safety::clock();
+                }
+            }
+        }
+        self.fronting = None;
+        answer.window = self.b.capture.window_stamp().filter(|w| !w.is_empty());
+        if answer.moved {
+            self.last_focus = None;
+            self.report_focus(None, true, false)?;
+        }
+        self.send(ev::FRONT_RESULT, &answer)
     }
 
     /// How long this line may wait for a gap.
@@ -1062,15 +1462,32 @@ impl<T: Transport> Client<T> {
     fn type_text(&mut self, c: &WireCommand, text: &str, target: Option<TargetBinding>) -> Result<Value, String> {
         let text = text.replace("\r\n", "\n");
         let total = text.chars().count();
-        let half = self.half.take().filter(|h| h.cmd_id == c.cmd_id);
-        if let Some(h) = &half {
-            let why = if self.b.input.last_touch().is_none_or(|t| t >= h.since) {
+        let mut half = self.half.take().filter(|h| h.cmd_id == c.cmd_id);
+        if half.is_none() {
+            self.field_known = self.own_cursor() && self.table_target().is_some_and(|t| self.b.ax.typing_begins(t));
+        }
+        if let Some(h) = &mut half {
+            self.back_to_the_typing();
+            let mut why = if self.b.input.last_touch().is_none_or(|t| t >= h.since) {
                 Some("the user clicked or typed in that window")
-            } else if self.b.input.typing_place() != Some(h.place) {
+            } else if h.place.is_none() || self.b.input.typing_place() != h.place {
                 Some("another window or field got the keyboard")
             } else {
                 None
             };
+            // Eve's branch: a click there is no reason to stop when the text is
+            // as Echo left it: the insertion point goes back behind it.
+            if why.is_some() && self.field_known {
+                let typed: String = text.chars().take(h.typed).collect();
+                match self.b.ax.go_on_after(&typed) {
+                    Ok(()) => {
+                        why = None;
+                        h.since = safety::clock();
+                        self.log.push("typing goes on where it stopped: the text there is as Echo left it".into());
+                    }
+                    Err(e) => self.log.push(format!("typing cannot go on by itself: {e}")),
+                }
+            }
             if let Some(why) = why {
                 self.log.push(format!("typing not finished: {} of {total} characters: {why}", h.typed));
                 return Err(typed_part(h.typed, total, why));
@@ -1102,11 +1519,28 @@ impl<T: Transport> Client<T> {
         if typed == 0 {
             return Err(format!("stale_target: {error}"));
         }
-        let Some(place) = cut.and_then(|cut| cut.place) else {
+        let place = cut.and_then(|cut| cut.place);
+        if place.is_none() && !self.field_known {
             return Err(typed_part(typed, total, "the user clicked or typed"));
-        };
+        }
         self.half = Some(HalfTyped { cmd_id: c.cmd_id.clone(), typed, total, place, since });
         Err("stale_target".into()) // not sent: `run_queue` keeps the line
+    }
+
+    /// Eve's branch: the window with the half typed line comes back in front.
+    fn back_to_the_typing(&mut self) {
+        let Some(front) = self.track_front() else { return };
+        let Some(mine) = self.work.window.clone().filter(|_| !self.work.there) else { return };
+        match self.b.capture.bring_front(&mine) {
+            Ok(()) => {
+                if !front.is_empty() {
+                    self.work.theirs = Some(front);
+                }
+                self.work.there = true;
+                self.work.acted = safety::clock();
+            }
+            Err(e) => self.log.push(format!("the window with the half typed text did not come back: {e}")),
+        }
     }
 
     /// Echo, own cursor: after the picture this typed line was planned on, the
@@ -1250,6 +1684,7 @@ impl<T: Transport> Client<T> {
             role: f.role,
             title: f.title,
             context: f.context,
+            page: f.page.then_some(true),
             after_cmd: after_cmd.clone(),
             settled: settled.then_some(true),
         });
@@ -1267,7 +1702,29 @@ impl<T: Transport> Client<T> {
     }
 
     fn execute(&mut self, c: &WireCommand) -> CommandResult {
+        let before = self.track_front().filter(|_| self.work.window.is_some() && !self.work.there);
         let outcome = self.run(c);
+        if outcome.is_ok() && lines::parse(&c.line).is_ok_and(|l| l.posts_input()) {
+            self.work.acted = safety::clock();
+            if matches!(lines::parse(&c.line), Ok(Line::Open { .. }))
+                && let Some(front) = self.track_front().filter(|f| !f.is_empty())
+            {
+                // What was opened is Echo's window now. The user was in another one: they get it back.
+                let now = self.work.acted;
+                self.work.begin(&front, now);
+                if let Ok(v) = &outcome
+                    && v["open"] == "app"
+                    && let Ok(Line::Open { target }) = lines::parse(&c.line)
+                {
+                    let name = target.trim().to_lowercase().trim_end_matches(".exe").to_string();
+                    self.opened.retain(|(n, _)| *n != name);
+                    self.opened.push((name, front.clone()));
+                }
+                if before.is_some() {
+                    self.work.theirs = before;
+                }
+            }
+        }
         let at = self.now();
         match outcome {
             Ok(observed) => CommandResult {
@@ -1289,7 +1746,7 @@ impl<T: Transport> Client<T> {
 
     fn legacy_ink(&mut self, data: &Value) -> Result<(), String> {
         let p = &data["params"];
-        if let Some(shape @ ("note" | "note_hide")) = data["shape"].as_str() {
+        if let Some(shape @ ("note" | "note_hide" | "sketch")) = data["shape"].as_str() {
             if self.stopped || !matches!(self.cfg.mode, Mode::Drive | Mode::Guide) {
                 return Err("drawing disabled".into());
             }
@@ -1297,39 +1754,42 @@ impl<T: Transport> Client<T> {
             if shape == "note_hide" {
                 let id = p["id"].as_str().unwrap_or("all");
                 if let Some(o) = self.overlay.as_mut() {
-                    if id.is_empty() || id.eq_ignore_ascii_case("all") {
-                        o.clear();
-                    } else {
-                        let _ = o.draw(crate::overlay::Ink {
-                            shape: "erase".into(),
-                            args: serde_json::json!({ "id": id }),
-                            mapping,
-                            ttl_ms: 100,
-                        });
-                    }
+                    // Text cards and drawings: `clear` alone would leave the cards.
+                    let id = if id.is_empty() { "all" } else { id };
+                    let _ = o.draw(crate::overlay::Ink {
+                        shape: "erase".into(),
+                        args: serde_json::json!({ "id": id }),
+                        mapping,
+                        ttl_ms: 100,
+                    });
                 }
                 return Ok(());
             }
             let text = p["text"].as_str().map(str::trim).unwrap_or("");
-            if text.is_empty() || text.chars().count() > 2000 {
+            if shape == "sketch" {
+                // Echo: a drawing (`screen.draw`): outlines and words in units of its own, no text to check here.
+                if !p["shapes"].as_array().is_some_and(|s| (1..=200).contains(&s.len())) {
+                    return Err("invalid drawing".into());
+                }
+            } else if text.is_empty() || text.chars().count() > 2000 {
                 return Err("invalid note text".into());
             }
             if let Some(target) = self.table_target() {
                 fn protected(nodes: &[privacy::AxNode]) -> bool {
                     nodes.iter().any(|n| n.secure || protected(&n.children))
                 }
-                if protected(&self.b.ax.tree(target, mapping.region, mapping.frame)?) {
+                if protected(&self.read_tree(target, mapping.region, mapping.frame)?) {
                     return Err("protected_field".into());
                 }
             }
             let mut args = p.clone();
-            if let Some(obj) = args.as_object_mut() {
+            if let Some(obj) = args.as_object_mut().filter(|_| shape == "note") {
                 obj.entry("keep").or_insert(serde_json::json!(true));
             }
             let ttl_ms = data["ttl_ms"].as_u64().unwrap_or(600_000).clamp(500, 3_600_000);
             if let Some(o) = self.overlay.as_mut() {
                 let _ = o.draw(crate::overlay::Ink {
-                    shape: "note".into(),
+                    shape: shape.into(),
                     args,
                     mapping,
                     ttl_ms,
@@ -1380,7 +1840,7 @@ impl<T: Transport> Client<T> {
             fn protected(nodes: &[privacy::AxNode]) -> bool {
                 nodes.iter().any(|n| n.secure || protected(&n.children))
             }
-            if protected(&self.b.ax.tree(target, mapping.region, mapping.frame)?) {
+            if protected(&self.read_tree(target, mapping.region, mapping.frame)?) {
                 return Err("drawing hidden near secure fields".into());
             }
         }
@@ -1419,6 +1879,16 @@ impl<T: Transport> Client<T> {
         }
         let target = self.binding();
         safety::check_mode(self.cfg.mode, c.mode, self.cfg.drive_consent, target.is_some())?;
+        if matches!(line, Line::Type { .. })
+            && let Some((text, mut half)) = self.unfinished.take()
+            && c.go_on == Some(true)
+            && text == c.line
+        {
+            half.cmd_id = c.cmd_id.clone();
+            self.half = Some(half);
+        } else if c.go_on == Some(true) && self.half.is_none() {
+            return Err("stale_target".into()); // never from the start again
+        }
         if let Line::Type { text } = &line
             && self.half.as_ref().is_some_and(|h| h.cmd_id == c.cmd_id)
         {
@@ -1428,6 +1898,13 @@ impl<T: Transport> Client<T> {
             && let Some(expected) = &c.window
             && (expected.is_empty() || self.b.capture.window_stamp().as_ref() != Some(expected))
         {
+            return Err("stale_target".into());
+        }
+        // Eve's branch: never in a window the user switched to.
+        let acts = line.posts_input() && !matches!(line, Line::Release { .. } | Line::Open { .. });
+        self.track_front();
+        if acts && self.own_cursor() && self.work.window.is_some() && !self.work.there && self.b.input.held().is_empty() {
+            self.log.push(format!("step {} not run: the user's window is in front", verb_of(&c.line)));
             return Err("stale_target".into());
         }
         if line.is_element() {
@@ -1442,7 +1919,7 @@ impl<T: Transport> Client<T> {
             return Ok(json!({ "via": "hid-events", "released": released }));
         }
         if let Line::Open { target } = &line {
-            return self.open(target);
+            return self.open(target, c.new_window == Some(true));
         }
         let seq = c.frame_seq.or(c.seq).ok_or("no_frame_mapping")?;
         let (_, mapping, windows) = self.frames.iter().find(|(s, ..)| *s == seq).ok_or("no_frame_mapping")?;
@@ -1451,13 +1928,8 @@ impl<T: Transport> Client<T> {
         if self.typing_is_stale(&line, seq, c.window.is_some()) {
             return Err("stale_target".into());
         }
-        if self.own_cursor()
-            && let Line::Drag { x2, y2, .. } = line
-        {
-            // The user's hand may have moved the pointer since the last step:
-            // the drop goes out together with a move to its place.
-            let (x, y) = mapping.to_global(x2, y2)?;
-            events.insert(events.len() - 1, plan::PlannedEvent::MouseMove { x, y });
+        if self.own_cursor() {
+            events = with_the_users_hand(events, safety::clock() - self.last_move < HAND_RESTS_S);
         }
         if c.window.is_some() && !matches!(line, Line::Release { .. }) {
             // Foreground can stay put while a different window covers the target.
@@ -1479,7 +1951,32 @@ impl<T: Transport> Client<T> {
             let planned: Vec<String> = events.iter().map(ToString::to_string).collect();
             return Ok(json!({ "via": "dry-run", "planned": planned }));
         }
+        // Fail closed: typing into a password field needs the user's yes on
+        // this very line, whatever the brain could name. Nothing is typed;
+        // the brain asks and sends the line again with `confirmed`.
+        // Return submits the field and Space presses what has focus, so they
+        // need the yes too. Text that leaves the field with Tab and goes on
+        // lands in a field this read never saw: it needs one as well (Echo,
+        // Drive: only where the last read had a password field; it types rows
+        // of tables that way).
+        let tabs_on = leaves_field_then_types(&line)
+            && (self.cfg.mode != Mode::Drive || self.secure.as_ref().is_some_and(|s| !s.is_empty()));
+        // Echo, Drive: one yes per sign-in. Return as the very next line after
+        // a password the user said yes to sends that password, and asks no more.
+        let sends_it = std::mem::take(&mut self.secure_typed)
+            && matches!(&line, Line::Press { keys } if keys.len() == 1 && submit_key(&keys[0]) == Some("return"));
+        if self.cfg.mode == Mode::Drive {
+            if !sends_it && (tabs_on || (into_focused_field(&line) && self.types_into_secure())) {
+                if c.confirmed != Some(true) {
+                    return Err(privacy::SECURE_FIELD.into());
+                }
+                self.secure_typed = matches!(line, Line::Type { .. });
+            }
+        } else if c.confirmed != Some(true) && (tabs_on || (into_focused_field(&line) && self.types_into_secure())) {
+            return Err(privacy::SECURE_FIELD.into());
+        }
         let own = self.own_cursor();
+        self.acted = true;
         if own && let Line::Type { text } = &line {
             return self.type_text(c, text, target);
         }
@@ -1512,7 +2009,7 @@ impl<T: Transport> Client<T> {
                         .rev()
                         .find(|e| matches!(e, plan::PlannedEvent::MouseMove { .. }))
                 {
-                    // The phone streams the primary display. Use the actual posted
+                    // The stream shows the primary display. Use the actual posted
                     // destination (drag endpoint), never a model or JPEG coordinate.
                     let [left, top, w, h] = mapping.region;
                     if left == 0.0 && top == 0.0 && self.cfg.mode == Mode::Drive {
@@ -1521,6 +2018,10 @@ impl<T: Transport> Client<T> {
                             "w": 1, "h": 1, "screen_w": w as u32, "screen_h": h as u32
                         }));
                     }
+                }
+                if let Line::Click { x, y, .. } | Line::Double { x, y } = line {
+                    self.clicked = Some(((x, y), mapping));
+                    self.secure_focus = false;
                 }
                 Ok(json!({ "via": via }))
             }
@@ -1546,6 +2047,46 @@ impl<T: Transport> Client<T> {
                     return Err(format!("stale_target: {e}"));
                 }
                 Err(e)
+            }
+        }
+    }
+
+    /// Whether keys would land in a password field of the bound target: the
+    /// last element line focused one, it has keyboard focus, or the last
+    /// click landed in one. Reads roles, frames and focus only (no value).
+    /// Fails closed: a read that fails (a timeout, a dead bus) or no frame
+    /// to read it for counts as a password field. Without a target nothing
+    /// is read (no other app's tree): Background needs a target, and this
+    /// client refuses Drive, so it counts as one too.
+    /// Echo, Drive: the program itself says what has the keyboard, which is
+    /// quick and follows a Tab. When it says nothing (a program that draws
+    /// its own fields), the name the brain has decides.
+    fn types_into_secure(&mut self) -> bool {
+        if self.cfg.mode == Mode::Drive {
+            return match self.table_target().and_then(|t| self.b.ax.focus(t)) {
+                Some(f) => f.role == privacy::SECURE_ROLE,
+                None => self.secure_focus,
+            };
+        }
+        if self.secure_focus {
+            return true;
+        }
+        let Some(target) = self.binding() else {
+            return true;
+        };
+        let (clicked, m) = match self.clicked {
+            Some((p, m)) => (Some(p), m),
+            None => match self.frames.back() {
+                Some((_, m, _)) => (None, *m),
+                None => return true,
+            },
+        };
+        match self.read_tree(target, m.region, m.frame) {
+            Ok(tree) => privacy::types_into_secure(&tree, target, clicked),
+            Err(e) => {
+                self.log
+                    .push(format!("focus read failed, counted as a password field: {e}"));
+                true
             }
         }
     }
@@ -1603,10 +2144,14 @@ impl<T: Transport> Client<T> {
         self.pending.iter().map(|(id, _)| id.clone()).collect()
     }
 
-    /// Echo: answer a confirmation from elsewhere (the phone). First answer
+    /// Echo: answer a confirmation from elsewhere. First answer
     /// wins: one already settled returns false and changes nothing; an open
     /// one is taken off the screen and answered.
     pub fn answer_confirm(&mut self, confirm_id: &str, approved: bool, by: &str) -> Result<bool, String> {
+        // Eve's branch: the question at start is answered on its own pill only.
+        if safety::is_session_ok(confirm_id) {
+            return Ok(false);
+        }
         let Some(i) = self.pending.iter().position(|(id, _)| id == confirm_id) else {
             return Ok(false);
         };
@@ -1617,6 +2162,82 @@ impl<T: Transport> Client<T> {
     }
 
     /// Send answers given on screen; after Esc twice every open one is no.
+    /// Echo: `capture.crop` with `text`. The words are read on another thread;
+    /// `poll_reading` answers. Nothing is read when it is not certain where the
+    /// password fields of the app in front are.
+    fn start_reading(&mut self, q: &CropQuery) -> Result<(), String> {
+        if let Some(old) = self.reading.take() {
+            self.send_words(&old.query_id, old.seq, None)?;
+        }
+        let frame = self.frames.back().filter(|f| f.0 == q.seq).map(|(_, m, w)| (*m, w.clone()));
+        let started = match (self.table_target(), frame) {
+            (Some(target), Some((mapping, windows)))
+                if !self.stopped
+                    && self.seq == q.seq
+                    && self.guard.tripped().is_none()
+                    && self.guard.allow(self.cfg.scope.binding(), self.b.probe.as_ref()) =>
+            {
+                // The picture may be from just before this look: what was a password field then counts too.
+                let before = self.secure.take();
+                self.secure = match self.read_tree(target, mapping.region, mapping.frame) {
+                    Ok(tree) => privacy::secure_rects(&tree),
+                    Err(_) => None,
+                };
+                self.secure.clone().zip(before).and_then(|(mut secure, before)| {
+                    secure.extend(before);
+                    let lines = self.b.capture.read_text(self.cfg.scope.display(), q.seq, q.rect)?;
+                    Some(Reading {
+                        query_id: q.query_id.clone(),
+                        seq: q.seq,
+                        target,
+                        mapping,
+                        windows,
+                        secure,
+                        lines,
+                        until: Instant::now() + READ_LIMIT,
+                    })
+                })
+            }
+            _ => None,
+        };
+        if started.is_none() {
+            return self.send_words(&q.query_id, q.seq, None);
+        }
+        self.reading = started;
+        Ok(())
+    }
+
+    fn poll_reading(&mut self) -> Result<(), String> {
+        let Some(r) = self.reading.as_ref() else { return Ok(()) };
+        let lines = match r.lines.try_recv() {
+            Ok(lines) => Some(lines),
+            Err(TryRecvError::Empty) if Instant::now() < r.until => return Ok(()),
+            Err(_) => None,
+        };
+        let Some(mut r) = self.reading.take() else { return Ok(()) };
+        // Another app came in front meanwhile, or nobody knows any more where the password fields are: nothing.
+        let same = !self.stopped && self.guard.tripped().is_none() && self.table_target() == Some(r.target);
+        let lines = lines.filter(|_| same).zip(self.secure.clone()).map(|(lines, now)| {
+            r.secure.extend(now);
+            privacy::words_told(lines, &r.secure, &r.windows, r.target, r.mapping.region, r.mapping.frame)
+        });
+        self.send_words(&r.query_id, r.seq, lines)
+    }
+
+    fn send_words(&mut self, query_id: &str, seq: u32, lines: Option<ReadLines>) -> Result<(), String> {
+        self.send(
+            ev::CROP_RESULT,
+            &brain::CropResult {
+                query_id: query_id.to_string(),
+                seq,
+                jpeg: None,
+                rect: None,
+                size: None,
+                lines,
+            },
+        )
+    }
+
     fn poll_confirms(&mut self) -> Result<(), String> {
         let mut i = 0;
         while i < self.pending.len() {
@@ -1680,7 +2301,7 @@ impl<T: Transport> Client<T> {
     /// browser (the backend checks that). Dry-run plans it; Guide never
     /// opens anything. Echo: the backend opens it (crate::open), like the
     /// macOS client's Executor.open; Drive brings it forward.
-    fn open(&mut self, name: &str) -> Result<Value, String> {
+    fn open(&mut self, name: &str, new_window: bool) -> Result<Value, String> {
         let app = |s: &str| s.trim().to_lowercase().trim_end_matches(".exe").to_string();
         let link = crate::open::link_url(name).map_err(str::to_string)?;
         let (target, target_name) = match &self.cfg.scope {
@@ -1699,7 +2320,17 @@ impl<T: Transport> Client<T> {
         if self.cfg.mode == Mode::Guide {
             return Err("bad_command: Guide mode never opens apps".into());
         }
+        // Eve's branch: an app such as Notepad starts another window each time.
+        // The one this request opened before holds its work.
+        if !new_window
+            && self.cfg.mode == Mode::Drive
+            && let Some((_, window)) = self.opened.iter().rev().find(|(n, _)| *n == app(name)).cloned()
+            && self.b.capture.bring_front(&window).is_ok()
+        {
+            return Ok(json!({ "via": "shell", "open": "app", "opened_app": name, "note": crate::open::SAME_WINDOW }));
+        }
         let r = self.b.input.open(&crate::open::OpenRequest {
+            new_window,
             name: name.to_string(),
             activate: self.cfg.mode == Mode::Drive,
             target,
@@ -1709,7 +2340,83 @@ impl<T: Transport> Client<T> {
         if let Some(a) = r.opened_app {
             v["opened_app"] = json!(a);
         }
+        if let Some(n) = r.note {
+            v["note"] = json!(n);
+        }
         Ok(v)
+    }
+
+    /// Echo: fill form fields of the app in front by their visible names. Every
+    /// rule that holds for typing holds here: no guide mode, drive only with consent.
+    fn fill_fields(&mut self, fields: &[AxFill]) -> Vec<AxFilled> {
+        let all = |how: &str| {
+            fields
+                .iter()
+                .map(|f| AxFilled { name: f.name.clone(), how: how.into(), role: String::new() })
+                .collect::<Vec<_>>()
+        };
+        let target = self.table_target();
+        if self.cfg.mode == Mode::DryRun
+            || safety::check_mode(self.cfg.mode, None, self.cfg.drive_consent, target.is_some()).is_err()
+        {
+            return all("refused");
+        }
+        let (Some(target), Some(m)) = (target, self.frames.back().map(|(_, m, _)| *m)) else {
+            return all("missing");
+        };
+        let Ok(tree) = self.read_tree(target, m.region, m.frame) else {
+            return all("missing");
+        };
+        let (table, _) = privacy::element_table(&tree, target, m.frame);
+        self.acted = true;
+        fields
+            .iter()
+            .map(|f| {
+                let (how, role) = self.fill_field(target, &table, f);
+                AxFilled { name: f.name.clone(), how: how.into(), role }
+            })
+            .collect()
+    }
+
+    /// One field of `fill_fields`: what came of it, and its role (or what the brain needs to go on).
+    fn fill_field(&mut self, target: TargetBinding, table: &[AxElement], f: &AxFill) -> (&'static str, String) {
+        fn told(done: Result<&'static str, String>, role: &str) -> (&'static str, String) {
+            match done {
+                Ok(how) => (how, role.to_string()),
+                // The entries of the list, for another try.
+                Err(why) if why.starts_with("options: ") => ("options", why[9..].to_string()),
+                // A date field: each of its number boxes with the keys it wants.
+                Err(why) if why.starts_with("parts: ") => ("parts", why[7..].to_string()),
+                Err(_) => ("refused", role.to_string()),
+            }
+        }
+        let mut found = f.at.and_then(|at| field_at(table, at));
+        if f.at.is_none() {
+            // The name as it was said, then without the role a planner put before it ("slider Hours").
+            for name in [Some(f.name.clone()), without_role(&f.name)].into_iter().flatten() {
+                found = field_exact(table, &name);
+                if found.is_none()
+                    && let Some(boxes) = parts_named(table, &name)
+                    && let Some(done) = self.b.ax.fill_parts(target, &boxes, &f.text)
+                {
+                    let off = boxes.iter().any(|e| e.enabled == Some(false));
+                    return if off { ("refused", boxes[0].role.clone()) } else { told(done, &boxes[0].role) };
+                }
+                found = found.or_else(|| field_near(table, &name)).or_else(|| choice_named(table, &name, &f.text));
+                if found.is_some() {
+                    break;
+                }
+            }
+        }
+        match found {
+            None => ("missing", String::new()),
+            Some(e) if e.enabled == Some(false) => ("refused", e.role.clone()),
+            // Ticking "I agree to pay" is a decision, like clicking it: the brain sees the whole name first.
+            Some(e) if !f.choice && is_choice(e) => {
+                ("choice", [&e.title, &e.label].into_iter().flatten().cloned().collect::<Vec<_>>().join(" "))
+            }
+            Some(e) => told(self.b.ax.fill(target, e, &f.text), &e.role),
+        }
     }
 
     fn run_element(&mut self, c: &WireCommand, line: &Line) -> Result<Value, String> {
@@ -1740,7 +2447,7 @@ impl<T: Transport> Client<T> {
         let el = table.iter().find(|e| e.n == Some(n)).cloned().ok_or("stale_target")?;
         // Re-read: the element must still be there with the same role, name and frame.
         let m = self.frames.back().map(|(_, m, _)| *m).ok_or("no_frame_mapping")?;
-        let tree = self.b.ax.tree(target, m.region, m.frame)?;
+        let tree = self.read_tree(target, m.region, m.frame)?;
         let (now, _) = privacy::element_table(&tree, target, m.frame);
         let same = |e: &AxElement| {
             e.role == el.role
@@ -1774,6 +2481,14 @@ impl<T: Transport> Client<T> {
         // action (or Press on a text field, which focuses) is refused
         // recoverably so the planner can use coordinates or ask for Drive.
         // Dry-run above already planned it without posting anything.
+        // A password row: every element line on it would focus it (`type #N`
+        // focuses it before the keys), so in Background it is refused here,
+        // before the `secure_field` check, whether or not the line carries the
+        // yes: the user is never asked for a line that cannot run.
+        let secure_row = current.role == privacy::SECURE_ROLE;
+        if self.cfg.mode == Mode::Background && secure_row {
+            return Err(privacy::SECURE_BACKGROUND_FOCUS.into());
+        }
         if self.cfg.mode == Mode::Background
             && (matches!(action, AxAction::Focus)
                 || (matches!(action, AxAction::Press)
@@ -1801,7 +2516,29 @@ impl<T: Transport> Client<T> {
             // stale in this short wait. The next line polls the user.
             std::thread::sleep(o.fly_to(x, y));
         }
+        self.acted = true;
+        // Focus moves to this element (or stays where it was if acting fails).
+        self.clicked = None;
+        let secure = current.role == privacy::SECURE_ROLE;
+        if secure && let AxAction::Insert(text) = &action {
+            // Never typed into without the user's yes on this line. With it:
+            // AX focus, then the keys (a password field's value is never read
+            // or set through accessibility).
+            if c.confirmed != Some(true) {
+                return Err(privacy::SECURE_FIELD.into());
+            }
+            self.b.ax.act(target, &current, &AxAction::Focus)?;
+            self.secure_focus = true;
+            self.secure_typed = self.cfg.mode == Mode::Drive;
+            let events = plan::plan(&Line::Type { text: text.clone() }, &m)?;
+            let via = self.b.input.post(&events, self.cfg.mode, Some(target)).inspect_err(|_| {
+                let _ = self.b.input.release_all();
+            })?;
+            return Ok(json!({ "via": via, "element": read_back }));
+        }
         let via = self.b.ax.act(target, &current, &action)?;
+        self.secure_focus = secure;
+        self.secure_typed = false;
         Ok(json!({ "via": via, "element": read_back }))
     }
 
@@ -1823,7 +2560,10 @@ impl<T: Transport> Client<T> {
         if own && e.tag != safety::EVENT_TAG {
             use safety::UserEventKind::*;
             match e.kind {
-                MouseMove => self.home = None,
+                MouseMove => {
+                    self.home = None;
+                    self.last_move = self.last_move.max(e.t);
+                }
                 KeyDown { .. } | KeyUp => self.last_key = self.last_key.max(e.t),
                 MouseDown | MouseUp | Scroll => self.last_mouse = self.last_mouse.max(e.t),
             }
@@ -1833,16 +2573,24 @@ impl<T: Transport> Client<T> {
         }
         // Sharing the PC, nothing the user does interrupts but Esc twice.
         let interrupts = !own && !matches!(self.cfg.mode, Mode::Background | Mode::Guide);
-        if e.tag != safety::EVENT_TAG
-            && e.kind == safety::UserEventKind::MouseMove
-            && self.hand.as_mut().is_some_and(|h| h.still_moving(e.t))
+        let moved = e.tag != safety::EVENT_TAG && e.kind == safety::UserEventKind::MouseMove;
+        let goes_on = moved && self.going.goes_on(e.t);
+        // Echo: a move alone never pauses a request nothing was done for yet (2026-12-22: "open
+        // WhatsApp" was paused and lost while Echo still thought). Clicks, keys and Esc do.
+        if moved
+            && (self.hand.as_mut().is_some_and(|h| h.still_moving(e.t))
+                || !self.acted && self.b.input.held().is_empty())
         {
             return Ok(Decision::Ignore);
         }
         // Let the user reach and answer a confirmation dialog.
-        let deciding = (self.thinking || self.live_work) && self.pending.is_empty();
-        let busy = interrupts && (deciding || !self.queue.is_empty() || !self.b.input.held().is_empty());
+        let deciding = (self.thinking || self.live_work) && self.pending.iter().all(|(id, _)| safety::is_session_ok(id));
+        let acting = !self.queue.is_empty() || !self.b.input.held().is_empty();
+        let busy = interrupts && (deciding || acting);
         let d = self.arbiter.observe(e, busy);
+        if moved && !acting && !goes_on && d == Decision::Interrupt {
+            return Ok(Decision::Ignore); // Echo: only thinking between two steps
+        }
         let scope = match d {
             Decision::Ignore => return Ok(d),
             Decision::Interrupt => {
@@ -1864,6 +2612,8 @@ impl<T: Transport> Client<T> {
         self.thinking = false;
         let released = self.release_input();
         self.go_home();
+        self.give_front_back();
+        self.work = Default::default();
         self.wake = None;
         self.gap_since = None;
         self.half = None;
@@ -1958,5 +2708,181 @@ mod tests {
         assert_eq!(refusal_hint(&[]), None, "nothing to post");
         let mixed = [planned("click 1 1"), planned("press a")].concat();
         assert_eq!(refusal_hint(&mixed), None, "both families: no guess");
+    }
+}
+
+fn plain_words(s: &str) -> String {
+    let s: String = s.to_lowercase().chars().map(|c| if c.is_alphanumeric() { c } else { ' ' }).collect();
+    s.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// Echo: a question with radio buttons (`Do you drive?` / `Yes`): the button called `text` that stands
+/// closest at or below the question's words, and above the next question of the same kind.
+fn choice_named<'a>(table: &'a [AxElement], name: &str, text: &str) -> Option<&'a AxElement> {
+    let title = |e: &AxElement| plain_words(e.title.as_deref().or(e.label.as_deref()).unwrap_or(""));
+    let (ask, want) = (plain_words(name), plain_words(text));
+    if ask.is_empty() || want.is_empty() {
+        return None;
+    }
+    let q = table.iter().find(|e| e.role != "radio" && title(e) == ask)?;
+    let dy = |e: &AxElement| e.y + e.h / 2 - q.y;
+    let near = |e: &&AxElement| e.role == "radio" && (0..400).contains(&dy(e));
+    let hit = table.iter().filter(near).filter(|e| title(e) == want).min_by_key(|e| dy(e))?;
+    Some(hit)
+}
+
+/// Echo: a tick box, a switch (a button that is on or off) or one of several choices.
+fn is_choice(e: &AxElement) -> bool {
+    matches!(e.role.as_str(), "checkbox" | "radio" | "switch" | "togglebutton")
+        || e.role == "button" && matches!(e.value.as_deref(), Some("on" | "off"))
+}
+
+/// Echo: the field whose centre is `at`, for one without a name. A tick box or
+/// switch is never set this way: nobody has read what it agrees to.
+fn field_at(table: &[AxElement], at: [i64; 2]) -> Option<&AxElement> {
+    table.iter().find(|e| {
+        matches!(e.role.as_str(), "field" | "combobox" | "spinbutton" | "slider" | "searchfield")
+            && (e.x + e.w / 2 - at[0]).abs() <= 2
+            && (e.y + e.h / 2 - at[1]).abs() <= 2
+    })
+}
+
+/// Echo: the elements of a form that can be filled by name.
+fn form_fields(table: &[AxElement]) -> impl Iterator<Item = &AxElement> {
+    table.iter().filter(|e| {
+        matches!(e.role.as_str(), "field" | "combobox" | "checkbox" | "spinbutton" | "slider" | "searchfield")
+            // A switch: a button that is on or off.
+            || e.role == "button" && matches!(e.value.as_deref(), Some("on" | "off"))
+    })
+}
+
+fn field_names(e: &AxElement) -> Vec<String> {
+    [&e.title, &e.label, &e.placeholder].into_iter().flatten().map(|s| plain_words(s)).filter(|s| !s.is_empty()).collect()
+}
+
+/// Echo: the form field with exactly the words of `name`.
+fn field_exact<'a>(table: &'a [AxElement], name: &str) -> Option<&'a AxElement> {
+    let want = plain_words(name);
+    form_fields(table).find(|e| !want.is_empty() && field_names(e).contains(&want))
+}
+
+/// Echo: the one field whose name starts with `name` (`Phone` is `Phone *`), or the other way round.
+/// None when it is not clear.
+fn field_near<'a>(table: &'a [AxElement], name: &str) -> Option<&'a AxElement> {
+    let want = plain_words(name);
+    if want.is_empty() {
+        return None;
+    }
+    let mut near =
+        form_fields(table).filter(|e| field_names(e).iter().any(|n| n.starts_with(&want) || want.starts_with(n.as_str())));
+    match (near.next(), near.next()) {
+        (Some(e), None) => Some(e),
+        _ => None,
+    }
+}
+
+/// Echo: a browser lists a time field only as its number boxes, "Hours Time", "Minutes Time": the boxes
+/// that `name` ("Time") ends the names of. None when they may belong to two fields: "Hours Start time"
+/// and "Minutes Start time" end with it too, but share another word, and two fields called "Time"
+/// have the same box twice.
+fn parts_named<'a>(table: &'a [AxElement], name: &str) -> Option<Vec<&'a AxElement>> {
+    let want = format!(" {}", plain_words(name));
+    let (mut boxes, mut own) = (Vec::new(), Vec::new());
+    for e in table.iter().filter(|e| want.len() > 1 && matches!(e.role.as_str(), "slider" | "spinbutton")) {
+        let title = plain_words(e.title.as_deref().or(e.label.as_deref()).unwrap_or(""));
+        if let Some(word) = title.strip_suffix(&want).and_then(|s| s.rsplit(' ').next()).filter(|w| !w.is_empty()) {
+            if own.contains(&word.to_string()) {
+                return None;
+            }
+            own.push(word.to_string());
+            boxes.push(e);
+        }
+    }
+    (2..=8).contains(&boxes.len()).then_some(boxes)
+}
+
+/// Echo: `slider Hours` without the role, as the screen list writes it before the name (`slider 'Hours'`).
+fn without_role(name: &str) -> Option<String> {
+    const ROLES: [&str; 17] = [
+        "text field", "text box", "search field", "combo box", "check box", "spin button", "field", "textbox", "searchfield",
+        "combobox", "dropdown", "checkbox", "spinbutton", "slider", "switch", "radio", "button",
+    ];
+    let name = plain_words(name);
+    ROLES.iter().find_map(|r| name.strip_prefix(r)?.strip_prefix(' ').map(str::to_string))
+}
+
+/// The first word of a line, for the log: `type`, never what is typed.
+fn verb_of(line: &str) -> String {
+    line.trim_start().chars().take_while(char::is_ascii_alphabetic).take(12).collect()
+}
+
+#[cfg(test)]
+mod echo_fill_tests {
+    use super::*;
+
+    fn field(role: &str, name: &str) -> AxElement {
+        serde_json::from_value(json!({"role": role, "title": name, "x": 1, "y": 1, "w": 9, "h": 9})).unwrap()
+    }
+
+    fn field_named<'a>(table: &'a [AxElement], name: &str) -> Option<&'a AxElement> {
+        field_exact(table, name).or_else(|| field_near(table, name))
+    }
+
+    #[test]
+    fn a_time_is_found_by_its_number_boxes_and_two_of_them_are_not() {
+        let boxes = |of: &str| ["Hours", "Minutes", "AM/PM"].map(|b| field("slider", &format!("{b} {of}")));
+        let names = |t: &[AxElement], n: &str| parts_named(t, n).map(|b| b.iter().map(|e| e.title.clone().unwrap()).collect::<Vec<_>>());
+        let t = [vec![field("field", "Name")], boxes("Time").to_vec()].concat();
+        assert_eq!(names(&t, "time").unwrap(), ["Hours Time", "Minutes Time", "AM/PM Time"]);
+        assert!(names(&t, "Name").is_none() && names(&t, "Hours Time").is_none() && names(&t, "").is_none() && names(&t, "ime").is_none());
+        let two = [boxes("Start time"), boxes("End time")].concat();
+        assert!(names(&two, "Time").is_none(), "which of the two?");
+        assert_eq!(names(&two, "End time").unwrap().len(), 3);
+        assert!(names(&[boxes("Time"), boxes("Time")].concat(), "Time").is_none());
+        assert!(names(&boxes("Start time"), "Time").is_none(), "not its whole name");
+        assert!(names(&[field("slider", "Hours Time")], "Time").is_none(), "one box is no time");
+    }
+
+    #[test]
+    fn a_role_before_the_name_is_taken_off() {
+        assert_eq!(without_role("slider Hours").as_deref(), Some("hours"));
+        assert_eq!(without_role("Text box 'First name'").as_deref(), Some("first name"));
+        assert!(without_role("slider").is_none() && without_role("Fieldwork").is_none() && without_role("Hours").is_none());
+    }
+
+    #[test]
+    fn a_field_is_found_by_its_words_and_an_unclear_name_finds_none() {
+        let t = [field("button", "Phone"), field("field", "Phone *"), field("field", "First name"), field("field", "Street 1"), field("field", "Street 2")];
+        assert_eq!(field_named(&t, "phone").unwrap().title.as_deref(), Some("Phone *"));
+        assert_eq!(field_named(&t, "First name").unwrap().title.as_deref(), Some("First name"));
+        assert!(field_named(&t, "Street").is_none());
+        assert!(field_named(&t, "City").is_none());
+    }
+
+    #[test]
+    fn a_field_without_a_name_is_found_by_its_place_and_a_tick_box_never_is() {
+        let at = |role: &str, y: i64| -> AxElement {
+            serde_json::from_value(json!({"role": role, "x": 100, "y": y, "w": 40, "h": 20})).unwrap()
+        };
+        let t = [at("text", 10), at("field", 50), at("checkbox", 90)];
+        assert_eq!(field_at(&t, [121, 60]).unwrap().y, 50);
+        assert!(field_at(&t, [120, 20]).is_none() && field_at(&t, [120, 100]).is_none() && field_at(&t, [120, 70]).is_none());
+    }
+
+    #[test]
+    fn a_question_with_radio_buttons_and_a_switch_are_found() {
+        let at = |role: &str, name: &str, y: i64, value: Option<&str>| -> AxElement {
+            serde_json::from_value(json!({"role": role, "title": name, "value": value, "x": 1, "y": y, "w": 9, "h": 10})).unwrap()
+        };
+        let t = [
+            at("text", "Do you smoke?", 100, None), at("radio", "Yes", 120, None), at("radio", "No", 120, None),
+            at("text", "Do you drive?", 200, None), at("radio", "Yes", 220, None), at("radio", "No", 221, None),
+            at("button", "Sounds", 300, Some("on")), at("button", "Save", 320, None),
+        ];
+        assert_eq!(choice_named(&t, "Do you drive?", "yes").unwrap().y, 220);
+        assert_eq!(choice_named(&t, "do you smoke", "No").unwrap().y, 120);
+        assert!(choice_named(&t, "Do you drive?", "Maybe").is_none());
+        assert!(field_named(&t, "Sounds").is_some() && field_named(&t, "Save").is_none());
+        assert!(is_choice(&t[1]) && is_choice(&t[6]) && !is_choice(&t[7]) && !is_choice(&t[0]));
     }
 }

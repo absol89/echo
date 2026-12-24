@@ -1,0 +1,627 @@
+{
+ "format": 1,
+ "app": "pbidesktop",
+ "name": "Power BI Desktop",
+ "seen_version": "Power BI Desktop documentation as of December 2026",
+ "ui_languages": "en",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button Report view",
+    "button Table view",
+    "button Model view"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "The way of work: get data, clean it in Power Query, connect the tables, write measures, build the pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Three icons at the left change the view: Report view for pages, Table view for the data, Model view for the links between tables.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Cleaning happens in another window, the Power Query Editor: Home > Transform data opens it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changes in the Power Query Editor reach the report only after Home > Close & Apply.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Every change in Power Query is stored as a step in Applied steps at the right, in order.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "There is a cross beside each applied step that removes it; removing one in the middle can break those after it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clicking an applied step shows the data as it was at that point; click the last one again before going on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Home > Get data > Excel or Text/CSV loads a file; the Navigator window then lets you choose sheets and tables.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Navigator, Load takes the data as it is, Transform data opens the editor first. The second is safer with messy files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Headings called Column1, Column2 mean the real headings are in a row: promote that row to headers on the Home tab of Power Query.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Check the type of every column in Power Query: numbers stored as text cannot be added up.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Decimal and date signs are read by the locale: File > Options and settings > Options > Current file > Regional settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The date 3/4/2017 is 3 April or March 4 depending on that locale; compare a known date after loading.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Remove duplicates in Power Query keeps upper and lower case apart: Abc and ABC are two values there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Months as separate columns should become rows: mark the fixed columns, then Unpivot other columns.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Append queries puts tables with the same columns under each other; Merge queries adds columns from another table by a key.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Columns with different names are not matched when appending; empty values (null) appear instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the model, a table of facts (sales) should be linked to tables of descriptions (products, customers, dates).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Power BI often makes links between tables by itself at loading; check them in Model view, they can be wrong.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Links are made and changed in Modeling > Manage relationships.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The usual link is many to one: the key must be unique in the table of descriptions.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only one link between two tables can be active; the others are inactive and not used by default.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filter direction Both can make results ambiguous; leave it on Single unless there is a reason.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A measure is calculated new for each cell of a visual and its filters; a calculated column is calculated once per row.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new measure is made with Modeling > New measure; a new column with New column.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Formulas are in the DAX language: name = SUM('Table'[Column]). Tables stand in single quotes, columns in square brackets.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "DIVIDE(a, b) gives an empty result when b is 0 instead of an error; better than a slash.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "CALCULATE(measure, filter) calculates a measure with changed filters.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Enter finishes a formula; shift+enter makes a new line in it; escape leaves the formula bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+space in the formula bar shows suggestions; take table and column names from there to avoid typing errors.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Quick measures build common calculations, such as running totals, without writing the formula.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A visual is made by choosing its type in Visualizations and ticking fields in the Data pane.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Number fields are added up by default; for years or numbers of articles choose Don't summarize in the menu of the field.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Filters pane has three areas: this visual, this page, all pages. Look there first when numbers seem too small.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A slicer is a filter that readers see on the page; Sync slicers makes it work on several pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Months sort by the alphabet unless told otherwise: select the month name column, Column tools > Sort by column > month number.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Time calculations need a date table without gaps or repeats; Mark as date table is in its right-click menu.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New pages come from the plus beside the page names at the bottom.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Themes are in the View tab; Customize theme changes colours and fonts for all pages at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A bookmark (View > Bookmarks) stores filters, slicers, sort order and what is visible on the page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Selection pane (View tab) lists all objects of the page, also covered ones, and can hide them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Export > Export to PDF makes a PDF with one sheet per page of the report.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Data of one visual: three dots at its corner > Export data makes a CSV; at most 30,000 rows.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A .pbix holds report and data; a .pbit is a template with the structure but without data.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Publish sends report and data to Power BI online and needs an account. Only on the user's word.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Publishing again under the same name replaces the data model online; ask the user before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt shows letters on the ribbon buttons; shift+? shows all shortcuts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+f11 shows the numbers behind the selected visual as a table, good for checking them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f6 moves between the areas of the window, tab inside an area, arrows move a selected visual.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "show_report_view": {
+   "does": "Shows the pages of the report",
+   "args": [],
+   "needs": {
+    "app": "pbidesktop"
+   },
+   "lines": [
+    "click @\"Report view\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_table_view": {
+   "does": "Shows the loaded data as tables",
+   "args": [],
+   "needs": {
+    "app": "pbidesktop"
+   },
+   "lines": [
+    "click @\"Table view\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_model_view": {
+   "does": "Shows the tables and their links",
+   "args": [],
+   "needs": {
+    "app": "pbidesktop"
+   },
+   "lines": [
+    "click @\"Model view\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_power_query": {
+   "does": "Opens the window for cleaning data; changes nothing yet",
+   "args": [],
+   "needs": {
+    "app": "pbidesktop"
+   },
+   "lines": [
+    "click @\"Home\"",
+    "click @\"Transform data\"",
+    "wait 4"
+   ],
+   "after": {
+    "window": "Power Query Editor"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_get_csv": {
+   "does": "Opens the window for choosing a CSV file; loads nothing yet",
+   "args": [],
+   "needs": {
+    "app": "pbidesktop"
+   },
+   "lines": [
+    "click @\"Home\"",
+    "click @\"Get data\"",
+    "click @\"Text/CSV\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "Open"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_relationships": {
+   "does": "Shows the list of links between tables",
+   "args": [],
+   "needs": {
+    "app": "pbidesktop"
+   },
+   "lines": [
+    "click @\"Modeling\"",
+    "click @\"Manage relationships\"",
+    "wait 3"
+   ],
+   "after": {
+    "see": [
+     "Manage relationships",
+     "Autodetect"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Load a CSV or Excel file cleanly",
+   "needs": "Path of the file",
+   "steps": [
+    {
+     "do": "Home > Get data, choose Text/CSV or Excel and the file",
+     "check": "The Navigator or a preview of the data"
+    },
+    {
+     "do": "Choose Transform data",
+     "check": "The Power Query Editor with the table"
+    },
+    {
+     "do": "Look at the headings; if wrong, remove rows above and promote the first row to headers",
+     "check": "Real names stand above the columns"
+    },
+    {
+     "do": "Set the type of every column",
+     "check": "Numbers and dates are not text, no Error cells"
+    },
+    {
+     "do": "Remove columns nobody needs",
+     "check": "Only useful columns are left"
+    },
+    {
+     "do": "Choose Close & Apply and wait",
+     "check": "The table is in the Data pane"
+    },
+    {
+     "do": "Compare number of rows and one total with the source",
+     "check": "They are equal"
+    }
+   ],
+   "usual_mistake": "Loading at once and repairing in the report later",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Combine files with the same columns",
+   "needs": "The files, for example one per month",
+   "steps": [
+    {
+     "do": "Load each file as its own query",
+     "check": "All are in the Queries pane"
+    },
+    {
+     "do": "Compare the headings, letter by letter",
+     "check": "The names are equal"
+    },
+    {
+     "do": "Home > Append queries as new, add all tables",
+     "check": "A new query with all rows"
+    },
+    {
+     "do": "Add up the rows of the single tables",
+     "check": "The sum equals the new table"
+    },
+    {
+     "do": "Close & Apply",
+     "check": "The new table is in the Data pane"
+    }
+   ],
+   "usual_mistake": "Different headings: the columns then stand side by side, half empty",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Connect two tables",
+   "needs": "Key column in both tables",
+   "steps": [
+    {
+     "do": "Open Model view",
+     "check": "Both tables are shown"
+    },
+    {
+     "do": "Look whether there is a line between them already",
+     "check": "Known"
+    },
+    {
+     "do": "Modeling > Manage relationships > New",
+     "check": "The window for a relationship"
+    },
+    {
+     "do": "Choose both tables and the key column in each",
+     "check": "The proposal is many to one"
+    },
+    {
+     "do": "Keep Single as filter direction and save",
+     "check": "A line with * and 1"
+    },
+    {
+     "do": "Test with a visual: a name from one table, a sum from the other",
+     "check": "Different values in the rows"
+    }
+   ],
+   "usual_mistake": "Linking columns of different type, such as text with number",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Write a measure for a total and a share",
+   "needs": "Table and number column",
+   "steps": [
+    {
+     "do": "Select the table in the Data pane, then Modeling > New measure",
+     "check": "The formula bar with Measure ="
+    },
+    {
+     "do": "Write Total = SUM('Table'[Column]) with the real names from the suggestions",
+     "check": "No red line"
+    },
+    {
+     "do": "Press enter",
+     "check": "The measure is in the Data pane with a calculator sign"
+    },
+    {
+     "do": "Make a second one: Share = DIVIDE([Total], CALCULATE([Total], ALL('Table')))",
+     "check": "No error"
+    },
+    {
+     "do": "Set the format of Share to percent",
+     "check": "In a table visual the shares end at 100 %"
+    }
+   ],
+   "usual_mistake": "Making a calculated column instead: its shares are added up wrongly",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Build a simple report page",
+   "needs": "Loaded data; what the user wants to see",
+   "steps": [
+    {
+     "do": "Make a card for the most important number",
+     "check": "The number equals the source"
+    },
+    {
+     "do": "Click an empty place, choose a column or bar chart, tick group and value",
+     "check": "Bars with names"
+    },
+    {
+     "do": "Click an empty place, choose a line chart for the course over time",
+     "check": "The months are in the right order"
+    },
+    {
+     "do": "Add a slicer with year or region",
+     "check": "A choice changes all visuals"
+    },
+    {
+     "do": "Give each visual a clear title",
+     "check": "A stranger understands the page"
+    },
+    {
+     "do": "Save under a new name",
+     "check": "The .pbix is in the folder"
+    }
+   ],
+   "usual_mistake": "Ticking fields while an old visual is still selected",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring months into the right order",
+   "needs": "A column with month names and one with month numbers",
+   "steps": [
+    {
+     "do": "Select the month name column in the Data pane",
+     "check": "The tab Column tools appears"
+    },
+    {
+     "do": "Choose Sort by column > month number",
+     "check": "No message that the column cannot be used for sorting"
+    },
+    {
+     "do": "Look at the chart",
+     "check": "January to December"
+    },
+    {
+     "do": "If not, sort the visual by the month name in its three-dot menu",
+     "check": "The order is right"
+    }
+   ],
+   "usual_mistake": "Having more than one number for the same name, for example year and month together: that gives an error",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why a number is wrong",
+   "needs": "The visual and the expected number",
+   "steps": [
+    {
+     "do": "Select the visual and look at all three areas of the Filters pane",
+     "check": "All active filters are known"
+    },
+    {
+     "do": "Look for a slicer, also on other pages if synced",
+     "check": "Its choice is known"
+    },
+    {
+     "do": "Press alt+shift+f11 to see the numbers",
+     "check": "The table under the visual"
+    },
+    {
+     "do": "Look in Table view at a few rows of the source",
+     "check": "Types and values are right"
+    },
+    {
+     "do": "Check the link between the tables in Model view",
+     "check": "The line exists and is active"
+    },
+    {
+     "do": "Tell the user the cause",
+     "check": "The number can be explained"
+    }
+   ],
+   "usual_mistake": "Changing the formula before looking at the filters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give the report to somebody",
+   "needs": "The user says as what",
+   "steps": [
+    {
+     "do": "Ask: PDF, file or online?",
+     "check": "The user has chosen"
+    },
+    {
+     "do": "PDF: File > Export > Export to PDF and save under a new name",
+     "check": "One sheet per page"
+    },
+    {
+     "do": "File: File > Save as with a new name; say that the data is inside",
+     "check": "A .pbix, or .pbit without data"
+    },
+    {
+     "do": "Online: stop and let the user choose Publish",
+     "check": "Nothing was sent without a yes"
+    }
+   ],
+   "usual_mistake": "Giving away a .pbix with data the receiver should not see",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

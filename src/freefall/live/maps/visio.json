@@ -1,0 +1,635 @@
+{
+ "format": 1,
+ "app": "visio",
+ "exe": [
+  "visio"
+ ],
+ "sends_with_enter": false,
+ "name": "Microsoft Visio (Windows app)",
+ "docs_version": "Visio in Microsoft 365 (Plan 2) and Visio 2016 to 2024, Microsoft support pages read 2026-12-22",
+ "note": "This is the installed program; Visio Plan 1 has only the web version, whose buttons differ. Keys are for the US keyboard. A flowchart from an Excel table (Data Visualizer) is often better than dragging dozens of shapes by hand.",
+ "seen_version": null,
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Visio",
+    "button Pointer Tool",
+    "button Connector",
+    "text Shapes|list Shapes"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "templates": {
+   "kind": "page",
+   "mark": [
+    "text Basic Flowchart|item Basic Flowchart",
+    "text Categories|tab Categories|item Categories"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "text": {
+   "kind": "dialog",
+   "mark": [
+    "window Text",
+    "tab Font"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "format": {
+   "kind": "page",
+   "mark": [
+    "text Format Shape",
+    "text Line"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "snap": {
+   "kind": "dialog",
+   "mark": [
+    "window Snap & Glue",
+    "tab General"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "key": "f11",
+   "to": "text",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "key": "f3",
+   "to": "format",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "key": "alt+f9",
+   "to": "snap",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "A drawing starts from a template: it brings the right shapes, tabs and measures. Basic Flowchart is under Flowchart.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The shapes to choose from are in the window Shapes at the left, in groups called stencils; they are dragged onto the page.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Marking a shape and typing writes into it; escape or a click on an empty place ends it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Typing with no shape marked does nothing useful: look which shape has handles first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Resting the mouse on a shape shows small arrows; a click on one adds the next shape already joined.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When the small arrows do not come tick AutoConnect on the View tab.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Start/End is for the first and last step, Process for a step, Decision for a question, Document for papers, Data for in and out.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mark everything, then Home, Position, Auto Align & Space puts crooked drawings in order; undo it if it looks worse.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The plan decides what is there: Plan 1 is only the web version, Plan 2 has program and web.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 is the pointer: go back to it after each other tool, else clicks draw or join instead of marking.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+3 is the connector: drag from one shape to the other; ctrl+2 the text tool.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+8 draws a rectangle, ctrl+9 an ellipse, ctrl+6 a line, ctrl+4 the pencil.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "tab goes from shape to shape on the page and enter marks the one with the dotted frame.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F2 switches between the shape and the writing in it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+enter puts the shape that is marked in the stencil onto the page, without dragging.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Arrow keys move a marked shape, with shift by one pixel; scroll lock must be off.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+g makes a group, ctrl+shift+u takes it apart.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+f brings a shape to the front, ctrl+shift+b puts it behind.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+l and ctrl+r turn a shape, ctrl+h and ctrl+j mirror it: they are not for text as in Word.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Visio ctrl+h does not replace text; it flips the shape.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text is set with ctrl+shift: l left, c middle, r right, t top, m centre, v bottom.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F8 opens Align Shapes, which lines up several marked shapes.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F11 opens all settings for text, F3 the pane for colours and lines.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+page down and ctrl+page up change the page of the drawing; shift+F4 opens the settings of the page.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+p copies the look of one shape to another.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F5 shows the drawing on the full screen, escape ends it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A connector that is really joined moves along with its shape; a plain line from the drawing tools does not.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+F6 makes the view larger, alt+shift+F6 smaller, ctrl+shift+w shows the whole page.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Design, Connectors has right angles, straight lines and curves; with nothing marked it sets how new ones will be.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Arrow heads are in Format Shape under Line, as Begin Arrow type and End Arrow type.",
+   "screen": "format",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A connector is led around things by dragging the point in its middle.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Words such as yes and no are typed onto a marked connector.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PDF: File, Export, Create PDF/XPS; Options there chooses the pages, all are taken at first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PNG, JPG and SVG: File, Export, Change File Type; a picture holds one page or only what is marked.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Data Visualizer makes a flowchart from an Excel table; the templates show an Excel sign and need Visio Plan 2.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Its table needs a line for each step with number, words, next step and kind; the sample workbook has the right headings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After changes in Excel save it, mark the drawing's frame and choose Refresh Diagram on Data Tools Design.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An organization chart can be made from a table with each person's name and the name of whom they report to.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "pointer": {
+   "does": "Goes back to the tool for marking",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+1",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "connector_tool": {
+   "does": "Takes the tool for joining shapes",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+3",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Then drag from shape to shape; afterwards use pointer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "whole_page": {
+   "does": "Shows the whole page",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+shift+w",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "write_in_shape": {
+   "does": "Writes into the marked shape",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press f2",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "press escape",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "note": "One shape must be marked. Replaces what was in it. Weak check: look at the shape.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "next_page": {
+   "does": "Goes to the next page of the drawing",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+pagedown",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_text_settings": {
+   "does": "Opens the settings for text",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press f11",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "text"
+   },
+   "changes": "none",
+   "note": "Mark a shape first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_format": {
+   "does": "Opens the pane for colours and lines",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press f3",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "format"
+   },
+   "changes": "none",
+   "note": "Mark a shape first.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Draw a flowchart",
+   "needs": "the steps in order and the questions in it",
+   "steps": [
+    {
+     "do": "Choose Basic Flowchart in the category Flowchart and create it",
+     "check": "an empty page and its shapes show"
+    },
+    {
+     "do": "Drag Start/End to the top of the page",
+     "check": "it is there and marked"
+    },
+    {
+     "do": "Type its words and press escape",
+     "check": "they stand in it"
+    },
+    {
+     "do": "Rest the mouse on it and click the small arrow below",
+     "check": "the next shape comes with an arrow"
+    },
+    {
+     "do": "Choose Process or Decision and type its words",
+     "check": "they stand in it"
+    },
+    {
+     "do": "Go on for each step",
+     "check": "each has an arrow to the next"
+    },
+    {
+     "do": "Mark each connector after a question and type yes or no",
+     "check": "both ways are named"
+    },
+    {
+     "do": "Use Home, Position, Auto Align & Space",
+     "check": "distances are even"
+    },
+    {
+     "do": "Show the whole page",
+     "check": "all is on it"
+    }
+   ],
+   "usual_mistake": "Joining with plain lines, which stay behind when a shape is moved.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a flowchart from a table",
+   "needs": "steps with number, words, next numbers and kind",
+   "steps": [
+    {
+     "do": "Look whether templates with Data Visualizer are there",
+     "check": "they show an Excel sign"
+    },
+    {
+     "do": "Choose the basic one and open its Excel data template",
+     "check": "a workbook with headings opens"
+    },
+    {
+     "do": "Fill one line for each step",
+     "check": "each next number is there as a step"
+    },
+    {
+     "do": "Save it under a new name and close it",
+     "check": "the name is known"
+    },
+    {
+     "do": "In Visio create the drawing",
+     "check": "a wizard opens"
+    },
+    {
+     "do": "Choose the workbook and the table, then Finish",
+     "check": "the flowchart shows"
+    },
+    {
+     "do": "Compare the number of shapes with the lines",
+     "check": "they are equal"
+    }
+   ],
+   "usual_mistake": "Changing the headings of the columns, so Visio does not know them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a crooked drawing in order",
+   "needs": "the drawing",
+   "steps": [
+    {
+     "do": "Press escape and ctrl+1",
+     "check": "the pointer is on"
+    },
+    {
+     "do": "Mark all shapes that belong together",
+     "check": "all have handles"
+    },
+    {
+     "do": "Choose Home, Position, Auto Align & Space",
+     "check": "they stand in lines"
+    },
+    {
+     "do": "If it got worse press ctrl+z",
+     "check": "it is as before"
+    },
+    {
+     "do": "Then mark one row and press F8",
+     "check": "the window for lining up opens"
+    },
+    {
+     "do": "Choose top or middle",
+     "check": "the row is straight"
+    },
+    {
+     "do": "Drag connectors that cross things by their middle",
+     "check": "they go around"
+    }
+   ],
+   "usual_mistake": "Moving each shape by eye.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give the drawing to someone without Visio",
+   "needs": "the finished drawing and a new file name",
+   "steps": [
+    {
+     "do": "Save the drawing",
+     "check": "its name has no star"
+    },
+    {
+     "do": "Choose File, Export, Create PDF/XPS",
+     "check": "the window for the file opens"
+    },
+    {
+     "do": "Open Options and choose all pages or this one",
+     "check": "the choice shows"
+    },
+    {
+     "do": "Give a new name and folder and finish",
+     "check": "a PDF is there"
+    },
+    {
+     "do": "Open it",
+     "check": "all pages are there and nothing is cut off"
+    }
+   ],
+   "usual_mistake": "Sending the .vsdx, which the other person may not be able to open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change all connectors to straight lines",
+   "needs": "the drawing",
+   "steps": [
+    {
+     "do": "Click an empty place",
+     "check": "nothing is marked"
+    },
+    {
+     "do": "Choose Design, Connectors, Straight Lines",
+     "check": "new ones will be straight"
+    },
+    {
+     "do": "Mark the old connectors",
+     "check": "all have handles"
+    },
+    {
+     "do": "Choose Design, Connectors, Straight Lines again",
+     "check": "they are straight"
+    },
+    {
+     "do": "Look for lines through shapes",
+     "check": "move the shape or use right angles there"
+    }
+   ],
+   "usual_mistake": "Marking nothing and expecting the old ones to change too.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -1,0 +1,491 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "handbrake",
+ "name": "HandBrake",
+ "seen_version": null,
+ "docs_version": "HandBrake documentation \"latest\" (2026) for the Windows program and HandBrakeCLI",
+ "note": "Buttons are used because the documentation gives no shortcuts for Windows. HandBrakeCLI is a separate download from the same makers; it does everything below without a window.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button Open Source",
+    "button Add to Queue",
+    "field Save As",
+    "tab Subtitles"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "queue": {
+   "kind": "dialog",
+   "mark": [
+    "window Queue",
+    "button Start"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button Show Queue"
+   ],
+   "to": "queue",
+   "names": {
+    "en": [
+     "Show Queue"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "HandBrake turns a video into a new file in another format or size; it is no editor. Source is the old file, Destination the new one.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Order of work: Open Source, choose a preset, set Save As and To, then Start.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "At the start HandBrake asks for a source by itself; a file or a whole folder can be chosen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After opening a file wait for the scan: only when the name and length show can settings be changed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Choose the preset before other settings: a new preset puts its own values over the changes made so far.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fast 1080p30 is the preset at first and plays on most devices.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The names of General presets tell speed or quality, the largest height and the highest frame rate.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A preset never enlarges: a small video keeps its size and only larger ones are reduced.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A 30 preset turns a 60 frames video into 30: choose a preset with 60 for games and sport.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Presets without surround make stereo sound; the extra channels are lost.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "General presets make MP4 files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The audio and subtitle tracks have tabs of their own; look there when a language is missing in the new file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Quality is on the Video tab: moving it right gives better pictures and bigger files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For x264 and x265 a lower RF number is better quality: RF 20 to 24 for 1080p, 19 to 23 for 720p, 22 to 28 for 4K.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "RF numbers of different encoders cannot be compared: 25 in x264 is not 25 in x265 or AV1.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Smaller file: raise RF a few steps or choose a smaller size preset. Social presets keep under the file size in their name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keep to the advised quality range: much higher quality gives giant files that some devices cannot play.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Try the settings before a long encode: Preview button, choose place and seconds, Live Preview.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save As is the new name, To the folder. The new file must not have the name and place of the source.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Encoding takes minutes to hours; it is finished only when HandBrake says so, not when the file first shows in the folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many files: Add to Queue for each, then Start Queue. Changes made later do not touch jobs already in the queue.",
+   "screen": "queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "All videos of a folder: open the folder as source, then use the Queue menu to add all titles. Subfolders only if chosen on opening.",
+   "screen": "queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Before adding many at once turn on Automatically name output files and set a Default Path in Tools > Preferences.",
+   "screen": "queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The edit button of a job takes it out of the queue and back to the main window: add it to the queue again afterwards.",
+   "screen": "queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Subtitles: Tracks button on the Subtitles tab adds a track, also from a subtitle file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Burned-in subtitles are part of the picture and cannot be switched off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copy-protected discs and DRM videos cannot be opened.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: HandBrakeCLI -i \"in.mov\" -o \"out.mp4\" -Z \"Fast 1080p30\" makes the same as the window; it is a separate download.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "CLI preset names must be written exactly, with capitals; HandBrakeCLI -z lists them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "CLI, only a part: --start-at seconds:10 --stop-at seconds:20; stop counts from the start point, so this is 20 seconds of video.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "CLI, quality -q 22; largest size --maxWidth 1280 --maxHeight 720; web start -O; constant frame rate --cfr.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "CLI, all sound tracks: --all-audio; none: -a none; tracks one and two: -a 1,2.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "CLI, subtitle file: --srt-file subs.srt --srt-codeset UTF-8, and --srt-burn to put it into the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "CLI, a disc or folder with several titles: -t 0 --scan shows them, -t 3 takes the third, --main-feature the main film.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "CLI, the encoder is chosen with -e: x264, x265, svt_av1, or the graphics card with nvenc_h264 or vce_h264.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only part of a video: change the Range from Chapters to Seconds and set start and end; 60 to 180 gives 2 minutes.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://handbrake.fr/docs/en/latest/advanced/point-to-point.html"
+  }
+ ],
+ "programs": {
+  "open_source": {
+   "does": "Opens the file choice and loads one video. path is the full path, name the file name without ending",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "handbrake"
+   },
+   "lines": [
+    "click @\"Open Source\"",
+    "wait 2",
+    "click @\"File\"",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"{name}\" 60"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "note": "Versions whose Open Source button opens the file box at once do not need the line with File.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_output_name": {
+   "does": "Sets the name of the new file, for example Trip small.mp4",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "fill \"Save As\" \"{name}\"",
+    "press tab"
+   ],
+   "after": {
+    "equals": {
+     "Save As": "{name}"
+    }
+   },
+   "changes": "document",
+   "note": "A video must be open. The name must be new in that folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_to_queue": {
+   "does": "Puts the open video with its settings into the queue without starting",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Add to Queue\"",
+    "wait 2",
+    "click @\"Show Queue\"",
+    "wait for \"Queue\" 5"
+   ],
+   "after": {
+    "screen": "queue"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_encode": {
+   "does": "Starts making the new file with the present settings",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Start\"",
+    "wait 5"
+   ],
+   "after": {
+    "see_any": [
+     "Pause",
+     "Stop",
+     "ETA",
+     "Encoding"
+    ]
+   },
+   "changes": "file",
+   "note": "Check Save As and To first. The button is called Start in the documentation and may read Start Encode or Start Queue.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_quality": {
+   "does": "Shows the Video tab, where quality and encoder are",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Video\"",
+    "wait 1"
+   ],
+   "after": {
+    "see_any": [
+     "Constant Quality",
+     "Quality",
+     "RF"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a video smaller for sending",
+   "needs": "The video and about how small it must be",
+   "steps": [
+    {
+     "do": "Open the video and wait for the scan",
+     "check": "Its name and length show"
+    },
+    {
+     "do": "Choose a 720p30 preset of the General group",
+     "check": "The preset's name shows"
+    },
+    {
+     "do": "On the Video tab raise RF a little, for example to 23",
+     "check": "The number shows"
+    },
+    {
+     "do": "Set a new name in Save As and the folder",
+     "check": "Both show"
+    },
+    {
+     "do": "Start and wait for the message that it is done",
+     "check": "The progress is over"
+    },
+    {
+     "do": "Look at the size of the new file",
+     "check": "It is small enough; if not, use a larger RF and another name"
+    }
+   ],
+   "usual_mistake": "Judging the size while it is still being written.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a video play on another device",
+   "needs": "The video that does not play",
+   "steps": [
+    {
+     "do": "Open it and wait for the scan",
+     "check": "Its name and length show"
+    },
+    {
+     "do": "Choose Fast 1080p30, or the preset of the device",
+     "check": "The preset's name shows"
+    },
+    {
+     "do": "Look at the Audio tab",
+     "check": "The wanted language is there"
+    },
+    {
+     "do": "Set a new name ending in .mp4",
+     "check": "It shows in Save As"
+    },
+    {
+     "do": "Start and wait",
+     "check": "The new file is in the folder"
+    },
+    {
+     "do": "Play it",
+     "check": "Picture and sound are there"
+    }
+   ],
+   "usual_mistake": "Only renaming the file to .mp4, which changes nothing inside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Convert a whole folder",
+   "needs": "The folder and the wanted preset",
+   "steps": [
+    {
+     "do": "In Tools > Preferences set automatic names and a default folder other than the source",
+     "check": "Both settings show"
+    },
+    {
+     "do": "Open the folder as source",
+     "check": "Several titles show"
+    },
+    {
+     "do": "Choose the preset",
+     "check": "Its name shows"
+    },
+    {
+     "do": "Add all titles with the Queue menu",
+     "check": "The queue has one job for each video"
+    },
+    {
+     "do": "Look at the names of the jobs",
+     "check": "All are different"
+    },
+    {
+     "do": "Start the queue",
+     "check": "The first job shows progress"
+    },
+    {
+     "do": "Wait until all are done",
+     "check": "There is one new file for each video"
+    }
+   ],
+   "usual_mistake": "Leaving automatic names off, so that jobs write to the same file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put subtitles into the picture",
+   "needs": "The video and an .srt file, or subtitles in the video",
+   "steps": [
+    {
+     "do": "Open the video",
+     "check": "Its name shows"
+    },
+    {
+     "do": "Go to the Subtitles tab and add the track or the file",
+     "check": "It is in the list"
+    },
+    {
+     "do": "Tick burn in for this track",
+     "check": "The box is ticked"
+    },
+    {
+     "do": "Make a short preview",
+     "check": "The words show, also accents"
+    },
+    {
+     "do": "Set a new name and start",
+     "check": "The new file is made"
+    },
+    {
+     "do": "Play a part with speech",
+     "check": "Subtitles are in the picture"
+    }
+   ],
+   "usual_mistake": "A wrong character set of the .srt, which spoils accents.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

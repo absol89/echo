@@ -100,6 +100,7 @@ CWD_CONFIG_UNTRUSTED = frozenset(
         "risk_timeout_s",
         "risk_fast_path",
         "confirmations",
+        "ask_first",
         "drive_allowed",
         "pointer",
         "dexter_url",
@@ -194,7 +195,8 @@ DRIVE_MAX_TURNS = 10
 class Config:
     provider: str = "openrouter:anthropic/claude-haiku-5.5"  # model_picks.json best overall
     plan_model: str = ""  # optional override for Live cloud planner (else uses provider)
-    plan_thinking: str = "adaptive_fast"  # adaptive_fast | off | low | medium | high
+    # "low": with thinking off on clean steps Haiku 5.5 got clearly fewer of the replayed steps right (2026-12-22).
+    plan_thinking: str = "low"  # adaptive_fast | off | low | medium | high
     plan_cloud_width: int = 960  # max image width sent to cloud planner (1280 kept for read lookups)
     decider: str = "openai:gpt-6-luna"
     dry_run: bool = True
@@ -235,6 +237,10 @@ class Config:
     # that started this brain can turn it off per session (session.create
     # `confirmations: false`); other clients can only turn it on.
     confirmations: bool = True
+    # Echo (Windows): what it asks about. "risky": sending, paying, deleting and passwords.
+    # "more": closing a tab, a window or an app too. "": what the user's file says now
+    # (asks_first), so a change in Echo's menu counts from the next step on.
+    ask_first: str = ""
     # Providers and deciders an MCP caller (freefall_run_task) or the client's
     # live.start may choose besides `provider`, `decider` and `live_provider`
     # (safety/egress.py). Local ones are always allowed. An entry without a
@@ -557,6 +563,20 @@ def _app_provider(cfg: Config, app: str, user_named: bool) -> None:
     cfg.provider = app
 
 
+ASK_FIRST = ("risky", "more")
+
+
+def asks_first(cfg: Config) -> str:
+    """Echo: the user's choice of what to ask about, read anew each time."""
+    said = cfg.ask_first or os.environ.get("FREEFALL_ASK_FIRST", "")
+    if not said:
+        try:
+            said = tomllib.loads(CONFIG_PATHS[0].read_bytes().decode("utf-8-sig")).get("ask_first", "")
+        except (OSError, ValueError):
+            said = ""
+    return said if said in ASK_FIRST else "risky"
+
+
 def load_config(
     path: str | Path | None = None,
     overrides: dict[str, Any] | None = None,
@@ -627,6 +647,7 @@ def load_config(
         )
     if cfg.frames_per_turn < 1:
         raise ConfigError("frames_per_turn must be at least 1 (check FREEFALL_FRAMES_PER_TURN or the config file)")
+    cfg.ask_first = ""  # never the value of this moment: see asks_first
     early = str(cfg.stt_early or "auto").strip().lower()
     if early not in ("auto", "on", "off"):
         raise ConfigError(

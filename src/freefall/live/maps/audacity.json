@@ -1,0 +1,963 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "audacity",
+ "name": "Audacity",
+ "seen_version": null,
+ "docs_version": "Audacity 3.7 manual; version 4 is out since September 2026 and differs in places (see the facts about version 4)",
+ "note": "Written for Audacity 3.x. Audacity 4 has another look and may differ. Keys are the Standard set on Windows with an English layout; Edit > Preferences > Shortcuts shows and changes them. Some keys exist only in the Full set and are left out or marked.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu Tracks",
+    "menu Generate",
+    "menu Effect",
+    "menu Analyze",
+    "menu Transport"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "dialog",
+   "mark": [
+    "window Export Audio",
+    "field File Name",
+    "button Edit Metadata",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "noise_reduction": {
+   "kind": "dialog",
+   "mark": [
+    "window Noise Reduction",
+    "button Get Noise Profile",
+    "text Sensitivity"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "normalize": {
+   "kind": "dialog",
+   "mark": [
+    "window Normalize",
+    "button Apply",
+    "button Preview"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "amplify": {
+   "kind": "dialog",
+   "mark": [
+    "window Amplify",
+    "field Amplification (dB)",
+    "field New Peak Amplitude (dB)"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "truncate_silence": {
+   "kind": "dialog",
+   "mark": [
+    "window Truncate Silence",
+    "text Truncate Detected Silence",
+    "text Compress Excess Silence"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "macros": {
+   "kind": "dialog",
+   "mark": [
+    "window Macro Manager",
+    "button Insert",
+    "button Files"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Export Audio..."
+   ],
+   "key": "ctrl+shift+e",
+   "to": "export",
+   "names": {
+    "en": [
+     "File",
+     "Export Audio..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Effect",
+    "item Noise Removal and Repair",
+    "item Noise Reduction..."
+   ],
+   "to": "noise_reduction",
+   "names": {
+    "en": [
+     "Effect",
+     "Noise Removal and Repair",
+     "Noise Reduction..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Effect",
+    "item Volume and Compression",
+    "item Normalize..."
+   ],
+   "to": "normalize",
+   "names": {
+    "en": [
+     "Effect",
+     "Volume and Compression",
+     "Normalize..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Effect",
+    "item Volume and Compression",
+    "item Amplify..."
+   ],
+   "to": "amplify",
+   "names": {
+    "en": [
+     "Effect",
+     "Volume and Compression",
+     "Amplify..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Effect",
+    "item Special",
+    "item Truncate Silence..."
+   ],
+   "to": "truncate_silence",
+   "names": {
+    "en": [
+     "Effect",
+     "Special",
+     "Truncate Silence..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Tools",
+    "item Macro Manager..."
+   ],
+   "to": "macros",
+   "names": {
+    "en": [
+     "Tools",
+     "Macro Manager..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Look at the version first (Help, About Audacity): this map is for 3.7; version 4 has other windows and some other keys.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Version 4: the first delete asks for Leave gap or Close gap, and the delete key then does that every time; ctrl+z if it was wrong.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Version 4: shift+delete closes the gap on this track, ctrl+delete on all tracks so that they stay in sync.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Effects work on the selection; with nothing selected Audacity by default takes the whole project, so select on purpose.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While playing or recording many commands are grey: press space to stop, then try again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+s saves an Audacity project (.aup3, in version 4 .aup4), which other programs cannot play; for a sound file use Export Audio.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export Audio (ctrl+shift+e): set file name, folder, format and range, then Export. The extension is added by itself.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export range can be the whole project or the selection; version 3.7 can also make several files from labels or tracks.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Muted tracks are not exported, and with Solo on only the solo tracks are: look at these buttons before exporting.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export mixes all tracks to one file; what is heard on playback is what the file will have.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hidden, trimmed-off parts of clips are not exported.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without the optional FFmpeg library M4A, AC3, WMA and the sound of MP4 cannot be opened; it is a separate install, so ask.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A WAV file cannot be bigger than 4 GB; use FLAC for very long recordings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+i brings a sound file in as a new track under the others; ctrl+o opens it as a project of its own.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "space plays and stops; x stops and leaves the cursor there; home and end go to the start and end of the project.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "r records on, shift+r records to a new track. Recording starts at once: do it only when the user asks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In 3.7 ctrl+k deletes the selection and closes the gap; ctrl+alt+k deletes it and leaves the gap, so later sound keeps its time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+l makes the selection silent and keeps the length: good for a cough or a private word.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+t keeps only the selection of the clip and removes the rest. Do not mix it up with ctrl+k.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+i splits the clip at the cursor; ctrl+d copies the selection to a new track.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "[ and ] set the start and end of the selection while it plays: play, press at the right moments, then stop.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+j selects from the track start to the cursor, shift+k from the cursor to the track end.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "z moves the edges of the selection to zero crossings, which avoids clicks at a cut.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f fits the whole project to the window, ctrl+e zooms to the selection, ctrl+1 and ctrl+3 zoom in and out.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+b puts a label at the selection, ctrl+m at the playback position; labels can later split the export into files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+r repeats the last effect with the same settings on the present selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+z undoes and ctrl+y redoes; undo is the way back, because effects change the sound itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+u mutes all tracks and ctrl+shift+u turns them all on again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "l turns looping on or off: if playback jumps back again and again, press l.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Noise Reduction takes two passes: select pure noise, Get Noise Profile; then select everything, open it again and apply.",
+   "screen": "noise_reduction",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The noise sample must have no wanted sound and at least 0.05 seconds; longer is better.",
+   "screen": "noise_reduction",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Noise Reduction is for steady hum, hiss or fan noise, not for clicks, traffic or people talking.",
+   "screen": "noise_reduction",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Start Noise Reduction at its defaults (6 dB, sensitivity 6, smoothing 6) and raise little: too much makes voices sound metallic.",
+   "screen": "noise_reduction",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Residue (in version 4 Noise only) plays what would be removed: if speech can be heard in it, the settings are too strong. Set it back to Reduce.",
+   "screen": "noise_reduction",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The noise profile is lost when Audacity closes.",
+   "screen": "noise_reduction",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Normalize sets the loudest peak, normally to -1 dB, for each track by itself; Amplify changes all selected tracks by the same amount.",
+   "screen": "normalize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Normalize last, just before export; early in the work use it only to remove DC offset.",
+   "screen": "normalize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Normalize does not accept a value above 0 dB: Apply is then grey.",
+   "screen": "normalize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Amplify opens with the value that brings the peak to 0 dB; its negative is the present peak, a quick way to measure.",
+   "screen": "amplify",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Amplify with Allow Clipping off cannot go over 0 dB, and its button is grey when the value would.",
+   "screen": "amplify",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Uneven speech: Compressor first, then Normalize. Compressor makes loud parts quieter so that all can be raised.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Loudness Normalization sets a loudness in LUFS (-23 at first): use it when a podcast or station asks for a LUFS value.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Limiter stops peaks above a level; its preset VO Limiter is made for voice.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Truncate Silence shortens pauses: below the threshold (dB) for longer than the duration means silence.",
+   "screen": "truncate_silence",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If Truncate Silence finds too little, raise the threshold, for example from -50 to -40 dB, or lower the duration.",
+   "screen": "truncate_silence",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On several tracks Truncate Silence cuts only where all are silent, unless they are treated independently, which breaks the sync.",
+   "screen": "truncate_silence",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clip Fix repairs only light clipping; a badly overdriven recording cannot be saved with it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Applying an effect to a time-stretched clip fixes the new speed in the sound.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Macros repeat a chain of effects on many files in 3.7: Tools > Macro Manager, then Apply Macro to Files. Version 4.0 has none yet.",
+   "screen": "macros",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Give every step of a macro its own settings; otherwise the last used ones are taken.",
+   "screen": "macros",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Macro results go to a folder macro-output, by default in Documents, Audacity: the originals stay as they are.",
+   "screen": "macros",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Stereo sound cannot be pasted into a mono track; paste it on a new track.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Not enough room to paste means clips after the cursor are in the way: move them or paste on a new track.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python can steer Audacity through mod-script-pipe with the macro commands; it is off, and turning it on lowers security: ask.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Faster or slower without changing the pitch: Effect > Pitch and Tempo > Change Tempo. Change Speed and Pitch changes both.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://manual.audacityteam.org/man/change_tempo.html"
+  }
+ ],
+ "programs": {
+  "import_audio": {
+   "does": "Brings one sound file in as a new track. path is the full path, name the file name without ending",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "audacity"
+   },
+   "lines": [
+    "press ctrl+shift+i",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"{name}\" 30"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_audio": {
+   "does": "Writes the project to a new sound file in the folder and format the window shows",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "audacity"
+   },
+   "lines": [
+    "press ctrl+shift+e",
+    "wait for \"Edit Metadata\" 10",
+    "fill \"File Name\" \"{name}\"",
+    "click @\"Export\"",
+    "wait gone \"Edit Metadata\" 60"
+   ],
+   "after": {
+    "gone": "Edit Metadata"
+   },
+   "changes": "file",
+   "note": "Read folder and format first. Use a new name. A question about This computer or the cloud can come first: choose the computer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "normalize_all": {
+   "does": "Brings the loudest peak of every track to the value in the box, normally -1 dB",
+   "args": [],
+   "needs": {
+    "app": "audacity"
+   },
+   "lines": [
+    "press ctrl+a",
+    "click @\"Effect\"",
+    "click @\"Volume and Compression\"",
+    "click @\"Normalize...\"",
+    "wait for \"Preview\" 5",
+    "click @\"Apply\"",
+    "wait gone \"Preview\" 60"
+   ],
+   "after": {
+    "gone": "Preview"
+   },
+   "changes": "document",
+   "note": "Playback must be stopped.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "amplify_all": {
+   "does": "Makes all sound louder or quieter by a number of dB, for example -6",
+   "args": [
+    "db"
+   ],
+   "needs": {
+    "app": "audacity"
+   },
+   "lines": [
+    "press ctrl+a",
+    "click @\"Effect\"",
+    "click @\"Volume and Compression\"",
+    "click @\"Amplify...\"",
+    "wait for \"Amplification (dB)\" 5",
+    "fill \"Amplification (dB)\" \"{db}\"",
+    "click @\"Apply\"",
+    "wait gone \"Amplification (dB)\" 60"
+   ],
+   "after": {
+    "gone": "Amplification (dB)"
+   },
+   "changes": "document",
+   "note": "Playback must be stopped.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "take_noise_profile": {
+   "does": "Learns the noise from the present selection, which must hold only noise",
+   "args": [],
+   "needs": {
+    "app": "audacity"
+   },
+   "lines": [
+    "click @\"Effect\"",
+    "click @\"Noise Removal and Repair\"",
+    "click @\"Noise Reduction...\"",
+    "wait for \"Get Noise Profile\" 5",
+    "click @\"Get Noise Profile\"",
+    "wait gone \"Get Noise Profile\" 10"
+   ],
+   "after": {
+    "gone": "Get Noise Profile"
+   },
+   "changes": "none",
+   "note": "Select pure noise first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "reduce_noise_all": {
+   "does": "Takes the learned noise out of everything, with the settings in the box",
+   "args": [],
+   "needs": {
+    "app": "audacity"
+   },
+   "lines": [
+    "press ctrl+a",
+    "click @\"Effect\"",
+    "click @\"Noise Removal and Repair\"",
+    "click @\"Noise Reduction...\"",
+    "wait for \"Get Noise Profile\" 5",
+    "click @\"OK\"",
+    "wait gone \"Get Noise Profile\" 120"
+   ],
+   "after": {
+    "gone": "Get Noise Profile"
+   },
+   "changes": "document",
+   "note": "take_noise_profile must have run since Audacity was started.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "shorten_silences": {
+   "does": "Shortens long pauses in everything, with the settings in the box",
+   "args": [],
+   "needs": {
+    "app": "audacity"
+   },
+   "lines": [
+    "press ctrl+a",
+    "click @\"Effect\"",
+    "click @\"Special\"",
+    "click @\"Truncate Silence...\"",
+    "wait for \"Compress Excess Silence\" 5",
+    "click @\"Apply\"",
+    "wait gone \"Compress Excess Silence\" 120"
+   ],
+   "after": {
+    "gone": "Compress Excess Silence"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_project_file": {
+   "does": "Opens a sound file or project in Audacity. path is the full path, name what the title will show",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "audacity"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Clean up a voice recording",
+   "needs": "The recording, with a second or more of only room noise",
+   "steps": [
+    {
+     "do": "Import the file and press ctrl+f",
+     "check": "The whole wave shows"
+    },
+    {
+     "do": "Select a part with only noise, best at the start",
+     "check": "The selection holds no speech"
+    },
+    {
+     "do": "Open Noise Reduction and press Get Noise Profile",
+     "check": "The box closes"
+    },
+    {
+     "do": "Select all, open Noise Reduction again and apply with the defaults",
+     "check": "The quiet parts are flatter"
+    },
+    {
+     "do": "Use Compressor with its default",
+     "check": "Loud and quiet words are nearer together"
+    },
+    {
+     "do": "Normalize to -1 dB",
+     "check": "The highest peaks are nearly at the edge of the track"
+    },
+    {
+     "do": "Listen to the start, the middle and the end",
+     "check": "The voice is clear and not metallic"
+    },
+    {
+     "do": "Export under a new name",
+     "check": "The new file is in the folder"
+    }
+   ],
+   "usual_mistake": "Taking the noise profile from a part with breath or speech.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Cut a part out of a recording",
+   "needs": "Start and end time",
+   "steps": [
+    {
+     "do": "Select the part, or play and press [ and ] at the right moments",
+     "check": "The part is highlighted"
+    },
+    {
+     "do": "Listen to only the selection",
+     "check": "It is just what should go"
+    },
+    {
+     "do": "Press z to move the edges to zero crossings",
+     "check": "The selection moves very little"
+    },
+    {
+     "do": "Press ctrl+k",
+     "check": "The part is gone and the rest moved up"
+    },
+    {
+     "do": "Listen over the join",
+     "check": "No click and no cut word"
+    }
+   ],
+   "usual_mistake": "Pressing ctrl+t, which removes everything else.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make an mp3 of a recording",
+   "needs": "The recording and a name",
+   "steps": [
+    {
+     "do": "Open or import the file",
+     "check": "The wave shows"
+    },
+    {
+     "do": "Look at Mute and Solo on every track",
+     "check": "Only wanted tracks can be heard"
+    },
+    {
+     "do": "Press ctrl+shift+e",
+     "check": "The Export Audio window opens"
+    },
+    {
+     "do": "Choose MP3 as format and the folder",
+     "check": "Both show"
+    },
+    {
+     "do": "Set the range to the whole project and a new name",
+     "check": "They show"
+    },
+    {
+     "do": "Export",
+     "check": "The window closes and the file is in the folder"
+    }
+   ],
+   "usual_mistake": "Using ctrl+s, which makes only a project file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put music under a voice",
+   "needs": "A voice file and a music file",
+   "steps": [
+    {
+     "do": "Import the voice, then the music with ctrl+shift+i",
+     "check": "Two tracks show"
+    },
+    {
+     "do": "Select only the music track and make it quieter with Amplify, for example -15 dB",
+     "check": "Its wave is lower"
+    },
+    {
+     "do": "Cut the music at the end of the voice",
+     "check": "Both end about together"
+    },
+    {
+     "do": "Select the last seconds of the music and use Fade Out",
+     "check": "The wave gets smaller to the end"
+    },
+    {
+     "do": "Play a part",
+     "check": "Every word can be understood"
+    },
+    {
+     "do": "Export",
+     "check": "One file has both"
+    }
+   ],
+   "usual_mistake": "Leaving everything selected, so that the voice gets quieter as well.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Shorten pauses in a long recording",
+   "needs": "The recording",
+   "steps": [
+    {
+     "do": "Select all",
+     "check": "The whole wave is highlighted"
+    },
+    {
+     "do": "Open Truncate Silence",
+     "check": "The threshold and duration show"
+    },
+    {
+     "do": "Set the threshold a little above the room noise and the duration to about 0.5 seconds",
+     "check": "The values show"
+    },
+    {
+     "do": "Apply",
+     "check": "The recording is shorter"
+    },
+    {
+     "do": "Listen to some places",
+     "check": "No word is cut off"
+    },
+    {
+     "do": "If words are cut, undo and lower the threshold",
+     "check": "They are whole again"
+    }
+   ],
+   "usual_mistake": "A threshold that is too high, which takes quiet ends of words for silence.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Split a long recording into songs or chapters",
+   "needs": "The places where each part begins",
+   "steps": [
+    {
+     "do": "Go to the start of each part and press ctrl+b, then write its name",
+     "check": "A label is there for each part"
+    },
+    {
+     "do": "Open Export Audio",
+     "check": "The window opens"
+    },
+    {
+     "do": "Choose Multiple Files as the range, split by labels",
+     "check": "The choice shows labels"
+    },
+    {
+     "do": "Choose an empty folder and the format",
+     "check": "They show"
+    },
+    {
+     "do": "Export",
+     "check": "There is one file for each label with its name"
+    }
+   ],
+   "usual_mistake": "Forgetting a label at the very start, so that the first part is missing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Reach a loudness that a podcast or station asks for",
+   "needs": "The recording and the wanted LUFS value",
+   "steps": [
+    {
+     "do": "Select everything",
+     "check": "The whole wave is highlighted"
+    },
+    {
+     "do": "Open Loudness Normalization in Effect > Volume and Compression",
+     "check": "The box shows a LUFS value"
+    },
+    {
+     "do": "Set the wanted value",
+     "check": "It shows in the box"
+    },
+    {
+     "do": "Apply",
+     "check": "The wave has changed in height"
+    },
+    {
+     "do": "Look for peaks at the edge of the track",
+     "check": "None are cut flat; if some are, undo and use Limiter first"
+    },
+    {
+     "do": "Export under a new name",
+     "check": "The new file is in the folder"
+    }
+   ],
+   "usual_mistake": "Using Normalize, which sets the peak and not the loudness that is heard.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Do the same work on many files",
+   "needs": "The files in one folder and the steps",
+   "steps": [
+    {
+     "do": "Open Tools > Macro Manager and make a new macro",
+     "check": "An empty list shows"
+    },
+    {
+     "do": "Insert the effects one by one and set their values",
+     "check": "Each line shows its values"
+    },
+    {
+     "do": "Insert an export command as the last step",
+     "check": "It is the last line"
+    },
+    {
+     "do": "Try it on one file with Apply Macro to Files",
+     "check": "A result is in macro-output"
+    },
+    {
+     "do": "Listen to it",
+     "check": "It is as wanted"
+    },
+    {
+     "do": "Run it on the rest, not more than 500 at a time",
+     "check": "There is one result for each file"
+    }
+   ],
+   "usual_mistake": "No export step: then nothing is written.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -19,6 +19,7 @@ from io import BytesIO
 from PIL import Image
 
 from .. import draw, instant
+from ..act.events import sync_held
 from ..app_notes import AppNotes
 from ..audio import local_speech
 from ..audio.local_speech import LocalSpeechError, is_local
@@ -51,15 +52,18 @@ from ..safety import egress
 from ..safety.gate import TypedLine
 from ..tasks import TaskStore
 from ..tasks.routines import Recording
+from ..typed_text import remember as remember_typed
+from ..typed_text import scrub as scrub_typed
 from ..elements import ElementStore
 from ..types import Frame
 from .dispatch import DryRunOnly, MissingKey, SessionBrain, WireGate, WireSink, scripted
-from . import routines
+from . import routines, session_ok
 from ..live.recent import Recent
 
 HEADER = struct.Struct(">BdI")
 OVERLAY_CHARS = 40  # the app's overlay label (CompanionNotice.limit)
 ACTION_TIMES_KEPT = 200
+AX_LATE_S = 8.0  # so long the answer to a look nobody waits for any more is still expected
 MODES = {"dry-run", "background", "drive", "guide"}
 GUIDE_HISTORY = 6  # earlier question/answer pairs a Guide follow-up sees
 # Planners with a local process to start before the first request (Codex's
@@ -181,8 +185,9 @@ def _point(value):
 
 
 def log(line: str) -> None:
-    """One line on stderr: the app keeps the brain's stderr as brain.log."""
-    print(line, file=sys.stderr, flush=True)
+    """One line on stderr: the app keeps the brain's stderr as brain.log.
+    Typed values print as their length and kind only."""
+    print(scrub_typed(line), file=sys.stderr, flush=True)
 
 
 def slow_local_hint(cfg, platform) -> str:
@@ -388,6 +393,7 @@ class Session:
         self.frame_guard = None  # optional per-frame privacy check (privacy.FrameGuard)
         self.ax_windows = []  # target window rects from the last ax.result, frame px
         self.ax_frame = None  # [w, h] of the frame those rects belong to
+        self._ax_late = None  # (id, answered, since) of an ax.query nobody waits for any more
         self.elements = ElementStore()  # accessibility element tables (ax.elements)
         # Acting modes: earlier tasks and how they ended, oldest first, so
         # "make it bigger" or "go back to the game" means something. Part of
@@ -540,6 +546,7 @@ class Session:
             **({"owner_proof": self.owner_proof} if self.owner_proof else {}),
         )
         await self.emit("computer.label.updated", label=self.status)
+        session_ok.ask_at_start(self)
         if self.warming is None and split_spec(self.cfg.provider)[0] in WARM_VENDORS:
             self.warming = asyncio.create_task(self.warm_provider())
 
@@ -1127,6 +1134,8 @@ class Session:
                 if d["confirm_id"] != getattr(self, "cmd_id", None):
                     self.resolve(d["confirm_id"], d["approved"] is True)
             case "computer.input.nack":
+                from ..live import steplog
+
                 # The Windows client writes "user-input" (clients/protocol NackScope). It was compared with
                 # "user_input", so a takeover ended the task and "continue" had nothing to go on with (2026-12-22).
                 scope = str(d.get("scope") or "").replace("-", "_")
@@ -1150,6 +1159,8 @@ class Session:
                 else:
                     if self.live is not None and hasattr(self.live, "clear_paused"):
                         self.live.clear_paused()
+                    if self.live is not None and self.live.can_pause():
+                        steplog.say("request cancelled: " + ("Esc twice" if scope == "escape" else f"the client stopped it ({steplog.kind(scope)})"))
                     await self.stop()
                     if scope == "escape":
                         await self.live_stop()  # Esc twice ends the live session too
@@ -1178,10 +1189,16 @@ class Session:
                 await self.live_stop()
             case "live.cancel_turn":
                 if self.live is not None:
+                    from ..live import steplog
+
+                    steplog.say("request cancelled: stopped from the bar")
                     await self.stop()
             case "live.undo":
                 if self.live is not None:
                     self.live.start_undo(d.get("steps", 1))
+            case "live.held":
+                if self.live is not None:
+                    self.live.backend.for_echo = True
             case "live.text":
                 # Echo: a typed request goes to the same live model as speech
                 # (one brain that watches the screen, like Skydive).
@@ -1191,11 +1208,17 @@ class Session:
                 if self.live is None:
                     raise ValueError("live is off")
                 await self.live.user_text_in(text.strip())
+            case "window.front.result":
+                key = d.get("query_id")
+                if isinstance(key, str) and key.startswith("front_"):
+                    self.resolve(key, d)
             case "capture.crop.result":
                 key = d.get("query_id")
                 if isinstance(key, str) and key.startswith("crop_"):
                     self.resolve(key, d)
             case "ax.result":
+                if self._ax_late and self._ax_late[0] == d["query_id"]:
+                    self._ax_late[1].set()
                 self.resolve(d["query_id"], d)
             case "ax.elements":
                 # Only from a client bound to one target app: its tables hold
@@ -1333,7 +1356,7 @@ class Session:
             except Exception:
                 decision = None  # no key yet: the gate's offline checker answers
         sink = WireSink(self, scripted=planning and scripted(provider or cfg.provider))
-        sink.held.keys = list(self.state.get("held", []))
+        sync_held(sink.held, self.state.get("held", []))
         guide = self.mode == "guide"
         b = SessionBrain(
             provider=model or get_provider(provider or cfg.provider, cfg),
@@ -1468,6 +1491,9 @@ class Session:
                 web_search=(not self.target_app) or instant.is_browser(self.target_app),
             )
             if intent is not None:
+                if intent.kind == "type":
+                    # "type hunter2": the task title holds the value; it is stored as its length.
+                    remember_typed(intent.text)
                 return self.start_instant(text, intent, mode, decider, user=user)
         self.require_key(provider or self.cfg.provider)
         # A scripted planner (fake:demo and friends) replays fixed clicks and
@@ -1803,7 +1829,7 @@ class Session:
         return self.owner or getattr(self.cfg, "drive_allowed", False) is True
 
     async def live_start(self, provider=None, speak=False):
-        from ..live import HoloGrounder, LiveAgent, OwlGrounder, ProviderGrounder, Resolver, SwoopGrounder, fallbacks, make_backend
+        from ..live import HoloGrounder, LiveAgent, OwlGrounder, ProviderGrounder, Resolver, SwoopGrounder, fallbacks, make_backend, sight
 
         if self.live is not None or self.guard_tripped():
             return
@@ -1859,7 +1885,7 @@ class Session:
                     try:
                         if cfg.grounder.startswith("owl:"):  # Echo: local GUI-Owl grounding
                             grounder = OwlGrounder(cfg.grounder, zoom=cfg.holo_zoom)
-                        elif cfg.grounder.startswith(("swoop:", "minicpm:")):  # Echo: our trained click models
+                        elif cfg.grounder.startswith(("swoop:", "minicpm:", "planner:")):  # Echo: our trained click models, or the planner on this PC
                             grounder = SwoopGrounder(
                 cfg.grounder,
                 zoom=cfg.holo_zoom,
@@ -1875,6 +1901,7 @@ class Session:
                         grounder = None
                 if isinstance(grounder, (OwlGrounder, SwoopGrounder, HoloGrounder)) and "capture.crop" in self.capabilities:
                     grounder.capture_crop = self.capture_crop
+                    grounder.place = lambda frame: sight.place(frame, self.displays)
                 ax = self.ax_query if "ax.query" in self.capabilities else None
                 decider = get_decider(cfg.decider, cfg)
                 elements = self.elements if self.tables_ok() else None
@@ -1931,27 +1958,77 @@ class Session:
                 detail = {"error": "live session closed"} if disconnected else {}
                 await self.emit("live.state", on=False, provider=agent.backend.name, **detail)
 
+    async def _same_view(self, frame):
+        """The newest frame, when it shows the same window in the same place; else `frame`. The PC keeps the pixels of its
+        newest frame only, and sends one every second even when nothing moves. What moved meanwhile is found by the check
+        of the spot before a click."""
+        newest = self.ring.newest()
+        if newest is not None and newest.seq > frame.seq and "window" in frame.meta and "window" not in newest.meta:
+            await self.ring.wait_for(lambda f: f.seq >= newest.seq and "window" in f.meta, 0.05)  # told after the picture
+            newest = self.ring.newest()
+        same = newest is not None and newest.seq > frame.seq and (newest.width, newest.height) == (frame.width, frame.height) and all(
+            newest.meta.get(k) == frame.meta.get(k) for k in ("display", "region", "scale", "window"))
+        return newest if same else frame
+
     async def capture_crop(self, frame, rect):
         """Optional close-up. The additional bench frame guard covers stream pixels only."""
         from ..live.crop import decode
 
-        if "capture.crop" not in self.capabilities or self.frame_guard is not None or self.frame_hold(frame):
+        if "capture.crop" not in self.capabilities:
             return None
-        key = "crop_" + uuid.uuid4().hex
-        reply = await self.request(key, "capture.crop", 1.0, query_id=key, seq=frame.seq, rect=rect)
-        if not reply or reply.get("seq") != frame.seq or self.frame_hold(frame) or self.frame_guard is not None:
-            return None
+        for again in (True, False):
+            frame = await self._same_view(frame)
+            if self.frame_guard is not None or self.frame_hold(frame):
+                return None
+            key = "crop_" + uuid.uuid4().hex
+            reply = await self.request(key, "capture.crop", 1.0, query_id=key, seq=frame.seq, rect=rect)
+            if not reply or reply.get("seq") != frame.seq or self.frame_hold(frame) or self.frame_guard is not None:
+                return None
+            if reply.get("jpeg") or not again or await self._same_view(frame) is frame:
+                break  # refused, but a new frame came in between: ask for that one
         try:
             jpeg = base64.b64decode(reply["jpeg"], validate=True)
             return decode(jpeg, reply["rect"], reply["size"], frame, rect)
         except (ValueError, KeyError, TypeError, OSError, Image.DecompressionBombError):
             return None
 
+    async def capture_words(self, frame, rect, timeout=0.7):
+        """Echo: the words in this part of a frame, read on the user's PC: lines of [word, x, y, w, h] in frame pixels. None:
+        not told. The client leaves out password fields and the windows of other programs."""
+        if "capture.text" not in self.capabilities or self.frame_guard is not None or self.frame_hold(frame):
+            return None
+        frame = await self._same_view(frame)
+        if self.frame_hold(frame):
+            return None
+        key = "crop_words_" + uuid.uuid4().hex  # an answer is only taken for a key that starts with crop_
+        reply = await self.request(key, "capture.crop", timeout, query_id=key, seq=frame.seq, rect=list(rect), text=True)
+        if not reply or reply.get("seq") != frame.seq or self.frame_hold(frame) or self.frame_guard is not None:
+            return None
+        lines = reply.get("lines")
+        return lines if isinstance(lines, list) else None
+
     async def ax_query(self):
         """Actionable elements of the session's target app (only that app when
         one is set; the frontmost app only without a target), in frame px."""
-        key = "ax_" + uuid.uuid4().hex
-        reply = await self.request(key, "ax.query", 2.0, query_id=key)
+        key, t0 = "ax_" + uuid.uuid4().hex, time.monotonic()
+        if (late := self._ax_late) is not None:
+            # The client answers in order and reads the whole window for each: with a slow program the looks nobody waits
+            # for any more pile up before the next line (the likely reason for a scroll that took 12 s, 2026-12-22). First the old
+            # answer, then ask.
+            with suppress(TimeoutError):
+                async with asyncio.timeout(max(0.0, min(2.0, late[2] + AX_LATE_S - t0))):
+                    await late[1].wait()
+            if not late[1].is_set() and time.monotonic() - late[2] < AX_LATE_S:
+                return None
+            if self._ax_late is late:
+                self._ax_late = None
+        try:
+            reply = await self.request(key, "ax.query", max(0.1, 2.0 - (time.monotonic() - t0)), query_id=key)
+        except asyncio.CancelledError:
+            self._ax_late = (key, asyncio.Event(), time.monotonic())
+            raise
+        if reply is None:
+            self._ax_late = (key, asyncio.Event(), time.monotonic())
         if not reply:
             return None
         wins = reply.get("windows")
@@ -1959,7 +2036,44 @@ class Session:
         self.ax_frame = reply.get("frame")
         if self.frame_guard is not None:
             self.frame_guard.learn(self.ax_frame, self.ax_windows)
-        return [e for e in reply.get("elements", []) if isinstance(e, dict)]
+        from ..live.rows import clean  # names that are none ("icon", "btn-moon-2") are none for everybody
+
+        return clean([e for e in reply.get("elements", []) if isinstance(e, dict)])
+
+    async def ax_fill(self, fields):
+        """Echo: fill form fields of the app in front by name, on the client, without pointer or keys.
+        [(name, how, role)...]; None when this client cannot. A field may carry (choice, its centre) as well."""
+        if "ax.fill" not in self.capabilities:
+            return None
+        if not await self._may_fill(fields):
+            return [(f[0], "refused", "") for f in fields]
+        key = "ax_" + uuid.uuid4().hex
+        reply = await self.request(key, "ax.query", 6.0, query_id=key, fill=[
+            {"name": n, "text": t, **({"choice": True} if more[:1] == [True] else {}), **({"at": list(more[1])} if len(more) > 1 else {})}
+            for n, t, *more in fields])
+        got = (reply or {}).get("filled")
+        if not isinstance(got, list):
+            return None
+        return [(str(f.get("name")), str(f.get("how")), str(f.get("role"))) for f in got if isinstance(f, dict)]
+
+    async def _may_fill(self, fields) -> bool:
+        """Eve's branch: filling a form goes past the safety gate, so card, signature and sign-in fields ask here.
+        The same words for the same field ask once: a fill is sent again to see whether the page kept it."""
+        from ..safety.gate import always_ask_target
+        from .dispatch import ask_user
+
+        els = [{"role": "field", "title": str(f[0])} for f in fields]
+        asks = [(f[0], f[1]) for f, el in zip(fields, els) if always_ask_target(el, els)]
+        seen = getattr(self, "_fill_yes", (0.0, frozenset()))
+        said = seen[1] if time.monotonic() - seen[0] < 120 else frozenset()
+        if all(a in said for a in asks):
+            return True
+        names = ", ".join(f'"{n}"' for n, _ in asks)
+        if not await ask_user(self, f"Fill in {names}", "always asks: credentials, a signature or a payment"):
+            self._fill_yes = (0.0, frozenset())
+            return False
+        self._fill_yes = (time.monotonic(), said | frozenset(asks))
+        return True
 
     async def refresh_guard(self):
         """Fetch window rects for the client's newest frame size; the guard
@@ -2022,8 +2136,10 @@ class Session:
             try:
                 if hasattr(lines, "check") and (problem := await lines.check()):
                     return [problem]
+                self.aimed_name, self.aimed_shows = getattr(lines, "aim", ""), getattr(lines, "shows", "")
                 return await b.raw(lines)
             finally:
+                self.aimed_name = self.aimed_shows = ""
                 await self.label("Listening")
 
     async def insert_answer(self, text):

@@ -1,0 +1,347 @@
+{
+ "format": 1,
+ "app": "dropbox",
+ "name": "Dropbox",
+ "seen_version": null,
+ "docs_version": "Dropbox desktop app for Windows and dropbox.com, help pages of 2025 and 2026 read 2026-12-22",
+ "note": "Dropbox is mostly a folder in Windows Explorer: files are moved and renamed there with normal file commands. The program itself is a sign near the clock. Sharing, deleting for good and plans are left to the user.",
+ "screens": {
+  "web": {
+   "kind": "main",
+   "mark": [
+    "window Dropbox",
+    "item All files",
+    "item Deleted files"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "preferences": {
+   "kind": "dialog",
+   "mark": [
+    "tab Sync",
+    "text Default sync preference",
+    "text Dropbox folder location"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "The Dropbox folder lies in the user's folder at first; it can have been moved or have another name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Preferences, Sync shows the path of the folder under Dropbox folder location; a click copies it.",
+   "screen": "preferences",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Preferences are behind the round account picture that shows after a click on Dropbox near the clock.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A cloud beside a file means it is only online and takes no space on the PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Opening a file that is only online downloads it, so there must be enough space on the drive.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After it was opened, such a file stays on the PC until it is made online-only again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A green circle with a white tick means the file always stays on the PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A white circle with a green edge and tick means the file is on the PC, but may be made online-only when space is low.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two arrows in a circle mean that a file is being sent or fetched, or waits for it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A red circle with a white cross means that the file cannot be synchronized.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A grey circle with a minus means that the file is ignored and never goes online.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A brown box means that OneDrive and Dropbox are in each other's way in this folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If no signs show, close other programs and start Dropbox again; then restart the PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right click and Make online-only frees space on the PC and keeps the file in the cloud.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right click and Make available offline downloads the file for use without internet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New files can be online-only from the start: Preferences, Sync, Default sync preference.",
+   "screen": "preferences",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleted files are on dropbox.com under Deleted files; Restore puts them back into their old folder.",
+   "screen": "web",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "How long they can be restored depends on the plan: 30, 180 or 365 days.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file deleted for good cannot be restored, and its older versions are gone too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filters on the page Deleted files help to find a file; a wrong filter can hide it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a shared folder only people with Can edit can restore a file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rewind takes a folder or the whole account back to an earlier day; it needs a paid plan.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Older versions of a file are on dropbox.com: the three dots, Activity, Version history.",
+   "screen": "web",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Version history does not work for Google documents or for Office files kept only on the web.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Folder activity in the three dots menu lists what changed in a folder, the newest first.",
+   "screen": "web",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Version history takes none of the user's storage.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_dropbox_web": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://www.dropbox.com\"",
+    "wait 8",
+    "read"
+   ],
+   "after": {
+    "window": "Dropbox"
+   },
+   "changes": "none",
+   "note": "If a sign-in page shows, only the user signs in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_deleted_files": {
+   "args": [],
+   "needs": {
+    "window": "Dropbox"
+   },
+   "lines": [
+    "click @\"Deleted files\"",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "see": "Restore"
+   },
+   "changes": "none",
+   "note": "Only shows them. The Restore button may show only after a file is ticked. English name.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Bring back a deleted file",
+   "needs": "its name and about when it was deleted",
+   "steps": [
+    {
+     "do": "Open dropbox.com and Deleted files",
+     "check": "a list with dates shows"
+    },
+    {
+     "do": "Narrow it with the filters if it is long",
+     "check": "the file shows"
+    },
+    {
+     "do": "Tick the box beside its name",
+     "check": "only this file is ticked"
+    },
+    {
+     "do": "Click Restore",
+     "check": "it is gone from the list of deleted files"
+    },
+    {
+     "do": "Look in its old folder",
+     "check": "it is there and opens"
+    }
+   ],
+   "usual_mistake": "Looking in the wrong one of two accounts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Go back to an older version of a file",
+   "needs": "the file and about when it was right",
+   "steps": [
+    {
+     "do": "Save a copy of the present file under a new name first",
+     "check": "the copy is there"
+    },
+    {
+     "do": "Find the file on dropbox.com and open the three dots, Activity, Version history",
+     "check": "versions with dates show"
+    },
+    {
+     "do": "Open a version and look at it",
+     "check": "it has the right content"
+    },
+    {
+     "do": "Tell the user the date and what is different",
+     "check": "the user agrees"
+    },
+    {
+     "do": "Restore it",
+     "check": "the file has the old content"
+    },
+    {
+     "do": "Compare it with the copy",
+     "check": "nothing that is needed is lost"
+    }
+   ],
+   "usual_mistake": "Using Rewind for one file: it takes many files back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Free space on the PC without losing files",
+   "needs": "how much space is needed",
+   "steps": [
+    {
+     "do": "Look at the signs in the Dropbox folder",
+     "check": "nothing has a red cross or arrows"
+    },
+    {
+     "do": "Find large folders that are not used now",
+     "check": "names and sizes are known"
+    },
+    {
+     "do": "Tell the user which ones",
+     "check": "the user agrees"
+    },
+    {
+     "do": "Right click a folder and choose Make online-only",
+     "check": "the sign changes to a cloud"
+    },
+    {
+     "do": "Look at the free space of the drive",
+     "check": "there is more"
+    }
+   ],
+   "usual_mistake": "Deleting the files, which removes them from the cloud too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Have files ready without internet",
+   "needs": "which folders",
+   "steps": [
+    {
+     "do": "Look whether the drive has enough space",
+     "check": "the folders are smaller than the free space"
+    },
+    {
+     "do": "Right click each and choose Make available offline",
+     "check": "arrows show"
+    },
+    {
+     "do": "Wait until they are gone",
+     "check": "a green circle with a white tick shows"
+    },
+    {
+     "do": "Open one file of each folder",
+     "check": "it opens"
+    }
+   ],
+   "usual_mistake": "Leaving before the arrows are gone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find where the Dropbox folder is",
+   "needs": "nothing",
+   "steps": [
+    {
+     "do": "Click Dropbox near the clock",
+     "check": "its window opens"
+    },
+    {
+     "do": "Click the round account picture and Preferences",
+     "check": "the window Preferences opens"
+    },
+    {
+     "do": "Open Sync and look for Dropbox folder location",
+     "check": "a path shows"
+    },
+    {
+     "do": "Read the path and open it in Explorer",
+     "check": "the user's files show"
+    }
+   ],
+   "usual_mistake": "Guessing the path: it can have been moved.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

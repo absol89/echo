@@ -118,4 +118,13 @@ def test_a_file_step_between_ctrl_s_and_the_name_still_waits_for_the_window():
 def test_click_again_after_escape_is_kept_but_a_loop_is_not():
     again = 'click @"Resize"\nclick @"Pixels"\npress escape\nclick @"Resize"\nclick @"Pixels"'
     assert owl_plan.parse(again)[0] == again.split("\n")
-    assert owl_plan.parse('click @"A"\nclick @"B"\nclick @"A"\nclick @"B"')[0] == ['click @"A"', 'click @"B"']
+    # Since 2026-12-23 one A more stays: "Archive, next mail, Archive" looks the same at that point. The loop itself is cut.
+    assert owl_plan.parse("\n".join(['click @"A"', 'click @"B"'] * 8))[0] == ['click @"A"', 'click @"B"', 'click @"A"']
+
+
+def test_a_click_that_worked_and_then_no_more_is_at_its_end():
+    down, lamp = 'click @"#20 (down)"', 'click @"lamp"'
+    said = dead_click_note([down, down], "", [lamp, *[down] * 5])
+    assert "worked 3 times" in said and "at its end" in said and "changed nothing on screen" not in said
+    assert "changed nothing on screen: click @\"lamp\"" in dead_click_note([lamp, down], "", [lamp, down, down])
+    assert "at its end" not in dead_click_note([down] * 5, "", [down] * 5)
