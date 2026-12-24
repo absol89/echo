@@ -27,6 +27,7 @@ from ..early_start import (
 from ..types import Frame, ToolSpec
 from .base import LiveEvent
 from .pending import InstantPlan, InstantScroll
+from .recent import asks_for_secret
 
 RETRIES = 1
 POPUP_RETRIES = 3  # a warning still on screen says what went wrong: worth more tries
@@ -43,6 +44,7 @@ _SELF_CTRL_PATTERNS: list[tuple[str, str]] = [
     ("mute_voice", r"^(?:please\s+)?(?:be\s+quiet|quiet|mute\s+yourself|shut\s+up|stop\s+talking|don'?t\s+talk|c[aá]llate|silencio)(?:\s+please)?[.!]*$"),
     ("unmute_voice", r"^(?:please\s+)?(?:unmute\s+yourself|unmute\s+echo|speak\s+again|talk\s+to\s+me)(?:\s+please)?[.!]*$"),
     ("update_echo", r"^(?:hey\s+echo[,.]?\s+)?(?:please\s+|can\s+you\s+|could\s+you\s+|go\s+ahead\s+and\s+)?(?:update\s+(?:yourself|echo)(?:\s+for\s+me)?|(?:check|look|search)\s+(?:for\s+)?(?:an?\s+|any\s+)?(?:new\s+)?updates?\s+for\s+(?:echo|yourself)|(?:are\s+there|is\s+there|do\s+you\s+have)\s+(?:an?\s+|any\s+)?(?:new\s+)?(?:updates?|versions?)\s+(?:for|of)\s+(?:you|echo)|(?:is\s+there\s+)?a\s+new(?:er)?\s+version\s+of\s+(?:you|echo)|actual[ií]zate|actualiza\s+echo)(?:\s+please)?[.!?]*$"),
+    ("forget", r"^(?:please\s+)?(?:forget\s+(?:that|everything|what\s+i\s+(?:said|asked))|(?:forget|clear)\s+(?:the\s+|my\s+|all\s+)*(?:recent|last|earlier|previous)\s+requests?)(?:\s+please)?[.!]*$"),
     ("clear_ui", r"^(?:please\s+)?(?:clear\s+(?:that|it|the\s+bubble|the\s+screen|the\s+notes?|notes?)|dismiss(?:\s+that)?|quita\s+eso|borra\s+eso)(?:\s+please)?[.!]*$"),
 ]
 
@@ -208,6 +210,7 @@ class LocalLiveBackend:
         self._q: asyncio.Queue[LiveEvent] = asyncio.Queue()
         self._ids = itertools.count(1)
         self._goal = ""
+        self._shown_goal = ""  # what recent.py keeps instead of the next request
         self._tries = 0
         self._phase: dict[str, str] = {}  # call id -> "operate" | "done"
         self.vad = Vad()
@@ -514,6 +517,8 @@ class LocalLiveBackend:
         mode = self._spec_mode
         done_ev = self._spec_done_ev
         verdict = final_confirms_partial(clause, text)
+        if verdict in ("exact", "extends"):
+            self._begin(text)
         if verdict == "exact":
             self._spec_gen = -1
             self._goal = text
@@ -639,7 +644,9 @@ class LocalLiveBackend:
             from . import voice
 
             recent = self.host.recent_steps()
-            state = voice.state_text(self._goal, self._busy, self._question, confirm[1] if confirm else "", recent)
+            store = self._recent()
+            earlier = store.hint() if store is not None else ""
+            state = voice.state_text(self._goal, self._busy, self._question, confirm[1] if confirm else "", recent, earlier)
             move = await self.interpreter(text, state, bool(confirm), bool(self._question))
         except Exception as exc:
             await self._q.put(LiveEvent("error", text=f"voice: {type(exc).__name__}"))
@@ -673,14 +680,18 @@ class LocalLiveBackend:
             await self._new_request(move["goal"])
             return
         if do == "answer":
+            private = asks_for_secret(self._question)
             self._question = ""
             goal = move["goal"] or f"{self._goal}\n(The user answered: {heard})"
+            if private:  # a password: what Echo remembers of this request leaves it out
+                self._shown_goal = self._goal
             await self._new_request(goal)
             return
         if do == "stop":
             host.stop_task()
             host.hold(False)
             self._busy = False
+            self._end("the user stopped it")
             await self._say(move.get("say") or "Okay, stopped.", done=False)
             return
         if do in ("approve", "deny"):
@@ -698,6 +709,25 @@ class LocalLiveBackend:
             return
         await self._start(text.split("\n[")[0].strip())
 
+    def _recent(self):
+        """The session's earlier requests (recent.py), None without a session."""
+        return getattr(getattr(self.host, "s", None), "recent", None)
+
+    def _begin(self, goal: str) -> None:
+        shown, self._shown_goal = self._shown_goal or goal, ""
+        self._summary = ""
+        if (recent := self._recent()) is not None:
+            recent.begin(shown)
+            self.host.request_started()
+
+    def _end(self, result: str) -> None:
+        if (recent := self._recent()) is not None:
+            recent.end(result, **self.host.request_end())
+
+    def _drop(self) -> None:
+        if (recent := self._recent()) is not None:
+            recent.drop()
+
     async def _start(self, goal: str) -> None:
         if not goal:
             return
@@ -705,6 +735,7 @@ class LocalLiveBackend:
         if self_action is not None:
             await self._handle_self_control(self_action)
             return
+        self._begin(goal)
         self._goal, self._tries, self._busy = goal, 0, True
         lines = self._instant_lines(goal) or await self._named_clicks(goal)
         if lines:
@@ -791,6 +822,11 @@ class LocalLiveBackend:
             self._muted = False
             await self._say("Voice is back on.")
             return
+        if action == "forget":
+            if (recent := self._recent()) is not None:
+                recent.clear()
+            await self._say("I forgot your earlier requests.")
+            return
         if action in ("clear_ui", "hide_bar"):
             if s is not None:
                 try:
@@ -819,6 +855,7 @@ class LocalLiveBackend:
         """Speak; done=False for a remark while the task goes on."""
         if done:
             self._busy = False
+            self._end(getattr(self, "_summary", "") if text == "Done." else text)
         await self._q.put(LiveEvent("transcript_out", text=text))
         if self.tts is not None and not getattr(self, "_muted", False):
             try:
@@ -871,11 +908,13 @@ class LocalLiveBackend:
             if NOT_FOR_ME in summary:
                 # Overheard talk: nothing to say or do (the Echo app hides the mark and rests).
                 self._busy = False
+                self._drop()
                 await self._q.put(LiveEvent("transcript_out", text=NOT_FOR_ME))
                 await self._q.put(LiveEvent("turn_complete"))
                 return
             if NEEDS_KEY in summary:
                 self._busy = False
+                self._drop()
                 await self._q.put(LiveEvent("transcript_out", text=NEEDS_KEY))
                 await self._q.put(LiveEvent("turn_complete"))
                 return
@@ -883,6 +922,7 @@ class LocalLiveBackend:
                 # The planner decided the user meant Echo itself: the Echo app updates
                 # (it watches for the mark); nothing to say or check on screen.
                 self._busy = False
+                self._drop()
                 await self._q.put(LiveEvent("transcript_out", text=UPDATE_MARK))
                 await self._q.put(LiveEvent("turn_complete"))
                 return

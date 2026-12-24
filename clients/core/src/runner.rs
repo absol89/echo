@@ -484,6 +484,7 @@ fn run_live<T: Transport>(
 ///   {"op":"live","on":true,"speak":false,"provider":null}  Live mode on/off
 ///   {"op":"live_text","text":"..."}  a typed request for Live (Live must be on)
 ///   {"op":"voice","on":true}     voice commands (the hotkey records a request)
+///   {"op":"forget"}              forget the earlier requests
 ///   {"op":"talk"}                record one spoken request now (a mic button)
 ///   {"op":"live","on":true,"source":"phone"}  Live with the phone's microphone:
 ///   {"op":"audio","pcm":"<hex>"}  its PCM16 24 kHz mono audio, as it comes
@@ -631,6 +632,7 @@ fn run_serve<T: Transport>(
                 "resume" => {
                     c.resume_task()?;
                 }
+                "forget" => c.forget_requests()?,
                 "talk" => talk = true,
                 "voice" => {
                     voice = req["on"] == json!(true);

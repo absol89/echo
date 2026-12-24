@@ -40,6 +40,10 @@ What is different here:
   the Windows pointer stays visible (`ECHO_HIDE_CURSOR=1` hides it while Echo acts, as upstream does).
   - Not solved yet: Echo works in the window in front. Its click brings that window forward, and what you type next
     goes there.
+- **Echo remembers your last 5 requests** for 30 minutes, with the app and window each ended in, so "write this" goes to
+  the document you just opened. Every planner and the voice step read them as untrusted data; the new request and the screen
+  win. Typed text is kept only as a length, and passwords are left out. It is in memory only: closing Echo or pressing Esc twice
+  clears it, and so do **Forget my recent requests** in Echo's menu and "forget that".
 - **AltGr+Space opens Echo.** Ctrl+Alt+Space also works unless another program, such as the Claude app, holds it. Echo's bar
   finds the right Alt key with a keyboard hook and keeps only that Space from the app in front. The hook gets no keys while
   a window running as administrator has focus.

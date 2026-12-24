@@ -524,6 +524,11 @@ impl<T: Transport> Client<T> {
         self.send(ev::LIVE_TEXT, &json!({ "text": text }))
     }
 
+    /// Echo: forget the user's earlier requests (an empty memory).
+    pub fn forget_requests(&mut self) -> Result<(), String> {
+        self.send(ev::MEMORY_SET, &json!({ "text": "" }))
+    }
+
     pub fn cancel_live_turn(&mut self) -> Result<(), String> {
         self.awaiting_pause = true;
         self.queue.clear();

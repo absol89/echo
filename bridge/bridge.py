@@ -111,7 +111,7 @@ def load_token() -> str:
     return tok
 
 
-LOCAL_KINDS = {"app.quit", "app.update", "setup.quality", "key.set", "voice.talk", "settings.get", "settings.set"}
+LOCAL_KINDS = {"app.quit", "app.update", "setup.quality", "key.set", "voice.talk", "recent.clear", "settings.get", "settings.set"}
 
 
 _QUESTION_GOAL = re.compile(
@@ -1061,6 +1061,9 @@ class Hub:
             await c.send({"type": "note", "text": blocker})
         elif kind == "voice.talk" and self.ff is not None:
             await self.ff.send({"op": "talk"})
+        elif kind == "recent.clear":
+            ok = self.ff is not None and await self.ff.send({"op": "forget"})
+            await c.send({"type": "note", "text": "I forgot your earlier requests" if ok else "Echo is not ready yet"})
         elif kind == "settings.get":
             await c.send(self.settings_msg())
             if getattr(self, "first_run", None) is not None:

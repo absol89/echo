@@ -1432,6 +1432,7 @@ fn menu_choice(b: &mut Bar, act: menu::Act) {
         Act::Autostart => store::set_autostart(!store::autostart()),
         Act::Hide => show(b, false),
         Act::Tour => open_tour(b),
+        Act::Forget => send(b, json!({"type": "recent.clear"})),
         Act::Quit => {
             send(b, json!({"type": "app.quit"}));
             // SAFETY: ends this thread's message loop.
