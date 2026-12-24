@@ -124,6 +124,52 @@ class EvePlanner(unittest.TestCase):
         self.assertIn({"op": "talk", "on": False, "drop": False}, sent)
         self.assertIn(self.QUIET, sent)
         hub.set_live.assert_not_called()
+        hub.local_model.start_speech.assert_called_once_with()  # nothing else starts it while Live is off
+
+    def test_push_to_talk_starts_the_speech_service_each_time(self):
+        """It ends after 10 minutes of rest, also while the brain is still there from the last request."""
+        hub, sent = self.hub()
+        asyncio.run(hub.talk({"on": True, "hold": True}))
+        asyncio.run(hub.talk({"on": True, "hold": True}))
+        self.assertEqual(hub.local_model.start_speech.call_count, 2)
+        hub, sent = self.hub()
+        asyncio.run(hub.start_local_task("open Notepad"))
+        hub.local_model.start_speech.assert_not_called()  # typed: no need
+
+    def test_push_to_talk_says_when_speech_cannot_run(self):
+        hub, sent = self.hub()
+        hub.local_model.start_speech = Mock(return_value=False)
+        asyncio.run(hub.talk({"on": True, "hold": True}))
+        self.assertEqual(sent, [{"op": "talk", "on": True, "hold": True}, {"op": "talk", "on": False, "drop": True}])
+        self.assertEqual(hub.broadcast_local.await_args.args[0]["text"], bridge.NO_SPEECH)
+
+    def test_the_speech_service_runs_again_after_it_ended(self):
+        import local_model
+
+        def started(*_a, stdout, **_k):
+            stdout.close()  # a real process has its own handle; Windows deletes no folder with an open file
+            return Mock(poll=Mock(return_value=None))
+
+        def blocked(*_a, stdout, **_k):
+            stdout.close()
+            raise OSError("blocked")
+
+        model = local_model.LocalModel()
+        with tempfile.TemporaryDirectory() as d, patch.object(local_model, "ROOT", Path(d)), \
+                patch.object(local_model, "STT_PY", Path(__file__)), patch.object(local_model, "STT_SCRIPT", Path(__file__)), \
+                patch.object(local_model.subprocess, "Popen", side_effect=started) as popen:
+            model.off_since = 1.0
+            self.assertTrue(model.start_speech() and model.start_speech())
+            self.assertEqual((popen.call_count, model.off_since), (1, None))
+            model.stop()
+            self.assertTrue(model.start_speech())
+            self.assertEqual(popen.call_count, 2)
+            model.stt.poll.return_value = 1  # it ended by itself
+            self.assertTrue(model.start_speech())
+            self.assertEqual(popen.call_count, 3)
+            popen.side_effect = blocked
+            model.stop()
+            self.assertFalse(model.start_speech())
 
     def test_push_to_talk_closes_the_microphone_when_the_brain_does_not_start(self):
         hub, sent = self.hub(live_works=False)
@@ -149,6 +195,25 @@ class EvePlanner(unittest.TestCase):
             with patch.object(freefall_service, "log") as log, patch.object(freefall_service.asyncio, "sleep", AsyncMock()):
                 asyncio.run(freefall_service.FreefallService._drain_brain(service, Brain))
             self.assertEqual((log.error.call_count, told.await_count), (0, 0) if esc else (1, 1))
+
+    def test_an_answer_without_its_card_is_in_the_bar(self):
+        import freefall_service
+
+        lines = [b"card: no window, at 300 x 90\n", b"card not shown (answer): no window\n", b""]
+        told = AsyncMock()
+        pipe = Mock(stderr=Mock(readline=AsyncMock(side_effect=lines)))
+        asyncio.run(freefall_service.FreefallService._drain_stderr(Mock(on_event=told), pipe))
+        told.assert_awaited_once_with({"ev": "answer.lost"})
+        hub, _sent = self.hub()
+        hub.live_working = False
+        hub.typed_done = AsyncMock()
+
+        async def events():
+            await bridge.Hub.on_ff_event(hub, {"ev": "transcript", "role": "agent", "text": "Notepad is not open."})
+            await bridge.Hub.on_ff_event(hub, {"ev": "answer.lost"})
+
+        asyncio.run(events())
+        self.assertEqual(hub.broadcast_local.await_args.args[0], {"type": "note", "text": "Notepad is not open."})
 
     def test_with_live_on_the_key_changes_nothing(self):
         hub, sent = self.hub(live=True)

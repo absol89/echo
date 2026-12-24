@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Awaitable, Callable
 
 log = logging.getLogger("echo.freefall")
+CARD_LOST = "card not shown (answer)"  # clients/windows/src/win/overlay/cards.rs
 
 ROOT = Path(__file__).resolve().parent.parent
 BRAIN_PY = Path(r"C:\Program Files\Freefall\brain\python\python.exe")
@@ -374,11 +375,13 @@ class FreefallService:
             await self.on_event({"ev": "stopped"})
         log.info("client session ended (%s)", self.client.returncode)
 
-    @staticmethod
-    async def _drain_stderr(p: asyncio.subprocess.Process) -> None:
+    async def _drain_stderr(self, p: asyncio.subprocess.Process) -> None:
         assert p.stderr is not None
         while line := await p.stderr.readline():
-            log.info("client: %s", line.decode("utf-8", "replace").rstrip()[:300])
+            text = line.decode("utf-8", "replace").rstrip()[:300]
+            log.info("client: %s", text)
+            if text.startswith(CARD_LOST):
+                await self.on_event({"ev": "answer.lost"})
 
     # --- requests ----------------------------------------------------------
     async def send(self, req: dict) -> bool:

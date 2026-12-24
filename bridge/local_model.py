@@ -148,8 +148,23 @@ class LocalModel:
         except Exception:
             return False
 
+    def start_speech(self) -> bool:
+        """The speech service only: push to talk needs it with Live off too. False: it cannot run here."""
+        with self.lock:
+            self.off_since = None
+            try:
+                self.start_stt()
+            except OSError as exc:
+                log.error("Local speech did not start: %s", exc)
+                return False
+            return self.stt is not None
+
     def start_stt(self) -> None:
-        if not (STT_PY.exists() and STT_SCRIPT.exists()) or (self.stt is not None and self.stt.poll() is None):
+        if self.stt is not None and self.stt.poll() is None:
+            return
+        self.stt = None
+        if not (STT_PY.exists() and STT_SCRIPT.exists()):
+            log.error("Local speech cannot start: its files are missing")
             return
         logf = open(ROOT / "stt-server.log", "ab")
         self.stt = subprocess.Popen([str(STT_PY), "-I", str(STT_SCRIPT)], stdout=logf, stderr=subprocess.STDOUT,
@@ -290,8 +305,10 @@ class LocalModel:
             if live_on():
                 self.off_since = None
                 await asyncio.to_thread(self.restart_if_dead)
-            elif self.proc is not None or mode != "vision" and self.stt is not None:
+            elif self.proc is not None or self.stt is not None:
                 if self.off_since is None:
                     self.off_since = time.monotonic()
                 elif time.monotonic() - self.off_since > IDLE_STOP_S:
-                    self.stop()
+                    with self.lock:
+                        if self.off_since is not None:  # nobody started to talk while this waited for the lock
+                            self._stop()

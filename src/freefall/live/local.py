@@ -18,6 +18,7 @@ import time
 from typing import AsyncIterator, Sequence
 
 from .. import instant as _instant
+from ..audio.utterance import heard_speech
 from ..early_start import (
     ClauseTracker,
     adaptive_end_ms,
@@ -26,7 +27,7 @@ from ..early_start import (
 )
 from ..types import Frame, ToolSpec
 from . import media, steplog
-from .base import LiveEvent
+from .base import LiveEvent, resample_pcm16
 from .pending import InstantPlan, InstantScroll
 from .recent import asks_for_secret
 
@@ -197,15 +198,28 @@ class Vad:
         return None
 
 
+STT_START_S = 45.0  # the speech service may be starting: it is only there while somebody talks to Echo
+STT_MAX_S = 60  # the longest recording that stt_server.py takes
+
+
 async def http_stt(pcm: bytes, rate: int, url: str = "") -> str:
-    """Transcribe on this PC (local-ai/stt_server.py, Parakeet v3 on the CPU)."""
+    """Transcribe on this PC (local-ai/stt_server.py, Parakeet v3 on the CPU). The recording waits while the service
+    starts: first until its port is there, then until its model is loaded."""
     import os
 
     import httpx
 
     url = url or os.environ.get("ECHO_STT_URL", "http://127.0.0.1:8793")
-    async with httpx.AsyncClient(timeout=20, trust_env=False) as c:
-        r = await c.post(f"{url}/transcribe", params={"rate": rate}, content=pcm)
+    until = time.monotonic() + STT_START_S
+    async with httpx.AsyncClient(timeout=httpx.Timeout(STT_START_S, connect=5), trust_env=False) as c:
+        while True:
+            try:
+                r = await c.post(f"{url}/transcribe", params={"rate": rate}, content=pcm)
+                break
+            except (httpx.ConnectError, httpx.ConnectTimeout):
+                if time.monotonic() >= until:
+                    raise
+                await asyncio.sleep(0.25)
         r.raise_for_status()
         return r.json().get("text", "")
 
@@ -274,6 +288,9 @@ class LocalLiveBackend:
         self._unclear: list[tuple[str, bool]] = []
         self._asking: asyncio.Task | None = None
         self._goes_on = False
+        self._held: bytearray | None = None  # push to talk: what was said since the key went down (16 kHz)
+        self._held_task: asyncio.Task | None = None
+        self._deaf_t = -1e9  # when Echo last said that it could not transcribe
         self._closed = False
         self._forget_asked: tuple[float, str] | None = None  # (when, language): "Forget everything?" waits for yes or no
 
@@ -313,7 +330,50 @@ class LocalLiveBackend:
         if self._early:
             self._early.cancel()
             self._early = None
+        self._held = None
+        if self._held_task is not None and self._held_task is not asyncio.current_task():
+            self._held_task.cancel()
         self.vad = Vad()
+
+    def talk_key(self, on: bool, drop: bool = False) -> None:
+        """Push to talk. The words are one request from the key going down to it going up, however long the pauses in
+        between, so they do not go through the pause detection of Live. `drop`: it was no request after all."""
+        if on:
+            self.for_echo = True
+            self._held = bytearray()
+            if self._busy and self.host is not None:
+                self.host.hold(True)
+            return
+        pcm, self._held = self._held, None
+        if pcm is None:
+            return
+        if drop:
+            if self.host is not None:
+                self.host.hold(False)
+            return
+        self._held_task = asyncio.create_task(self._heard_key(bytes(pcm), self._held_task))
+
+    def hear_held(self, pcm: bytes, rate: int) -> bool:
+        """Audio while the key is down. False: it is not."""
+        if self._held is None:
+            return False
+        had = len(self._held) // (self.audio_rate * 2 * 5)
+        self._held += resample_pcm16(pcm, rate, self.audio_rate)
+        del self._held[self.audio_rate * 2 * STT_MAX_S:]
+        if self._busy and self.host is not None and len(self._held) // (self.audio_rate * 2 * 5) > had:
+            self.host.hold(True)  # a hold ends by itself after 10 s
+        return True
+
+    async def _heard_key(self, pcm: bytes, before: asyncio.Task | None) -> None:
+        if before is not None and not before.done():
+            await asyncio.wait({before})  # what was said first is done first
+        if heard_speech(pcm, self.audio_rate):
+            await self._heard(pcm, self.audio_rate)
+            return
+        steplog.say("push to talk: the recording was silent")
+        if self.host is not None:
+            self.host.hold(False)
+        await self._say("I heard nothing. Is the right microphone on?", done=not self._busy, failed=True)
 
     async def send_audio(self, pcm: bytes, rate: int) -> None:
         """Mic PCM16 at audio_rate: cut into utterances by energy, each one
@@ -532,9 +592,16 @@ class LocalLiveBackend:
                 text = await self.stt(pcm, rate)
             text = (text or "").strip()
         except Exception as exc:
-            if gen != self._clauses.generation or self._closed:
+            if self._closed or (gen is not None and gen != self._clauses.generation):
                 return
+            steplog.say(f"speech was not transcribed: {type(exc).__name__}")
             await self._cancel_speculative()
+            if self.host is not None:
+                self.host.hold(False)
+            now = time.monotonic()
+            if gen is None or now - self._deaf_t > 60:  # with Live on, talk nearby would bring it up again and again
+                self._deaf_t = now
+                await self._say("I could not turn your speech into text. Try again, or type it.", done=not self._busy, failed=True)
             await self._q.put(LiveEvent("error", text=f"local speech: {type(exc).__name__}"))
             return
         if self._closed or (gen is not None and gen != self._clauses.generation):
@@ -1215,6 +1282,8 @@ class LocalLiveBackend:
         self._closed = True
         if self._final_task and not self._final_task.done():
             self._final_task.cancel()
+        if self._held_task is not None and self._held_task is not asyncio.current_task():
+            self._held_task.cancel()
         if self._asking is not None and self._asking is not asyncio.current_task():
             self._asking.cancel()
         if self._early is not None and not self._early.done():

@@ -1198,7 +1198,10 @@ class Session:
                     self.live.start_undo(d.get("steps", 1))
             case "live.held":
                 if self.live is not None:
-                    self.live.backend.for_echo = True
+                    if hasattr(self.live.backend, "talk_key"):
+                        self.live.backend.talk_key(d.get("on", True) is not False, d.get("drop") is True)
+                    else:
+                        self.live.backend.for_echo = True
             case "live.text":
                 # Echo: a typed request goes to the same live model as speech
                 # (one brain that watches the screen, like Skydive).

@@ -2162,6 +2162,10 @@ class LiveAgent:
 
     def feed_audio(self, pcm: bytes) -> None:
         """Client mic PCM16 24 kHz. Never blocks the receive loop."""
+        held = getattr(self.backend, "hear_held", None)
+        if held is not None and held(pcm, 24000):  # push to talk: at once, so the key going up cannot overtake it
+            self.metrics.audio_s += len(pcm) / 2 / 24000
+            return
         try:
             self.audio_q.put_nowait(pcm)
         except asyncio.QueueFull:
@@ -3965,6 +3969,7 @@ class LiveAgent:
                         self._step_act = self.last_act_t
                         title, app = sight.front_now(frame) or (str(st.get("front_title") or ""), "")
                         planner.look_at(title, app or self._app())
+                        planner.front += frontwin.others(self, planner.goal)
                         planner.front += dates.days_hint(cands) + boxes
                         if use_cloud and cloud is None and cloud_mode != "never":
                             cloud = for_kind(self._plan_cloud_provider(), "plan")
@@ -6257,6 +6262,10 @@ class LiveAgent:
             self._line_targets = []
             if verb != "release" and frontwin.on(self):
                 await self.wait_voice()
+                if verb == "open" and (why := await frontwin.show(self, line)) is not None:
+                    self.last_act_t = self.s.clock.now()
+                    done.append(f"{line.strip()} ({'ok' if why == frontwin.SHOWN else 'no such window'})")
+                    return result(True, replan=True, replan_note=why, **self._screen())
                 if verb != "open" and (why := await frontwin.act(self)):
                     steplog.say(f"step {steplog.kind(line)} not run: Echo's window is not in front")
                     return result(True, replan=True, replan_note=why, **self._screen())

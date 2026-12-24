@@ -28,6 +28,7 @@ pub struct FakeCapture {
     /// Every window `bring_front` was asked for, and whether windows come.
     pub brought: Rc<RefCell<Vec<String>>>,
     pub windows_stay: Rc<RefCell<bool>>,
+    pub open: Rc<RefCell<Vec<crate::backend::OpenWindow>>>,
     /// Echo: what `read_text` finds in every picture. None: not supported.
     pub words: Rc<RefCell<Option<crate::backend::ReadLines>>>,
     /// Windows the fake reports as password managers (global points).
@@ -57,6 +58,7 @@ impl FakeCapture {
             stamp: Rc::default(),
             brought: Rc::default(),
             windows_stay: Rc::default(),
+            open: Rc::default(),
             words: Rc::default(),
             password_managers: Rc::default(),
             plans: Rc::default(),
@@ -86,6 +88,9 @@ impl Capture for FakeCapture {
         }
         *self.stamp.borrow_mut() = Some(stamp.to_string());
         Ok(())
+    }
+    fn open_windows(&self) -> Vec<crate::backend::OpenWindow> {
+        self.open.borrow().clone()
     }
     fn displays(&self) -> Vec<DisplayInfo> {
         vec![self.display.clone()]
@@ -350,6 +355,7 @@ pub struct FakeHandles {
     pub stamp: Rc<RefCell<Option<String>>>,
     pub brought: Rc<RefCell<Vec<String>>>,
     pub windows_stay: Rc<RefCell<bool>>,
+    pub open: Rc<RefCell<Vec<crate::backend::OpenWindow>>>,
     pub grabs: Rc<RefCell<u32>>,
     pub changes: Rc<RefCell<std::collections::VecDeque<Vec<i64>>>>,
     pub tree: Rc<RefCell<Vec<AxNode>>>,
@@ -407,6 +413,7 @@ pub fn backends(target: Option<TargetBinding>) -> (Backends, FakeHandles) {
         grabs: capture.grabs.clone(),
         changes: capture.changes.clone(),
         stamp: capture.stamp.clone(),
+        open: capture.open.clone(),
         brought: capture.brought.clone(),
         windows_stay: capture.windows_stay.clone(),
         tree: ax.tree.clone(),

@@ -11,7 +11,7 @@
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
-use freefall_client_core::backend::{Capture, Frame, NativeCrop, ReadLines};
+use freefall_client_core::backend::{Capture, Frame, NativeCrop, OpenWindow, ReadLines};
 use freefall_client_core::privacy::{CapturePlan, TargetBinding, WindowInfo, black_out};
 use freefall_client_core::protocol::DisplayInfo;
 use windows::Graphics::Capture::{Direct3D11CaptureFramePool, GraphicsCaptureItem, GraphicsCaptureSession};
@@ -496,6 +496,10 @@ impl Capture for WinCapture {
 
     fn bring_front(&mut self, stamp: &str) -> Result<(), String> {
         super::open::bring_window(stamp)
+    }
+
+    fn open_windows(&self) -> Vec<OpenWindow> {
+        if self.target.is_some() { Vec::new() } else { probe::open_windows() }
     }
 
     fn front_rect(&self) -> Option<[f64; 4]> {

@@ -309,6 +309,25 @@ pub struct FrontResult {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub window: Option<String>,
     pub waited_ms: u64,
+    /// For a look: the windows that are open, topmost first.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub open: Vec<ListedWindow>,
+}
+
+/// Eve's branch: a window that is open, for the brain. What of it reaches the
+/// planner is decided there (live/frontwin.py).
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct ListedWindow {
+    /// As frames name it.
+    pub window: String,
+    pub app: String,
+    pub title: String,
+    /// "left screen"; empty with one screen, or when it is minimized.
+    pub screen: String,
+    pub minimized: bool,
+    /// Other windows hide most of it.
+    pub covered: bool,
+    pub front: bool,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]

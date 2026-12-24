@@ -303,6 +303,7 @@ def set_model(model: str) -> None:
 
 
 NOT_READY = "Echo is still starting. Ask again in a moment."
+NO_SPEECH = "Speech does not work on this PC right now. Type your request; bridge.log says why."
 
 
 def eve_blocker() -> str | None:
@@ -569,7 +570,11 @@ class Hub:
                     await self.end_live_task()
 
                 self._live_idle = asyncio.create_task(idle())
+        elif kind == "answer.lost":  # Windows could not draw the card with Echo's words: the bar has them
+            if words := getattr(self, "_last_words", ""):
+                await self.broadcast_local({"type": "note", "text": words})
         elif kind == "say":
+            self._last_words = str(ev.get("text", ""))[:300]
             self.last_say = str(ev.get("text", ""))[:300]
             await self.broadcast({"type": "say", "id": tid, "text": self.last_say})
         elif kind == "confirm":
@@ -617,6 +622,8 @@ class Hub:
         elif kind == "transcript":
             role = ev.get("role")
             text = str(ev.get("text", ""))
+            if role == "agent" and text.strip():
+                self._last_words = text
             await self.broadcast({"type": "live.transcript", "role": role, "text": text})
             if role == "user":
                 sc = classify_self_control(text)
@@ -755,6 +762,11 @@ class Hub:
         if self.when_planner_up(go):
             return
         self._typed_t = time.monotonic()
+        # Each time: it ends with Echo's models when nothing was asked for some time. The brain waits for it with the words.
+        if not await asyncio.to_thread(self.local_model.start_speech):
+            await ff.send({"op": "talk", "on": False, "drop": True})
+            await self.broadcast_local({"type": "note", "text": NO_SPEECH})
+            return
         if await self.open_quiet():
             self._quiet_hold()
             return
