@@ -23,8 +23,8 @@ def test_shipped_app_map_returns_portable_route_hints(tmp_path):
 def test_personal_app_map_scrubs_personal_and_non_structural_controls(tmp_path):
     store = AppMapStore(SimpleNamespace(data_dir=tmp_path), win_lang="en-US")
     cands = [
-        {"role": "AXButton", "title": "Export PNG", "x": 100, "y": 200, "w": 80, "h": 30},
-        {"role": "AXTab", "title": "Performance", "x": 10, "y": 10, "w": 60, "h": 24},
+        {"role": "AXButton", "title": "Export PNG", "id": "ExportButton", "x": 100, "y": 200, "w": 80, "h": 30},
+        {"role": "AXTab", "title": "Performance", "id": "PerfTab", "x": 10, "y": 10, "w": 60, "h": 24},
         # Non-structural / personal items MUST be dropped
         {"role": "AXListItem", "title": "TaxReturn2026.pdf", "x": 10, "y": 40, "w": 120, "h": 20},
         {"role": "AXButton", "title": "alice@example.com", "x": 10, "y": 70, "w": 120, "h": 20},
@@ -42,8 +42,33 @@ def test_personal_app_map_scrubs_personal_and_non_structural_controls(tmp_path):
     assert "Alice" not in saved
     # Zero pixel coordinates stored
     assert '"x"' not in saved and '"y"' not in saved
-    names = [c["name"] for c in data["apps"]["myapp"]["controls"]]
+    names = [c["name"] for c in data["apps"]["myapp"]["used"]]
     assert names == ["Export PNG", "Performance"]
+
+
+def test_only_controls_echo_used_are_learned_under_the_program_they_were_in(tmp_path):
+    store = AppMapStore(SimpleNamespace(data_dir=tmp_path), win_lang="en-US")
+    added = store.observe_pressed([
+        ("mspaint", {"role": "AXMenuItem", "title": "Resize"}),  # in a menu: no id needed
+        ("mspaint", {"role": "AXButton", "title": "Brushes", "id": "BrushesButton"}),
+        ("mspaint", {"role": "AXButton", "title": "Blue thing"}),  # no id, no menu
+        ("mspaint", {"role": "AXButton", "title": "Zebra Project", "id": "Tile"}),  # the user's own name
+        ("mspaint", {"role": "AXButton", "title": "Odd", "id": "item_48213"}),  # an id made up at run time
+        ("explorer", {"role": "AXMenuItem", "title": "Sort"}),
+        ("", {"role": "AXMenuItem", "title": "Nowhere"}),
+    ], private=["Zebra Project"])
+    apps = json.loads((tmp_path / "app_maps.json").read_text(encoding="utf-8"))["apps"]
+    assert added == 3
+    assert [c["name"] for c in apps["mspaint"]["used"]] == ["Resize", "Brushes"] and [c["name"] for c in apps["explorer"]["used"]] == ["Sort"]
+    assert store.observe_pressed([("mspaint", {"role": "AXMenuItem", "title": "Resize"})]) == 0
+
+
+def test_older_learned_names_are_left_alone(tmp_path):
+    old = {"schema_version": 1, "store": "personal", "apps": {"mspaint": {"app": "mspaint", "controls": [{"role": "AXButton", "name": "Old"}] * 48}}}
+    (tmp_path / "app_maps.json").write_text(json.dumps(old), encoding="utf-8")
+    store = AppMapStore(SimpleNamespace(data_dir=tmp_path), win_lang="en-US")
+    assert store.observe_uia("mspaint", [{"role": "AXMenuItem", "title": "Resize"}], private=[]) == 1
+    assert store.read_personal()["mspaint"]["controls"] == old["apps"]["mspaint"]["controls"]
 
 
 def test_focus_change_prefetch_and_uia_only_replay():

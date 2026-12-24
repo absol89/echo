@@ -1,0 +1,880 @@
+{
+ "format": 1,
+ "app": "bambu-studio",
+ "name": "Bambu Studio",
+ "seen_version": null,
+ "docs_version": "Bambu Lab wiki, BambuStudio wiki and source on GitHub (master), read 2026-12-22",
+ "note": "The process is bambu-studio.exe. The 3D plate is one picture for Windows; the side bar, the tabs and the menus are the readable parts. Names are for the program in English. Printing itself is left to the user on purpose.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "tab Prepare",
+    "tab Preview",
+    "button Slice plate"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "process": {
+   "kind": "page",
+   "mark": [
+    "tab Quality",
+    "tab Strength",
+    "tab Support",
+    "tab Others"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "objects": {
+   "kind": "page",
+   "mark": [
+    "button Global",
+    "button Objects"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "file_menu": {
+   "kind": "menu",
+   "mark": [
+    "item New Project",
+    "item Import",
+    "item Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "plate_menu": {
+   "kind": "menu",
+   "mark": [
+    "item Add Primitive",
+    "item Select All"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "send_print": {
+   "kind": "dialog",
+   "mark": [
+    "button Send",
+    "text Bed Leveling"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button File"
+   ],
+   "to": "file_menu",
+   "names": {
+    "en": [
+     "File"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Order of work: import, choose printer, plate type and filament, set the process, slice, check Preview, export or print.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Prepare is for placing and settings, Preview for looking at the sliced layers; the tabs are at the top.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After any change to a model or setting slice again; exporting needs a sliced plate.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+r slices the plate, ctrl+g exports the sliced file of the plate.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+g is Print plate. Never use it or Send without a clear yes of the user: it starts a real machine.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+i imports models (3mf, stl, step, obj, amf), ctrl+o opens a project, ctrl+n starts a new one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The File button at the top left holds Import and Export; Help and the other menus are behind the small arrow beside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+p opens Preferences.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The question mark key shows the list of shortcuts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Left mouse button turns the view, right button shifts it, the wheel zooms.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Views: ctrl+0 default, ctrl+1 top, ctrl+3 front, ctrl+5 left, ctrl+6 right; z fits all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools for the selected object: m move, r rotate, s scale, f place face on bed, c cut.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Arrow keys move the selection 10 mm, with shift 1 mm.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "a arranges all objects and may add plates; shift+a arranges only the chosen plate.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+r turns the selected object, or all if none is selected, to a good position.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Auto orientation is sometimes wrong at bridges: look, or use f and click the flat face yourself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A locked plate (lock icon) is skipped by arrange and orient.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape deselects all; ctrl and click selects several, alt and click selects one part of an object.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Delete all is ctrl+d in the wiki and ctrl+shift+d in newer versions: read it in the menu, do not guess.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "1 to 9 gives the selected object or part that filament.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click an object for Clone, Split, Mirror, Fix model, Simplify Model and Change Filament.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fill bed with copies in the right-click menu fills the free area with the object.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A model 25 times too small was made in inches: right-click > Convert from inch.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Object too large on import: the program asks to scale it down. For exact parts answer no and cut it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several files at once: the question about one object with multiple parts means they keep their place together.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A warning sign in the object list means a broken mesh: right-click > Fix Model (only on Windows).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Reload from disk takes a changed model file in again and keeps the settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click > Add settings or a Modifier part gives one area other settings; Support Blocker stops supports there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Process settings are in the tabs Quality, Strength, Speed, Support and Others.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Global changes the settings for all, Objects only for the object chosen in its list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layer height is in Quality: 0.20 mm is usual, less is finer and slower.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Stronger part: more Wall loops and more Sparse infill density, both in Strength.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Gyroid, Cubic or Grid are infill patterns; Grid is quick, but its crossings can scrape at high speed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "100 % infill works only with some patterns, for example Rectilinear or Concentric.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Support tab: tick Enable support; Type tree(auto) or normal(auto) places it by itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Type normal(manual) or tree(manual) makes supports only where enforcers are painted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Threshold angle: overhangs flatter than it get support; a smaller number gives less support.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On build plate only keeps supports off the model itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Top Z distance is the gap under the part: 0.2 comes off easily, 0 is for soluble or special support filament.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Brim is in Others and helps tall, thin or warping parts; Auto chooses the width.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Holes too tight: raise X-Y hole compensation in Quality a little; it changes all holes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A bulge at the first layer: Elephant foot compensation in Quality.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Seam position in Quality moves the vertical line on the outside, for example to the back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ironing smooths flat top surfaces and takes extra time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Spiral vase prints one wall in one turn: only for open vases, no infill, no top.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Variable layer height makes round tops smoother: select the object, tool in the top bar, Adaptive.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filament, printer nozzle and plate type in the program must be what is really in the printer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Colours: add filaments, then 1 to 9 for whole parts or the Color Painting tool for areas.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Height range and Fill in Color Painting colour a zone at once instead of by brush.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Each colour change in a layer flushes filament. Fewer changes or colours by height save time and waste.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Flushed filament can go into infill: Flush into objects' infill in Others.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Preview: up and down move through the layers, l shows one layer alone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Preview shows print time and filament; look at the first layer and at overhangs before exporting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A project (.3mf by Save Project) keeps models and settings; a sliced file is for the printer only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Printing without network: export the plate sliced file to the top folder of the SD card, not in a folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several plates: Add Plate, up to 36; Slice all and Export all sliced file are behind the small arrow.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Too big or bad overhangs: c cuts the object by a plane; set the height as a number, then place each half on its cut.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add connectors (plug, dowel, snap) before the cut, so the halves fit together.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without a window: bambu-studio.exe --slice 0 --export-3mf out.3mf in.3mf slices all plates of a project.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For STL files add --load-settings \"machine.json;process.json\" and --load-filaments \"filament.json\".",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "--orient, --arrange 1 and --scale 1.5 place and size models on the command line; --info shows their data.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings can be given directly on the command line, --key=value; they win over files and over the project.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Setting files for the command line must be complete ones; the short preset files of the program are not enough.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The command line is best for many files with the same settings; look at one result in Preview first.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "import_model": {
+   "args": [
+    "file",
+    "name"
+   ],
+   "needs": {
+    "app": "bambu-studio",
+    "file": "{file}"
+   },
+   "lines": [
+    "press ctrl+i",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "type \"{file}\"",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "document",
+   "note": "file is a full path; name is the file name without ending, as in the object list. A question about size or parts can come first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_project": {
+   "args": [
+    "file"
+   ],
+   "needs": {
+    "app": "bambu-studio",
+    "file": "{file}"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "type \"{file}\"",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "app": "bambu-studio"
+   },
+   "changes": "none",
+   "note": "Asks to save the present project first if it was changed. The check only sees the program; look at the plate.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "slice_plate": {
+   "args": [],
+   "needs": {
+    "app": "bambu-studio"
+   },
+   "lines": [
+    "press ctrl+r",
+    "wait 10"
+   ],
+   "after": {
+    "app": "bambu-studio"
+   },
+   "changes": "document",
+   "note": "Large models take minutes. Finished when Preview shows layers and time. The check only sees the program.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_sliced": {
+   "args": [
+    "new_file"
+   ],
+   "needs": {
+    "app": "bambu-studio"
+   },
+   "lines": [
+    "press ctrl+g",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "type \"{new_file}\"",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "file": "{new_file}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "Slice first. new_file is a full path that does not exist yet, ending in .gcode.3mf.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_project_as": {
+   "args": [
+    "new_file"
+   ],
+   "needs": {
+    "app": "bambu-studio"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "type \"{new_file}\"",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "file": "{new_file}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "new_file is a full path ending in .3mf that does not exist yet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "arrange_all": {
+   "args": [],
+   "needs": {
+    "app": "bambu-studio"
+   },
+   "lines": [
+    "press a",
+    "wait 3"
+   ],
+   "after": {
+    "app": "bambu-studio"
+   },
+   "changes": "document",
+   "note": "Only when no text field is active. May add plates.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "orient_all": {
+   "args": [],
+   "needs": {
+    "app": "bambu-studio"
+   },
+   "lines": [
+    "press escape",
+    "press shift+r",
+    "wait 3"
+   ],
+   "after": {
+    "app": "bambu-studio"
+   },
+   "changes": "document",
+   "note": "escape first, so that nothing is selected and all are turned.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_file_menu": {
+   "args": [],
+   "needs": {
+    "app": "bambu-studio"
+   },
+   "lines": [
+    "click @\"File\"",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "file_menu"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_front": {
+   "args": [],
+   "needs": {
+    "app": "bambu-studio"
+   },
+   "lines": [
+    "press ctrl+3",
+    "press z"
+   ],
+   "after": {
+    "app": "bambu-studio"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Prepare a model for printing",
+   "needs": "model file, printer, filament",
+   "steps": [
+    {
+     "do": "ctrl+n, then import the model with ctrl+i",
+     "check": "the model is on the plate"
+    },
+    {
+     "do": "Choose printer, plate type and filament",
+     "check": "they match the real machine"
+    },
+    {
+     "do": "Choose the process with the layer height",
+     "check": "for example 0.20 mm"
+    },
+    {
+     "do": "f and click the flat side, or shift+r",
+     "check": "it lies on its best side"
+    },
+    {
+     "do": "Overhangs: Support tab, Enable support",
+     "check": "the box is ticked"
+    },
+    {
+     "do": "ctrl+r",
+     "check": "Preview shows layers"
+    },
+    {
+     "do": "Check first layer, supports, time and filament",
+     "check": "no gaps, no warnings"
+    },
+    {
+     "do": "Save the project under a new name, export the sliced file or ask the user before printing",
+     "check": "the file exists"
+    }
+   ],
+   "usual_mistake": "Wrong filament or plate type: the print does not stick.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a part more solid",
+   "needs": "the model",
+   "steps": [
+    {
+     "do": "Tab Strength: raise Wall loops",
+     "check": "the number is set"
+    },
+    {
+     "do": "Raise Sparse infill density",
+     "check": "the number is set"
+    },
+    {
+     "do": "ctrl+r",
+     "check": "Preview shows more walls and denser infill"
+    },
+    {
+     "do": "Compare time and filament with before",
+     "check": "fine for the user"
+    }
+   ],
+   "usual_mistake": "Setting 100 % with a pattern that cannot do it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Print a model that is too large",
+   "needs": "the model, size of the printer",
+   "steps": [
+    {
+     "do": "Import; refuse scaling down",
+     "check": "the original size is shown"
+    },
+    {
+     "do": "c, choose the axis and set the height of the cut",
+     "check": "the plane is at the right place"
+    },
+    {
+     "do": "Add connectors",
+     "check": "they show on the cut"
+    },
+    {
+     "do": "Perform the cut with Place on cut",
+     "check": "two objects that stand on the cut"
+    },
+    {
+     "do": "a",
+     "check": "both are on plates"
+    },
+    {
+     "do": "Slice all",
+     "check": "no object is outside"
+    }
+   ],
+   "usual_mistake": "Forgetting the connectors: the halves are hard to glue straight.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give one object other settings than the rest",
+   "needs": "several objects",
+   "steps": [
+    {
+     "do": "Switch Global to Objects",
+     "check": "the list of objects appears"
+    },
+    {
+     "do": "Select the object",
+     "check": "its name is marked"
+    },
+    {
+     "do": "Change infill, walls or support there",
+     "check": "the changed value is marked"
+    },
+    {
+     "do": "Slice and look in Preview",
+     "check": "only this object differs"
+    }
+   ],
+   "usual_mistake": "Changing it in Global: all objects change.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Supports only where they are needed",
+   "needs": "a model with overhangs",
+   "steps": [
+    {
+     "do": "Enable support, Type tree(auto), On build plate only",
+     "check": "the settings are set"
+    },
+    {
+     "do": "Slice",
+     "check": "supports are shown"
+    },
+    {
+     "do": "Too many: lower the threshold angle, or add a Support Blocker by right-click",
+     "check": "fewer after slicing again"
+    },
+    {
+     "do": "Too few: paint enforcers",
+     "check": "support at the painted place"
+    },
+    {
+     "do": "Look at each overhang in Preview",
+     "check": "nothing starts in the air"
+    }
+   ],
+   "usual_mistake": "Turning supports off without looking at the layers.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Print in several colours",
+   "needs": "model, filaments that are loaded",
+   "steps": [
+    {
+     "do": "Add the filaments in the side bar in the order of the machine",
+     "check": "the colours are shown"
+    },
+    {
+     "do": "Whole parts: select and press 1 to 9",
+     "check": "the part has the colour"
+    },
+    {
+     "do": "Areas: Color Painting with Fill or Height range",
+     "check": "the area has the colour"
+    },
+    {
+     "do": "Slice",
+     "check": "Preview shows the colours"
+    },
+    {
+     "do": "Look at flushed filament and time",
+     "check": "fine for the user"
+    },
+    {
+     "do": "Save the project",
+     "check": "the file exists"
+    }
+   ],
+   "usual_mistake": "Small spots of another colour on many layers: much waste.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring a print to the machine by SD card",
+   "needs": "a sliced plate, the card in the computer",
+   "steps": [
+    {
+     "do": "ctrl+g, choose the card, top folder, new name",
+     "check": "the file is on the card"
+    },
+    {
+     "do": "Eject the card in Windows",
+     "check": "Windows says it is safe"
+    },
+    {
+     "do": "Tell the user to put it in and start it at the printer",
+     "check": "the user confirms"
+    }
+   ],
+   "usual_mistake": "Exporting the project instead of the sliced file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Slice many files the same way",
+   "needs": "folder with STL files, complete setting files",
+   "steps": [
+    {
+     "do": "Slice one file in the program and check it",
+     "check": "good in Preview"
+    },
+    {
+     "do": "Write a script: --load-settings, --load-filaments, --orient, --arrange 1, --slice 0, --export-3mf with a new name each",
+     "check": "the script is saved"
+    },
+    {
+     "do": "Run it for one file",
+     "check": "one new 3mf"
+    },
+    {
+     "do": "Open it in the program",
+     "check": "same as by hand"
+    },
+    {
+     "do": "Run it for all",
+     "check": "as many results as files"
+    }
+   ],
+   "usual_mistake": "Using the short presets of the program folder: the slicing stops with an error.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Repair a broken model",
+   "needs": "a model with a warning",
+   "steps": [
+    {
+     "do": "Look for the warning sign in the object list",
+     "check": "found"
+    },
+    {
+     "do": "Right-click > Fix Model",
+     "check": "the sign is gone"
+    },
+    {
+     "do": "Slice",
+     "check": "no parts are missing in Preview"
+    },
+    {
+     "do": "Still wrong: repair it in another program and import again",
+     "check": "no warning"
+    }
+   ],
+   "usual_mistake": "Slicing with the warning: parts can be missing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Smoother round top",
+   "needs": "a model with a flat dome",
+   "steps": [
+    {
+     "do": "Select the object, Variable layer height",
+     "check": "a scale appears at the side"
+    },
+    {
+     "do": "Move the slider to detail, Adaptive, then Smooth",
+     "check": "thin layers at the top"
+    },
+    {
+     "do": "Slice",
+     "check": "finer lines at the top in Preview"
+    },
+    {
+     "do": "Compare the time",
+     "check": "a little longer"
+    }
+   ],
+   "usual_mistake": "Making all layers thin: much longer for the same look.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

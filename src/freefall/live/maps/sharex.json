@@ -1,0 +1,962 @@
+{
+ "format": 1,
+ "app": "sharex",
+ "exe": [
+  "sharex.exe"
+ ],
+ "name": "ShareX",
+ "seen_version": null,
+ "docs_version": "ShareX 22.5.0 (26 November 2026); labels from the makers' English text file of that version, manual pages on getsharex.com",
+ "sends_with_enter": false,
+ "note": "Version 22 (October 2026) has a completely new window. ShareX Classic keeps the old one of version 21: these names may not fit there.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button Capture",
+    "button Upload",
+    "button Workflows",
+    "button Tools",
+    "button After capture tasks",
+    "button Destinations"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "region": {
+   "kind": "page",
+   "mark": [
+    "button Rectangle",
+    "button Arrow",
+    "button Pixelate",
+    "button Step"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "after_capture": {
+   "kind": "dialog",
+   "mark": [
+    "window After capture",
+    "text What do you want on the clipboard?",
+    "button Continue",
+    "button Cancel"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "recorder": {
+   "kind": "page",
+   "mark": [
+    "button Record",
+    "text Start delay",
+    "text System audio",
+    "text Microphone"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "editor": {
+   "kind": "page",
+   "mark": [
+    "button Crop",
+    "button Cut Out",
+    "button Speech Balloon",
+    "button Smart Eraser"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "ocr": {
+   "kind": "dialog",
+   "mark": [
+    "button Copy all",
+    "button Select region",
+    "button Select image"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "upload_question": {
+   "kind": "dialog",
+   "mark": [
+    "window Upload files",
+    "button Upload",
+    "button Cancel"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button Capture",
+    "item Region..."
+   ],
+   "to": "region",
+   "names": {
+    "en": [
+     "Capture",
+     "Region..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Capture",
+    "item Screen recording..."
+   ],
+   "to": "recorder",
+   "names": {
+    "en": [
+     "Capture",
+     "Screen recording..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Tools",
+    "item OCR..."
+   ],
+   "to": "ocr",
+   "names": {
+    "en": [
+     "Tools",
+     "OCR..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Tools",
+    "item Image editor..."
+   ],
+   "to": "editor",
+   "names": {
+    "en": [
+     "Tools",
+     "Image editor..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Keys at first start: Ctrl+Print Screen region, Print Screen whole screen, Alt+Print Screen active window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keys at first start: Shift+Print Screen records a video, Ctrl+Shift+Print Screen a GIF; the same key again stops it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Print Screen opens Windows' own Snipping Tool instead? Windows took the key: use the Capture menu of ShareX.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keys are changed in Hotkey settings; Enable hotkeys and Disable hotkeys in the tray menu switch all of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ShareX lives in the tray beside the clock: closing its window does not end it; Show ShareX brings the window back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After a new installation each capture is copied to the clipboard and saved as a file; nothing is uploaded.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "What happens to each picture is ticked in After capture tasks; a tick stays for all later captures.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Upload image to host in After capture tasks puts EVERY later capture on the internet: only turn it on if the user asks for it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Upload menu, and files dropped on the window, send files to the internet: never use it only to open a file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Destinations chooses the site for uploads. An upload copies its link to the clipboard.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Screenshots folder... opens the folder of the pictures, by default inside Documents, ShareX, sorted by month.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "History... and Image history... find old captures; the main window shows only the latest.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The menu Capture has Fullscreen, Window, Monitor, Region, Last region, Screen recording, Scrolling capture and Auto capture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Capture > Screenshot delay waits some seconds, so that an open menu can be in the picture; Just once is for one time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Capture > Show cursor decides whether the mouse pointer is in the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings are in three places: Application settings (whole app), Task settings (captures), Hotkey settings (keys).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While a region is chosen the screen is frozen; drag over the area, or click a window that is outlined. Esc cancels.",
+   "screen": "region",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Letting go of the mouse takes the picture at once, unless Quick capture is off in Task settings.",
+   "screen": "region",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drawing comes before choosing: draw arrows first, then press Tab and drag the area.",
+   "screen": "region",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Space takes the whole screen, ~ the monitor with the mouse; arrow keys move by one pixel.",
+   "screen": "region",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift makes a square; Ctrl moves the frame while it is drawn.",
+   "screen": "region",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+H hides or shows the bar with the tools.",
+   "screen": "region",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Capture > Last region takes the same area again without asking.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Letters choose tools: R rectangle, A arrow, T text, N step number, H highlight, B blur, P pixelate, V select.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Letters choose tools only when no text is being written.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To hide secrets Pixelate or a crop is safer than Smart eraser; blur can sometimes be guessed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Enter ends the editing and goes on with saving and copying; Esc throws the changes away.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+S saves, Ctrl+Shift+S saves under a new name, Ctrl+Shift+C copies the picture.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drawn things can be moved until they are flattened: V, then click one.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Crop: drag the frame, then Enter or a double-click inside it. Cut Out takes a strip out of the middle.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit every picture before it is saved: tick Open in image editor in After capture tasks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click a picture in the main window > Edit image opens it in the editor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two editors: Image editor for arrows and notes, Photo editor with layers (since 22.1); Pixel editor is for pixel art.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Screen recording needs no extra program since version 22; GIF recording neither since 22.1.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The bar before a recording sets delay, system audio, microphone, camera and pointer; Record starts it.",
+   "screen": "recorder",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text recognition works on this PC in over 100 languages and finds the language by itself since 22.5.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The After capture window since 22.4 asks for a goal, such as Copy image or Copy URL; Copy URL uploads the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Looks different from old guides? Application settings > Theme has a Compact mode and a Legacy icon pack.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "System audio is what the PC plays, Microphone the voice; each has its own On and Off.",
+   "screen": "recorder",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ShareX cannot be closed while it records; its question about aborting would lose the recording: answer No.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A question whether to upload several files: Cancel, unless the user asked to upload just these.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scrolling capture: choose only the part that scrolls, without fixed bars or side columns; it scrolls by itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After a scrolling capture a green sign is good, yellow means doubtful joints, red that it failed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Moving pictures or a pointer over links spoil a scrolling capture: put the mouse at the top of the scroll bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The text can be corrected in the box; Copy all copies it. Services there open web pages with the text.",
+   "screen": "ocr",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > Pin to screen keeps a picture above all windows; right-click or Esc closes it, the wheel changes its size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools also join, convert, resize and split pictures and cut videos; each asks for files and writes new ones.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > Image converter makes PNG, JPEG or WebP; new names end in _converted, the old files stay.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > Image resizer: Fit keeps the whole picture, Fill cuts the edges, Stretch distorts it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > Image combiner puts pictures side by side or one below another.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > Video trimmer: Lossless is quick but cuts a little off the mark; Re-encode is exact. It needs FFmpeg.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > Screen color picker: a click copies the colour under the pointer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > QR code makes a code from text and reads codes on the screen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: ShareX.exe -RectangleRegion starts a region capture, -PrintScreen the whole screen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: a plain file path after ShareX.exe UPLOADS that file; to edit it use -ImageEditor and the path.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: -workflow and the description of a hotkey in quotes runs this hotkey's task.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "start_region": {
+   "does": "Starts choosing an area of the screen for a picture",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Capture\"",
+    "wait 1",
+    "click @\"Region...\"",
+    "wait 2"
+   ],
+   "after": {
+    "see_any": [
+     "Rectangle",
+     "Pixelate"
+    ]
+   },
+   "changes": "none",
+   "note": "Then drag over the area; Esc cancels.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_recording": {
+   "does": "Opens the bar for a screen recording; it does not record yet",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Capture\"",
+    "wait 1",
+    "click @\"Screen recording...\"",
+    "wait 2"
+   ],
+   "after": {
+    "see_any": [
+     "Start delay",
+     "System audio",
+     "Record"
+    ]
+   },
+   "changes": "none",
+   "note": "Choose the area if asked; Record starts it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_ocr": {
+   "does": "Starts text recognition; the area is chosen next",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Tools\"",
+    "wait 1",
+    "click @\"OCR...\"",
+    "wait 2"
+   ],
+   "after": {
+    "see_any": [
+     "Copy all",
+     "Select region",
+     "Rectangle"
+    ]
+   },
+   "changes": "none",
+   "note": "Then drag over the text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_image_editor": {
+   "does": "Opens the image editor",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Tools\"",
+    "wait 1",
+    "click @\"Image editor...\"",
+    "wait 3"
+   ],
+   "after": {
+    "see_any": [
+     "Speech Balloon",
+     "New from screenshot (region)...",
+     "Cut Out"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_image_combiner": {
+   "does": "Opens the tool that joins pictures",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Tools\"",
+    "wait 1",
+    "click @\"Image combiner...\"",
+    "wait 2"
+   ],
+   "after": {
+    "window": "Image Combiner"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_image_converter": {
+   "does": "Opens the tool that converts pictures",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Tools\"",
+    "wait 1",
+    "click @\"Image converter...\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Convert images"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_image_resizer": {
+   "does": "Opens the tool that resizes pictures",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Tools\"",
+    "wait 1",
+    "click @\"Image resizer...\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Fit",
+     "Stretch"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_video_trimmer": {
+   "does": "Opens the tool that cuts videos",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Tools\"",
+    "wait 1",
+    "click @\"Video trimmer...\"",
+    "wait 2"
+   ],
+   "after": {
+    "window": "Video trimmer"
+   },
+   "changes": "none",
+   "note": "A message about FFmpeg: tell the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_history": {
+   "does": "Opens the list of all captures",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"History...\"",
+    "wait 2"
+   ],
+   "after": {
+    "window": "History"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Take a picture of a part of the screen and keep it",
+   "needs": "What should be in it",
+   "steps": [
+    {
+     "do": "Bring the window with the wanted part to the front",
+     "check": "It is fully seen"
+    },
+    {
+     "do": "Press Ctrl+Print Screen, or Capture > Region in ShareX",
+     "check": "The screen freezes and tools show"
+    },
+    {
+     "do": "Drag from one corner of the part to the opposite one",
+     "check": "A frame follows the mouse"
+    },
+    {
+     "do": "Let go",
+     "check": "The frozen picture is gone and a small message shows at the lower right"
+    },
+    {
+     "do": "Open the main window",
+     "check": "The new picture is the latest entry"
+    },
+    {
+     "do": "Paste where it is needed with Ctrl+V, or open Screenshots folder...",
+     "check": "The picture is there"
+    }
+   ],
+   "usual_mistake": "Doing it with a ShareX window in front of the wanted part.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Mark something in a screenshot with an arrow and text",
+   "needs": "What to point at and the words",
+   "steps": [
+    {
+     "do": "Press Ctrl+Print Screen",
+     "check": "The screen freezes"
+    },
+    {
+     "do": "Press A and drag towards the thing",
+     "check": "An arrow shows"
+    },
+    {
+     "do": "Press T, click beside it and write the words",
+     "check": "They show in the picture"
+    },
+    {
+     "do": "Click outside the text, then press Tab",
+     "check": "The tool for the area is active"
+    },
+    {
+     "do": "Drag around everything",
+     "check": "The picture is taken with arrow and words"
+    },
+    {
+     "do": "Look at it in the main window",
+     "check": "Both are in it"
+    }
+   ],
+   "usual_mistake": "Dragging the area first, which takes the picture before anything is drawn.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Hide private data in a screenshot",
+   "needs": "The picture and what must not be seen",
+   "steps": [
+    {
+     "do": "Right-click the picture in the main window and choose Edit image",
+     "check": "The editor opens"
+    },
+    {
+     "do": "Press P and drag over the data",
+     "check": "Blocks cover it"
+    },
+    {
+     "do": "Repeat for names, addresses and account numbers",
+     "check": "Nothing private can be read"
+    },
+    {
+     "do": "Zoom in and look at each place",
+     "check": "No letter can be guessed"
+    },
+    {
+     "do": "Press Ctrl+Shift+S and save under a new name",
+     "check": "The new file is there"
+    },
+    {
+     "do": "Tell the user that the first picture still holds the data",
+     "check": "The user decides about it"
+    }
+   ],
+   "usual_mistake": "Sending the old file instead of the new one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Record the screen as a video",
+   "needs": "The area, and whether sound and voice are wanted",
+   "steps": [
+    {
+     "do": "Choose Capture > Screen recording",
+     "check": "A frame for the area or the bar shows"
+    },
+    {
+     "do": "Drag over the area or click a window",
+     "check": "The bar shows"
+    },
+    {
+     "do": "Turn System audio on for sound of the PC and Microphone for the voice",
+     "check": "Each says On"
+    },
+    {
+     "do": "Press Record",
+     "check": "A time counts up"
+    },
+    {
+     "do": "Do what should be seen",
+     "check": "It goes on counting"
+    },
+    {
+     "do": "Press Stop, or Shift+Print Screen again",
+     "check": "The bar goes away"
+    },
+    {
+     "do": "Open the main window and play the new entry",
+     "check": "Picture and sound are right"
+    }
+   ],
+   "usual_mistake": "Forgetting the sound: it cannot be added later.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Record a short GIF",
+   "needs": "A small area and an action of a few seconds",
+   "steps": [
+    {
+     "do": "Choose Capture > Screen recording (GIF)",
+     "check": "A frame for the area or the bar shows"
+    },
+    {
+     "do": "Drag over a small area",
+     "check": "The bar shows"
+    },
+    {
+     "do": "Press Record and do the action quickly",
+     "check": "The time counts"
+    },
+    {
+     "do": "Stop it",
+     "check": "A new .gif is the latest entry"
+    },
+    {
+     "do": "Look at its size in the folder",
+     "check": "It is small enough to send"
+    },
+    {
+     "do": "If it is too large, cut it with Tools > Animated GIF trimmer into a new file",
+     "check": "The new one is smaller"
+    }
+   ],
+   "usual_mistake": "Recording the whole screen for a minute, which gives a huge file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Get the text out of a picture or a video",
+   "needs": "It must be seen on the screen",
+   "steps": [
+    {
+     "do": "Show the picture large enough",
+     "check": "The text can be read"
+    },
+    {
+     "do": "Choose Tools > OCR",
+     "check": "The screen freezes"
+    },
+    {
+     "do": "Drag over the text only",
+     "check": "A window with the text opens"
+    },
+    {
+     "do": "Compare it with the picture",
+     "check": "Names and numbers are right"
+    },
+    {
+     "do": "Correct mistakes in the box",
+     "check": "It is right"
+    },
+    {
+     "do": "Press Copy all",
+     "check": "It can be pasted elsewhere"
+    }
+   ],
+   "usual_mistake": "Taking 0 and O or 1 and l on trust.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take a picture of a whole long web page",
+   "needs": "The page in a browser",
+   "steps": [
+    {
+     "do": "Scroll to the top of the page and wait until all is loaded",
+     "check": "The beginning shows"
+    },
+    {
+     "do": "Choose Capture > Scrolling capture",
+     "check": "A frame can be drawn"
+    },
+    {
+     "do": "Drag only over the text column, without fixed bars",
+     "check": "It starts to scroll by itself"
+    },
+    {
+     "do": "Move the mouse away and touch nothing",
+     "check": "It stops at the end"
+    },
+    {
+     "do": "Look at the sign at the upper right",
+     "check": "It is green"
+    },
+    {
+     "do": "Look through the picture for doubled or missing lines",
+     "check": "It is complete"
+    }
+   ],
+   "usual_mistake": "A fixed header in the frame: it repeats again and again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Join several screenshots into one picture",
+   "needs": "The pictures and their order",
+   "steps": [
+    {
+     "do": "Choose Tools > Image combiner",
+     "check": "Its window opens"
+    },
+    {
+     "do": "Add the pictures",
+     "check": "All are in the list"
+    },
+    {
+     "do": "Put them in order with Move up and Move down",
+     "check": "The preview is right"
+    },
+    {
+     "do": "Choose horizontal or vertical",
+     "check": "The preview changes"
+    },
+    {
+     "do": "Press Combine",
+     "check": "A new picture is the latest entry"
+    },
+    {
+     "do": "Open it",
+     "check": "All parts can be read"
+    }
+   ],
+   "usual_mistake": "Pictures of very different size: resize them first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Stop captures from being uploaded",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Open After capture tasks",
+     "check": "A list with ticks shows"
+    },
+    {
+     "do": "Look at Upload image to host",
+     "check": "It is ticked if captures are uploaded"
+    },
+    {
+     "do": "Click it if it is ticked",
+     "check": "The tick is gone"
+    },
+    {
+     "do": "Check that Save image to file is ticked",
+     "check": "It is"
+    },
+    {
+     "do": "Take a test picture",
+     "check": "Its entry has a file and no web address"
+    },
+    {
+     "do": "Look in Hotkey settings whether a key has its own tasks",
+     "check": "None of them uploads"
+    }
+   ],
+   "usual_mistake": "Looking only at Destinations: it chooses where to, not whether.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

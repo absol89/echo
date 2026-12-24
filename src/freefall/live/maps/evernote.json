@@ -1,0 +1,701 @@
+{
+ "format": 1,
+ "app": "evernote",
+ "exe": [
+  "evernote"
+ ],
+ "sends_with_enter": false,
+ "name": "Evernote (Windows app)",
+ "docs_version": "Evernote 11.48.3 for desktop, help articles of November and December 2026, read 2026-12-22",
+ "note": "Notes are saved and synced by themselves. Some keys do different things in the list of notes and inside a note: click the right place first. Sharing, publishing, plans and accounts are left to the user.",
+ "seen_version": null,
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Evernote",
+    "button Search|link Search|item Search",
+    "button Tasks|link Tasks|item Tasks",
+    "button Notebooks|link Notebooks|item Notebooks"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "note_menu": {
+   "kind": "menu",
+   "mark": [
+    "tab Actions",
+    "tab Style"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "shortcuts": {
+   "kind": "dialog",
+   "mark": [
+    "text Keyboard shortcuts",
+    "text Restore default|field Search"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "key": "ctrl+/",
+   "to": "shortcuts",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button More actions"
+   ],
+   "to": "note_menu",
+   "names": {
+    "en": [
+     "More actions"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "ctrl+n makes a new note in the open notebook, alt+ctrl+n one in a window of its own from any program.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+k opens the search when the list has the keyboard; inside a note's text it makes a link instead.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+q in the list opens Switch to, the quick way to a note or notebook; inside a text it sets the lines to full width.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+1 Home, 2 Notes, 3 Tasks, 4 Files, 5 Calendar, 6 Notebooks, 7 Tags, 8 Shared with Me, 9 Templates.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "delete in the list of notes puts the marked note into the trash; click into the text before correcting words.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F2 changes the note's name, F3 adds a tag, alt+shift+m moves it to another notebook.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F5 changes how the list looks, F10 shows or hides the bar at the left, F11 fills the screen.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 to ctrl+9 open the user's own shortcuts at the left, not tabs.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+s is not needed and alt+s opens sharing: do not press it for saving.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a text ctrl+shift+c makes a checklist, ctrl+shift+b bullets, ctrl+shift+o numbers, ctrl+shift+h a highlight.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+v pastes without the look of the source; ctrl+shift+space takes the look away afterwards.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+d writes the date, ctrl+shift+d the time.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+/ shows all shortcuts; they can be changed there, so one may differ on this computer.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In an empty line / opens a list of things to put in: table, task, header, divider, file, table of contents.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "/ works only at the start of a line or after a space, and not inside lists.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "@ links another note, a notebook or a date.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The search looks in all notes, also in PDFs, Office files, pictures with writing and spoken words of recordings.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A list of suggestions is not the whole result: press enter to search everything.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several words must all be in the note; any: pizza beer finds notes with one of them.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Narrow a search with intitle:coffee, notebook:Finance, tag:medical or created:20240101, which means on or after that day.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "AND, OR and NOT are written in capitals; Evernote's help says they work only in certain paid plans.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Words in quotation marks are found only in exactly that order.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "todo:false finds notes with boxes not ticked, todo:true with ticked ones; a minus in front leaves out, as in -tag:medical.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f searches only the open note, with a counter; enter goes on and escape ends it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A note opened from the results shows its first place at once.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A note is in one notebook only but can have many tags.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tags are at the bottom of the note; the sign with a plus adds one, an existing one is offered while typing.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Since 11.48 tags are deleted only in the view Tags, not in the note.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A task always lives in a note; one made with New outside of a note goes into the default task note.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The view Tasks shows those of all notes; ticking one there ticks it in its note too.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A checklist has only ticks. Tasks can have dates and reminders, but those and the view of all tasks need certain paid plans.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The three dots at the top right of a note have Actions, with a search field of its own, and Style.",
+   "screen": "note_menu",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The new menu comes little by little from 11.46.5; before it the same dots open a plain list.",
+   "screen": "note_menu",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export as PDF is in the dots; several marked notes have it in the bar at the bottom, up to 100 at a time.",
+   "screen": "note_menu",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Trash is at the bottom of the list of notebooks; a right click on a note there has Restore note.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A deleted notebook cannot be restored, but its notes are in the trash and can be.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Note history in the dots shows older states by date; a click on the date shows one before it is restored.",
+   "screen": "note_menu",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When all notes seem to be gone it is often another account of the same person; nothing has to be made again.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "All notes are on this computer too: changes without internet go out later.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Notes sync by themselves; there is no sync button that has to be pressed.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The AI Assistant at the bottom right can answer from the notes and change them; look at what it did.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "new_note": {
+   "does": "Makes a new empty note",
+   "args": [],
+   "needs": {
+    "screen": "main",
+    "app": "evernote"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "note": "Goes into the open notebook. The title is on top; enter goes to the text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to": {
+   "does": "Opens a note or notebook by name",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "main",
+    "app": "evernote"
+   },
+   "lines": [
+    "press ctrl+alt+2",
+    "press ctrl+q",
+    "wait 2",
+    "type \"{name}\"",
+    "wait 2",
+    "press enter",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Weak check: the heading must be the wanted name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_notes": {
+   "does": "Searches all notes",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "screen": "main",
+    "app": "evernote"
+   },
+   "lines": [
+    "press ctrl+alt+2",
+    "wait 2",
+    "press ctrl+k",
+    "wait 2",
+    "type \"{text}\"",
+    "press enter",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Operators such as intitle: and tag: may be used. Weak check: read the list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_in_note": {
+   "does": "Finds words in the open note",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "screen": "main",
+    "app": "evernote"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "app": "evernote"
+   },
+   "changes": "none",
+   "note": "A note must be open. Read the counter; escape ends it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_tasks": {
+   "does": "Shows the tasks of all notes",
+   "args": [],
+   "needs": {
+    "screen": "main",
+    "app": "evernote"
+   },
+   "lines": [
+    "press ctrl+alt+3",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "see": "Tasks"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_notebooks": {
+   "does": "Shows all notebooks",
+   "args": [],
+   "needs": {
+    "screen": "main",
+    "app": "evernote"
+   },
+   "lines": [
+    "press ctrl+alt+6",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "see": "Notebooks"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_tags": {
+   "does": "Shows all tags",
+   "args": [],
+   "needs": {
+    "screen": "main",
+    "app": "evernote"
+   },
+   "lines": [
+    "press ctrl+alt+7",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "see": "Tags"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_shortcuts": {
+   "does": "Shows the shortcuts of this computer",
+   "args": [],
+   "needs": {
+    "screen": "main",
+    "app": "evernote"
+   },
+   "lines": [
+    "press ctrl+/",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see": "Keyboard shortcuts"
+   },
+   "changes": "none",
+   "note": "Changes nothing.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Write a note and put it in the right place",
+   "needs": "title, text, notebook",
+   "steps": [
+    {
+     "do": "Open the notebook",
+     "check": "its name is the heading"
+    },
+    {
+     "do": "Press ctrl+n",
+     "check": "an empty note with the cursor in the title shows"
+    },
+    {
+     "do": "Write the title and press enter",
+     "check": "the cursor is in the text"
+    },
+    {
+     "do": "Write the text",
+     "check": "it shows"
+    },
+    {
+     "do": "Use / in an empty line for a table or a checklist",
+     "check": "it shows"
+    },
+    {
+     "do": "Press F3 and add a tag if wanted",
+     "check": "the tag shows at the bottom"
+    },
+    {
+     "do": "Look at the notebook's name above the note",
+     "check": "it is the right one"
+    }
+   ],
+   "usual_mistake": "Looking for a save button: it is saved by itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find an old note",
+   "needs": "a word, about when, in which notebook",
+   "steps": [
+    {
+     "do": "Go to Notes so that no filter is on",
+     "check": "all notes show"
+    },
+    {
+     "do": "Press ctrl+k",
+     "check": "the search opens"
+    },
+    {
+     "do": "Write the word and press enter",
+     "check": "a list shows"
+    },
+    {
+     "do": "If it is too long add intitle:, notebook: or tag:",
+     "check": "the list is shorter"
+    },
+    {
+     "do": "If it is empty use any: with other words",
+     "check": "more shows"
+    },
+    {
+     "do": "Open the note",
+     "check": "the first place is marked"
+    }
+   ],
+   "usual_mistake": "Using or and and in small letters.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a to-do list with dates",
+   "needs": "the tasks and days",
+   "steps": [
+    {
+     "do": "Open or make the note it belongs to",
+     "check": "it is open"
+    },
+    {
+     "do": "Press alt+t",
+     "check": "an empty task shows"
+    },
+    {
+     "do": "Write it",
+     "check": "it has a circle of its own"
+    },
+    {
+     "do": "Give it a date if the plan allows it",
+     "check": "the date shows, or a note about plans comes"
+    },
+    {
+     "do": "Press enter for the next one",
+     "check": "a new empty task shows"
+    },
+    {
+     "do": "Open Tasks with ctrl+alt+3",
+     "check": "all of them show, if the plan has this view"
+    },
+    {
+     "do": "Tick one that is done",
+     "check": "it is ticked in the note too"
+    }
+   ],
+   "usual_mistake": "Using a checklist and waiting for reminders.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save notes as PDF",
+   "needs": "which notes, the folder",
+   "steps": [
+    {
+     "do": "Open the notebook",
+     "check": "its notes show"
+    },
+    {
+     "do": "Click the first, hold shift and click the last",
+     "check": "a bar at the bottom shows how many are marked"
+    },
+    {
+     "do": "Compare the number",
+     "check": "it is right and not above 100"
+    },
+    {
+     "do": "Click the three dots in the bar and Export as PDF",
+     "check": "page choices show"
+    },
+    {
+     "do": "Choose them and export",
+     "check": "a window for the place shows or the file is made"
+    },
+    {
+     "do": "Open the file",
+     "check": "all notes are in it"
+    }
+   ],
+   "usual_mistake": "Marking notes with a plain click, which keeps only the last one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Get a deleted note back",
+   "needs": "a word of its title",
+   "steps": [
+    {
+     "do": "Open Trash at the bottom of the list of notebooks",
+     "check": "deleted notes show"
+    },
+    {
+     "do": "Find the note",
+     "check": "its title shows"
+    },
+    {
+     "do": "Open it and read the start",
+     "check": "it is the right one"
+    },
+    {
+     "do": "Right-click it in the list and choose Restore note",
+     "check": "it is gone from the trash"
+    },
+    {
+     "do": "Search for its title in Notes",
+     "check": "it is there again"
+    }
+   ],
+   "usual_mistake": "Emptying the trash, which cannot be taken back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "All notes seem to be gone",
+   "needs": "nothing",
+   "steps": [
+    {
+     "do": "Open Notes with ctrl+alt+2",
+     "check": "all notes should show"
+    },
+    {
+     "do": "Look for a search that is still on and clear it",
+     "check": "the list is complete or still empty"
+    },
+    {
+     "do": "Find out which address this account has",
+     "check": "it is known"
+    },
+    {
+     "do": "Ask the user whether it was another address or Google or Apple before",
+     "check": "it is known"
+    },
+    {
+     "do": "If not let the user sign in with the other one or with Google or Apple",
+     "check": "the notes show"
+    },
+    {
+     "do": "If it is the right one look in Trash",
+     "check": "deleted notes would be there"
+    }
+   ],
+   "usual_mistake": "Making a new account or installing again, which can lose what was not synced.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

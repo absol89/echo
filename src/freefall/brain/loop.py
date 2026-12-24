@@ -1711,6 +1711,8 @@ class Brain:
                 self._seq_at_mutation = seq0
                 self._last_posted_client_t = res.posted_client_t
         status = "ok" if res.error is None else f"error: {res.error}"
+        if res.error is None and res.note:
+            status += f", {res.note}"
         if self.cfg.dry_run and res.events:
             status = "ok, simulated"
         if verdict.action == "confirm":
@@ -1725,6 +1727,8 @@ class Brain:
                 self._opened = None
             else:
                 self._opened = res.opened_app or cmd.args["text"]
+            if res.note:
+                self.feedback.append(f"{cmd.as_written}: {res.note}")
             if self.cfg.background and res.opened_kind == "app":
                 # Background never brings an app forward, so the next
                 # screenshot still shows the old app in front. Without this a

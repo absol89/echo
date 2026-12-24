@@ -1,0 +1,1048 @@
+{
+ "format": 1,
+ "app": "kicad",
+ "exe": [
+  "kicad.exe",
+  "eeschema.exe",
+  "pcbnew.exe",
+  "gerbview.exe"
+ ],
+ "name": "KiCad",
+ "seen_version": null,
+ "docs_version": "KiCad 10.0 (official manuals for 10.0.8; newest release 10.0.9)",
+ "sends_with_enter": false,
+ "note": "Keys are the defaults; Help > List Hotkeys... (Ctrl+F1) shows them, Preferences > Hotkeys changes them. The same letter does different things in the schematic and on the board.",
+ "screens": {
+  "project": {
+   "kind": "main",
+   "mark": [
+    "text Project Files",
+    "button Schematic Editor",
+    "button PCB Editor",
+    "button Gerber Viewer"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "schematic": {
+   "kind": "main",
+   "mark": [
+    "window Schematic Editor",
+    "menu Inspect",
+    "menu Place"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "board": {
+   "kind": "main",
+   "mark": [
+    "window PCB Editor",
+    "menu Inspect",
+    "tab Layers"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "choose_symbol": {
+   "kind": "dialog",
+   "mark": [
+    "window Choose Symbol",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "update_pcb": {
+   "kind": "dialog",
+   "mark": [
+    "window Update PCB from Schematic",
+    "text Changes To Be Applied",
+    "button Update PCB",
+    "button Close"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "erc": {
+   "kind": "dialog",
+   "mark": [
+    "window Electrical Rules Checker",
+    "button Run ERC"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "drc": {
+   "kind": "dialog",
+   "mark": [
+    "window Design Rules Checker",
+    "button Run DRC"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "plot": {
+   "kind": "dialog",
+   "mark": [
+    "window Plot",
+    "button Plot",
+    "button Generate Drill Files..."
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "project",
+   "how": [
+    "button Schematic Editor"
+   ],
+   "key": "ctrl+e",
+   "to": "schematic",
+   "names": {
+    "en": [
+     "Schematic Editor"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "project",
+   "how": [
+    "button PCB Editor"
+   ],
+   "key": "ctrl+p",
+   "to": "board",
+   "names": {
+    "en": [
+     "PCB Editor"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "schematic",
+   "how": [
+    "menu Tools",
+    "item Update PCB from Schematic..."
+   ],
+   "key": "f8",
+   "to": "update_pcb",
+   "names": {
+    "en": [
+     "Tools",
+     "Update PCB from Schematic..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "board",
+   "how": [
+    "menu Tools",
+    "item Update PCB from Schematic..."
+   ],
+   "key": "f8",
+   "to": "update_pcb",
+   "names": {
+    "en": [
+     "Tools",
+     "Update PCB from Schematic..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "board",
+   "how": [
+    "menu Inspect",
+    "item Design Rules Checker"
+   ],
+   "to": "drc",
+   "names": {
+    "en": [
+     "Inspect",
+     "Design Rules Checker"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "board",
+   "how": [
+    "menu File",
+    "item Plot..."
+   ],
+   "to": "plot",
+   "names": {
+    "en": [
+     "File",
+     "Plot..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "A project is a folder: .kicad_pro is the project, .kicad_sch the circuit drawing, .kicad_pcb the board. Keep them together.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Open the .kicad_pro file, not the board alone, or design rules and links to the drawing can be missing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+E opens the Schematic Editor, Ctrl+P the PCB Editor, Ctrl+N makes a new project, Ctrl+O opens one.",
+   "screen": "project",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+P means the board here, but Print in the two editors.",
+   "screen": "project",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The order of work: symbols and wires, footprints, ERC, update the board, outline, place, route, zones, DRC, files for the maker.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The first start asks about settings and libraries; for a new user the built-in KiCad libraries are right.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Each editor is a window of its own; Ctrl+S saves only the one in front.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Letters work in the drawing with the mouse over it, at the place of the pointer; not while a text box is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Esc ends a tool and goes back to selecting; press it once or twice when clicks do something strange.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The wheel zooms and moves the pointer to the middle; drag with the middle or right button to move the view; Home shows all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging from left to right selects what is wholly inside, from right to left also what is touched.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clicking the text of a symbol selects only that text: M then moves only the text. Click the body for the whole part.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A adds a symbol, P a power symbol such as GND or VCC, W a wire, L a label, Q a no-connect cross.",
+   "screen": "schematic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "M moves a symbol and leaves its wires behind; G drags it with the wires attached.",
+   "screen": "schematic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "R turns, X mirrors sideways, Y up and down; E opens the properties, V only the value, U the reference, F the footprint.",
+   "screen": "schematic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Resistors, capacitors and LEDs are in the library Device, their short names are R, C, LED; type in the filter box.",
+   "screen": "schematic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Labels and power symbols with the same name are connected, even with no wire between them.",
+   "screen": "schematic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A small circle at a pin means not connected; lines that cross are only joined with a dot (J).",
+   "screen": "schematic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New symbols get their numbers (R1, R2) by themselves; a question mark in a name means it has none yet.",
+   "screen": "schematic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Every symbol needs a footprint, the real shape on the board; without it the part does not come to the board.",
+   "screen": "schematic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ERC finds loose pins and shorts, but not whether the circuit makes sense.",
+   "screen": "schematic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ERC: Input Power pin not driven by any Output Power pins: add PWR_FLAG from the library Power to this net.",
+   "screen": "schematic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A pin that stays free on purpose needs the no-connect cross (Q), or ERC complains.",
+   "screen": "schematic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > Generate Bill of Materials... writes the list of parts; the file name is in its Export tab.",
+   "screen": "schematic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The board does not follow the drawing by itself: after every change press F8 and then Update PCB.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The board's edge must be one closed line on the layer Edge.Cuts; gaps in it make the files useless.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "What is drawn goes on the active layer, chosen in Layers of the Appearance panel at the right.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F.Cu is copper on the front (red), B.Cu on the back (blue); everything is seen from the front, so the back is mirrored.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Thin straight lines are connections still missing; the number of unrouted ones is at the lower left and must be 0.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "X starts a track: click a pad, then the pad it goes to. V while drawing sets a via and changes the side.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "W makes the next track wider, Shift+W thinner, from the list in Board Setup; Q asks for a size.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "M moves a part without its tracks, D drags it with them; F puts it on the other side, R turns it.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Zones of copper are not filled when drawn or when parts move: press B, or old copper stays in the files.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+Delete removes a whole track, Delete only a piece.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A part cannot be moved? It is locked: L locks and unlocks; Locked Items in Selection Filter lets it be clicked.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "U takes the whole connected track into the selection; ` lights up the net under the pointer.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+3 shows the board in 3D; it is only a view.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+U changes between millimetres and inches; Ctrl+Shift+M measures. N changes the grid.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Width and distance of tracks come from net classes: File > Board Setup > Design Rules > Net Classes.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Set the maker's smallest sizes in Board Setup > Design Rules > Constraints before drawing tracks.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "DRC finds shorts, too small gaps and missing tracks; do not order a board that has errors.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "DRC must refill the zones first; its box for this should stay ticked.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Makers want Gerber files and drill files: Plot makes the first, Generate Drill Files... the second. Both are needed.",
+   "screen": "plot",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layers for the maker: all .Cu, Edge.Cuts, .Mask and .Silkscreen; .Paste only for a stencil.",
+   "screen": "plot",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Choose an own output folder; zip this folder for the maker. Ordering is the user's own step.",
+   "screen": "plot",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Machines that place parts need File > Fabrication Outputs > Component Placement (.pos, .gbr)... and a list of parts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A 3D model for a housing: File > Export > STEP / GLB / BREP / XAO / PLY / STL...; parts without a 3D model are missing in it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > Cleanup Tracks and Vias... removes left-over ends of tracks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: kicad-cli makes files without opening a window; it reads the saved file, so save first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: kicad-cli sch export pdf --output new.pdf file.kicad_sch makes a PDF of the drawing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: kicad-cli pcb export gerbers --output folder file.kicad_pcb, and pcb export drill for the holes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: kicad-cli pcb drc --output report.rpt file.kicad_pcb and kicad-cli sch erc write a list of mistakes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: kicad-cli pcb export step --output new.step file.kicad_pcb makes the 3D model.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_schematic": {
+   "does": "Opens the circuit drawing of the project",
+   "args": [],
+   "needs": {
+    "screen": "project"
+   },
+   "lines": [
+    "press ctrl+e",
+    "wait for \"Schematic Editor\" 15"
+   ],
+   "after": {
+    "window": "Schematic Editor"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_board": {
+   "does": "Opens the board of the project",
+   "args": [],
+   "needs": {
+    "screen": "project"
+   },
+   "lines": [
+    "click @\"PCB Editor\"",
+    "wait 10"
+   ],
+   "after": {
+    "window": "PCB Editor"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_erc": {
+   "does": "Opens the check of the drawing",
+   "args": [],
+   "needs": {
+    "screen": "schematic"
+   },
+   "lines": [
+    "click @\"Inspect\"",
+    "wait 1",
+    "click @\"Electrical Rules Checker\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Run ERC"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_update_pcb": {
+   "does": "Shows what will change on the board; it changes nothing yet",
+   "args": [],
+   "needs": {
+    "screen": "board"
+   },
+   "lines": [
+    "press f8",
+    "wait for \"Update PCB\" 10"
+   ],
+   "after": {
+    "screen": "update_pcb"
+   },
+   "changes": "none",
+   "note": "Then read the changes and press Update PCB, then Close.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "fill_zones": {
+   "does": "Fills all copper zones again",
+   "args": [],
+   "needs": {
+    "screen": "board"
+   },
+   "lines": [
+    "press b",
+    "wait 3"
+   ],
+   "after": {
+    "window": "PCB Editor"
+   },
+   "changes": "document",
+   "note": "The mouse must be over the board. Look at the picture to see the copper.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_plot": {
+   "does": "Opens the window for the maker's files",
+   "args": [],
+   "needs": {
+    "screen": "board"
+   },
+   "lines": [
+    "click @\"File\"",
+    "wait 1",
+    "click @\"Plot...\"",
+    "wait for \"Generate Drill Files...\" 8"
+   ],
+   "after": {
+    "screen": "plot"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_3d": {
+   "does": "Shows the board in 3D",
+   "args": [],
+   "needs": {
+    "screen": "board"
+   },
+   "lines": [
+    "press alt+3",
+    "wait for \"3D Viewer\" 15"
+   ],
+   "after": {
+    "window": "3D Viewer"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_text": {
+   "does": "Searches a part or text",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "window_any": [
+     "Schematic Editor",
+     "PCB Editor"
+    ]
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "window_any": [
+     "Schematic Editor",
+     "PCB Editor"
+    ]
+   },
+   "changes": "none",
+   "note": "Look whether the view moved to the part.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Start a new project",
+   "needs": "A name and a folder",
+   "steps": [
+    {
+     "do": "In the Project Manager choose File > New Project (Ctrl+N)",
+     "check": "A list of templates opens"
+    },
+    {
+     "do": "Choose Default and press OK",
+     "check": "A save window opens"
+    },
+    {
+     "do": "Choose the place, type the name and keep Create a new folder for the project ticked",
+     "check": "It is ticked"
+    },
+    {
+     "do": "Press Save",
+     "check": "Project Files shows .kicad_pro, .kicad_sch and .kicad_pcb"
+    },
+    {
+     "do": "Press Ctrl+E",
+     "check": "The empty drawing opens"
+    },
+    {
+     "do": "Choose File > Page Settings and type a title",
+     "check": "It shows at the lower right of the sheet"
+    },
+    {
+     "do": "Press Ctrl+S",
+     "check": "The star in the title is gone"
+    }
+   ],
+   "usual_mistake": "Saving into a folder with other projects without a folder of its own.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Draw a simple circuit",
+   "needs": "The parts and how they are connected",
+   "steps": [
+    {
+     "do": "Press A over the drawing and type the part, for example LED",
+     "check": "Choose Symbol shows it with a picture"
+    },
+    {
+     "do": "Press OK and click where it should be",
+     "check": "The symbol stands there"
+    },
+    {
+     "do": "Repeat for all other parts and press Esc",
+     "check": "All parts are there"
+    },
+    {
+     "do": "Press P for GND and the supply",
+     "check": "Their symbols stand there"
+    },
+    {
+     "do": "Press W over a pin, click, then click the other pin",
+     "check": "A line joins both and the small circles are gone"
+    },
+    {
+     "do": "Do all connections",
+     "check": "No pin has an open circle"
+    },
+    {
+     "do": "Press V over each part and type its value",
+     "check": "The values show"
+    },
+    {
+     "do": "Put PWR_FLAG on supply and GND",
+     "check": "Both are connected"
+    },
+    {
+     "do": "Run Inspect > Electrical Rules Checker",
+     "check": "No errors are left"
+    }
+   ],
+   "usual_mistake": "Lines that only touch a part but do not end at its pin.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give the parts their footprints",
+   "needs": "The real parts, for example 0805 or through-hole",
+   "steps": [
+    {
+     "do": "In the Schematic Editor open the tool to assign footprints in the top toolbar",
+     "check": "A window with three columns opens"
+    },
+    {
+     "do": "Click a part in the middle",
+     "check": "It is marked"
+    },
+    {
+     "do": "Choose the library at the left and turn on the filter for the number of pins",
+     "check": "The right list gets short"
+    },
+    {
+     "do": "Double-click the footprint at the right",
+     "check": "Its name stands behind the part"
+    },
+    {
+     "do": "Compare it with the data sheet of the real part",
+     "check": "Size and pin order fit"
+    },
+    {
+     "do": "Do all parts",
+     "check": "No line is empty"
+    },
+    {
+     "do": "Press OK and save",
+     "check": "The window closes"
+    }
+   ],
+   "usual_mistake": "Choosing by name only: a wrong size is seen first when the board has arrived.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring the drawing to the board",
+   "needs": "A drawing with footprints and no ERC errors",
+   "steps": [
+    {
+     "do": "Save the drawing and open the PCB Editor from the same project",
+     "check": "The board window opens"
+    },
+    {
+     "do": "Press F8",
+     "check": "Update PCB from Schematic lists the changes"
+    },
+    {
+     "do": "Read lines marked as errors",
+     "check": "There are none, or the missing footprint is known"
+    },
+    {
+     "do": "Press Update PCB",
+     "check": "The list says what was done"
+    },
+    {
+     "do": "Press Close and click on the sheet",
+     "check": "The parts lie there with thin lines between them"
+    },
+    {
+     "do": "Move each part with M and turn it with R",
+     "check": "The thin lines cross as little as possible"
+    },
+    {
+     "do": "Save",
+     "check": "The star in the title is gone"
+    }
+   ],
+   "usual_mistake": "Opening the .kicad_pcb file alone: F8 then has no drawing to read.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Draw the edge of the board",
+   "needs": "The size",
+   "steps": [
+    {
+     "do": "Choose a grid of 1 mm above the board",
+     "check": "It is chosen"
+    },
+    {
+     "do": "Click Edge.Cuts in Layers",
+     "check": "It is the active layer"
+    },
+    {
+     "do": "Choose the rectangle tool at the right",
+     "check": "The pointer is a cross"
+    },
+    {
+     "do": "Click one corner and then the opposite one around all parts",
+     "check": "A closed line shows"
+    },
+    {
+     "do": "Select it and press E to type the exact size",
+     "check": "The numbers are right"
+    },
+    {
+     "do": "Press Alt+3",
+     "check": "The board has its shape in 3D"
+    }
+   ],
+   "usual_mistake": "Drawing it on another layer, so the 3D view shows no board.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Connect the parts with tracks",
+   "needs": "Placed parts and an edge",
+   "steps": [
+    {
+     "do": "Set the track width in Board Setup > Net Classes, wider for power",
+     "check": "It is set"
+    },
+    {
+     "do": "Click F.Cu in Layers",
+     "check": "It is active"
+    },
+    {
+     "do": "Press X, click a pad and then the pad at the other end of its thin line",
+     "check": "A track is there and the thin line is gone"
+    },
+    {
+     "do": "If the way is blocked press V and go on at the other side",
+     "check": "A via shows and the colour changes"
+    },
+    {
+     "do": "Put a zone for GND on B.Cu and press B",
+     "check": "Copper fills the back"
+    },
+    {
+     "do": "Look at the lower left",
+     "check": "Unrouted is 0"
+    },
+    {
+     "do": "Run the Design Rules Checker",
+     "check": "No errors and no unconnected items"
+    },
+    {
+     "do": "Save",
+     "check": "It is saved"
+    }
+   ],
+   "usual_mistake": "Leaving out the last run of the checker after moving a part.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make the files for the board maker",
+   "needs": "A board with no DRC errors and the maker's list of layers",
+   "steps": [
+    {
+     "do": "Press B, then run the Design Rules Checker",
+     "check": "No errors"
+    },
+    {
+     "do": "Choose File > Plot",
+     "check": "The Plot window opens"
+    },
+    {
+     "do": "Choose Gerber and a new empty output folder",
+     "check": "It is shown"
+    },
+    {
+     "do": "Tick the copper layers, Edge.Cuts, Mask and Silkscreen of both sides",
+     "check": "They are ticked"
+    },
+    {
+     "do": "Press Plot",
+     "check": "The messages name each file"
+    },
+    {
+     "do": "Press Generate Drill Files..., then the button in that window",
+     "check": "A .drl file is named"
+    },
+    {
+     "do": "Open the folder",
+     "check": "Gerber files and drill file are there"
+    },
+    {
+     "do": "Look at them in the Gerber Viewer",
+     "check": "Edge, copper and holes lie on one another"
+    },
+    {
+     "do": "Zip the folder",
+     "check": "One .zip file; uploading and ordering is done by the user"
+    }
+   ],
+   "usual_mistake": "Sending the Gerber files without the drill file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change something after the board was begun",
+   "needs": "The change",
+   "steps": [
+    {
+     "do": "Change it in the drawing, not on the board",
+     "check": "The drawing shows it"
+    },
+    {
+     "do": "Run ERC and save",
+     "check": "No new errors"
+    },
+    {
+     "do": "Go to the board and press F8",
+     "check": "The list shows only this change"
+    },
+    {
+     "do": "Press Update PCB and Close",
+     "check": "The part or connection is there"
+    },
+    {
+     "do": "Place and connect what is new",
+     "check": "Unrouted is 0"
+    },
+    {
+     "do": "Press B and run DRC",
+     "check": "No errors"
+    },
+    {
+     "do": "Make new files for the maker in a new folder",
+     "check": "The old ones are not mixed in"
+    }
+   ],
+   "usual_mistake": "Adding parts straight on the board; the next F8 takes them away again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a PDF of the drawing",
+   "needs": "The saved drawing",
+   "steps": [
+    {
+     "do": "Open the Schematic Editor",
+     "check": "The drawing shows"
+    },
+    {
+     "do": "Choose File > Plot",
+     "check": "A window opens"
+    },
+    {
+     "do": "Choose PDF and an output folder",
+     "check": "They are shown"
+    },
+    {
+     "do": "Press Plot All Pages",
+     "check": "The messages name the new file"
+    },
+    {
+     "do": "Open the PDF",
+     "check": "All sheets are in it and can be read"
+    }
+   ],
+   "usual_mistake": "Using Print, which depends on the printer driver.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a list of parts to buy",
+   "needs": "A drawing with values",
+   "steps": [
+    {
+     "do": "Open Tools > Generate Bill of Materials...",
+     "check": "A table shows"
+    },
+    {
+     "do": "Look whether equal parts are in one line with their number",
+     "check": "They are"
+    },
+    {
+     "do": "Add or hide columns in Edit",
+     "check": "The table shows what is needed"
+    },
+    {
+     "do": "Go to Export and choose a new file name ending in .csv",
+     "check": "It is shown"
+    },
+    {
+     "do": "Press Export",
+     "check": "The file is there"
+    },
+    {
+     "do": "Open it in a table program",
+     "check": "Each part has value, footprint and number; buying is done by the user"
+    }
+   ],
+   "usual_mistake": "Values such as R left as they were: nobody can buy these.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

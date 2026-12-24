@@ -1,0 +1,894 @@
+{
+ "format": 1,
+ "app": "cinema-4d",
+ "exe": [
+  "cinema 4d.exe"
+ ],
+ "name": "Cinema 4D",
+ "seen_version": null,
+ "docs_version": "Cinema 4D 2027.1 (English online help, built 18 Nov 2026)",
+ "sends_with_enter": false,
+ "note": "3D program for modelling, motion graphics and rendering. The scene is a list of objects in the Object Manager; what is under another object belongs to it. Values of the marked thing are in the Attribute Manager.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu Create",
+    "menu Mesh",
+    "menu Render",
+    "menu Extensions",
+    "menu Window"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "render_settings": {
+   "kind": "dialog",
+   "mark": [
+    "window Render Settings",
+    "text Output",
+    "text Save",
+    "button Effects"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "picture_viewer": {
+   "kind": "page",
+   "mark": [
+    "window Picture Viewer",
+    "tab History",
+    "tab Layer",
+    "tab Filter"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Render",
+    "menu Render Settings"
+   ],
+   "to": "render_settings",
+   "names": {
+    "en": [
+     "Render",
+     "Render Settings"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "The Object Manager at the upper right lists all objects; the Attribute Manager under it shows the values of the marked one.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click in the Object Manager marks also what is hidden or far away in the view.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging one object onto another makes it a child: it moves along and can be changed by the parent.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Generators work on their children; deformers work on their parent. A wrong order in the list means no effect.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several deformers under one object work from top to bottom.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Icons with a small corner hold more: keep the mouse button down on them.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+C opens the Commander: type a name, choose with the arrows, Enter starts it. It finds all commands.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Panels are gone or moved: choose the layout Standard at the upper right.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Number fields can calculate: +1 m or *0.25 behind the value works.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right-click on the small arrows of a number brings back its normal value.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Coordinates in the Attribute Manager count from the parent; the Coordinate Manager can show those of the world.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hold 1, 2 or 3 and drag: shift the view, go nearer, turn. The same with Alt and the middle, right or left button.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "O shows the marked object, H everything; the mouse must be over the view.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "E moves, R turns, T changes the size; Space goes back to the tool before.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift while dragging moves in fixed steps.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F1 to F4 change to single views, F5 shows four; a click with the middle button makes one large.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "N and then A, B or G changes how objects are shown: shaded, with lines, only lines.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many commands are two keys one after the other, such as K and then L for the loop cut.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Q switches the marked generator off and on, for example the smooth surface.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+F1 to Shift+F7 open the managers, for example Shift+F2 materials and Shift+F3 the timeline.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift together with the key of a command opens its options first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several projects can be open at once; the title bar shows which one is in front.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Save Incremental saves a new file with a number and keeps the old one.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For another PC use File > Save Project with Assets; else the pictures are missing there.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A message about missing textures when rendering: the Project Asset Inspector shows and links them.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Merge adds another file to the open project; Open gives it a project of its own.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Export makes FBX, OBJ and others; with Shift only the marked object is exported.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "FBX turns all shapes into plain polygons; the number values of a cube are lost there.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Autosave and backup copies are set in the Preferences under Files.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new cube has values but no points: points, edges and faces need C (Make Editable) first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Make Editable has no way back except undo: set the size and the rounding before.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The icons at the top choose points, edges, polygons or the whole model; tools work only on the chosen kind.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "D extrudes, I makes an inner face, B connects two openings, M then S rounds edges, K then K cuts.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new click into the view starts the tool again; correct the last step in the Attribute Manager.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Subdivision Surface makes its child smooth; short edges near a corner keep it sharp.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Holes and joined shapes: the Boolean Generator. The first child is the start, the others work on it in turn.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Older guides use Boole with two objects; since 2025.1 the Boolean Generator takes any number.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Connect Objects + Delete makes one object of several; the plain Connect keeps the originals.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "L switches the axis on: then the turning point moves, not the object. Switch it off again afterwards.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Lines (splines) become bodies under Extrude, Sweep, Lathe or Loft.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sweep needs two lines: the upper one is the shape, the second one the path.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text for titles is the MoGraph object Text; letters can be moved one by one with effectors.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Cloner copies its children in rows, circles or grids; effectors move the copies.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Viewport Solo shows only the marked object; it changes nothing in the render.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Redshift is the normal renderer since 2024; it needs its own materials, lights and camera to look right.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An empty scene has a default light; it goes off as soon as an own light is there.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Start IPR in the menu Redshift of the view shows light and materials nearly as in the finished picture.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A material is dragged onto the object; it then shows as a small tag beside the name.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several material tags: the one furthest to the right lies on top.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The camera is used only if its small icon in the Object Manager is white.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Set Width and Height under Output early, since the camera's view changes with them.",
+   "screen": "render_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For a film, Frame Range under Output must cover all frames; else one picture is made.",
+   "screen": "render_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File under Save must have a name, or the result is only in the Picture Viewer.",
+   "screen": "render_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A tick beside Save, Multi-Pass and each effect switches it on or off.",
+   "screen": "render_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+R renders into the Picture Viewer and can be saved; Ctrl+R only shows the picture in the view.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A picture that was not saved: File > Save Image as... still works while it is in History.",
+   "screen": "picture_viewer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Esc stops the rendering.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F9 sets a key for the marked object at the present time; Ctrl+F9 switches autokeying on.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Autokeying needs a first key set by hand; after that every change makes a new one.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F8 plays, F7 stops; G and F go one picture forward and back.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Autokeying that stays on makes keys by accident, and objects then move unexpectedly.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_project": {
+   "does": "Opens a project or another 3D file. path is its full path, name the file name without ending",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 8"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "A window with import values may come for foreign files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_project_as": {
+   "does": "Saves the project under a new name. path is the full path of a new .c4d file",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 4"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "Not while the Picture Viewer is in front: there the same keys save the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_picture_viewer": {
+   "does": "Opens the window with the rendered pictures",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press shift+f6",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "Picture Viewer"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_command_search": {
+   "does": "Opens the search for all commands and objects",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press shift+c",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Then type the name and look at the first hit before Enter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_key": {
+   "does": "Sets a key for the marked object at the present time",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press f9",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "note": "Mark the object first; look for the mark in the time line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "group_objects": {
+   "does": "Puts the marked objects into one group",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press alt+g",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "note": "Mark them in the Object Manager.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_four_views": {
+   "does": "Shows the four views",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press f5",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Render a picture and save it",
+   "needs": "The scene; the folder",
+   "steps": [
+    {
+     "do": "Open Render > Render Settings",
+     "check": "The window opens"
+    },
+    {
+     "do": "Set Width and Height under Output",
+     "check": "They show"
+    },
+    {
+     "do": "Choose Current Frame at Frame Range",
+     "check": "It shows"
+    },
+    {
+     "do": "Tick Save, open it and choose the format, such as PNG",
+     "check": "It shows"
+    },
+    {
+     "do": "Press the folder beside File and give a name",
+     "check": "The path shows"
+    },
+    {
+     "do": "Close the window and press Shift+R",
+     "check": "The Picture Viewer opens and the picture grows"
+    },
+    {
+     "do": "Wait until the bar is full",
+     "check": "The time stands still"
+    },
+    {
+     "do": "Look into the folder",
+     "check": "The file is there"
+    }
+   ],
+   "usual_mistake": "Using Ctrl+R, which only draws in the view and saves nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a 3D title that is rendered",
+   "needs": "The text",
+   "steps": [
+    {
+     "do": "Press Shift+C, type Text and choose the MoGraph Text object",
+     "check": "Letters stand in the view"
+    },
+    {
+     "do": "Type the words in the Attribute Manager under Object",
+     "check": "They change"
+    },
+    {
+     "do": "Choose font, Height and Depth",
+     "check": "They fit"
+    },
+    {
+     "do": "Round the edges in the tab Caps",
+     "check": "The edges are soft"
+    },
+    {
+     "do": "Create a material in the Material Manager and drag it onto the text",
+     "check": "The letters have its colour"
+    },
+    {
+     "do": "Create an Area Light and put it at the side in front",
+     "check": "The letters show light and shade"
+    },
+    {
+     "do": "Choose Redshift > Start IPR in the view",
+     "check": "It looks nearly finished"
+    },
+    {
+     "do": "Render it with Shift+R",
+     "check": "The picture is in the Picture Viewer"
+    }
+   ],
+   "usual_mistake": "Taking the plain text line, which has no body and does not render.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Cut a hole into an object",
+   "needs": "The object and a second one in the shape of the hole",
+   "steps": [
+    {
+     "do": "Put the second object through the first",
+     "check": "It comes out on both sides"
+    },
+    {
+     "do": "Create a Boolean Generator",
+     "check": "It is in the list"
+    },
+    {
+     "do": "Drag the main object onto it",
+     "check": "It is a child"
+    },
+    {
+     "do": "Drag the cutting object under it as the second child",
+     "check": "It stands below the first"
+    },
+    {
+     "do": "Choose Subtract in the Attribute Manager",
+     "check": "The hole is there"
+    },
+    {
+     "do": "The wrong part is left: change the order of the children",
+     "check": "It is right"
+    },
+    {
+     "do": "Move the cutting object",
+     "check": "The hole moves with it"
+    }
+   ],
+   "usual_mistake": "The cutting object as the first child.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Model something from a cube",
+   "needs": "An idea of its form",
+   "steps": [
+    {
+     "do": "Create a cube and set its size in the Attribute Manager",
+     "check": "It fits"
+    },
+    {
+     "do": "Press C (Make Editable)",
+     "check": "Its number values are gone from the Attribute Manager"
+    },
+    {
+     "do": "Choose the polygon icon at the top",
+     "check": "Faces can be marked"
+    },
+    {
+     "do": "Click a face",
+     "check": "It is highlighted"
+    },
+    {
+     "do": "Press I and drag a little",
+     "check": "A smaller face is inside"
+    },
+    {
+     "do": "Press D and drag",
+     "check": "It grows out"
+    },
+    {
+     "do": "Create a Subdivision Surface and drag the cube onto it",
+     "check": "It is smooth"
+    },
+    {
+     "do": "Press Q with it marked to compare",
+     "check": "It changes between edged and smooth"
+    }
+   ],
+   "usual_mistake": "Trying to mark faces before pressing C.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Animate a movement",
+   "needs": "The object; the times",
+   "steps": [
+    {
+     "do": "Put the time marker at 0",
+     "check": "The number shows"
+    },
+    {
+     "do": "Put the object in its place and press F9",
+     "check": "A mark shows in the time line"
+    },
+    {
+     "do": "Put the marker at the end time",
+     "check": "It is there"
+    },
+    {
+     "do": "Move the object and press F9",
+     "check": "A second mark shows"
+    },
+    {
+     "do": "Press F8",
+     "check": "It moves"
+    },
+    {
+     "do": "Press Shift+F3 to change the speed of the movement",
+     "check": "The timeline opens"
+    },
+    {
+     "do": "Open Render > Render Settings > Output and choose All Frames",
+     "check": "It shows"
+    },
+    {
+     "do": "Choose a film format under Save, give a name and press Shift+R",
+     "check": "The film is made"
+    }
+   ],
+   "usual_mistake": "Frame Range left at Current Frame: only one picture is made.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Many copies in a row or a circle",
+   "needs": "The object",
+   "steps": [
+    {
+     "do": "Create a Cloner in the menu MoGraph",
+     "check": "It is in the list"
+    },
+    {
+     "do": "Drag the object onto it",
+     "check": "Copies show"
+    },
+    {
+     "do": "Choose Mode, such as Linear, Radial or Grid",
+     "check": "They change place"
+    },
+    {
+     "do": "Set Count and the distance",
+     "check": "They fit"
+    },
+    {
+     "do": "Mark the Cloner and add the Random Effector",
+     "check": "They lie less even"
+    },
+    {
+     "do": "Change its strength",
+     "check": "It looks right"
+    },
+    {
+     "do": "Look at a test render",
+     "check": "All copies are there"
+    }
+   ],
+   "usual_mistake": "Creating the effector while the Cloner is not marked: then it does nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Pass the project on to somebody",
+   "needs": "The project",
+   "steps": [
+    {
+     "do": "Save it",
+     "check": "It has a name"
+    },
+    {
+     "do": "Press Shift+C and open the Project Asset Inspector",
+     "check": "The list shows"
+    },
+    {
+     "do": "Mark missing files and choose Assets > Relink Assets...",
+     "check": "All have a green tick"
+    },
+    {
+     "do": "Choose File > Save Project with Assets...",
+     "check": "A window opens"
+    },
+    {
+     "do": "Choose a folder and a name",
+     "check": "A new folder is made"
+    },
+    {
+     "do": "Look into it",
+     "check": "The .c4d file and the folder tex are there"
+    },
+    {
+     "do": "Pack the whole folder",
+     "check": "One file for sending exists"
+    }
+   ],
+   "usual_mistake": "Sending only the .c4d file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Send a model to a game engine or Blender",
+   "needs": "The finished model",
+   "steps": [
+    {
+     "do": "Save it with File > Save Incremental",
+     "check": "A new number shows"
+    },
+    {
+     "do": "Mark the model in the list",
+     "check": "It is highlighted"
+    },
+    {
+     "do": "Hold Shift and choose File > Export > FBX",
+     "check": "The export window opens"
+    },
+    {
+     "do": "Look at the values and press OK",
+     "check": "A window for the name opens"
+    },
+    {
+     "do": "Give name and folder",
+     "check": "The file exists"
+    },
+    {
+     "do": "Open it here in an empty project",
+     "check": "Form and size are right"
+    },
+    {
+     "do": "Materials look different: rebuild them in the other program",
+     "check": "They fit"
+    }
+   ],
+   "usual_mistake": "Thinking that Redshift materials go along completely.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -14,6 +14,8 @@ Design guarantees:
   - Replay executes through Live's normal UIA + safety-gated `_run_plan_lines`
     path and falls back seamlessly to the cloud planner on any missing UIA
     target or screen change.
+  - Only the same wording is replayed, apart from the blanks. An entry whose
+    replay fails once is dropped; a shipped one is put under "off" here.
 """
 from __future__ import annotations
 
@@ -27,7 +29,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-from ..app_notes import AppStore
+from ..app_notes import AppStore, _while_shared
 from ..commands import Command, parse_line, quote
 from ..safety.gate import fast_name_ok
 from .skills import Recipe, program
@@ -73,6 +75,7 @@ class ReplayMatch:
     lines: list[str]
     summary: str
     params: dict[str, str]
+    intent: str = ""
 
 
 def detect_win_lang() -> str:
@@ -117,6 +120,10 @@ def _normalize_user_home(text: str) -> str:
     # Also normalize any Windows C:\Users\<name>\ prefix for portability.
     text = re.sub(r"(?i)[A-Z]:\\Users\\[^\\/\"]+", "%USERPROFILE%", text)
     return text
+
+
+# A blank that took in more than a name ("Alpha and delete Beta"): that is another request, not the same wording.
+_MORE_ASKED = re.compile(r"\b(?:and|then|but|except|not|without|after|before|y|e|luego|despu[eé]s|pero|sin|no|excepto)\b", re.I)
 
 
 def _safe_param_value(val: str) -> bool:
@@ -266,7 +273,7 @@ def _render_workflow(wf: dict[str, Any], match: re.Match, store: str) -> ReplayM
     for pname in wf.get("params") or []:
         raw = match.groupdict().get(pname)
         val = (raw or defaults.get(pname) or "").strip()
-        if not _safe_param_value(val):
+        if not _safe_param_value(val) or _MORE_ASKED.search(val):
             return None
         # Normalize known folder capitalization cleanly
         for kf in KNOWN_FOLDERS:
@@ -300,6 +307,7 @@ def _render_workflow(wf: dict[str, Any], match: re.Match, store: str) -> ReplayM
         lines=rendered,
         summary=summary,
         params=params,
+        intent=str(wf.get("intent") or ""),
     )
 
 
@@ -326,28 +334,51 @@ class WorkflowStore(AppStore):
             self._shipped = []
         return self._shipped
 
-    def read_personal(self) -> list[dict[str, Any]]:
+    def _read(self) -> dict[str, Any]:
         try:
             data = json.loads(self.path.read_text(encoding="utf-8"))
-        except FileNotFoundError:
-            return []
         except Exception:
-            return []
-        if not isinstance(data, dict) or data.get("schema_version") != SCHEMA_VERSION:
-            return []
-        wfs = data.get("workflows")
+            return {}
+        return data if isinstance(data, dict) and data.get("schema_version") == SCHEMA_VERSION else {}
+
+    def read_personal(self) -> list[dict[str, Any]]:
+        wfs = self._read().get("workflows")
         return [w for w in wfs if isinstance(w, dict)] if isinstance(wfs, list) else []
 
-    def _write_personal(self, workflows: list[dict[str, Any]]) -> None:
+    def off(self) -> list[str]:
+        """Shipped recipes that failed on this PC, or that the user told Echo to forget."""
+        ids = self._read().get("off")
+        return [i for i in ids if isinstance(i, str)] if isinstance(ids, list) else []
+
+    def _write_personal(self, workflows: list[dict[str, Any]], off: list[str] | None = None) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        off = self.off() if off is None else off
         payload = {
             "schema_version": SCHEMA_VERSION,
             "store": "personal",
             "workflows": workflows[:64],
+            **({"off": off[-64:]} if off else {}),
         }
         tmp = self.path.with_suffix(".tmp")
         tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        os.replace(tmp, self.path)
+        _while_shared(lambda: os.replace(tmp, self.path))
+
+    def drop(self, hit: ReplayMatch) -> None:
+        """Do not replay this one again. Raises when the file cannot be written."""
+        with self._locked():
+            have, off = self.read_personal(), self.off()
+            if hit.store == "shipped":
+                off = [*(i for i in off if i != hit.workflow_id), hit.workflow_id]
+            self._write_personal([w for w in have if hit.store == "shipped" or (w.get("id"), str(w.get("intent") or "")) != (hit.workflow_id, hit.intent)], off)
+
+    def forget_all(self) -> None:
+        with self._locked():
+            self._unlink()
+            self.path.with_suffix(".tmp").unlink(missing_ok=True)
+
+    def learned(self) -> list[str]:
+        """The requests Echo can repeat, with "..." for the blanks, newest first."""
+        return [re.sub(r"\{p\d+\}", "...", w["intent"]) for w in self.read_personal() if isinstance(w.get("intent"), str) and w["intent"].strip()]
 
     def match(self, request: str, *, app: str = "", win_lang: str | None = None) -> ReplayMatch | None:
         if not isinstance(request, str) or not request.strip() or "\n" in request:
@@ -357,9 +388,12 @@ class WorkflowStore(AppStore):
         lang = (win_lang or self.win_lang).lower()
         req = request.strip()
 
+        off = set(self.off())
         # Check personal verified workflows first (same Windows language), then shipped library.
         for store_name, items in (("personal", self.read_personal()), ("shipped", self._load_shipped())):
             for wf in items:
+                if store_name == "shipped" and wf.get("id") in off:
+                    continue
                 wf_lang = str(wf.get("win_lang") or "").lower()
                 if wf_lang and lang and wf_lang.split("-")[0] != lang.split("-")[0]:
                     continue
@@ -394,6 +428,7 @@ class WorkflowStore(AppStore):
             getattr(recipe, "denials", 0) > 0
             or getattr(recipe, "confirmations", 0) > 0
             or getattr(recipe, "errors", 0) > 0
+            or getattr(recipe, "partial", False)
         ):
             return False
         raw_lines = getattr(recipe, "raw_lines", None) or []

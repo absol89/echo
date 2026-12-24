@@ -244,7 +244,55 @@ pub fn text(s: &str, size: f32, weight: i32, max_w: f32, wrap: bool) -> Result<T
     }
 }
 
+/// Echo's text cards: any installed family, slanted or not, `align` 0 left,
+/// 1 centre, 2 right. Wraps at `max_w`; as wide as its longest line.
+pub fn styled(s: &str, size: f32, weight: i32, max_w: f32, family: &str, italic: bool, align: u8) -> Result<Text, String> {
+    use windows::Win32::Graphics::DirectWrite::{
+        DWRITE_FONT_STYLE_ITALIC, DWRITE_TEXT_ALIGNMENT_CENTER, DWRITE_TEXT_ALIGNMENT_TRAILING,
+    };
+    let dw = write_factory()?;
+    // SAFETY: DirectWrite calls on objects this function owns.
+    unsafe {
+        let format = dw
+            .CreateTextFormat(
+                &HSTRING::from(family),
+                None,
+                DWRITE_FONT_WEIGHT(weight),
+                if italic { DWRITE_FONT_STYLE_ITALIC } else { DWRITE_FONT_STYLE_NORMAL },
+                DWRITE_FONT_STRETCH_NORMAL,
+                size,
+                w!("en-us"),
+            )
+            .map_err(err("text format"))?;
+        let _ = format.SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP);
+        let wide: Vec<u16> = s.encode_utf16().collect();
+        let layout = dw
+            .CreateTextLayout(&wide, &format, max_w.max(1.0), 10_000.0)
+            .map_err(err("text layout"))?;
+        let mut m = DWRITE_TEXT_METRICS::default();
+        layout.GetMetrics(&mut m).map_err(err("text metrics"))?;
+        if align > 0 {
+            let _ = layout.SetMaxWidth(m.width.ceil() + 1.0);
+            let _ = layout.SetTextAlignment(if align == 1 { DWRITE_TEXT_ALIGNMENT_CENTER } else { DWRITE_TEXT_ALIGNMENT_TRAILING });
+        }
+        Ok(Text { layout, width: m.width.min(max_w), height: m.height })
+    }
+}
+
 impl Text {
+    /// Echo's text cards: for each UTF-16 unit, where it ends: (x, line top, line height).
+    pub fn ends(&self, n: u32) -> Vec<(f32, f32, f32)> {
+        (0..n)
+            .map(|i| {
+                let (mut x, mut y) = (0.0f32, 0.0f32);
+                let mut m = windows::Win32::Graphics::DirectWrite::DWRITE_HIT_TEST_METRICS::default();
+                // SAFETY: a query on our own layout.
+                let ok = unsafe { self.layout.HitTestTextPosition(i, true, &mut x, &mut y, &mut m) }.is_ok();
+                if ok { (x, y, m.height) } else { (self.width, 0.0, self.height) }
+            })
+            .collect()
+    }
+
     /// Echo (the bar's text box): x of the caret before UTF-16 index `pos`.
     pub fn caret_x(&self, pos: u32) -> f32 {
         let (mut x, mut y) = (0.0f32, 0.0f32);

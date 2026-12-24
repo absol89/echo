@@ -45,6 +45,12 @@ def foreground(session):
     )
 
 
+def same_window(front_a, frame_a, front_b, frame_b) -> bool:
+    """The same program and the same window, whatever its title says now (a browser on its next page)."""
+    a, b = (f.meta.get("window") if f else None for f in (frame_a, frame_b))
+    return bool(a) and a == b and front_a[:3] == front_b[:3]
+
+
 def same_patch(source, latest, x, y):
     if source is None or latest is None or source.seq > latest.seq:
         return False
@@ -79,13 +85,18 @@ class InstantPlan(list):
 class PendingLine(list):
     """Preserve the list interface used by live_act and raw. Never serialize this context."""
 
-    def __init__(self, line, agent, job_id, front, frame, targets):
+    def __init__(self, line, agent, job_id, front, frame, targets, said=""):
         super().__init__([line])
+        m = re.search(r'@"(.+?)"(?:\s|$)', said)
+        self.aim = m[1] if m else ""  # the name the planner wrote, for the safety gate (dispatch._aimed_at)
         self.agent = agent
         self.job_id = job_id
         self.front = front
         self.frame = frame
         self.targets = tuple(targets)
+        if not m:  # `click @t5`: what was looked for, where Windows has no word of its own
+            self.aim = next((hit.label for hit, *_ in self.targets if hit.label and not str(hit.via).startswith("ax")), "")
+        self.shows = ", ".join(t for hit, *_ in self.targets if (t := getattr(hit, "shows", "")))
 
     @property
     def window(self):

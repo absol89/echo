@@ -1,0 +1,655 @@
+{
+ "format": 1,
+ "app": "studio64",
+ "name": "Android Studio",
+ "seen_version": "Android Studio documentation as of December 2026, default Windows keymap",
+ "ui_languages": "en",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {},
+ "links": [],
+ "facts": [
+  {
+   "text": "Android Studio is built on IntelliJ IDEA, so its default shortcuts are mostly the same; another chosen keymap changes them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+a finds any command by name; pressing shift twice searches everything, code and menus.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+n opens a file by name, ctrl+n a class, ctrl+e the files opened recently.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Project panel (alt+1) starts in the Android view, which groups files and does not show the real folders on the disk.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To see the real folders, change the list at the top of the Project panel from Android to Project.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Android view: manifests holds AndroidManifest.xml, java the Kotlin and Java code, res pictures, texts and layouts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Build files (build.gradle.kts, settings, versions) are together under Gradle Scripts in the Android view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After a change in a Gradle file the project must be synced: Sync Now in the bar above the code, or Sync Project in the menu.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Until a changed Gradle file is synced, the run commands are switched off. A grey Run button often means exactly this.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sync errors are in the Build panel on its Sync tab, compile errors on Build Output; pick a line in the tree for the details.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Run needs two choices in the toolbar: what to run (usually app) and on which device; then Run or shift+f10.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "No device in the list means no phone is connected and no virtual device was made or started.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+f10 builds and runs, ctrl+f9 only builds, shift+f9 runs with the debugger.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While the app runs, use the toolbar buttons Apply Changes and Restart Activity or Apply Code Changes (debug build, Android 8+).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Apply Code Changes is for changed code alone; when pictures, texts or layouts changed too, use Apply Changes and Restart Activity.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Build Variants (tool window) decides whether debug or release is built and run.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The debugger works only with a variant that may be debugged; the debug variant may.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On a phone, USB debugging has to be on, in Developer options of its Settings. Only the user can do that on the phone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If Developer options are not shown on the phone, they must be enabled there first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On Windows some phones need the maker's USB driver before they show up.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Phones can connect without a cable: Pair Devices Using Wi-Fi in the device list. Pairing is needed only once per PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Virtual phones are managed in View > Tool Windows > Device Manager; plus and Create Virtual Device makes a new one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Making a virtual device may download a large system image; ask the user before a download.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only virtual devices with the Play logo have the Play Store; those give no root rights.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Wipe Data in the Device Manager resets a virtual device to new: apps and files in it are gone. Ask the user first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The buttons beside the emulator rotate it, change the volume and take a screenshot of the device.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Logcat (View > Tool Windows > Logcat) shows the messages of the device; a crash appears there with its stack trace.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Logcat filter package:mine keeps only the apps of the open project; an empty filter shows everything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Logcat filters: level:ERROR shows errors and worse, tag:Name one tag, message:word a text, age:5m the last five minutes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A minus in front excludes in Logcat: -tag:Name. ctrl+space in the filter box shows what is possible.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Logcat stops following when it is clicked or scrolled up; Scroll to the End in its toolbar follows again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f8 sets a breakpoint; f8 runs the line, f7 goes in, shift+f8 out, f9 continues.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The debugger can join an app that already runs: Attach debugger to Android process, then choose the app.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+l formats the code, ctrl+alt+o tidies imports, alt+enter offers fixes at the cursor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f2 goes to the next error or warning in the file, shift+f2 to the previous one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+f6 renames something everywhere in the project.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+y deletes the line and does not redo; ctrl+d duplicates it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Layout Editor ctrl+0 fits the screen into view, b switches Design and Blueprint, o portrait and landscape.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Those single letters work only while the design area has the focus; in the code they are typed as text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New app icon: right-click the res folder, New > Image Asset. New small picture from the icon library: New > Vector Asset.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Resource Manager (View > Tool Windows) shows pictures, colours and texts and can import many pictures at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Code > Inspect Code checks the whole project and lists the findings in a panel; it changes nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layout Inspector shows the parts of the running app: start the app, open Running Devices, Toggle Layout Inspector.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Device Explorer (View > Tool Windows) shows the files on the device; Save As copies one to the PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Folders in data/data of apps that may not be debugged cannot be opened in Device Explorer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Build > Analyze APK shows what takes space in an APK or app bundle and can compare it with an older one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An APK can be put on a phone directly; an app bundle (.aab) is for Google Play and cannot be installed as it is.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Built APKs are under the module's folder build\\outputs\\apk, usually in a subfolder for the variant such as debug.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a terminal in the project folder, gradlew assembleDebug builds a debug APK and gradlew installDebug also puts it on the device.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "gradlew tasks lists everything the project can build; in PowerShell the name is .\\gradlew.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "adb is in the SDK's platform-tools folder; adb devices lists connected phones and emulators.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a connected phone is missing in the list, adb kill-server and then adb start-server renew the connection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The SDK's emulator program lists virtual devices with -list-avds and starts one with -avd and its name, without Android Studio.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A debug build is signed with a test key. A release for others needs the owner's key; passwords and keys are for the user only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A lost signing key can make updates of a published app impossible: never move, rename or remove a .jks or .keystore file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "SDK versions and tools are added in Tools > SDK Manager; this downloads and installs, so ask the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Minimum API level in a new project: a low number reaches more phones, a high one allows newer functions.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New project: choose a template, Next, then name, package name, save location, language (Kotlin is recommended) and minimum API.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Android Studio alt+6 opens Logcat (not Problems, as in IntelliJ IDEA).",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://developer.android.com/studio/intro/keyboard-shortcuts"
+  },
+  {
+   "text": "ctrl+f10 applies changes and restarts the activity; ctrl+alt+f10 applies only the code changes to the running app.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://developer.android.com/studio/intro/keyboard-shortcuts"
+  }
+ ],
+ "programs": {
+  "go_to_file": {
+   "does": "Opens a file of the project by its name",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "studio64"
+   },
+   "lines": [
+    "press ctrl+shift+n",
+    "wait 1",
+    "type \"{name}\"",
+    "wait 2",
+    "press enter"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_in_project": {
+   "does": "Lists the places with this text; changes nothing",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "studio64"
+   },
+   "lines": [
+    "press ctrl+shift+f",
+    "wait for \"Find in Files\" 4",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "wait 2"
+   ],
+   "after": {
+    "window": "Find in Files",
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_action": {
+   "does": "Looks up a command by name; does not start it",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "studio64"
+   },
+   "lines": [
+    "press ctrl+shift+a",
+    "wait 1",
+    "type \"{name}\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_tool_window": {
+   "does": "Opens a panel such as Logcat, Device Manager, Build Variants or Device Explorer",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "studio64"
+   },
+   "lines": [
+    "click @\"View\"",
+    "click @\"Tool Windows\"",
+    "click @\"{name}\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_line": {
+   "does": "Puts the cursor on this line of the open file",
+   "args": [
+    "line"
+   ],
+   "needs": {
+    "app": "studio64"
+   },
+   "lines": [
+    "press ctrl+g",
+    "wait 1",
+    "type \"{line}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": "{line}:"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Run the app on a virtual phone",
+   "needs": "The project is open; a virtual device exists",
+   "steps": [
+    {
+     "do": "Wait until the progress bar at the bottom has ended",
+     "check": "No sync or indexing is running"
+    },
+    {
+     "do": "If a bar says the Gradle files changed, choose Sync Now",
+     "check": "The Build panel says the sync was successful"
+    },
+    {
+     "do": "Choose app and the virtual device in the toolbar",
+     "check": "Both names are shown"
+    },
+    {
+     "do": "Press shift+f10",
+     "check": "The Build panel shows progress without errors"
+    },
+    {
+     "do": "Wait for the emulator, up to some minutes the first time",
+     "check": "The app is visible in it"
+    },
+    {
+     "do": "If not, read the first error in the Build panel",
+     "check": "File, line and text are known"
+    }
+   ],
+   "usual_mistake": "Starting while the sync is running: the run button is grey",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Create a virtual phone",
+   "needs": "A phone model or \"any\"; the user agreed to a download",
+   "steps": [
+    {
+     "do": "Open the Device Manager",
+     "check": "The list of devices"
+    },
+    {
+     "do": "Plus, Create Virtual Device, choose the phone",
+     "check": "The model is highlighted"
+    },
+    {
+     "do": "Choose a system image; one already on the PC avoids a download",
+     "check": "The image has no download sign"
+    },
+    {
+     "do": "Give it a name and finish",
+     "check": "It is in the list"
+    },
+    {
+     "do": "Start it with its play button",
+     "check": "Its home screen appears"
+    }
+   ],
+   "usual_mistake": "Choosing a device without the Play logo when the user needs the Play Store",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why the app crashes",
+   "needs": "The app runs on a device",
+   "steps": [
+    {
+     "do": "Open Logcat and set the filter to package:mine level:ERROR",
+     "check": "Few or no lines"
+    },
+    {
+     "do": "Do in the app what makes it crash",
+     "check": "New red lines appear"
+    },
+    {
+     "do": "Look for FATAL EXCEPTION and read the line below it",
+     "check": "The kind of error and its text"
+    },
+    {
+     "do": "Find the first line that names a file of this project",
+     "check": "A file name with a line number"
+    },
+    {
+     "do": "Open that place and tell the user what happens there",
+     "check": "The line fits the error"
+    }
+   ],
+   "usual_mistake": "Reading the first long list from Android itself instead of the line with the project's own file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make an APK to try on another phone",
+   "needs": "The project builds",
+   "steps": [
+    {
+     "do": "Set Build Variants to debug",
+     "check": "The column shows debug"
+    },
+    {
+     "do": "Use the Build menu entry that builds APKs, or gradlew assembleDebug in the project folder (ask before running)",
+     "check": "The build ends without errors"
+    },
+    {
+     "do": "Open app\\build\\outputs\\apk\\debug",
+     "check": "A file app-debug.apk with the present time"
+    },
+    {
+     "do": "Tell the user its path",
+     "check": "The path is right"
+    }
+   ],
+   "usual_mistake": "Handing over an app bundle (.aab), which cannot be installed directly",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add a library",
+   "needs": "Its exact name and version",
+   "steps": [
+    {
+     "do": "Open the build.gradle.kts of the app module, not the one of the project",
+     "check": "The file has a dependencies block"
+    },
+    {
+     "do": "Add the line in the dependencies block in the same style as the others",
+     "check": "No red marks"
+    },
+    {
+     "do": "Tell the user that syncing downloads the library; ask",
+     "check": "The user agreed"
+    },
+    {
+     "do": "Choose Sync Now",
+     "check": "The sync was successful"
+    },
+    {
+     "do": "Build with ctrl+f9",
+     "check": "No errors"
+    }
+   ],
+   "usual_mistake": "Changing the project-wide build file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change the app icon",
+   "needs": "A picture, best square",
+   "steps": [
+    {
+     "do": "Right-click res, New > Image Asset",
+     "check": "The window Asset Studio"
+    },
+    {
+     "do": "Choose the picture as foreground",
+     "check": "The preview shows it whole, not cut off"
+    },
+    {
+     "do": "Set the size so that it stays inside the safe area",
+     "check": "Nothing important is outside the circle"
+    },
+    {
+     "do": "Next; read which files will be replaced and tell the user",
+     "check": "The user agreed"
+    },
+    {
+     "do": "Finish and run the app",
+     "check": "The new icon is in the app list"
+    }
+   ],
+   "usual_mistake": "Not noticing that the old icon files are replaced",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change a text shown in the app",
+   "needs": "The old and the new text",
+   "steps": [
+    {
+     "do": "Search the old text with ctrl+shift+f",
+     "check": "It is found in strings.xml or in the code"
+    },
+    {
+     "do": "Open that place",
+     "check": "The text stands in quotes or between tags"
+    },
+    {
+     "do": "Change only the text, not the name before it",
+     "check": "No red marks"
+    },
+    {
+     "do": "Look for folders values-xx with the same name for other languages",
+     "check": "The user knows which languages still have the old text"
+    },
+    {
+     "do": "Run the app",
+     "check": "The new text is shown"
+    }
+   ],
+   "usual_mistake": "Changing the name of the string instead of its value",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Copy a file from the phone to the PC",
+   "needs": "Device connected, path on the device",
+   "steps": [
+    {
+     "do": "Open Device Explorer and choose the device",
+     "check": "Its folders are listed"
+    },
+    {
+     "do": "Open the folder, for example sdcard/Download",
+     "check": "The file is there"
+    },
+    {
+     "do": "Right-click the file, Save As, choose a new name on the PC",
+     "check": "No existing file is replaced"
+    },
+    {
+     "do": "Look into the target folder",
+     "check": "The file is there and has the same size"
+    }
+   ],
+   "usual_mistake": "Using Delete or Upload, which change the phone",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -1,0 +1,755 @@
+{
+ "format": 1,
+ "app": "notion",
+ "name": "Notion",
+ "seen_version": null,
+ "docs_version": "Notion desktop app for Windows, help pages read 2026-12-22 (it updates by itself; no version number given)",
+ "note": "Shortcuts are for an English keyboard, as Notion itself says. Pages are often shared, so a change can be visible to others at once. Nothing here shares, invites, publishes or comments.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button Search",
+    "item Trash"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search": {
+   "kind": "dialog",
+   "mark": [
+    "button Title only",
+    "button Created by",
+    "button Date"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "page_menu": {
+   "kind": "menu",
+   "mark": [
+    "item Export",
+    "item Move to Trash"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "dialog",
+   "mark": [
+    "text Export format",
+    "text Include content",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "share": {
+   "kind": "dialog",
+   "mark": [
+    "tab Share",
+    "tab Publish",
+    "button Invite"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button Search"
+   ],
+   "key": "ctrl+p",
+   "to": "search",
+   "names": {
+    "en": [
+     "Search"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "ctrl+p opens the search over all pages; ctrl+k does the same only when no text is marked, else it makes a link.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The search window first lists recently opened pages, so a page used lately is one click away.",
+   "screen": "search",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Words in quotation marks are searched exactly as written.",
+   "screen": "search",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Title only in the search window leaves out hits that are only in the text of a page.",
+   "screen": "search",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Comments and tags in database columns are not found by the search; the search of the database itself finds the tags.",
+   "screen": "search",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The search box of a database looks only at titles and column values, not at the text inside its pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f finds words inside the open page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+n makes a new page in the desktop app and ctrl+t a new tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Notion has no folders: a page can hold other pages inside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Everything on a page is a block: a paragraph, a picture or a table can be moved, copied or changed as one piece.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Typing / shows all kinds of blocks; go on with the name, such as /table or /todo, then enter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "enter begins a new block and shift+enter a new line in the same block.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "At the start of a line, [] and a space make a to-do box, - and a space a bullet, 1. and a space a number.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "At the start of a line, > and a space make a toggle list, not a quote; a quote is \" and a space.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "# and a space make a big heading, ## a middle one and ### a small one; three dashes draw a line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Marks like # or - turn into formatting while typing, so typed text can look different from what was written.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+1 to 3 make headings, 4 a to-do, 5 bullets, 6 numbers, 7 a toggle, 8 code, 0 plain text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Windows itself may use ctrl+shift with a number for something else; then the / menu is the safe way.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape marks the whole block the cursor is in; then the arrow keys choose another one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+a marks only the current block at first, not the whole page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "tab puts a block inside the one above it and shift+tab takes it out; the upper block then carries it along.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "/turn at the start or end of a block, or Turn into in its handle menu, changes it into another kind.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The handle with six dots at the left of a block appears only when the mouse is over the block.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+l switches between dark and light.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+l copies the address of the open page; the page still opens only for people who have access.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+[ goes back to the page before and ctrl+] forward again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+u goes one level up, to the page that holds the open one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a database every row is a page of its own that can be opened and written in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new database starts as a table; the + next to its views adds a board, calendar, timeline, list, gallery or chart.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Views only show the same rows in another way: deleting a row in one view removes it from all of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A filter, a sorting or a grouping belongs to one view only; the other views stay as they are.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If rows seem to be missing in a database, look at the filter of the open view first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Calculate in the menu of a table column shows a count, sum, average or range at its foot.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A filter or sorting is only for the user until Save for everyone is chosen; then everybody sees the view that way.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Version history in the three-dots menu goes back 7 days on the free plan, 30 on Plus and 90 on Business.",
+   "screen": "page_menu",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A page made inside another page takes over who may see it from that page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Import takes text, Markdown, Word, CSV, HTML, PDF and ZIP files; it is in Settings, Import, or behind /.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export is behind the three dots at the top right; it offers PDF, HTML, and Markdown & CSV.",
+   "screen": "page_menu",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A database exported as Markdown & CSV gives a CSV file; HTML and Markdown exports arrive as a zip file.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PDF export with the pages inside needs a Business or Enterprise plan; HTML and Markdown take them on any plan.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A page in the Trash can be brought back for 30 days; the Trash is at the bottom of the sidebar.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Share has two parts: inviting people, and Publish, which puts the page on the web for everyone.",
+   "screen": "share",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Under General access the share window says who can open the page now: only invited people, the workspace or anyone.",
+   "screen": "share",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The star at the top of a page adds it to Favorites in the sidebar; a second click takes it out.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://www.notion.com/help/navigate-with-the-sidebar"
+  }
+ ],
+ "programs": {
+  "open_page": {
+   "args": [
+    "title"
+   ],
+   "needs": {
+    "app": "notion"
+   },
+   "lines": [
+    "press ctrl+p",
+    "wait 1",
+    "type \"{title}\"",
+    "wait for \"{title}\" 5"
+   ],
+   "after": {
+    "see": "{title}"
+   },
+   "changes": "none",
+   "note": "Stops at the list: choose the row with exactly this title, since titles repeat.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_exact_words": {
+   "args": [
+    "words"
+   ],
+   "needs": {
+    "app": "notion"
+   },
+   "lines": [
+    "press ctrl+p",
+    "wait 1",
+    "type \"\\\"{words}\\\"\"",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "see": "{words}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_page": {
+   "args": [
+    "title"
+   ],
+   "needs": {
+    "app": "notion"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait 2",
+    "type \"{title}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{title}"
+   },
+   "changes": "document",
+   "note": "Makes a page in the place where Notion opens it; look at the path at the top.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_in_page": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "notion"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_tab": {
+   "args": [],
+   "needs": {
+    "app": "notion"
+   },
+   "lines": [
+    "press ctrl+t",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "app": "notion"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_todo_line": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "notion"
+   },
+   "lines": [
+    "press enter",
+    "type \"[] \"",
+    "type \"{text}\"",
+    "press escape"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "document",
+   "note": "The cursor must stand at the end of a text line on the right page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_heading": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "notion"
+   },
+   "lines": [
+    "press enter",
+    "type \"## \"",
+    "type \"{text}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "document",
+   "note": "The cursor must stand at the end of a text line on the right page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "toggle_dark_mode": {
+   "args": [],
+   "needs": {
+    "app": "notion"
+   },
+   "lines": [
+    "press ctrl+shift+l",
+    "wait 1"
+   ],
+   "after": {
+    "app": "notion"
+   },
+   "changes": "app-setting",
+   "note": "The same key goes back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_up_one_level": {
+   "args": [],
+   "needs": {
+    "app": "notion"
+   },
+   "lines": [
+    "press ctrl+shift+u",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "app": "notion"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Write a new page with headings and a list",
+   "needs": "title, text, and where the page should be",
+   "steps": [
+    {
+     "do": "Open the page that should hold the new one, or press ctrl+n for one of its own",
+     "check": "the path at the top shows the right place"
+    },
+    {
+     "do": "Write the title and press enter",
+     "check": "the title is at the top of the page"
+    },
+    {
+     "do": "Write ## and a space, then the heading, and press enter",
+     "check": "the line looks like a heading, the signs are gone"
+    },
+    {
+     "do": "Write the text; press enter for each new paragraph",
+     "check": "each paragraph is a block of its own"
+    },
+    {
+     "do": "Begin a list with - and a space, and press enter after each point",
+     "check": "bullets show"
+    },
+    {
+     "do": "Press enter on an empty bullet to end the list",
+     "check": "the next line has no bullet"
+    },
+    {
+     "do": "Read the page from top to bottom",
+     "check": "nothing is missing and no signs are left over"
+    }
+   ],
+   "usual_mistake": "Making the page inside a page that is shared with others: they can see it too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a table for tasks",
+   "needs": "the columns, for example task, status and date",
+   "steps": [
+    {
+     "do": "Open the page and write /database on an empty line",
+     "check": "a menu with databases shows"
+    },
+    {
+     "do": "Choose the table and start with a new, empty one",
+     "check": "an empty table is on the page"
+    },
+    {
+     "do": "Give it a name",
+     "check": "the name is above the table"
+    },
+    {
+     "do": "Add a column with the plus sign at the right and choose its kind, such as Status or Date",
+     "check": "the column has the right name and sign"
+    },
+    {
+     "do": "Add a row with New page and write the title",
+     "check": "the row shows"
+    },
+    {
+     "do": "Fill the other cells",
+     "check": "the values are in the right columns"
+    }
+   ],
+   "usual_mistake": "Taking the simple table: it has no filters, views or column kinds.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Show a table as a board or calendar",
+   "needs": "an existing database with a status or date column",
+   "steps": [
+    {
+     "do": "Click + next to the names of the views",
+     "check": "the kinds of views show"
+    },
+    {
+     "do": "Choose Board or Calendar and give it a name",
+     "check": "the new view is open"
+    },
+    {
+     "do": "Open the settings of the view and set Group, or the date column",
+     "check": "the cards stand in the right columns or days"
+    },
+    {
+     "do": "Click the first view again",
+     "check": "the old table is unchanged"
+    }
+   ],
+   "usual_mistake": "Making a second database instead of a second view: the two would then differ.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Filter and sort a database",
+   "needs": "the column and the value",
+   "steps": [
+    {
+     "do": "Open the right view",
+     "check": "its name is marked"
+    },
+    {
+     "do": "Open the settings at the top right of the database and choose Filter",
+     "check": "a list of columns shows"
+    },
+    {
+     "do": "Choose the column and the value",
+     "check": "only fitting rows are left"
+    },
+    {
+     "do": "Choose Sort and the column",
+     "check": "the order is right"
+    },
+    {
+     "do": "Look for a question about saving for everyone; if it shows, ask the user",
+     "check": "the view is saved as the user wants"
+    }
+   ],
+   "usual_mistake": "Deleting rows to hide them: a filter hides, deleting removes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a page as PDF",
+   "needs": "the page, and where the file should go",
+   "steps": [
+    {
+     "do": "Open the page",
+     "check": "its title is at the top"
+    },
+    {
+     "do": "Click the three dots at the top right, then More, then Export",
+     "check": "a window with formats opens"
+    },
+    {
+     "do": "Choose PDF, then what to include and the paper size",
+     "check": "the choices show"
+    },
+    {
+     "do": "Click Export",
+     "check": "Windows asks where to save, or the file is in Downloads"
+    },
+    {
+     "do": "Give a new name",
+     "check": "the PDF is in the folder"
+    }
+   ],
+   "usual_mistake": "Expecting the pages inside to be in the PDF: that needs a Business or Enterprise plan.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring a file into Notion",
+   "needs": "the full path of a Markdown, Word or CSV file",
+   "steps": [
+    {
+     "do": "Open Settings and then Import",
+     "check": "the kinds of files show"
+    },
+    {
+     "do": "Choose the kind of file",
+     "check": "a Windows file window or a drop area opens"
+    },
+    {
+     "do": "Press alt+n, write the full path and click Open",
+     "check": "the import begins"
+    },
+    {
+     "do": "Wait for the new page and open it",
+     "check": "text, headings and tables look right"
+    },
+    {
+     "do": "Compare the number of rows of a CSV with the file",
+     "check": "it is the same"
+    }
+   ],
+   "usual_mistake": "Importing the same file twice because the first run took long.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring back a deleted page",
+   "needs": "the title, or a word from it",
+   "steps": [
+    {
+     "do": "Open Trash at the bottom of the sidebar",
+     "check": "a list with a search box shows"
+    },
+    {
+     "do": "Write the title",
+     "check": "the page shows"
+    },
+    {
+     "do": "Open it and look whether it is the right one",
+     "check": "the text is what the user misses"
+    },
+    {
+     "do": "Choose to restore it",
+     "check": "the page is back in the sidebar or in its old page"
+    }
+   ],
+   "usual_mistake": "Choosing to delete it from the Trash, which stands right beside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare sharing a page",
+   "needs": "the page, the person's exact address and what they may do",
+   "steps": [
+    {
+     "do": "Open the page and read its title and what is inside",
+     "check": "it is the right page and holds nothing private"
+    },
+    {
+     "do": "Click Share at the top",
+     "check": "the window shows who has access already"
+    },
+    {
+     "do": "Write the address and choose what the person may do",
+     "check": "address and right are correct"
+    },
+    {
+     "do": "Say that the pages inside are shared too",
+     "check": "the user knows"
+    },
+    {
+     "do": "Stop and ask the user before Invite",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Using Publish for one person: that puts the page on the web.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Get an older state of a page back",
+   "needs": "the page and about when it was right",
+   "steps": [
+    {
+     "do": "Click the three dots at the top right and choose Version history",
+     "check": "a list of times shows"
+    },
+    {
+     "do": "Open the times one after another",
+     "check": "an older text shows with its changes"
+    },
+    {
+     "do": "Compare with what the user misses",
+     "check": "the right state is found"
+    },
+    {
+     "do": "Stop and ask the user before restoring, since others may have written since",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Restoring the whole page for one lost paragraph: copy that paragraph instead.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

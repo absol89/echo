@@ -2,7 +2,7 @@
 //! (talk, type, watch it work, stop, the vision model and the API key while
 //! they are still to do, the menu), drawn with the bar's own
 //! cloud and pills, so it always looks like the Echo the user has. Shown once
-//! after the first start and again from the menu ("How to use Echo").
+//! after the first start.
 //!
 //! The last step offers a few requests to try; choosing one goes back to the
 //! bar as `WM_TOUR` (wparam: index into `EXAMPLES`), like the menu's choices.
@@ -34,6 +34,8 @@ const T_FRAME: usize = 1;
 pub const PICK_BEST: usize = 10;
 pub const PICK_LIGHT: usize = 11;
 pub const ADD_KEY: usize = 20;
+/// To the bar: plan with the API (`PLAN`) or with local model n (`PLAN + n`, see `plan_id`).
+pub const PLAN: usize = 30;
 
 /// Requests the last step offers to try: harmless, quick, and they show off
 /// different things (an app, the web, Settings).
@@ -86,6 +88,47 @@ pub struct Setup {
     /// The download, while it runs.
     pub pct: Option<u32>,
     pub key: bool,
+    /// Planners that run on this PC, best one for this PC first. Empty: the choice is not shown.
+    pub local: Vec<Local>,
+    /// The local planner in use, or "" for the API.
+    pub plan: String,
+    /// "downloading", "starting", "ready", "error" or "".
+    pub plan_state: String,
+    pub plan_pct: u32,
+    /// Why no planner is offered on this PC, in a sentence, or "".
+    pub why: String,
+}
+
+/// A planner that runs on this PC, and what it costs on this PC.
+#[derive(Clone, Default)]
+pub struct Local {
+    pub id: String,
+    pub name: String,
+    pub note: String,
+    pub card_gb: f32,
+    pub ram_gb: f32,
+    pub step_s: f32,
+    /// The numbers were measured on another PC.
+    pub estimate: bool,
+    pub download_gb: f32,
+    pub recommended: bool,
+}
+
+/// The bridge's name for choice `n` of the planner step (0 is the API).
+pub fn plan_id(n: usize) -> String {
+    SETUP.with(|s| n.checked_sub(1).and_then(|i| s.borrow().local.get(i).map(|l| l.id.clone())).unwrap_or("api".into()))
+}
+
+/// This PC can run a planner itself.
+pub fn has_local() -> bool {
+    SETUP.with(|s| !s.borrow().local.is_empty())
+}
+
+/// "About 4 s a step · 8 GB on the card, 2 GB in RAM"
+fn plan_line(l: &Local) -> String {
+    let ram = if l.ram_gb < 0.3 { "nothing in RAM".into() } else { format!("{:.0} GB in RAM", l.ram_gb.max(1.0)) };
+    let secs = if l.step_s < 9.5 { format!("{:.1}", l.step_s) } else { format!("{:.0}", l.step_s) };
+    format!("{} {} s a step · {:.0} GB on your card, {ram}", if l.estimate { "Maybe" } else { "About" }, secs.trim_end_matches(".0"), l.card_gb)
 }
 
 pub fn setup(change: impl FnOnce(&mut Setup)) {
@@ -95,7 +138,7 @@ pub fn setup(change: impl FnOnce(&mut Setup)) {
 /// The steps to show: the model and the key only while they are still to do.
 fn pages(s: &Setup, now: usize) -> Vec<usize> {
     (0..STEPS.len())
-        .filter(|&i| i == now || !((i == MODEL && s.known && !s.choose) || (i == KEY && s.key)))
+        .filter(|&i| i == now || !((i == MODEL && s.known && !s.choose) || (i == KEY && (s.key || !s.plan.is_empty()))))
         .collect()
 }
 
@@ -108,6 +151,8 @@ enum Hot {
     Example(usize),
     Pick(bool),
     AddKey,
+    /// How Echo plans: 0 is the API, n the local model n.
+    Plan(usize),
 }
 
 struct Tour {
@@ -154,6 +199,12 @@ pub fn register(instance: HINSTANCE) -> Result<(), String> {
 }
 
 /// Opens the tour in the middle of the screen the pointer is on.
+/// Straight to the step that picks how Echo plans.
+pub fn open_planner(owner: HWND, instance: HINSTANCE) {
+    open(owner, instance);
+    go(KEY);
+}
+
 pub fn open(owner: HWND, instance: HINSTANCE) {
     close();
     // SAFETY: a popup window of our own class, and plain monitor queries.
@@ -329,7 +380,8 @@ fn scene(pen: &Pen, step: usize, t: f32, x0: f32, y0: f32, w: f32, h: f32, k: f3
     let k = k * 1.3;
     let cx = x0 + w / 2.0;
     let r = 30.0 * k;
-    let oy = y0 + if step == MENU || step == MODEL { 52.0 * k } else { 0.34 * h };
+    let plans = step == KEY && SETUP.with(|s| !s.borrow().local.is_empty());
+    let oy = y0 + if step == MENU || step == MODEL || plans { 52.0 * k } else { 0.34 * h };
     let _ = kk;
     match step {
         0 if t < TALK_S => {
@@ -393,6 +445,7 @@ fn scene(pen: &Pen, step: usize, t: f32, x0: f32, y0: f32, w: f32, h: f32, k: f3
             }
         }
         MODEL => orb(pen, cx, oy, r, Mood::Idle, t, 0.0, false, 0.0, 0.0),
+        KEY if plans => orb(pen, cx, oy, r, Mood::Idle, t, 0.0, false, 0.0, 0.0),
         KEY => {
             // A key goes into the field, and it is saved.
             orb(pen, cx, oy, r, Mood::Idle, t, 0.0, false, 0.0, 0.0);
@@ -423,7 +476,7 @@ fn scene(pen: &Pen, step: usize, t: f32, x0: f32, y0: f32, w: f32, h: f32, k: f3
             );
             orb(pen, cx, oy, r, Mood::Listening, t, 0.0, false, 0.0, 0.0);
             if t > click_at {
-                let rows = ["Live conversation", "Planner", "How to use Echo", "Check for updates", "Quit Echo"];
+                let rows = ["Live conversation", "Planner", "Check for updates", "Quit Echo"];
                 let (mx, my, mw) = (cx + 8.0 * k, oy + 8.0 * k, 190.0 * k);
                 let rh = 26.0 * k;
                 let mh = rh * rows.len() as f32 + 10.0 * k;
@@ -537,6 +590,41 @@ fn choices(pen: &Pen, s: &Setup, hover: Option<Hot>, x0: f32, y0: f32, w: f32, k
     Ok(())
 }
 
+/// How Echo plans: the API, or a model on this PC with what it takes from the card and the RAM.
+fn plans(pen: &Pen, s: &Setup, hover: Option<Hot>, x0: f32, y0: f32, w: f32, k: f32, hits: &mut Hits) -> Result<(), String> {
+    let p = Palette::new(true);
+    let (pad, gap) = (24.0 * k, 9.0 * k);
+    let (x, rw, rh) = (x0 + pad, w - 2.0 * pad, 56.0 * k);
+    let mut y = y0 + 128.0 * k;
+    let api = ("With an API key".to_string(), "Smartest. About 2.5 s a step, usually under 1 cent a task".to_string(), false);
+    let rows = std::iter::once(api).chain(s.local.iter().take(2).map(|l| (format!("On this PC · {}", l.name), plan_line(l), l.recommended)));
+    for (n, (name, line, best)) in rows.enumerate() {
+        let on = if n == 0 { s.plan.is_empty() } else { s.local[n - 1].id == s.plan };
+        let hot = hover == Some(Hot::Plan(n));
+        pen.shadow(x, y, rw, rh, 13.0 * k, k);
+        pen.round_rect(x, y, rw, rh, 13.0 * k, pen.solid(Rgba::hex(0x17181E, if on { 0.94 } else if hot { 0.74 } else { 0.62 })));
+        pen.round_rect_line(x, y, rw, rh, 13.0 * k, if on { p.canopy } else { white(0.18) }, if on { 2.0 } else { 1.0 } * k);
+        let (rx, ry) = (x + 22.0 * k, y + rh / 2.0);
+        pen.ring(rx, ry, 7.5 * k, if on { p.canopy } else { white(0.40) }, 1.6 * k);
+        if on {
+            pen.circle(rx, ry, 4.0 * k, pen.solid(p.canopy));
+        }
+        let (tx, tw) = (x + 42.0 * k, rw - 56.0 * k);
+        let nt = paint::text(&name, 14.5 * k, 650, tw, false)?;
+        pen.text(&nt, tx, y + 9.0 * k, pen.solid(white(0.97)));
+        if n > 0 {
+            let tag = if best && s.local.len() > 1 { "Best for your card · experimental" } else { "Experimental" };
+            let tt = paint::text(tag, 11.0 * k, 600, tw, false)?;
+            pen.text(&tt, x + rw - 14.0 * k - tt.width, y + 12.0 * k, pen.solid(if best { p.canopy_hi } else { white(0.50) }));
+        }
+        let lt = paint::text(&line, 12.0 * k, 400, tw, false)?;
+        pen.text(&lt, tx, y + 9.0 * k + nt.height + 2.0 * k, pen.solid(white(0.72)));
+        hits.push((Hot::Plan(n), (x, y, rw, rh)));
+        y += rh + gap;
+    }
+    Ok(())
+}
+
 fn draw(step: usize, s: &Setup, t: f32, hover: Option<Hot>, k: f32, pen: &Pen) -> Result<Hits, String> {
     let setup = s;
     let mg = MARGIN * k;
@@ -551,8 +639,14 @@ fn draw(step: usize, s: &Setup, t: f32, hover: Option<Hot>, k: f32, pen: &Pen) -
     if step == MODEL {
         choices(pen, setup, hover, mg + pad, mg + pad, pw - 2.0 * pad, k, &mut hits)?;
     }
-    let key_saved = step == KEY && setup.key;
-    let no_key = step == MENU && (!setup.key || setup.pct.is_some());
+    let choice = step == KEY && !setup.local.is_empty();
+    if choice {
+        plans(pen, setup, hover, mg + pad, mg + pad, pw - 2.0 * pad, k, &mut hits)?;
+    }
+    let on_pc = setup.local.iter().find(|l| l.id == setup.plan);
+    let key_saved = step == KEY && setup.key && !choice;
+    let can_plan = setup.key || on_pc.is_some();
+    let no_key = step == MENU && (!can_plan || setup.pct.is_some());
 
     // Close.
     let (cxx, cyy) = (mg + pw - 28.0 * k, mg + 28.0 * k);
@@ -567,11 +661,27 @@ fn draw(step: usize, s: &Setup, t: f32, hover: Option<Hot>, k: f32, pen: &Pen) -
     let tx = mg + 28.0 * k;
     let tw = pw - 56.0 * k;
     let mut y = mg + pad + SCENE_H * k + 20.0 * k;
-    let title = paint::text(if key_saved { "Your key is saved" } else { s.title }, 20.0 * k, 650, tw, false)?;
+    let title = paint::text(if key_saved { "Your key is saved" } else if choice { "Choose how Echo thinks" } else { s.title }, 20.0 * k, 650, tw, false)?;
     pen.text(&title, tx, y, pen.solid(white(0.97)));
     y += title.height + 6.0 * k;
+    let plan_note;
+    let no_plan;
     let body = if key_saved {
         "That's all Echo needs. You can change it any time in the menu."
+    } else if choice {
+        match (on_pc, setup.plan_state.as_str()) {
+            (Some(_), "downloading") => plan_note = format!("Downloading · {}%. Echo uses your key until it is done, if you have one.", setup.plan_pct),
+            (Some(_), "starting") => plan_note = "Loading it onto your card. This takes about half a minute.".into(),
+            (Some(_), "error") => plan_note = "It could not start. Pick it again to retry, or use an API key.".into(),
+            (Some(l), _) if l.note.is_empty() => plan_note = "No key needed: Echo plans on this PC.".into(),
+            (Some(l), _) => plan_note = format!("No key needed. {}", l.note),
+            (None, _) if setup.key => plan_note = format!("Your key is saved. A model on this PC is a {:.0} GB download, and free to use.", setup.local[0].download_gb),
+            (None, _) => plan_note = format!("Add your key now or later. Or run it all on this PC: free, slower, a {:.0} GB download.", setup.local[0].download_gb),
+        }
+        &plan_note
+    } else if step == KEY && !setup.why.is_empty() {
+        no_plan = format!("Echo plans with it; you can add it later. {}", setup.why);
+        &no_plan
     } else if no_key {
         "Live, the model, API keys, updates and more."
     } else {
@@ -588,9 +698,9 @@ fn draw(step: usize, s: &Setup, t: f32, hover: Option<Hot>, k: f32, pen: &Pen) -
         // They need the planner: without a key, the way to add one takes their place.
         // While the vision model is on its way there is nothing to click.
         let ready = setup.pct.is_none();
-        let words: Vec<String> = if setup.key && !ready {
+        let words: Vec<String> = if can_plan && !ready {
             vec!["You can try Echo when the download is done".into()]
-        } else if setup.key {
+        } else if can_plan {
             EXAMPLE_LABELS.iter().map(|l| format!("Try: {l}")).collect()
         } else {
             vec!["Add your API key to try Echo".into()]
@@ -603,13 +713,13 @@ fn draw(step: usize, s: &Setup, t: f32, hover: Option<Hot>, k: f32, pen: &Pen) -
         let cy = mg + pad + SCENE_H * k - eh - 18.0 * k;
         for (i, et) in labels.iter().enumerate() {
             let ew = et.width + 30.0 * k;
-            let what = if setup.key { Hot::Example(i) } else { Hot::AddKey };
+            let what = if can_plan { Hot::Example(i) } else { Hot::AddKey };
             let hot = hover == Some(what);
             pen.shadow(cx, cy, ew, eh, eh / 2.0, k);
             pen.round_rect(cx, cy, ew, eh, eh / 2.0, pen.solid(Rgba::hex(0xFFFFFF, if hot { 0.30 } else { 0.18 })));
             pen.round_rect_line(cx, cy, ew, eh, eh / 2.0, white(0.35), k);
             pen.text(et, cx + 15.0 * k, cy + (eh - et.height) / 2.0, pen.solid(white(1.0)));
-            if ready || !setup.key {
+            if ready || !can_plan {
                 hits.push((what, (cx, cy, ew, eh)));
             }
             cx += ew + gap;
@@ -629,7 +739,7 @@ fn draw(step: usize, s: &Setup, t: f32, hover: Option<Hot>, k: f32, pen: &Pen) -
         let t = paint::text(&format!("Getting ready · {pct}%"), 12.0 * k, 400, 160.0 * k, false)?;
         pen.text(&t, tx + (pages.len() as f32 * 16.0 + 8.0) * k, fy + 17.0 * k - t.height / 2.0, pen.solid(white(0.55)));
     }
-    let ask_key = step == KEY && !setup.key;
+    let ask_key = step == KEY && !can_plan;
     let next_text = if step == MENU { "Start using Echo" } else if ask_key { "Add later" } else { "Next" };
     let mut nx = mg + pw - 28.0 * k;
     if ask_key {
@@ -690,6 +800,19 @@ pub fn preview(dir: &std::path::Path) -> Result<(), String> {
     let k = 1.5;
     let at = [2.6, 2.6, 3.9, 2.6];
     let sample = Setup { known: true, choose: true, vram: 16, pct: Some(40), ..Default::default() };
+    // What a 16 GB card gets (installer/local_planners.json).
+    let both = vec![Local {
+        id: "qwen4".into(), name: "Qwen4 35B A3B".into(), card_gb: 12.6, ram_gb: 11.0, step_s: 1.5, recommended: true, download_gb: 24.3,
+        note: "Experimental: free and private, but less exact than an API key. Echo's live vision model is off while you use it.".into(), ..Default::default()
+    }];
+    for (n, plan, state) in [(1, "", ""), (2, "qwen4", "downloading"), (3, "qwen4", "ready")] {
+        let s0 = Setup { known: true, local: both.clone(), plan: plan.into(), plan_state: state.into(), plan_pct: 40, vram: 16, ..Default::default() };
+        SETUP.with(|s| *s.borrow_mut() = s0.clone());
+        let mut s = Surface::new_software(((W + 2.0 * MARGIN) * k) as i32, ((H + 2.0 * MARGIN) * k) as i32)?;
+        s.draw(|pen| draw(KEY, &s0, 2.6, None, k, pen).map(|_| ()))?;
+        paint::save_png(&s, &dir.join(format!("tour-plan-{n}.png")))?;
+    }
+    SETUP.with(|s| *s.borrow_mut() = Setup::default());
     for (i, t) in at.iter().enumerate().chain([(0, &7.6), (MENU, &2.7)]) {
         let sample = Setup { key: i == MENU && *t < 2.65, pct: sample.pct.filter(|_| i != MENU), ..sample.clone() };
         let mut s = Surface::new_software(((W + 2.0 * MARGIN) * k) as i32, ((H + 2.0 * MARGIN) * k) as i32)?;
@@ -730,6 +853,14 @@ fn choose(hot: Hot) {
             tell(if light { PICK_LIGHT } else { PICK_BEST });
         }
         Hot::AddKey => tell(ADD_KEY),
+        Hot::Plan(n) => {
+            tell(PLAN + n);
+            setup(|s| {
+                s.plan = n.checked_sub(1).and_then(|i| s.local.get(i)).map(|l| l.id.clone()).unwrap_or_default();
+                s.plan_state.clear();
+            });
+            paint_now();
+        }
         Hot::Example(i) => {
             close();
             tell(i);

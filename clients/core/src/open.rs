@@ -34,11 +34,63 @@ pub struct OpenRequest {
 pub struct OpenResult {
     pub kind: &'static str,
     pub opened_app: Option<String>,
+    /// Echo: what the planner should know about it (`observed.note`).
+    pub note: Option<&'static str>,
+}
+
+/// Echo: `OpenResult::note` for an address that is in front already.
+pub const ALREADY_OPEN: &str = "already open in front, not opened or loaded again";
+
+/// Echo: do two web addresses name the same page, as a browser's address bar writes them? It leaves
+/// out `https://`, `www.` and the last slash. The query and the fragment count: they are other pages.
+pub fn same_address(a: &str, b: &str) -> bool {
+    fn plain(s: &str) -> Option<String> {
+        let s = s.trim();
+        let lower = s.to_ascii_lowercase();
+        let from = ["https://", "http://"].iter().find(|p| lower.starts_with(**p)).map_or(0, |p| p.len());
+        let from = from + if lower[from..].starts_with("www.") { 4 } else { 0 };
+        let end = from + s[from..].find(['/', '?', '#']).unwrap_or(s.len() - from);
+        let (host, rest) = (&lower[from..end], &s[end..]);
+        // Words typed in the bar, a file or a page of the browser's own ("edge://...") are no web address.
+        let port_ok = host.rsplit_once(':').is_none_or(|(_, p)| !p.is_empty() && p.bytes().all(|c| c.is_ascii_digit()));
+        if host.is_empty() || s.contains(char::is_whitespace) || !port_ok {
+            return None;
+        }
+        // "/" before a query, and at the end: a.com/?q=1 is a.com?q=1. Any other path stays as it is.
+        let rest = match rest.strip_prefix('/') {
+            Some(r) if r.is_empty() || r.starts_with(['?', '#']) => r,
+            _ if rest.contains(['?', '#']) => rest,
+            _ => rest.strip_suffix('/').unwrap_or(rest),
+        };
+        Some(format!("{host}{rest}"))
+    }
+    plain(a).is_some_and(|x| plain(b) == Some(x))
 }
 
 pub const SCHEME_REFUSED: &str = "open_scheme_refused";
 pub const INVALID_URL: &str = "open_invalid_url";
 pub const NOT_FOUND: &str = "open_not_found";
+
+/// Echo: the user said no to Windows' own question ("Do you want to allow this app ...").
+pub const CANCELLED: &str = "open_cancelled: the user said no when Windows asked";
+
+/// Echo: open a thing the first way that works. A way gives None when there is none of its kind and
+/// Err when it did not work (a shortcut to a program that is gone): then the next one is tried. The
+/// first error is told only when nothing opened. After the user's own no, nothing else is tried.
+pub fn first_that_opens<T>(ways: &mut [&mut dyn FnMut() -> Result<Option<T>, String>]) -> Result<T, String> {
+    let mut failed = None;
+    for way in ways {
+        match way() {
+            Ok(Some(opened)) => return Ok(opened),
+            Ok(None) => {}
+            Err(e) if e == CANCELLED => return Err(e),
+            Err(e) => {
+                failed.get_or_insert(e);
+            }
+        }
+    }
+    Err(failed.unwrap_or_else(|| NOT_FOUND.into()))
+}
 
 /// `Ok(Some(url))` for a link to open, `Ok(None)` when `name` is no link
 /// (an app or folder name, or a drive path), `Err` for a refused one.
@@ -435,6 +487,51 @@ pub fn match_app(name: &str, apps: &[String]) -> Option<usize> {
         .map(|(i, _)| i)
 }
 
+/// Echo: the English names of the apps that come with Windows, and how their ids in the Start menu begin. The ids are the
+/// same in every language, the names are not: Calculator is "電卓" on a Japanese PC (issue #5).
+const BUILT_IN: &[(&str, &[&str])] = &[
+    ("calculator", &["microsoft.windowscalculator_"]),
+    ("notepad", &["microsoft.windowsnotepad_"]),
+    ("paint", &["microsoft.paint_"]),
+    ("settings", &["windows.immersivecontrolpanel_"]),
+    ("file explorer", &["microsoft.windows.explorer"]),
+    ("explorer", &["microsoft.windows.explorer"]),
+    ("control panel", &["microsoft.windows.controlpanel"]),
+    ("photos", &["microsoft.windows.photos_"]),
+    ("camera", &["microsoft.windowscamera_"]),
+    ("clock", &["microsoft.windowsalarms_"]),
+    ("alarms & clock", &["microsoft.windowsalarms_"]),
+    ("calendar", &["microsoft.windowscommunicationsapps_"]),
+    ("mail", &["microsoft.windowscommunicationsapps_", "microsoft.outlookforwindows_"]),
+    ("weather", &["microsoft.bingweather_"]),
+    ("snipping tool", &["microsoft.screensketch_"]),
+    ("sticky notes", &["microsoft.microsoftstickynotes_"]),
+    ("sound recorder", &["microsoft.windowssoundrecorder_"]),
+    ("voice recorder", &["microsoft.windowssoundrecorder_"]),
+    ("media player", &["microsoft.zunemusic_"]),
+    ("microsoft store", &["microsoft.windowsstore_"]),
+    ("store", &["microsoft.windowsstore_"]),
+    ("terminal", &["microsoft.windowsterminal_"]),
+    ("windows terminal", &["microsoft.windowsterminal_"]),
+    ("windows security", &["microsoft.sechealthui_"]),
+    ("phone link", &["microsoft.yourphone_"]),
+    ("remote desktop connection", &["microsoft.windows.remotedesktop"]),
+];
+
+/// `match_app` for the Start menu, whose entries have an id too: the exact name first, then an app of Windows itself
+/// by its English name, then the looser rules (which would take "LibreOffice Calc" and the like before it).
+pub fn match_start_app(name: &str, names: &[String], ids: &[String]) -> Option<usize> {
+    let want = norm(name);
+    if let Some(i) = names.iter().position(|n| norm(n) == want) {
+        return Some(i);
+    }
+    let starts = BUILT_IN.iter().find(|(n, _)| *n == want).map_or(&[][..], |(_, starts)| *starts);
+    starts
+        .iter()
+        .find_map(|s| ids.iter().position(|id| id.to_lowercase().starts_with(s)))
+        .or_else(|| match_app(name, names))
+}
+
 /// Is `exe` (a file name or path) a web browser a link may open in?
 pub fn is_browser(exe: &str) -> bool {
     let file = exe.rsplit(['\\', '/']).next().unwrap_or(exe).to_lowercase();
@@ -453,6 +550,63 @@ pub fn is_browser(exe: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_way_that_fails_leaves_it_to_the_next_one() {
+        type Way = Result<Option<&'static str>, String>;
+        fn run(ways: &[Way]) -> (Result<&'static str, String>, usize) {
+            let tried = std::cell::Cell::new(0);
+            let mut calls: Vec<Box<dyn FnMut() -> Way + '_>> = ways
+                .iter()
+                .map(|w| {
+                    let tried = &tried;
+                    Box::new(move || {
+                        tried.set(tried.get() + 1);
+                        w.clone()
+                    }) as Box<dyn FnMut() -> Way>
+                })
+                .collect();
+            let mut ways: Vec<&mut dyn FnMut() -> Way> = calls.iter_mut().map(|c| c.as_mut() as _).collect();
+            let got = first_that_opens(&mut ways);
+            (got, tried.get())
+        }
+        let bad = |s: &str| -> Way { Err(s.into()) };
+        // "open WhatsApp": a shortcut to a removed program, then the website.
+        assert_eq!(run(&[Ok(None), bad("code 5"), Ok(Some("web"))]), (Ok("web"), 3));
+        assert_eq!(run(&[Ok(Some("app")), Ok(Some("web"))]), (Ok("app"), 1), "only one is opened");
+        assert_eq!(run(&[bad("code 5"), Ok(None), bad("code 2")]), (Err("code 5".into()), 3));
+        assert_eq!(run(&[Ok(None), Ok(None)]), (Err(NOT_FOUND.into()), 2));
+        assert_eq!(run(&[bad(CANCELLED), Ok(Some("web"))]), (Err(CANCELLED.into()), 1), "a no is a no");
+    }
+
+    #[test]
+    fn the_same_page_is_known_by_its_address() {
+        for (a, b) in [
+            ("https://web.whatsapp.com", "https://web.whatsapp.com/"),
+            ("http://localhost:8979/form", "localhost:8979/form"),
+            ("https://www.Example.com/Shop/", "example.com/Shop"),
+            ("https://example.com/?q=1", "example.com?q=1"),
+            ("https://example.com/a?x=1#top", "https://www.example.com/a?x=1#top"),
+        ] {
+            assert!(same_address(a, b), "{a} {b}");
+        }
+        for (a, b) in [
+            ("https://example.com/a", "example.com/A"),
+            ("https://example.com/a?x=1", "example.com/a"),
+            ("https://example.com/a?x=1/", "example.com/a?x=1"),
+            ("https://example.com/a#b", "example.com/a"),
+            ("https://example.com/a", "example.com/a/b"),
+            ("https://example.com", "mail.example.com"),
+            ("http://localhost:8979", "localhost:8978"),
+            ("https://example.com", ""),
+            ("", ""),
+            ("https://", "https://"),
+            ("chrome://settings", "chrome://settings"),
+            ("cheap flights", "cheap flights"),
+        ] {
+            assert!(!same_address(a, b), "{a} {b}");
+        }
+    }
 
     #[test]
     fn documents_and_file_in_app() {
@@ -608,6 +762,28 @@ mod tests {
         assert_eq!(pick("word"), Some("Word"));
         assert_eq!(pick("photoshop"), None);
         assert_eq!(pick(""), None);
+    }
+
+    #[test]
+    fn an_app_of_windows_is_found_by_its_english_name_in_any_language() {
+        let list = [
+            ("LibreOffice Calc", "LibreOffice.Calc"),
+            ("電卓", "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App"),
+            ("メモ帳", "Microsoft.WindowsNotepad_8wekyb3d8bbwe!App"),
+            ("設定", "windows.immersivecontrolpanel_cw5n1h2txyewy!microsoft.windows.immersivecontrolpanel"),
+            ("My Calculator Pro", "Someone.Else_1!App"),
+        ];
+        let names: Vec<String> = list.iter().map(|a| a.0.to_string()).collect();
+        let ids: Vec<String> = list.iter().map(|a| a.1.to_string()).collect();
+        for (name, at) in [("Calculator", 1), ("電卓", 1), ("notepad", 2), ("Settings", 3), ("calc", 0), ("my calculator pro", 4)] {
+            assert_eq!(match_start_app(name, &names, &ids), Some(at), "{name}");
+        }
+        assert_eq!(match_start_app("Paint", &names, &ids), None);
+        assert_eq!(match_start_app("", &names, &ids), None);
+        // An app with exactly that name comes first.
+        let own = ["Calculator".to_string(), "電卓".to_string()];
+        let own_ids = ["Other.App!x".to_string(), ids[1].clone()];
+        assert_eq!(match_start_app("calculator", &own, &own_ids), Some(0));
     }
 
     #[test]

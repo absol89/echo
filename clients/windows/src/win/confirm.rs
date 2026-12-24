@@ -8,7 +8,7 @@
 //! SendInput tag) is ignored, so the agent can never approve its own line;
 //! and the window is excluded from screen capture, so the model never sees
 //! it. Each pill runs its own thread and message loop; the session polls
-//! the answer and can close it (answered on the phone, or Esc twice).
+//! the answer and can close it (answered elsewhere, or Esc twice).
 
 use std::cell::RefCell;
 use std::sync::atomic::Ordering;
@@ -793,7 +793,7 @@ mod tests {
         assert_eq!(wait_answer(&mut q, 2.0), Some(ConfirmAnswer::Denied));
     }
 
-    /// Closed from elsewhere (the phone answered): no answer of its own,
+    /// Closed from elsewhere: no answer of its own,
     /// and the window goes away.
     #[test]
     fn a_real_dialog_closes_when_answered_elsewhere() {

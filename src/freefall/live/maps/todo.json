@@ -1,0 +1,615 @@
+{
+ "format": 1,
+ "app": "todo",
+ "exe": [
+  "todo"
+ ],
+ "sends_with_enter": false,
+ "name": "Microsoft To Do",
+ "docs_version": "Microsoft support pages for the Windows app, read 2026-12-22 (they name no version; natural dates need 2.66 or newer)",
+ "note": "Tasks are kept in the Microsoft account and also show in Outlook. The task details are a pane at the right. Shared lists are seen by others at once. Sharing a list, assigning to people and accounts are left to the user.",
+ "seen_version": null,
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "field Add a task|button Add a task",
+    "item My Day|link My Day",
+    "item Planned|link Planned",
+    "button New list|button New List"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "details": {
+   "kind": "page",
+   "mark": [
+    "button Remind me",
+    "button Add due date",
+    "button Repeat",
+    "field Add step|button Add step"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "list_menu": {
+   "kind": "menu",
+   "mark": [
+    "item Sort by",
+    "item Delete list"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "A new task is written in Add a task and saved with enter; it goes into the list that is open.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+n puts the cursor in the field for a new task, ctrl+f in the search, ctrl+l makes a new list.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+d completes the marked task and ctrl+t puts it into My Day: mark the right one first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+r fetches changes from other devices at once; it also happens by itself every few seconds.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 makes the list of lists at the left narrow.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The circle before a task completes it; a click on its name opens the details at the right.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The name of a task is changed in its details by clicking it.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several tasks are marked with shift and clicks; a right click then has the commands for all of them.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When a right click shows nothing, context menus are turned off in To Do's own settings.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The bin at the bottom right deletes the task; completing it is nearly always better.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A deleted task can be brought back only in Outlook, from Deleted Items with Move, Other Folder, Tasks.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Date, time and rhythm may be written with the task: Pay rent every month, Call Ana tomorrow 5pm.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "These words are coloured when they are understood; backspace on a coloured word makes it plain text.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dates in words are understood only in English and only in a new task, not when a name is changed later.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A day alone sets the due date; a day with a time sets a reminder.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add due date says when it must be done and gives no signal; Remind me is what makes Windows show a notice.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Repeat has daily, weekdays, weekly, monthly, yearly and a custom rhythm.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Planned shows all tasks with a date from every list, sorted by day.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "My Day is empty again every night; tasks that were not done are not lost, they stay in their own lists.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A task written in My Day itself is kept in the list Tasks.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The light bulb at the top of My Day suggests tasks, among them those left over from yesterday.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add to My Day shows a task there as well; it is the same task, not a copy.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New list at the bottom left makes a list without a name: write the name at once.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The sign beside New list makes a group; lists are dragged into it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ungroup lists takes only the group away, the lists stay.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An emoji at the start of a list's name becomes its picture at the left.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The three dots at the top right of a list have sorting, colours and Delete list with all its tasks.",
+   "screen": "list_menu",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A deleted list can be brought back only from Deleted Items in Outlook.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Steps are small parts of a task; under its name shows how many are done.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The star marks a task as important; Important shows all of them from every list.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A word with # in a task's name, such as #work, is a tag; a click on it shows everything with that tag.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pick a category uses the same colours as Outlook.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add a file takes any kind, up to 25 MB for one task.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging changes the order of tasks only while no sorting is on.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right click has Move tasks to for other lists; assigned people are taken off by moving.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sort by has Importance, Due date, Added to My Day, Alphabetically and Creation date.",
+   "screen": "list_menu",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The search looks in tasks, steps, notes and tags of all lists.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Flagged email shows mails with a flag in Outlook as tasks; Open in Outlook in the details shows the mail.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Lists such as Planned or Flagged email that are missing were turned off in To Do's settings, under Smart lists.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a shared list @ and a name while writing a task gives it to that person.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Lists look empty when another account is used: click the name at the top left to see which one is on.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Outlook shows the same tasks, but start dates and percent done from Outlook do not show here.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dark look is in To Do's own settings and can follow Windows.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "add_task": {
+   "does": "Adds a task to the open list",
+   "args": [
+    "task"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait 1",
+    "type \"{task}\"",
+    "wait 1",
+    "press enter",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "note": "Words such as tomorrow 5pm become a reminder in English. Weak check: the task must show in the list, not in the field.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_tasks": {
+   "does": "Searches all lists",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "app": "todo"
+   },
+   "changes": "none",
+   "note": "Read the results.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_list": {
+   "does": "Opens a list at the left",
+   "args": [
+    "list"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"{list}\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Also My Day, Important, Planned and Tasks. Weak check: the heading must be the name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "sync_now": {
+   "does": "Fetches changes from other devices",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+r",
+    "wait 5",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_list": {
+   "does": "Makes a new list and gives it a name",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+l",
+    "wait 2",
+    "type \"{name}\"",
+    "press enter",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "note": "Weak check: the new name must show at the left and as the heading.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Be reminded of something",
+   "needs": "what, day and time",
+   "steps": [
+    {
+     "do": "Open the list it belongs to",
+     "check": "its name is the heading"
+    },
+    {
+     "do": "Press ctrl+n",
+     "check": "the cursor is in Add a task"
+    },
+    {
+     "do": "Write it with day and time, for example Call the bank tomorrow 10am",
+     "check": "day and time are coloured"
+    },
+    {
+     "do": "If nothing gets coloured, write only the task and press enter",
+     "check": "the task shows"
+    },
+    {
+     "do": "Then open it and choose Remind me and a time",
+     "check": "the details show day and time"
+    },
+    {
+     "do": "Look under the task's name in the list",
+     "check": "a bell and the time show"
+    }
+   ],
+   "usual_mistake": "Setting only a due date, which gives no signal.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a list for shopping or packing",
+   "needs": "name and things",
+   "steps": [
+    {
+     "do": "Press ctrl+l",
+     "check": "a new list without a name opens"
+    },
+    {
+     "do": "Write the name and press enter",
+     "check": "the name is the heading"
+    },
+    {
+     "do": "Press ctrl+n",
+     "check": "the cursor is in Add a task"
+    },
+    {
+     "do": "Write each thing and press enter after it",
+     "check": "each has a line"
+    },
+    {
+     "do": "Count the lines",
+     "check": "all are there"
+    },
+    {
+     "do": "Click the circle of a thing that is bought",
+     "check": "it moves to the completed ones"
+    }
+   ],
+   "usual_mistake": "Writing all things into one task.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Plan the day",
+   "needs": "nothing",
+   "steps": [
+    {
+     "do": "Open My Day",
+     "check": "today's date shows"
+    },
+    {
+     "do": "Click the light bulb",
+     "check": "suggestions show at the right"
+    },
+    {
+     "do": "Add with the plus sign those for today",
+     "check": "they show in My Day"
+    },
+    {
+     "do": "Write new ones in Add a task",
+     "check": "they are there too"
+    },
+    {
+     "do": "Drag the most important to the top or give it the star",
+     "check": "it is the first"
+    },
+    {
+     "do": "Complete each with its circle",
+     "check": "it goes to the completed ones"
+    }
+   ],
+   "usual_mistake": "Thinking that tasks were deleted when My Day is empty in the morning.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Break a big task into steps",
+   "needs": "the task and its parts",
+   "steps": [
+    {
+     "do": "Open the list and click the task's name",
+     "check": "details open at the right"
+    },
+    {
+     "do": "Click Add step",
+     "check": "a field opens"
+    },
+    {
+     "do": "Write the first part and press enter",
+     "check": "it has a circle of its own"
+    },
+    {
+     "do": "Go on with the others",
+     "check": "all show in order"
+    },
+    {
+     "do": "Add a due date for the whole task",
+     "check": "it shows under the name"
+    },
+    {
+     "do": "Look at the list",
+     "check": "under the task stands 0 of the number of steps"
+    }
+   ],
+   "usual_mistake": "Looking for dates for single steps: they have none.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make something repeat",
+   "needs": "task and rhythm",
+   "steps": [
+    {
+     "do": "Click the task's name",
+     "check": "details open"
+    },
+    {
+     "do": "Choose Repeat",
+     "check": "daily, weekly and more show"
+    },
+    {
+     "do": "Choose the rhythm or Custom",
+     "check": "it shows in the details"
+    },
+    {
+     "do": "Look at the due date",
+     "check": "it is the first day wanted"
+    },
+    {
+     "do": "Close the details",
+     "check": "the sign for repeating shows under the name"
+    },
+    {
+     "do": "Complete it once",
+     "check": "a new one for the next date shows"
+    }
+   ],
+   "usual_mistake": "Making the same task by hand for every week.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Move tasks to another list",
+   "needs": "which ones and where",
+   "steps": [
+    {
+     "do": "Open the list with them",
+     "check": "all show"
+    },
+    {
+     "do": "Click the first and then the last with shift held",
+     "check": "all between are marked"
+    },
+    {
+     "do": "Right click one of them",
+     "check": "a menu opens"
+    },
+    {
+     "do": "Choose Move tasks to and the list",
+     "check": "they are gone from here"
+    },
+    {
+     "do": "Open the other list",
+     "check": "all of them are there"
+    }
+   ],
+   "usual_mistake": "A right click that shows nothing: turn on context menus in To Do's settings.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

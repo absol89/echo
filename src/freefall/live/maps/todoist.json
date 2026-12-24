@@ -1,0 +1,721 @@
+{
+ "format": 1,
+ "app": "todoist",
+ "exe": [
+  "todoist"
+ ],
+ "site": [
+  "app.todoist.com"
+ ],
+ "sends_with_enter": false,
+ "name": "Todoist (Windows app and browser)",
+ "docs_version": "Todoist help pages last changed 10 to 22 December 2026, read 2026-12-22 (the app has no version number in them)",
+ "note": "The Windows app and the site look and work alike. Single letters are commands while no field is open: look that nothing is being written before pressing one, and that a field is open before typing. In shared projects others see and are told about changes.",
+ "seen_version": null,
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button Add task",
+    "button Search|link Search",
+    "link Today|item Today|button Today",
+    "link Upcoming|item Upcoming|button Upcoming"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "filters": {
+   "kind": "page",
+   "mark": [
+    "text Filters & Labels",
+    "text Filters",
+    "text Labels"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_filter": {
+   "kind": "dialog",
+   "mark": [
+    "window Add filter|text Add filter",
+    "button Add"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "display": {
+   "kind": "menu",
+   "mark": [
+    "text Completed tasks",
+    "text Grouping",
+    "text Sorting"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "link Filters & Labels"
+   ],
+   "to": "filters",
+   "names": {
+    "en": [
+     "Filters & Labels"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Display"
+   ],
+   "to": "display",
+   "names": {
+    "en": [
+     "Display"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Letters act at once when no field is open: q new task, a task at the end of the list, m side bar, h home, / search.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two keys one after the other change the view: g then i Inbox, g then t Today, g then u Upcoming, g then v filters and labels.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+k opens Quick Find: a few letters of a project, view or label and enter go there.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Up and down mark a task; then t sets its date, y or 1 to 4 the priority, l a label, v moves it, c writes a comment, e completes it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "e completes the marked task without a question: look which one is marked before.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+e changes the marked task, ctrl+enter saves it, escape leaves without saving.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+z takes back only while the message with Undo is still on the screen.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While a new task is written, enter saves it and starts the next one; escape ends.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+t takes the date away from the marked task.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Windows app has keys that work in every program: ctrl+space opens Quick Add, win+alt+s shows or hides Todoist.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+space may be taken by another program; the keys can be changed in Todoist's settings.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+delete deletes the marked task for all; completing it is nearly always what is meant.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the task name write everything in one line: Call Ana tomorrow 4pm p1 @phone #Work.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the task name # is the project, / after it the section, @ a label, + a person in a shared project, ! a reminder.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "p1 is the highest priority; p4 is no priority.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A deadline goes in curly brackets, for example {march 30}; the date without brackets says when to do it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Words that are taken as a date get coloured; a click on such a word makes it plain text again.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new name after # or @ makes a new project or label: choose from the list that opens to avoid doubles.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The description is under the name: press down or the plus sign in Quick Add.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Repeating: every monday, every 2 weeks, every last workday at 3pm, every 15 jan, every day until 20 may.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "\"every\" counts from the planned date, \"every!\" from the day the task was completed.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A repeating task that is completed does not go away: it moves to its next date.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only one \"every\" for each task; different times on different days need two tasks.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To begin later write it with starting, for example every 2 weeks starting 3 January.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click on the circle completes a task; a click on its name opens it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Inbox holds tasks without a project.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new project is made with the plus sign beside My Projects; the free plan has at most 5 active ones.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A pasted list becomes many tasks: paste it in the name of a new task and choose Add X tasks.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several tasks: ctrl and clicks, or shift for a range; a bar then changes date, project or labels of all, its three dots the priority.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Duplicate in the three dots of a task copies it with its open sub-tasks but without comments.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Display at the top right changes the layout: list, board, table or calendar; the calendar needs a paid plan.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a shared project a new layout is seen by everybody, sorting and grouping only by the user.",
+   "screen": "display",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When tasks seem to be missing look in Display for a filter or grouping that is still on.",
+   "screen": "display",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Completed tasks in Display shows what is done; a click on its circle there opens the task again.",
+   "screen": "display",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Search finds tasks, projects, comments and labels; for done tasks scroll down and click Search completed tasks.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Archived projects are never found by the search.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filters are saved questions: today & p1, (today | overdue) & #Work, no date, @email, search: meeting.",
+   "screen": "filters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a filter & is and, | is or, ! is not, a comma makes separate lists.",
+   "screen": "filters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filters are read in the language of the app; with English use today, overdue and no date.",
+   "screen": "filters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A project name with a space needs a backslash before the space in a filter: #Shopping\\ list.",
+   "screen": "filters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After a project gets a new name, filters with the old one stop working.",
+   "screen": "filters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filter Assist writes a filter from a description in English or Spanish.",
+   "screen": "filters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A task with a date but no time gives no automatic reminder; add a time or a reminder of its own.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Addresses for the Windows app: todoist://today, todoist://inbox, todoist://upcoming, todoist://filters-labels.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "todoist://search?query=milk searches; todoist://openquickadd?content=Buy%20milk opens Quick Add filled in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For many tasks at once the makers' API is faster than the window; it needs a token that only the user may handle.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With no field open, o then t opens the theme settings (light or dark).",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://www.todoist.com/help/articles/use-keyboard-shortcuts-in-todoist-Wyovn2"
+  }
+ ],
+ "programs": {
+  "go_to_view": {
+   "does": "Goes to a project, label or view such as Today",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+k",
+    "wait 2",
+    "type \"{name}\"",
+    "wait 2",
+    "press enter",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Weak check: the heading must be the wanted name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_task": {
+   "does": "Writes a new task in Quick Add without saving it",
+   "args": [
+    "task"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press escape",
+    "press q",
+    "wait 2",
+    "type \"{task}\"",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "see": "Add task"
+   },
+   "changes": "none",
+   "note": "The one line may hold date, #project, @label and p1. Read what was understood, then enter saves it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search": {
+   "does": "Searches tasks and projects",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+k",
+    "wait 2",
+    "type \"{text}\"",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "Top",
+     "Tasks",
+     "Projects"
+    ]
+   },
+   "changes": "none",
+   "note": "escape closes it again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_filters": {
+   "does": "Shows filters and labels",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Filters & Labels\"",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "screen": "filters"
+   },
+   "changes": "none",
+   "note": "May be hidden in the side bar; then use go_to_view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_display": {
+   "does": "Opens the choices for layout, sorting and done tasks",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Display\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "display"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Add a task with date, project and priority",
+   "needs": "what, when, and project if wanted",
+   "steps": [
+    {
+     "do": "Close any open field with escape",
+     "check": "only the list shows"
+    },
+    {
+     "do": "Press q",
+     "check": "Quick Add opens"
+    },
+    {
+     "do": "Write it in one line, for example Pay rent every 1st #Home p1",
+     "check": "date, project and priority are coloured"
+    },
+    {
+     "do": "Look at each coloured part",
+     "check": "it is what was meant"
+    },
+    {
+     "do": "Click a word that should not be a date",
+     "check": "it is plain again"
+    },
+    {
+     "do": "Press enter",
+     "check": "the task is saved and the field is empty"
+    },
+    {
+     "do": "Press escape and open the project",
+     "check": "the task shows with its date"
+    }
+   ],
+   "usual_mistake": "Typing q or the text while another field is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Plan the day",
+   "needs": "nothing",
+   "steps": [
+    {
+     "do": "Go to Today",
+     "check": "overdue tasks and those of today show"
+    },
+    {
+     "do": "Open each overdue one with t and give it a new day, or complete it",
+     "check": "the overdue part is empty"
+    },
+    {
+     "do": "Mark the most important ones and press 1",
+     "check": "they have the colour of priority 1"
+    },
+    {
+     "do": "Move what is too much to another day",
+     "check": "the list is short enough"
+    },
+    {
+     "do": "Add missing tasks with q",
+     "check": "they show under today"
+    },
+    {
+     "do": "Sort by priority in Display if wanted",
+     "check": "the important ones are on top"
+    }
+   ],
+   "usual_mistake": "Completing old tasks only to be rid of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a repeating task",
+   "needs": "what and how often",
+   "steps": [
+    {
+     "do": "Open Quick Add",
+     "check": "the field is empty"
+    },
+    {
+     "do": "Write the task and the rhythm, for example Water plants every 3 days",
+     "check": "the rhythm is coloured"
+    },
+    {
+     "do": "If the next time should count from the day it was done write every!",
+     "check": "it is still coloured"
+    },
+    {
+     "do": "Press enter",
+     "check": "the task shows its next date"
+    },
+    {
+     "do": "Complete it the first time",
+     "check": "it moves to the next date and stays in the list"
+    }
+   ],
+   "usual_mistake": "Thinking that it was not completed because it is still there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn a list into tasks",
+   "needs": "the list as text and the project",
+   "steps": [
+    {
+     "do": "Copy the list with one thing in each line",
+     "check": "it is in the clipboard"
+    },
+    {
+     "do": "Open the project",
+     "check": "its name is the heading"
+    },
+    {
+     "do": "Press a for a new task",
+     "check": "a field opens in this project"
+    },
+    {
+     "do": "Paste",
+     "check": "a question with the number of tasks shows"
+    },
+    {
+     "do": "Compare the number with the list and choose to add that many",
+     "check": "all tasks show"
+    },
+    {
+     "do": "Press escape",
+     "check": "the field is closed"
+    }
+   ],
+   "usual_mistake": "Choosing to add 1 task, which puts the whole list in one name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a view of just the tasks that matter",
+   "needs": "what should show",
+   "steps": [
+    {
+     "do": "Open Filters & Labels",
+     "check": "both lists show"
+    },
+    {
+     "do": "Click the plus sign beside Filters",
+     "check": "Add filter opens"
+    },
+    {
+     "do": "Give it a name",
+     "check": "the name shows"
+    },
+    {
+     "do": "Write the question, for example (today | overdue) & #Work",
+     "check": "no error shows"
+    },
+    {
+     "do": "Click Add",
+     "check": "the filter is in the list"
+    },
+    {
+     "do": "Open it",
+     "check": "only fitting tasks show"
+    }
+   ],
+   "usual_mistake": "Using \"and\" and \"or\" as words instead of & and |.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Move several tasks to another project or day",
+   "needs": "which tasks and where",
+   "steps": [
+    {
+     "do": "Open the project with them",
+     "check": "all show"
+    },
+    {
+     "do": "Click the first with ctrl held and then the others",
+     "check": "a bar shows how many are marked"
+    },
+    {
+     "do": "Compare the number",
+     "check": "it is right"
+    },
+    {
+     "do": "Choose the project or the date in the bar",
+     "check": "the choice opens"
+    },
+    {
+     "do": "Pick the right one",
+     "check": "the tasks are gone from here or have the new date"
+    },
+    {
+     "do": "Open the other project",
+     "check": "they are all there"
+    }
+   ],
+   "usual_mistake": "Choosing Delete in the bar instead of the project or date.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find a task that was already done",
+   "needs": "a word of its name",
+   "steps": [
+    {
+     "do": "Press /",
+     "check": "the search opens"
+    },
+    {
+     "do": "Write whole words from the name",
+     "check": "open tasks show"
+    },
+    {
+     "do": "Scroll down and click Search completed tasks",
+     "check": "done ones show too"
+    },
+    {
+     "do": "Open the right one",
+     "check": "its date of completion shows"
+    },
+    {
+     "do": "To do it again click its circle",
+     "check": "it is back in its project"
+    }
+   ],
+   "usual_mistake": "Writing only a part of a word: done tasks are found by whole words.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

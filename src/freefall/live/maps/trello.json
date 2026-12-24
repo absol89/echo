@@ -1,0 +1,615 @@
+{
+ "format": 1,
+ "app": "trello",
+ "site": ["trello.com"],
+ "name": "Trello",
+ "seen_version": null,
+ "docs_version": "Trello on the web and the desktop app for Windows, help pages read 2026-12-22 (no version number)",
+ "note": "Single letters act at once on the card under the mouse, so text must never be typed without a cursor in a box. Boards are often shared: others see each change. Inviting, commenting and deleting are left to the user.",
+ "screens": {
+  "board": {
+   "kind": "main",
+   "mark": [
+    "button Add another list",
+    "button Add a card",
+    "button Create"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "card": {
+   "kind": "dialog",
+   "mark": [
+    "button Checklist",
+    "button Dates",
+    "text Description"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "Letters are commands when no box has the cursor; text typed then can change, open or archive cards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "c archives the card under the mouse; it can be brought back from Archived items.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Commands such as t, d, c and n act on the card under the mouse, not on the one last clicked.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "b opens the list of boards; write the first letters of a name and press enter.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f opens the filter of the board, q shows only the user's cards and x takes all filters away.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If cards are missing, a filter may be on: it stays even after closing and signing out.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An asterisk as the filter's keyword shows the number of all cards on the board.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "n makes a new card right below the card under the mouse.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "t changes the title of a card and d opens its date.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "j and k or the arrow keys go to the next and the previous card.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "r repeats the last action, z undoes it and shift+z does it again.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "z cannot bring back what was deleted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+? shows the list of shortcuts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shortcuts can be switched off in the account's settings under Accessibility; then letters do nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add a card is at the bottom of each list: write the name and press enter.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add another list makes a list at the right end of the board.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new board can be seen by the whole Workspace at first; choose Private before making it if not. Workspace admins may still see it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Archived cards are kept without limit; they are in the board's menu under More, Archived items.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A card can be deleted only after it was archived, and then it is gone for good.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A checklist or one of its items that is deleted cannot be brought back.",
+   "screen": "card",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dates holds both the due date and, with its own tick box, a start date.",
+   "screen": "card",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A yellow date is due within a day, a red one is just overdue, a pink one more than a day overdue.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A tick in the circle on a card marks it as complete; this is not the same as archiving.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several lines pasted into Add an item become one item for each line.",
+   "screen": "card",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The search at the top looks at all boards; the filter only at the open one.",
+   "screen": "board",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "board:, list: and label: narrow a search, for example list:Done.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "due:week finds cards for the next 7 days and due:overdue late ones; due:14 means 14 days.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "@me finds the user's own cards and a minus before a word such as -has:members means without.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "created: and edited: take day, week, month or a number of days.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "is:open leaves archived cards out and has:attachments finds cards with files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "sort:due, sort:created or sort:edited at the end puts the results in order.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Every board can be saved as JSON; a CSV file for spreadsheets needs a Premium Workspace.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The CSV leaves out archived cards and comments.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A saved JSON or CSV cannot be read back into Trello to make a board.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Descriptions take Markdown, for example two stars around bold words.",
+   "screen": "card",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the desktop app ctrl+alt+space adds a card from anywhere and ctrl+alt+t brings Trello to the front.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the desktop app ctrl+shift+b shows all boards, ctrl+shift+m the user's cards and ctrl+1 the first starred board.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the desktop app ctrl+alt+c copies the address of the open board or card.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The desktop app needs internet; nothing is kept for later without it.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_trello": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://trello.com\"",
+    "wait 8",
+    "read"
+   ],
+   "after": {
+    "window": "Trello"
+   },
+   "changes": "none",
+   "note": "If a sign-in page shows, only the user signs in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_card_search": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://trello.com/search\"",
+    "wait 8",
+    "read"
+   ],
+   "after": {
+    "window": "Trello"
+   },
+   "changes": "none",
+   "note": "A page with a search field for all boards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_board": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "window": "Trello"
+   },
+   "lines": [
+    "press b",
+    "wait 1",
+    "type \"{name}\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "note": "No text box may have the cursor. Stops at the list so that the right board can be chosen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "filter_cards": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "window": "Trello"
+   },
+   "lines": [
+    "press f",
+    "wait 1",
+    "type \"{text}\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "note": "A board must be open and no text box have the cursor. The filter stays until it is cleared.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_my_cards": {
+   "args": [],
+   "needs": {
+    "window": "Trello"
+   },
+   "lines": [
+    "press q",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "window": "Trello"
+   },
+   "changes": "none",
+   "note": "A filter: clear it afterwards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "clear_filters": {
+   "args": [],
+   "needs": {
+    "window": "Trello"
+   },
+   "lines": [
+    "press x",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "window": "Trello"
+   },
+   "changes": "none",
+   "note": "No text box may have the cursor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "undo_last": {
+   "args": [],
+   "needs": {
+    "window": "Trello"
+   },
+   "lines": [
+    "press z",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "Trello"
+   },
+   "changes": "document",
+   "note": "Does not bring back deleted things.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_shortcuts": {
+   "args": [],
+   "needs": {
+    "window": "Trello"
+   },
+   "lines": [
+    "press shift+?",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "Trello"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Add cards from a list of tasks",
+   "needs": "the board, the list and the tasks",
+   "steps": [
+    {
+     "do": "Open the board and read its name",
+     "check": "it is the right one"
+    },
+    {
+     "do": "Find the list and click Add a card at its bottom",
+     "check": "a box for the name shows"
+    },
+    {
+     "do": "Write the first task and press enter",
+     "check": "the card shows"
+    },
+    {
+     "do": "Write the next one in the box; click it again if it has closed",
+     "check": "each task is one card"
+    },
+    {
+     "do": "Press escape at the end",
+     "check": "no box is open"
+    },
+    {
+     "do": "Count the new cards",
+     "check": "the number is the same as in the list of tasks"
+    }
+   ],
+   "usual_mistake": "Writing without a cursor in the box: letters then act on other cards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Set up a new board",
+   "needs": "its name, the lists, and who may see it",
+   "steps": [
+    {
+     "do": "Click Create and then Create Board",
+     "check": "a small window opens"
+    },
+    {
+     "do": "Write the title and choose the Workspace",
+     "check": "both are right"
+    },
+    {
+     "do": "Set who can see it to Private unless the user says something else",
+     "check": "Private shows"
+    },
+    {
+     "do": "Make the board",
+     "check": "an empty board opens"
+    },
+    {
+     "do": "Click Add another list and write the name of each list",
+     "check": "all lists are in the right order"
+    },
+    {
+     "do": "Read the names",
+     "check": "they are what the user said"
+    }
+   ],
+   "usual_mistake": "Leaving it visible to the whole Workspace.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Fill a card with description, steps and a date",
+   "needs": "the card and its details",
+   "steps": [
+    {
+     "do": "Click the card",
+     "check": "it opens with its title at the top"
+    },
+    {
+     "do": "Click the description, write it and save",
+     "check": "the text shows"
+    },
+    {
+     "do": "Click Checklist, write a title and Add",
+     "check": "an empty checklist shows"
+    },
+    {
+     "do": "Paste the steps, one on each line, in Add an item and press enter",
+     "check": "each step has its own box"
+    },
+    {
+     "do": "Click Dates, choose the day and save",
+     "check": "the date shows on the card"
+    },
+    {
+     "do": "Close the card",
+     "check": "the board shows date and number of steps"
+    }
+   ],
+   "usual_mistake": "Pasting the steps into the description, where they cannot be ticked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out what is due",
+   "needs": "for how many days",
+   "steps": [
+    {
+     "do": "Open trello.com/search",
+     "check": "a search field shows"
+    },
+    {
+     "do": "Write @me due:week is:open sort:due",
+     "check": "cards for the next 7 days show"
+    },
+    {
+     "do": "Write @me due:overdue is:open",
+     "check": "late cards show"
+    },
+    {
+     "do": "Read name, board and date of each to the user",
+     "check": "no card is missing"
+    },
+    {
+     "do": "Ask before changing a date",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Looking at one board only, or with a filter still on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring back an archived card",
+   "needs": "its name or a word",
+   "steps": [
+    {
+     "do": "Open the board's menu, More, Archived items",
+     "check": "a list with a search field shows"
+    },
+    {
+     "do": "Write a word from its name",
+     "check": "the card shows"
+    },
+    {
+     "do": "Click Restore",
+     "check": "it is gone from the list"
+    },
+    {
+     "do": "Look at the board",
+     "check": "the card is in its list"
+    }
+   ],
+   "usual_mistake": "Clicking Delete, which is near it and cannot be undone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a board as a file",
+   "needs": "the board",
+   "steps": [
+    {
+     "do": "Open the board and read its name",
+     "check": "it is the right one"
+    },
+    {
+     "do": "Open the board's menu and Print, Export, and Share",
+     "check": "the choices for saving show"
+    },
+    {
+     "do": "Choose CSV if it is there, else JSON",
+     "check": "the browser downloads a file or shows the data"
+    },
+    {
+     "do": "Look in the Downloads folder",
+     "check": "the file is there and not empty"
+    },
+    {
+     "do": "Tell the user what is missing in it",
+     "check": "the user knows about comments and archived cards"
+    }
+   ],
+   "usual_mistake": "Keeping it as the only copy: Trello cannot read it back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Clean up a board",
+   "needs": "the rule, for example done and older than a month",
+   "steps": [
+    {
+     "do": "Clear all filters with x",
+     "check": "all cards show"
+    },
+    {
+     "do": "Use the filter to find completed cards",
+     "check": "only such cards show"
+    },
+    {
+     "do": "Read the list to the user",
+     "check": "the user agrees"
+    },
+    {
+     "do": "Archive each card from its own menu",
+     "check": "it is gone from the board"
+    },
+    {
+     "do": "Clear the filter",
+     "check": "open cards are all still there"
+    },
+    {
+     "do": "Look in Archived items",
+     "check": "the cards are there"
+    }
+   ],
+   "usual_mistake": "Deleting instead of archiving.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -61,6 +61,8 @@ pub mod ev {
     pub const LIVE_TRANSCRIPT: &str = "live.transcript";
     pub const LIVE_ACTIVITY: &str = "live.activity";
     pub const CROP_QUERY: &str = "capture.crop";
+    /// Echo: a capability, not an event: `capture.crop` with `text` is answered with words.
+    pub const CROP_TEXT: &str = "capture.text";
     pub const AX_QUERY: &str = "ax.query";
 }
 
@@ -333,6 +335,10 @@ pub struct AxElement {
     /// safety gate; omitted outside a dialog.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dialog: Option<String>,
+    /// Echo: what is special about a text field: `suggests` (it opens a list
+    /// of entries to choose from), `invalid` (the page rejects what is in it).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub marks: Option<String>,
     pub x: i64,
     pub y: i64,
     pub w: i64,
@@ -359,6 +365,35 @@ pub struct AxResult {
     pub elements: Vec<AxElement>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub frame: Option<[u32; 2]>,
+    /// Echo: what became of each field of `AxQuery::fill`, in its order.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filled: Option<Vec<AxFilled>>,
+}
+
+/// Echo: one form field after a fill. `how`: value (it holds the text now),
+/// same (it already did), focus (it takes no text this way and has the keyboard
+/// now), missing, refused, or choice (a tick box, switch or choice that was not
+/// touched yet; `role` holds its name).
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct AxFilled {
+    pub name: String,
+    pub how: String,
+    pub role: String,
+}
+
+/// Echo: one form field to fill, by its visible name.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct AxFill {
+    pub name: String,
+    pub text: String,
+    /// The brain has seen the full name of this tick box, switch or choice and
+    /// it agrees to nothing: set it. Without it one comes back as `choice`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub choice: bool,
+    /// Its centre in frame pixels, for a field that has no name of its own (the
+    /// brain found it by the words beside it). Never used for a `choice`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub at: Option<[i64; 2]>,
 }
 
 // ------------------------------------------------------------------ brain -> client
@@ -465,13 +500,23 @@ pub struct CropQuery {
     pub query_id: String,
     pub seq: u32,
     pub rect: [u32; 4],
+    /// Echo: the words in this part instead of its pixels (capability `capture.text`).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub text: bool,
 }
+
+/// Echo: one word read in the picture: the word, then x, y, w, h in frame pixels.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct SeenWord(pub String, pub f64, pub f64, pub f64, pub f64);
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct AxQuery {
     pub query_id: String,
     #[serde(default)]
     pub app: Option<String>,
+    /// Echo: fill these fields first (capability `ax.fill`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub fill: Vec<AxFill>,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]

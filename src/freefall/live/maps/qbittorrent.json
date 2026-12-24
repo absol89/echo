@@ -1,0 +1,341 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "qbittorrent",
+ "name": "qBittorrent",
+ "seen_version": "qBittorrent 5.x source code (installed: 5.2.3)",
+ "ui_languages": [
+  "en",
+  "es"
+ ],
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "details": {
+   "kind": "page",
+   "mark": [
+    "text Share Ratio:|text Ratio de compartición:",
+    "text Total Size:|text Tamaño total:",
+    "text Save Path:|text Ruta de destino:"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_dialog": {
+   "kind": "dialog",
+   "mark": [
+    "checkbox Start torrent|checkbox Iniciar torrent",
+    "text Content layout:|text Diseño de contenido:",
+    "text Torrent information|text Información del torrent"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "Only add what the user names and may have; whoever downloads also shares the file with others at the same time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+o adds a .torrent file, ctrl+shift+o a link (magnet).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The add window shows Save at, Category, the list of files and Start torrent; look at all four before OK.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the list of files single ones can be unticked, for example samples or unwanted languages.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+1 shows the transfers, alt+2 the search, alt+3 RSS, alt+4 the log.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f goes to the box that filters the list by name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+s starts the selected torrents, ctrl+p stops them. Neither saves nor prints anything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+p pauses everything, ctrl+shift+s resumes it (Pause Session and Resume Session).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "delete opens the window for removing a torrent; with Also remove the content files ticked, the downloaded files go too. Ask first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Seeds and Peers show how many others share the file; with 0 seeds and an availability below 1 it cannot finish now.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ETA is the time left, Share Ratio how much was given back compared with what was loaded.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save Path in the details tells where the files are.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click a torrent for its folder, limits, category, new place, and checking the files again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Set location moves the files of a torrent; moving them by hand makes the program lose them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Force recheck compares the files on the disk with the torrent; it helps after a crash or after moving files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alternative Speed Limits is a second, slower set of limits; when it is on, downloads are slow on purpose.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "General limits are in Tools > Set Global Speed Limits.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > On Downloads Done can shut the PC down at the end. If this is set, warn the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Closing the window may only hide it in the system tray; ctrl+q really ends it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+plus and ctrl+minus move a torrent up and down in the queue; with shift to the top or bottom.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Queued means it waits because only some torrents run at the same time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+o opens the options, ctrl+i the statistics.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Never start programs or scripts that came with a download without the user; proposals of codecs or players are suspicious.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Started with a .torrent file or magnet link, qBittorrent adds it; the --save-path option sets the folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Launch options: --add-stopped=true adds without starting, --skip-dialog=false shows the add window.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "show_transfers": {
+   "does": "Shows the list of torrents",
+   "args": [],
+   "needs": {
+    "app": "qbittorrent"
+   },
+   "lines": [
+    "press alt+1",
+    "wait 1"
+   ],
+   "after": {
+    "see_any": [
+     "Seeds",
+     "Semillas"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_torrent": {
+   "does": "Filters the list by name; an empty text shows all again",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "qbittorrent"
+   },
+   "lines": [
+    "press alt+1",
+    "press ctrl+f",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_statistics": {
+   "does": "Shows how much was loaded and shared",
+   "args": [],
+   "needs": {
+    "app": "qbittorrent"
+   },
+   "lines": [
+    "press ctrl+i",
+    "wait 1"
+   ],
+   "after": {
+    "window_any": [
+     "Statistics",
+     "Estadísticas"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Add a torrent file",
+   "needs": "Path of the .torrent file; the user may have the content",
+   "steps": [
+    {
+     "do": "Press ctrl+o and choose the file",
+     "check": "The add window"
+    },
+    {
+     "do": "Read name, size and files to the user",
+     "check": "It is what the user wants, no odd programs"
+    },
+    {
+     "do": "Set Save at to a folder with enough space",
+     "check": "The free space is larger than the size"
+    },
+    {
+     "do": "Untick unwanted files",
+     "check": "The size gets smaller"
+    },
+    {
+     "do": "Stop and ask, then OK",
+     "check": "The torrent is in the list"
+    }
+   ],
+   "usual_mistake": "Not looking at the list of files: programs hidden among films are a warning",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why a download does not go on",
+   "needs": "Its name",
+   "steps": [
+    {
+     "do": "Find it with ctrl+f and read its status",
+     "check": "Stopped, Queued, Stalled, Error or Checking"
+    },
+    {
+     "do": "Stopped: ask, then ctrl+s",
+     "check": "It says Downloading"
+    },
+    {
+     "do": "Stalled: look at seeds and availability",
+     "check": "With 0 seeds and availability below 1 only waiting helps"
+    },
+    {
+     "do": "Slow: is Alternative Speed Limits on?",
+     "check": "The speed icon at the bottom is known"
+    },
+    {
+     "do": "Error: look at the free space and the log (alt+4)",
+     "check": "The reason is known"
+    }
+   ],
+   "usual_mistake": "Removing and adding it again without need",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Move a finished download to another drive",
+   "needs": "Torrent and target folder",
+   "steps": [
+    {
+     "do": "Select it and look at its size",
+     "check": "The target has enough space"
+    },
+    {
+     "do": "Right-click > Set location",
+     "check": "A window for choosing a folder"
+    },
+    {
+     "do": "Choose the folder; stop and ask",
+     "check": "The user agreed"
+    },
+    {
+     "do": "Wait for the end",
+     "check": "Save Path shows the new folder"
+    }
+   ],
+   "usual_mistake": "Moving the files in File Explorer while the torrent is still in the list",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Stop sharing without losing the files",
+   "needs": "The finished torrent",
+   "steps": [
+    {
+     "do": "Select it",
+     "check": "Its line is highlighted"
+    },
+    {
+     "do": "Press ctrl+p",
+     "check": "The status says stopped or completed"
+    },
+    {
+     "do": "If it shall leave the list, press delete, look that Also remove the content files is NOT ticked, and ask",
+     "check": "The box is empty"
+    },
+    {
+     "do": "After removing, open the folder",
+     "check": "The files are still there"
+    }
+   ],
+   "usual_mistake": "Confirming the removal while deleting the files is ticked",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -1,0 +1,741 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "krita",
+ "name": "Krita",
+ "seen_version": null,
+ "docs_version": "Krita 5.3 manual (docs.krita.org/en), read 2026-12-22; the app itself was not available",
+ "note": "Panels are called dockers and can be anywhere or hidden. Shortcuts are the defaults and can be changed in Settings > Configure Krita > Keyboard Shortcuts.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Image",
+    "menu Layer",
+    "menu Select",
+    "menu Filter"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_document": {
+   "kind": "dialog",
+   "mark": [
+    "tab Dimensions",
+    "tab Content",
+    "list Predefined"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "render_animation": {
+   "kind": "dialog",
+   "mark": [
+    "window Render Animation",
+    "text First Frame",
+    "text Last Frame"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "layer_style": {
+   "kind": "dialog",
+   "mark": [
+    "window Layer Style",
+    "check Enable Effects"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item New..."
+   ],
+   "to": "new_document",
+   "key": "ctrl+n",
+   "names": {
+    "en": [
+     "File",
+     "New..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Render Animation..."
+   ],
+   "to": "render_animation",
+   "names": {
+    "en": [
+     "File",
+     "Render Animation..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Layer",
+    "item Layer Style..."
+   ],
+   "to": "layer_style",
+   "names": {
+    "en": [
+     "Layer",
+     "Layer Style..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Ctrl+enter opens a search over all actions: type the name of a command and run it. Best way without knowing the menu.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Krita is made for painting. For photo repair and exact page design other programs do more.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "There is no eraser tool: the e key switches the present brush between painting and erasing.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a brush seems to paint nothing, look for: eraser mode on, a selection elsewhere, a locked or hidden layer, a wrong layer.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Blurring, smudging and cloning are brush presets, not tools: choose them in the list of brush presets.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The [ and ] keys make the brush smaller and larger; dragging with shift held does the same.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The / key goes back to the brush preset used before.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Holding ctrl while painting takes a color from the picture.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "B is the brush, t the move tool, ctrl+t the transform tool.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+shift+a removes the selection. Ctrl+d, known from other programs, does not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+h hides only the outline of a selection: it still limits all painting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Select > Select Opaque turns the painted parts of a layer into a selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+F6 softens the edge of a selection; Grow and Shrink in the Select menu change its size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The insert key adds a paint layer, shift+insert a vector layer.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+j duplicates the layer, ctrl+e merges it down, ctrl+g puts the chosen layers into a group.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+shift+e flattens the whole picture: keep a file with layers before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The chosen layer in the Layers docker is the one that changes. Look at it before each step.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The alpha lock of a layer keeps transparent parts empty: paint then stays on what is already there.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Inherit alpha shows a layer only where the layers below it in the same group are painted: it does the job of a clipping mask.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+shift+g makes a clipping group in one step.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hide parts with a transparency mask instead of erasing: black hides, white shows, gray is half.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A filter mask changes one layer and can be edited later with a double-click; a filter layer changes everything below it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A filter from the menu changes the pixels for good; a mask or filter layer keeps the original.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Levels is ctrl+l, color curves ctrl+m, color balance ctrl+b.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image > Scale to New Size (ctrl+alt+i) resizes the picture; Resize Canvas (ctrl+alt+c) only adds or cuts space around it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Trim to Selection and Trim to Current Layer in the Image menu crop without the crop tool.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The crop tool works only after enter; its options say whether it cuts the image or just the layer.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With the transform tool hold shift to keep the proportions.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The smart patch tool removes small things: paint over them and Krita fills the place from the surroundings.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The fill tool fills the area around the click with the main color; its options can close gaps or fill only the selection.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+backspace fills with the foreground color, backspace with the background color, for the layer or selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click with the text tool puts sample text on the canvas; type to replace it. Click outside to finish.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While a text is being edited, keys without ctrl or alt are typed as text.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Font, size and spacing are set in the Text Properties docker, for selected letters or the whole text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shapes and text live on vector layers. The shape selection tool moves and edits them; on a paint layer it does nothing.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The m key mirrors only the view, not the picture. If all looks turned or mirrored, press 5 and m.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The tab key hides all panels and shows them again. If only the canvas is seen, press tab.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Missing panels: choose a workspace with the button at the right end of the toolbar, or look in Settings > Dockers.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save keeps the file name; Export makes a new file and leaves you in the old one, so use Export for PNG or JPG.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keep a .kra file: only this type keeps all layers, masks and settings.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+alt+s saves a new numbered version of the file, so older steps are kept.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Krita saves a safety copy every 15 minutes, but not when you close without saving: then the work is lost.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PNG can keep transparency; when it is not kept, the image background color is used, set in the Image menu.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit > Copy Merged (ctrl+shift+c) copies what is seen from all layers.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For animation choose the workspace Animation: it shows the timeline and the other panels needed.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Render Animation makes a video or GIF; it first writes one picture per frame, so give it an own folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many files without a window: krita in.kra --export --export-filename out.png ; the ending decides the type.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "run_action": {
+   "args": [
+    "action",
+    "expected_text"
+   ],
+   "needs": {
+    "app": "krita"
+   },
+   "lines": [
+    "press ctrl+enter",
+    "wait 1",
+    "type \"{action}\"",
+    "wait 2",
+    "press enter",
+    "wait 2"
+   ],
+   "after": {
+    "see": "{expected_text}"
+   },
+   "changes": "document",
+   "note": "action is a command name in the language of Krita. expected_text is a word that must show afterwards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_new_document": {
+   "args": [],
+   "needs": {
+    "app": "krita"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Dimensions",
+     "Content"
+    ]
+   },
+   "changes": "none",
+   "note": "Then choose size and unit by looking, and Create.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_scale_image": {
+   "args": [],
+   "needs": {
+    "app": "krita"
+   },
+   "lines": [
+    "press ctrl+alt+i",
+    "wait 2"
+   ],
+   "after": {
+    "see_any": [
+     "Scale To New Size",
+     "Scale to New Size"
+    ]
+   },
+   "changes": "none",
+   "note": "Then set width or height and confirm.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_copy": {
+   "args": [
+    "full_path"
+   ],
+   "needs": {
+    "app": "krita"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Export...\"",
+    "wait 3",
+    "press alt+n",
+    "type \"{full_path}\"",
+    "click @\"Save\"",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{full_path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "A new name with .png or .jpg. The open file keeps its name. A window with options follows; OK takes the usual values.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_render_animation": {
+   "args": [],
+   "needs": {
+    "app": "krita"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Render Animation...\"",
+    "wait 3"
+   ],
+   "after": {
+    "see": [
+     "First Frame",
+     "Last Frame"
+    ]
+   },
+   "changes": "none",
+   "note": "Only useful when the picture has frames.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Start a digital painting",
+   "needs": "size; use for screen or print",
+   "steps": [
+    {
+     "do": "Make a new document with size and resolution",
+     "check": "the canvas has the right form"
+    },
+    {
+     "do": "Save it at once as .kra",
+     "check": "the title shows the name"
+    },
+    {
+     "do": "Make layers for sketch, colors and light and name them",
+     "check": "three names show in Layers"
+    },
+    {
+     "do": "Sketch, then lower the opacity of the sketch layer",
+     "check": "the sketch is pale"
+    },
+    {
+     "do": "Paint colors on their own layer below the sketch",
+     "check": "the sketch layer is unchanged"
+    },
+    {
+     "do": "Mirror the view with m now and then",
+     "check": "mistakes in form are seen"
+    },
+    {
+     "do": "Save a numbered version before large changes",
+     "check": "a second file exists"
+    }
+   ],
+   "usual_mistake": "Painting all on the background layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Color a line drawing",
+   "needs": "the drawing; the colors",
+   "steps": [
+    {
+     "do": "Open the drawing and put its layer on top, blending mode Multiply",
+     "check": "white parts let the lower layers show"
+    },
+    {
+     "do": "Add a layer below it for the colors",
+     "check": "it lies under the lines"
+    },
+    {
+     "do": "Fill the areas with the fill tool, set to look at all layers",
+     "check": "each area ends at the lines"
+    },
+    {
+     "do": "Close gaps in the lines or raise the gap setting if color runs out",
+     "check": "no area is flooded"
+    },
+    {
+     "do": "Add a layer for shadows with inherit alpha in the same group",
+     "check": "shadows stay on the colors"
+    },
+    {
+     "do": "Export a PNG",
+     "check": "the picture opens"
+    }
+   ],
+   "usual_mistake": "Filling on the layer of the lines.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Remove a small thing from a picture",
+   "needs": "which picture; what",
+   "steps": [
+    {
+     "do": "Open the picture and duplicate the layer",
+     "check": "two layers show"
+    },
+    {
+     "do": "Choose the smart patch tool",
+     "check": "its options show"
+    },
+    {
+     "do": "Paint over the thing and a little of its edge",
+     "check": "the place is filled from around it"
+    },
+    {
+     "do": "Repeat with a smaller brush where it looks wrong",
+     "check": "no repeated pattern is seen"
+    },
+    {
+     "do": "Export under a new name",
+     "check": "the original file is unchanged"
+    }
+   ],
+   "usual_mistake": "Painting over a large area at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add a title to a picture",
+   "needs": "text; font; place",
+   "steps": [
+    {
+     "do": "Choose the text tool and click on the canvas",
+     "check": "sample text shows"
+    },
+    {
+     "do": "Type the title",
+     "check": "the sample text is gone"
+    },
+    {
+     "do": "Set font and size in Text Properties",
+     "check": "it looks as wanted"
+    },
+    {
+     "do": "Drag the text by its frame to its place",
+     "check": "it does not touch the edge"
+    },
+    {
+     "do": "Add an outline or shadow with Layer Style if it is hard to read",
+     "check": "it is clear on the picture"
+    },
+    {
+     "do": "Keep the .kra and export a PNG",
+     "check": "both files exist"
+    }
+   ],
+   "usual_mistake": "Pressing shortcut letters while the text is open: they are typed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change size for web or print",
+   "needs": "target size; unit",
+   "steps": [
+    {
+     "do": "Save the .kra first",
+     "check": "no change is open"
+    },
+    {
+     "do": "Open Scale to New Size",
+     "check": "the present size shows"
+    },
+    {
+     "do": "Keep the proportions and type width or height",
+     "check": "the other number follows"
+    },
+    {
+     "do": "Confirm and view at 100%",
+     "check": "it is still sharp enough"
+    },
+    {
+     "do": "Export as PNG or JPG under a new name",
+     "check": "the new file has the size"
+    },
+    {
+     "do": "Undo or close without saving",
+     "check": "the large .kra is kept"
+    }
+   ],
+   "usual_mistake": "Saving the small size over the large original.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Try color changes without damage",
+   "needs": "which layer or all; what to change",
+   "steps": [
+    {
+     "do": "Decide: one layer needs a filter mask, all layers below need a filter layer",
+     "check": "the choice is clear"
+    },
+    {
+     "do": "Add it with the arrow next to the plus in Layers",
+     "check": "a list of filters opens"
+    },
+    {
+     "do": "Choose the filter, for example levels or color balance, and set it",
+     "check": "the preview is right"
+    },
+    {
+     "do": "Hide and show it with the eye",
+     "check": "the change is seen"
+    },
+    {
+     "do": "Double-click it later to change the values",
+     "check": "the old values show"
+    }
+   ],
+   "usual_mistake": "Using the Filter menu: the pixels are changed for good.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a short drawn animation",
+   "needs": "length; frames per second",
+   "steps": [
+    {
+     "do": "Choose the workspace Animation",
+     "check": "the timeline shows"
+    },
+    {
+     "do": "Set the frame rate",
+     "check": "the number is right"
+    },
+    {
+     "do": "Draw the first key picture, then add new frames for the main poses",
+     "check": "each pose has its frame"
+    },
+    {
+     "do": "Turn on onion skin and draw the pictures between",
+     "check": "the earlier picture shines through"
+    },
+    {
+     "do": "Play it",
+     "check": "the movement is smooth"
+    },
+    {
+     "do": "Save, then use Render Animation into a new folder",
+     "check": "the video plays"
+    }
+   ],
+   "usual_mistake": "Drawing on a layer without adding a frame: the first picture is changed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn many .kra files into PNG",
+   "needs": "folder; target folder",
+   "steps": [
+    {
+     "do": "List the .kra files",
+     "check": "their number is known"
+    },
+    {
+     "do": "Make a new target folder",
+     "check": "it is empty"
+    },
+    {
+     "do": "Run Krita's export command for each file with a new name",
+     "check": "one PNG appears for each"
+    },
+    {
+     "do": "Compare the numbers and open one",
+     "check": "none is missing or empty"
+    }
+   ],
+   "usual_mistake": "Writing into the folder of the originals.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

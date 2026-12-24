@@ -82,6 +82,26 @@ def test_local_backend_runs_operate_then_done_then_says_it():
     asyncio.run(run())
 
 
+def test_a_talk_only_answer_stays_whole_and_done_is_for_work():
+    said = "Sorry you had such a long day. Hope you can rest a bit tonight."
+
+    async def run(done):
+        b = LocalLiveBackend()
+        await b.connect("", [ToolSpec("operate", "", {}), ToolSpec("done", "", {})])
+        events = b.events()
+        await b.send_text("I had a really long day today")
+        ev = await anext(events)
+        await b.send_tool_result(ev.call_id, "operate", {"ok": True, "summary": said})
+        ev = await anext(events)
+        await b.send_tool_result(ev.call_id, "done", done)
+        out = await anext(events)
+        await b.close()
+        return out.text
+
+    assert asyncio.run(run({"ok": True, "talk": True})) == said
+    assert asyncio.run(run({"ok": True})) == "Done."
+
+
 def test_local_backend_retries_once_then_reports_failure():
     async def run():
         b = LocalLiveBackend()
@@ -195,7 +215,7 @@ def test_plan_cloud_step_and_loop_guards():
 
 
 def test_instant_command_runs_through_act_without_the_planner():
-    # BRIEF-13: "scroll down" on the glasses must not wait for a cloud plan.
+    # BRIEF-13: "scroll down" must not wait for a cloud plan.
     from types import SimpleNamespace
 
     from freefall.capture.ring import FrameRing
@@ -271,3 +291,23 @@ def test_early_transcript_is_used_and_dropped_when_speech_resumes():
     assert heard == ["early"] and len(calls) == 1
     heard, calls = asyncio.run(run(True))
     assert heard == ["full"]
+
+
+def test_a_bare_done_is_shown_but_never_spoken():
+    async def run():
+        b = LocalLiveBackend()
+        await b.connect("", [ToolSpec("operate", "", {})])
+        spoken = []
+
+        async def tts(text):
+            spoken.append(text)
+            return b""
+
+        b.tts = tts
+        for text in ("Done.", "It is 25 degrees in Madrid."):
+            await b._say(text)
+        kinds = [b._q.get_nowait() for _ in range(b._q.qsize())]
+        assert [e.text for e in kinds if e.kind == "transcript_out"] == ["Done.", "It is 25 degrees in Madrid."]
+        assert spoken == ["It is 25 degrees in Madrid."]
+
+    asyncio.run(run())

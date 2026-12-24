@@ -14,7 +14,7 @@ use windows::Win32::System::Threading::{
 use windows::Win32::UI::WindowsAndMessaging::{
     EnumChildWindows, EnumWindows, GWL_EXSTYLE, GetClassNameW, GetWindowDisplayAffinity, GetWindowLongPtrW,
     GetWindowRect, GetWindowTextW, GetWindowThreadProcessId, IsIconic, IsWindowVisible, WDA_EXCLUDEFROMCAPTURE,
-    WS_EX_APPWINDOW, WS_EX_LAYERED, WS_EX_TOOLWINDOW, WS_EX_TRANSPARENT,
+    WS_EX_APPWINDOW, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TRANSPARENT,
 };
 use windows::core::{BOOL, PWSTR};
 
@@ -158,6 +158,25 @@ pub fn owner_of(h: HWND) -> (u32, isize) {
     winlist::owner(&raw)
 }
 
+/// Echo: the windows `h` belongs to, nearest first, while they can be used beside it. A window that is switched off
+/// waits for a dialog: only the dialog counts then.
+pub fn owners(h: HWND) -> Vec<isize> {
+    use windows::Win32::UI::Input::KeyboardAndMouse::IsWindowEnabled;
+    use windows::Win32::UI::WindowsAndMessaging::{GW_OWNER, GetWindow};
+    let (pid, mut out, mut at) = (pid_of(h), Vec::new(), h);
+    // SAFETY: read-only queries on window handles; a stale handle fails harmlessly.
+    unsafe {
+        while let Ok(o) = GetWindow(at, GW_OWNER) {
+            if o.0.is_null() || out.len() >= 8 || pid_of(o) != pid || !IsWindowEnabled(o).as_bool() {
+                break;
+            }
+            out.push(o.0 as isize);
+            at = o;
+        }
+    }
+    out
+}
+
 /// The window's process is ApplicationFrameHost.exe; only asked for windows
 /// of the Store frame class (an image path read per frame, not per window).
 fn frame_host(pid: u32, class: &str) -> bool {
@@ -191,7 +210,10 @@ fn raw_window(h: HWND) -> RawWindow {
             let mut affinity = 0u32;
             GetWindowDisplayAffinity(h, &mut affinity).is_ok() && affinity == WDA_EXCLUDEFROMCAPTURE.0
         } else {
-            false
+            // An app's own hint (Chrome's strip with the address of the link under the pointer, its tooltips):
+            // it takes no clicks and comes and goes with the pointer, so it covers nothing. The strip lay over the
+            // last row of a calendar and every click there was refused as "stale_target" (2026-12-22).
+            ex & WS_EX_TRANSPARENT.0 != 0 && ex & WS_EX_NOACTIVATE.0 != 0
         };
         let pid = pid_of(h);
         RawWindow {
@@ -237,6 +259,19 @@ pub fn window_stamp(private: Option<TargetBinding>) -> Option<String> {
         return None;
     }
     Some(format!("{}:{}:{}:{:?}", raw.hwnd, pid, owner.start_time, raw.bounds))
+}
+
+/// Echo: where the window in front is, `[x, y, w, h]`. The desktop spans every monitor and each monitor has a taskbar:
+/// they do not tell where the work is.
+pub fn front_rect() -> Option<[f64; 4]> {
+    // SAFETY: query only. The handle can disappear during the read.
+    let h = unsafe { windows::Win32::UI::WindowsAndMessaging::GetForegroundWindow() };
+    if h.0.is_null() || winlist::SHELL_CLASSES.contains(&class_name(h).as_str()) {
+        return None;
+    }
+    let raw = raw_window(h);
+    let [l, t, r, b] = raw.bounds.map(f64::from);
+    (!raw.iconic && r > l && b > t).then_some([l, t, r - l, b - t])
 }
 
 /// The real process probe for the frame guard.

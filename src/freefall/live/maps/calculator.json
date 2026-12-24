@@ -1,0 +1,940 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "calculator",
+ "title": "Calculator",
+ "seen_version": "11.2607.0.0 (names), source code on GitHub and Microsoft's shortcut list of 2026-03",
+ "docs_version": "source code and English texts on GitHub read 2026-12-22; release notes to 11.2606.0.0 (July 2026); support page read 2026-12-22",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "standard": {
+   "kind": "main",
+   "mark": [
+    "text Standard|Estándar",
+    {
+     "kind": "text",
+     "id": "CalculatorResults"
+    },
+    "button Keep on top|Mantener en la parte superior"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "dates": {
+   "kind": "page",
+   "mark": [
+    "text Date calculation|Cálculo de fecha",
+    "text Difference|Diferencia"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "converter": {
+   "kind": "page",
+   "mark": [
+    "list Input unit|Unidad de entrada",
+    "list Output unit|Unidad de salida"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "on_top": {
+   "kind": "page",
+   "mark": [
+    "button Back to full view|Volver a la vista completa",
+    {
+     "kind": "text",
+     "id": "CalculatorResults"
+    }
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_days": {
+   "kind": "page",
+   "mark": [
+    "text Add or subtract days",
+    "field Years",
+    "field Months",
+    "field Days"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "graphing": {
+   "kind": "page",
+   "mark": [
+    "button Graph options",
+    "button Zoom in",
+    "button Graph view"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "standard",
+   "key": "alt+5",
+   "to": "dates",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "standard",
+   "how": [
+    "button Keep on top"
+   ],
+   "names": {
+    "en": [
+     "Keep on top"
+    ],
+    "es": [
+     "Mantener en la parte superior"
+    ]
+   },
+   "key": "alt+up",
+   "to": "on_top",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "on_top",
+   "how": [
+    "button Back to full view"
+   ],
+   "names": {
+    "en": [
+     "Back to full view"
+    ],
+    "es": [
+     "Volver a la vista completa"
+    ]
+   },
+   "key": "alt+down",
+   "to": "standard",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Modes have keys: alt+1 Standard, alt+2 Scientific, alt+3 Graphing, alt+4 Programmer, alt+5 Date calculation.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Standard mode works out each step at once, so 2+3*4 gives 20; Scientific follows the order of operations and gives 14.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Use Scientific mode for a sum with mixed signs or brackets.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A whole sum can be typed on the keyboard; enter is the equals key.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape clears everything, delete clears only the number being typed.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f9 changes the sign of the number on the display; typing minus starts a subtraction.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The % key is percent only in Standard mode; in Scientific and Programmer mode the same key means modulo, the rest of a division.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Scientific mode letters are functions: s sine, o cosine, t tangent, l logarithm, n natural logarithm, p pi.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The key @ is the square root in Standard and Scientific mode, and q squares the number.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Scientific mode y or ^ is power, ! is factorial, and brackets can be typed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sine and the like use degrees, radians or gradians: look at the DEG, RAD or GRAD button before trusting a result.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Programmer mode shows a number in HEX, DEC, OCT and BIN at the same time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Programmer mode f5 chooses HEX, f6 DEC, f7 OCT and f8 BIN as the base for typing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Converters are in the navigation menu, with Currency, Volume, Length, Weight and mass, Temperature and more.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Converter: enter a value, then choose the unit to convert from and the unit to convert to.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Currency rates are fetched from the internet; the page shows when they were updated.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Date calculation has two jobs: the difference between two dates, or adding and subtracting years, months and days.",
+   "screen": "dates",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+c copies the result on the display and ctrl+v puts a number or sum in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pasted text with words or unknown signs is refused; paste only numbers and signs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+h shows the history of earlier sums, unless the window is wide enough to show it all the time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Memory keys: ctrl+m stores, ctrl+r recalls, ctrl+p adds, ctrl+q subtracts and ctrl+l clears the memory.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keep on top (alt+up) is only in Standard mode; it makes a small window that stays over other apps.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+down brings the small window that stays on top back to the full view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clear the old number with escape before a new sum, or it may be continued.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Percent in Standard after plus or minus is a share of the first number: 80 - 25 % gives 60, a price with 25 percent off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Percent pressed right after the first number, with no sign before it, gives 0 in Standard; type the sign first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Percent in Standard after times is a plain share: 80 * 25 % gives 20.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To take a percentage without doubt, multiply: 25 percent of 80 is 80*0.25, which is right in every mode.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The history of Standard and Scientific is under History; a click on a line brings that sum back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a narrow window History and Memory are behind small buttons at the top; in a wide one they stand at the right.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "History says that there is none yet when it is empty; Clear all history cannot be undone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Buttons read MC, MR, M+, M- and MS: clear, recall, add, subtract and store in the memory.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Under Trigonometry and Function are more buttons in Scientific mode, such as inverse sine and absolute value.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The button F-E, scientific notation, switches between 1,500,000 and 1.5e+6; look at it when a result looks odd.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The angle button changes its own text when pressed: DEG, RAD, GRAD; the text shown is the one in use.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Scientific mode # is the cube, b is the cube root of a number and | is the absolute value.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Date calculation starts with Difference between dates; its list also has Add or subtract days.",
+   "screen": "dates",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Difference gives years, months, weeks and days, and below it the same in days only; the first day is not counted.",
+   "screen": "dates",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Same dates means that both dates are equal, so one of them was not changed.",
+   "screen": "dates",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add or subtract days has one start date, the choice Add or Subtract and three lists for Years, Months and Days.",
+   "screen": "add_days",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Could not update rates means that Currency has no fresh rates; connect to the internet and press Update rates.",
+   "screen": "converter",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right click on a line in the history has Copy and Delete for this one line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Date calculation knows no weekdays or holidays: working days must be counted another way.",
+   "screen": "dates",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The converter has two number boxes; type in either one and the other follows at once, no equals key is needed.",
+   "screen": "converter",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Gallons, cups, teaspoons and other kitchen or tank units exist as US and UK units of different size; ask which one.",
+   "screen": "converter",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Data has Gigabytes (1000) and Gibibytes (1024) as two units; Windows counts files with 1024.",
+   "screen": "converter",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Currency needs the internet; below the amounts stands Updated with the date, so give that date with the answer.",
+   "screen": "converter",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Graphing has a box with the text Enter an expression; type for example y=x^2 and press enter to see the line.",
+   "screen": "graphing",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Graphing ctrl+plus and ctrl+minus zoom and ctrl+0 fits the view again.",
+   "screen": "graphing",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Graph options sets X-Min, X-Max, Y-Min and Y-Max and the angle unit for the drawing.",
+   "screen": "graphing",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Analyze function in Graphing gives zeros, minima and maxima, only for functions in the form y=x and with x as the variable.",
+   "screen": "graphing",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Other letters in a graphing formula, such as a or b, become variables with a slider each.",
+   "screen": "graphing",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Graphing can be missing on PCs run by a school or firm.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The app's own look, Light, Dark or Use system setting, is in Settings at the bottom of the navigation menu.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "calculate": {
+   "args": [
+    "expression"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"Calculator\"",
+    "press alt+2",
+    "wait 1",
+    "press escape",
+    "type \"{expression}\"",
+    "press enter",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "Display is",
+     "La pantalla muestra"
+    ]
+   },
+   "changes": "none",
+   "note": "Scientific mode, so the order of operations is right. Only digits, + - * / ^ ( ) and the decimal sign of the system.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "calculate_step_by_step": {
+   "args": [
+    "expression"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"Calculator\"",
+    "press alt+1",
+    "wait 1",
+    "press escape",
+    "type \"{expression}\"",
+    "press enter",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "Display is",
+     "La pantalla muestra"
+    ]
+   },
+   "changes": "none",
+   "note": "Standard mode: each step at once, percent as percent.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_programmer": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"Calculator\"",
+    "press alt+4",
+    "wait for \"HEX\" 5"
+   ],
+   "after": {
+    "see": [
+     "HEX",
+     "BIN"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "number_in_all_bases": {
+   "args": [
+    "number"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"Calculator\"",
+    "press alt+4",
+    "wait for \"HEX\" 5",
+    "press f6",
+    "press escape",
+    "type \"{number}\"",
+    "read"
+   ],
+   "after": {
+    "see": [
+     "HEX",
+     "BIN"
+    ]
+   },
+   "changes": "none",
+   "note": "A whole decimal number; reads HEX, OCT and BIN.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_date_calculation": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"Calculator\"",
+    "press alt+5",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "dates"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "days_between": {
+   "args": [
+    "from_date",
+    "to_date"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"Calculator\"",
+    "press alt+5",
+    "wait for \"Difference\" 5",
+    "fill \"From\" \"{from_date}\" \"To\" \"{to_date}\"",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "dates",
+    "see": "Difference"
+   },
+   "changes": "none",
+   "note": "Dates as 2026-03-07.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_converter": {
+   "args": [
+    "kind"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"Calculator\"",
+    "click @\"Open Navigation\"",
+    "wait 1",
+    "click @\"{kind}\"",
+    "wait for \"Input unit\" 5"
+   ],
+   "after": {
+    "screen": "converter"
+   },
+   "changes": "none",
+   "note": "kind: Currency, Volume, Length, Weight and mass, Temperature, Energy, Area, Speed, Time, Power, Data, Pressure or Angle.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "convert": {
+   "args": [
+    "amount",
+    "from_unit",
+    "to_unit"
+   ],
+   "needs": {
+    "screen": "converter"
+   },
+   "lines": [
+    "fill \"Input unit\" \"{from_unit}\" \"Output unit\" \"{to_unit}\"",
+    "press escape",
+    "type \"{amount}\"",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "converter",
+    "see": [
+     "{from_unit}",
+     "{to_unit}"
+    ]
+   },
+   "changes": "none",
+   "note": "Run open_converter first. Units as they stand in the list.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "keep_on_top": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"Calculator\"",
+    "press alt+1",
+    "wait 1",
+    "press alt+up",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "on_top"
+   },
+   "changes": "app-setting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "leave_keep_on_top": {
+   "args": [],
+   "needs": {
+    "screen": "on_top"
+   },
+   "lines": [
+    "press alt+down",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "standard"
+   },
+   "changes": "app-setting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_history": {
+   "args": [],
+   "needs": {
+    "app": "calculator"
+   },
+   "lines": [
+    "press alt+1",
+    "wait 1",
+    "press ctrl+h",
+    "wait 1"
+   ],
+   "after": {
+    "see_any": [
+     "Clear all history",
+     "no history yet",
+     "Borrar todo el historial",
+     "No hay historial"
+    ]
+   },
+   "changes": "none",
+   "note": "In a wide window the history is always there and the key does nothing.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Work out a tip or a discount",
+   "needs": "The price and the percentage",
+   "steps": [
+    {
+     "do": "Press alt+1 for Standard",
+     "check": "Standard stands at the top"
+    },
+    {
+     "do": "Press escape",
+     "check": "The display shows 0"
+    },
+    {
+     "do": "Type the price, then + for a tip or - for a discount, then the percentage and %",
+     "check": "The display shows the amount of the percentage"
+    },
+    {
+     "do": "Press enter",
+     "check": "The display shows the final price"
+    },
+    {
+     "do": "Compare by eye: ten percent of 80 is 8",
+     "check": "The size of the result makes sense"
+    }
+   ],
+   "usual_mistake": "Doing it in Scientific mode, where % means the rest of a division",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Calculate a long sum with brackets",
+   "needs": "The sum",
+   "steps": [
+    {
+     "do": "Press alt+2 for Scientific",
+     "check": "Scientific stands at the top"
+    },
+    {
+     "do": "Press escape",
+     "check": "The display shows 0"
+    },
+    {
+     "do": "Type the whole sum with its brackets and * and / signs",
+     "check": "The line above the display shows the same sum"
+    },
+    {
+     "do": "Press enter",
+     "check": "The display shows the result"
+    },
+    {
+     "do": "Read the line above again",
+     "check": "No sign or bracket is missing"
+    }
+   ],
+   "usual_mistake": "Using Standard mode, which works from left to right",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Convert money to another currency",
+   "needs": "The amount and both currencies",
+   "steps": [
+    {
+     "do": "Open the navigation menu and choose Currency",
+     "check": "Two amounts with currencies show"
+    },
+    {
+     "do": "Choose the known currency in the upper list",
+     "check": "Its name shows"
+    },
+    {
+     "do": "Choose the wanted currency in the lower list",
+     "check": "Its name shows"
+    },
+    {
+     "do": "Click the upper amount, press escape and type the amount",
+     "check": "The lower amount changes"
+    },
+    {
+     "do": "Look at the line with the date of the rates",
+     "check": "It is from today or is told with the answer"
+    }
+   ],
+   "usual_mistake": "Mixing up the direction, or dollars of another country",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Convert a unit of length, weight, temperature or volume",
+   "needs": "The amount and both units",
+   "steps": [
+    {
+     "do": "Open the navigation menu and choose the kind, for example Length",
+     "check": "Two numbers with units show"
+    },
+    {
+     "do": "Choose the known unit at the first number",
+     "check": "Its name shows"
+    },
+    {
+     "do": "Choose the wanted unit at the second number",
+     "check": "Its name shows"
+    },
+    {
+     "do": "Click the first number, press escape and type the amount",
+     "check": "The second number is the answer"
+    }
+   ],
+   "usual_mistake": "Taking UK in place of US units for gallons and cups",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Count the days between two dates",
+   "needs": "Both dates",
+   "steps": [
+    {
+     "do": "Press alt+5 for Date calculation",
+     "check": "Difference between dates is chosen"
+    },
+    {
+     "do": "Set the date at From",
+     "check": "The right date shows"
+    },
+    {
+     "do": "Set the date at To",
+     "check": "The right date shows"
+    },
+    {
+     "do": "Read the text under Difference",
+     "check": "It gives weeks or months and the number of days"
+    }
+   ],
+   "usual_mistake": "Expecting the first day to be counted too; add one if both days count",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find the date a number of days from now",
+   "needs": "The start date and how many days, months or years",
+   "steps": [
+    {
+     "do": "Press alt+5 for Date calculation",
+     "check": "The page opens"
+    },
+    {
+     "do": "In the list at the top choose Add or subtract days",
+     "check": "Years, Months and Days show"
+    },
+    {
+     "do": "Set From to the start date",
+     "check": "It shows"
+    },
+    {
+     "do": "Choose Add or Subtract and set the numbers",
+     "check": "They show"
+    },
+    {
+     "do": "Read the date below",
+     "check": "It is a real calendar date"
+    }
+   ],
+   "usual_mistake": "Setting 1 month when 30 days were asked; they differ",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Draw a graph of a function",
+   "needs": "The function, for example y=x^2-4",
+   "steps": [
+    {
+     "do": "Press alt+3 for Graphing",
+     "check": "A coordinate plane shows"
+    },
+    {
+     "do": "Click the box Enter an expression and type the function",
+     "check": "The text stands in the box"
+    },
+    {
+     "do": "Press enter",
+     "check": "A line is drawn"
+    },
+    {
+     "do": "Set the view with zoom or in Graph options",
+     "check": "The important part is visible"
+    },
+    {
+     "do": "For zeros and extremes press Analyze function",
+     "check": "A list with values shows"
+    }
+   ],
+   "usual_mistake": "Writing the function without x, which gives a flat line or an error",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Convert a number to binary or hexadecimal",
+   "needs": "The number and its present base",
+   "steps": [
+    {
+     "do": "Press alt+4 for Programmer",
+     "check": "HEX, DEC, OCT and BIN stand at the left"
+    },
+    {
+     "do": "Choose the base in which the number is given",
+     "check": "Its line is marked"
+    },
+    {
+     "do": "Press escape and type the number",
+     "check": "All four lines change"
+    },
+    {
+     "do": "Read the line of the wanted base",
+     "check": "HEX or BIN shows the answer"
+    }
+   ],
+   "usual_mistake": "Typing a decimal number while HEX is marked",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add several results together",
+   "needs": "The single sums",
+   "steps": [
+    {
+     "do": "Work out the first sum and press ctrl+m",
+     "check": "A Memory entry is made"
+    },
+    {
+     "do": "Work out the next sum and press ctrl+p",
+     "check": "It is added to the memory"
+    },
+    {
+     "do": "Repeat for the others",
+     "check": "Each is added once"
+    },
+    {
+     "do": "Press ctrl+r",
+     "check": "The display shows the total"
+    },
+    {
+     "do": "Press ctrl+l when done",
+     "check": "The memory is empty"
+    }
+   ],
+   "usual_mistake": "Starting while an old number is still in the memory",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Use an earlier calculation again",
+   "needs": "It was made since Calculator was opened",
+   "steps": [
+    {
+     "do": "Press ctrl+h, or look at the right side of a wide window",
+     "check": "The list History shows"
+    },
+    {
+     "do": "Find the line with the sum",
+     "check": "Its result stands under it"
+    },
+    {
+     "do": "Click it",
+     "check": "Sum and result are back in the display"
+    },
+    {
+     "do": "Go on calculating from there",
+     "check": "The new line uses that result"
+    }
+   ],
+   "usual_mistake": "Pressing the bin, which clears the whole history",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

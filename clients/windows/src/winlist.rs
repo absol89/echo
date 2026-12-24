@@ -102,6 +102,18 @@ pub fn ax_windows(windows: &[(isize, &str)]) -> Vec<isize> {
         .collect()
 }
 
+/// Echo: of the windows to read (topmost first), the one in front, what floats above it, and what it belongs to
+/// (`owners`): a browser's find bar is a window of its own over the page. Everything when `front` is not among them.
+pub fn front_and_owners(windows: Vec<isize>, front: isize, owners: &[isize]) -> Vec<isize> {
+    let Some(pos) = windows.iter().position(|&h| h == front) else { return windows };
+    windows
+        .into_iter()
+        .enumerate()
+        .filter(|(i, h)| *i <= pos || owners.contains(h))
+        .map(|(_, h)| h)
+        .collect()
+}
+
 /// The image path names the Store frame host (any folder, any case).
 pub fn is_frame_host_image(image_path: &str) -> bool {
     image_path
@@ -393,6 +405,16 @@ pub fn target_main(windows: &[(isize, WindowInfo)], binding: TargetBinding) -> O
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_find_bar_in_front_does_not_hide_the_page_it_belongs_to() {
+        let (menu, bar, page, other) = (1, 2, 3, 4);
+        let all = vec![menu, bar, other, page];
+        assert_eq!(front_and_owners(all.clone(), bar, &[page]), [menu, bar, page]);
+        assert_eq!(front_and_owners(all.clone(), bar, &[]), [menu, bar], "a dialog: its owner is switched off");
+        assert_eq!(front_and_owners(all.clone(), page, &[]), all);
+        assert_eq!(front_and_owners(all.clone(), 9, &[page]), all);
+    }
 
     #[test]
     fn the_main_window_is_the_targets_largest_on_screen_one() {

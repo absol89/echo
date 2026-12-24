@@ -1,0 +1,1004 @@
+{
+ "format": 1,
+ "app": "outlook",
+ "name": "Microsoft Outlook (classic and new)",
+ "seen_version": null,
+ "docs_version": "Classic Outlook for Microsoft 365, 2024, 2021, 2019 and 2016 (outlook.exe) and new Outlook for Windows (olk.exe)",
+ "status": "unverified",
+ "from": "docs",
+ "note": "Nothing in this map sends anything. Entries say classic or new when a key or name is only documented for one of them. Shortcuts are for the US keyboard layout. Echo's front program is outlook for the classic version and olk for the new one; Echo already treats olk as outlook.",
+ "screens": {
+  "classic_mail": {
+   "kind": "main",
+   "mark": [
+    "window Outlook",
+    "tab Send / Receive|Send/Receive",
+    "tab Folder|Carpeta"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_mail": {
+   "kind": "main",
+   "mark": [
+    "window Outlook",
+    "button Settings",
+    "tab Home"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "calendar": {
+   "kind": "page",
+   "mark": [
+    "window Calendar|Calendario",
+    "tab View|Vista"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as": {
+   "kind": "dialog",
+   "mark": [
+    "window Save As|Guardar como",
+    "button Save|Guardar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "classic_mail",
+   "how": [],
+   "to": "calendar",
+   "key": "ctrl+2",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "any_language": true,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "new_mail",
+   "how": [],
+   "to": "calendar",
+   "key": "ctrl+2",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "any_language": true,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "calendar",
+   "how": [],
+   "to": "classic_mail",
+   "key": "ctrl+1",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "any_language": true,
+   "note": "Classic Outlook.",
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "There are two Outlooks with different keys and menus. New Outlook has Settings on its ribbon; without it, it is classic Outlook.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The program of classic Outlook is outlook.exe, that of new Outlook is olk.exe.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/office/lifecycle/command-line-switches-for-microsoft-office-products",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Danger: ctrl+enter sends the open message at once, in both Outlooks. Never use it for a new line.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Danger: alt+s sends the open message at once in classic Outlook, and is not a save key.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In Outlook ctrl+f forwards the message; it does not search. Search is ctrl+e or f3 in classic Outlook.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Reply is ctrl+r in English Outlook, where ctrl+d deletes, and ctrl+d in Spanish Outlook; ctrl+shift+r replies to all in both.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 is Mail, ctrl+2 Calendar and ctrl+4 People in both; other numbers depend on how the bar is set up.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+n makes a new item of the current view: a message in Mail, an appointment in Calendar.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Classic, from any view: ctrl+shift+m message, ctrl+shift+a appointment, ctrl+shift+c contact, ctrl+shift+k task.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Classic: ctrl+shift+q starts a meeting request. A meeting invites people by mail when sent; an appointment is only for the user.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+s saves the open item, for example a message as a draft, without sending it; in Spanish Outlook it is ctrl+g.",
+   "note": "Documented for classic Outlook.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f12 in an open message opens Save As and stores the message as a file (classic).",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+k in an address box checks the typed names against the address book; in Spanish Outlook it is ctrl+alt+k (classic).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A subject that cannot be edited is in a folded header: click the small arrow at its lower right first (classic).",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/Outlook/classic-outlook-for-windows/user-interface/cannot-edit-message-subject.md",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Files over about 20 MB are refused for internet mail accounts, and Exchange accounts often allow only 10 MB.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+q marks a message as read. Unread is ctrl+u in English Outlook but ctrl+s in Spanish Outlook.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mark All as Read on a folder cannot be undone; ask the user before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Delete moves an item to Deleted Items; deleting it there removes it for good.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/office/vba/api/outlook.mailitem.delete",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Shift+delete removes a message for good without Deleted Items. Never use it.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Classic: ctrl+shift+v moves the selected message to a folder, ctrl+shift+y copies it there.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+y opens the list of folders to go to one of them.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Classic: ctrl+shift+i goes to the Inbox and ctrl+shift+o to the Outbox, in English and Spanish.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Classic: with an open message ctrl+shift+i shows blocked pictures instead, so go to the main window first.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Classic: ctrl+shift+e makes a new folder, f2 renames the selected one. Inbox, Drafts and the like cannot be deleted.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "insert puts a flag on the selected message; in new Outlook a second press marks it as done.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Classic: ctrl+shift+g opens the box for a flag with dates and a reminder.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Colour categories are not available for mail of IMAP accounts in classic Outlook; use folders or flags there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Classic search looks in the current folder or mailbox; ctrl+alt+a widens it to everything, ctrl+alt+k narrows it to the folder.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "escape clears a search; until then the list shows only the hits, so other mail seems to be missing.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "received: with a date finds mail of that day, but with an on-premises Exchange mailbox the day can be shifted by the time zone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Classic: ctrl+shift+f opens Advanced Find, a search window with more conditions than the search box.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Classic: f4 searches inside the open message or appointment.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Saving all attachments of a message: right-click one, Save All Attachments, or File, Save Attachments (classic).",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/Outlook/classic-outlook-for-windows/user-interface/attachment-saving-scenarios-do-not-work-as-expected.md",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "If an attachment does not open with a double click, right-click it and choose Open.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/Outlook/classic-outlook-for-windows/user-interface/cannot-open-attachments-by-double-clicking.md",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A message left in the Outbox has not been sent. f9 would send everything in it, so ask the user first.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/Outlook/classic-outlook-for-windows/synchronization/email-stays-in-outbox-until-manually-send-or-receive.md",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A delayed message (Do not deliver before) can wait in the Outbox and only leaves while classic Outlook is running.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Calendar views: ctrl+alt+1 day, ctrl+alt+2 work week, ctrl+alt+4 month, in both Outlooks.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Classic calendar: ctrl+g goes to a date. In an open appointment it sets a repetition in English; in Spanish ctrl+g saves.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Classic calendar: alt and a digit shows that many days, alt+0 shows ten.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "No reminders at all: File, Options, Advanced, Show reminders may be off (classic).",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/Outlook/classic-outlook-for-windows/user-interface/reminders-in-outlook-do-not-show.md",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Reminders appear in a window of their own; Snooze brings one back later, Dismiss ends it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rules, automatic replies and forwarding act on later mail by themselves; set them up only when the user asks for exactly that.",
+   "advice": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a new Outlook window the question mark key opens the list of its shortcuts, as long as no text is being written.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In new Outlook shift+enter opens the selected message in a window of its own.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Today: alt+shift+y in the new calendar; in classic Outlook the Today button on Home.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Echo's file tools do not read mailboxes; mails saved as files can be read with them.",
+   "route": "COM",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New Outlook out-of-office: View, View settings, Accounts, Automatic replies. Not for Gmail or other IMAP or POP accounts.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/outlook/mail/how-to-set-up-out-of-office-automatic-replies-in-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "New Outlook signature: Settings, Accounts, Signatures, Add signature; tick whether new messages and replies get it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "New Outlook send later: arrow beside Send, Schedule send; it waits in Drafts. Not for IMAP or POP accounts.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook",
+   "documented": "2026-12-23"
+  }
+ ],
+ "programs": {
+  "go_to_inbox": {
+   "does": "Shows the Inbox.",
+   "args": [],
+   "needs": {
+    "app": "outlook",
+    "gone": "Settings"
+   },
+   "lines": [
+    "press ctrl+1",
+    "wait 1",
+    "press ctrl+shift+i",
+    "wait 1"
+   ],
+   "after": {
+    "window_any": [
+     "Inbox",
+     "Bandeja de entrada"
+    ]
+   },
+   "changes": "none",
+   "any_language": true,
+   "note": "Classic Outlook only: needs is true when no control called Settings is there, which is how Microsoft tells the two apart.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_calendar": {
+   "does": "Shows the calendar.",
+   "args": [],
+   "needs": {
+    "app": "outlook"
+   },
+   "lines": [
+    "press ctrl+2",
+    "wait 2"
+   ],
+   "after": {
+    "window_any": [
+     "Calendar",
+     "Calendario"
+    ]
+   },
+   "changes": "none",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_month": {
+   "does": "Shows the calendar as a month.",
+   "args": [],
+   "needs": {
+    "app": "outlook"
+   },
+   "lines": [
+    "press ctrl+2",
+    "wait 2",
+    "press ctrl+alt+4",
+    "wait 1"
+   ],
+   "after": {
+    "window_any": [
+     "Calendar",
+     "Calendario"
+    ]
+   },
+   "changes": "none",
+   "note": "The check only proves that the calendar is there; look at the view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_work_week": {
+   "does": "Shows the calendar as a work week.",
+   "args": [],
+   "needs": {
+    "app": "outlook"
+   },
+   "lines": [
+    "press ctrl+2",
+    "wait 2",
+    "press ctrl+alt+2",
+    "wait 1"
+   ],
+   "after": {
+    "window_any": [
+     "Calendar",
+     "Calendario"
+    ]
+   },
+   "changes": "none",
+   "note": "The check only proves that the calendar is there; look at the view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_mail": {
+   "does": "Searches the mail for words, a sender or a subject.",
+   "args": [
+    "words"
+   ],
+   "needs": {
+    "app": "outlook",
+    "gone": "Settings"
+   },
+   "lines": [
+    "press ctrl+1",
+    "wait 1",
+    "press ctrl+e",
+    "press ctrl+a",
+    "type \"{words}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "equals": {
+     "Search": "{words}"
+    },
+    "window": "Outlook"
+   },
+   "changes": "none",
+   "note": "In Spanish Outlook ctrl+a may not select the old words. escape clears the search afterwards. Classic Outlook only: needs is true when no control called Settings is there, which is how Microsoft tells the two apart.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_message": {
+   "does": "Opens a new message with a subject and leaves it open, without an address, so it cannot go out by mistake.",
+   "args": [
+    "subject"
+   ],
+   "needs": {
+    "app": "outlook",
+    "gone": "Settings"
+   },
+   "lines": [
+    "press ctrl+shift+m",
+    "wait for \"Subject\" 10",
+    "fill \"Subject\" \"{subject}\""
+   ],
+   "after": {
+    "equals": {
+     "Subject": "{subject}"
+    }
+   },
+   "changes": "document",
+   "note": "Classic Outlook only: needs is true when no control called Settings is there, which is how Microsoft tells the two apart.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_draft": {
+   "does": "Saves the open message as a draft and does not send it.",
+   "args": [],
+   "needs": {
+    "app": "outlook",
+    "see": "Subject"
+   },
+   "lines": [
+    "press ctrl+s",
+    "wait 2"
+   ],
+   "after": {
+    "see": "Subject",
+    "app": "outlook"
+   },
+   "changes": "document",
+   "note": "Weak check: look in Drafts. Classic Outlook, English.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_appointment": {
+   "does": "Opens a new appointment with a title and a place; the user looks at the time before it is saved.",
+   "args": [
+    "subject",
+    "place"
+   ],
+   "needs": {
+    "app": "outlook",
+    "gone": "Settings"
+   },
+   "lines": [
+    "press ctrl+shift+a",
+    "wait for \"Location\" 10",
+    "fill \"Subject\" \"{subject}\" \"Location\" \"{place}\""
+   ],
+   "after": {
+    "equals": {
+     "Subject": "{subject}",
+     "Location": "{place}"
+    }
+   },
+   "changes": "document",
+   "note": "Newer versions call the first box Title. No people are invited. Classic Outlook only: needs is true when no control called Settings is there, which is how Microsoft tells the two apart.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_task": {
+   "does": "Opens a new task with a title.",
+   "args": [
+    "subject"
+   ],
+   "needs": {
+    "app": "outlook",
+    "gone": "Settings"
+   },
+   "lines": [
+    "press ctrl+shift+k",
+    "wait for \"Subject\" 10",
+    "fill \"Subject\" \"{subject}\""
+   ],
+   "after": {
+    "equals": {
+     "Subject": "{subject}"
+    }
+   },
+   "changes": "document",
+   "note": "Not while a message is being written: there the key changes letters. Classic Outlook only: needs is true when no control called Settings is there, which is how Microsoft tells the two apart.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_advanced_find": {
+   "does": "Opens the window for a search with more conditions.",
+   "args": [],
+   "needs": {
+    "app": "outlook",
+    "gone": "Settings"
+   },
+   "lines": [
+    "press ctrl+shift+f",
+    "wait for \"Advanced Find\" 10"
+   ],
+   "after": {
+    "window": "Advanced Find"
+   },
+   "changes": "none",
+   "note": "Classic Outlook only: needs is true when no control called Settings is there, which is how Microsoft tells the two apart.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_address_book": {
+   "does": "Opens the address book.",
+   "args": [],
+   "needs": {
+    "app": "outlook",
+    "gone": "Settings"
+   },
+   "lines": [
+    "press ctrl+shift+b",
+    "wait for \"Address Book\" 10"
+   ],
+   "after": {
+    "window": "Address Book"
+   },
+   "changes": "none",
+   "note": "Classic Outlook only: needs is true when no control called Settings is there, which is how Microsoft tells the two apart.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_message_as_file": {
+   "does": "Saves the open or selected message as a file on this PC.",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "outlook",
+    "gone": "Settings"
+   },
+   "lines": [
+    "press f12",
+    "wait for \"Save As\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 15"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .msg. Classic Outlook only: needs is true when no control called Settings is there, which is how Microsoft tells the two apart.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Write a message and leave it as a draft",
+   "needs": "to whom, about what, and the text",
+   "steps": [
+    {
+     "do": "Start a new message with ctrl+n in the mail view",
+     "check": "an empty message is open"
+    },
+    {
+     "do": "Write the subject and the text first and the address last",
+     "check": "a message without an address cannot go out by mistake"
+    },
+    {
+     "do": "Read the text back",
+     "check": "it says what the user wanted, with the right names"
+    },
+    {
+     "do": "Put the address in and check it with ctrl+k (classic)",
+     "check": "the name is underlined and is the right person"
+    },
+    {
+     "do": "Save it with ctrl+s, in Spanish Outlook ctrl+g (classic)",
+     "check": "it is in the folder Drafts"
+    },
+    {
+     "do": "Tell the user that it is ready and not sent",
+     "check": "the user presses Send, or says so clearly"
+    }
+   ],
+   "usual_mistake": "Pressing ctrl+enter or alt+s: both send at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Attach a file to a message",
+   "needs": "the message and the file",
+   "steps": [
+    {
+     "do": "Check that the file exists and how big it is",
+     "check": "it is smaller than the limit, often 10 or 20 MB"
+    },
+    {
+     "do": "Click into the text of the message",
+     "check": "the cursor blinks in the text"
+    },
+    {
+     "do": "Choose the command for attaching a file on the tab Insert and look for the file on this PC",
+     "check": "the window for choosing a file is open"
+    },
+    {
+     "do": "Give the full path and open it",
+     "check": "the file's name and size stand under the subject"
+    },
+    {
+     "do": "Open the attachment once if there are several versions",
+     "check": "it is the right version"
+    },
+    {
+     "do": "Save the draft",
+     "check": "the attachment is still there"
+    }
+   ],
+   "usual_mistake": "Attaching a file that is still open with unsaved changes: the old state goes out.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find an old message",
+   "needs": "who, about what, roughly when",
+   "steps": [
+    {
+     "do": "Go to the search with ctrl+e (classic)",
+     "check": "the cursor is in the search box"
+    },
+    {
+     "do": "Type the name and one rare word from the message",
+     "check": "the list gets short"
+    },
+    {
+     "do": "Widen it to all folders with ctrl+alt+a if nothing is found (classic)",
+     "check": "the hits show their folder"
+    },
+    {
+     "do": "Look at date and sender in the list",
+     "check": "the wanted one is there"
+    },
+    {
+     "do": "Open it with enter",
+     "check": "the text fits what the user described"
+    },
+    {
+     "do": "Clear the search with escape",
+     "check": "the full list is back"
+    }
+   ],
+   "usual_mistake": "Pressing ctrl+f: it opens a forwarded message instead of a search.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save all attachments of a message to a folder",
+   "needs": "the message and the folder",
+   "steps": [
+    {
+     "do": "Make the target folder on this PC first",
+     "check": "the folder exists"
+    },
+    {
+     "do": "Select the message and right-click one of its attachments",
+     "check": "a menu with Save All Attachments is open"
+    },
+    {
+     "do": "Choose Save All Attachments and confirm the list",
+     "check": "a window for the folder opens"
+    },
+    {
+     "do": "Choose the folder and confirm",
+     "check": "the window closes"
+    },
+    {
+     "do": "Count the files in the folder",
+     "check": "as many as in the message"
+    }
+   ],
+   "usual_mistake": "Closing the message before counting whether every file arrived.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put an appointment into the calendar",
+   "needs": "title, day, start, length, reminder",
+   "steps": [
+    {
+     "do": "Look at that day in the calendar",
+     "check": "it is free, or the user knows about the clash"
+    },
+    {
+     "do": "Create an appointment, ctrl+shift+a in classic or ctrl+n in the calendar",
+     "check": "an empty appointment is open"
+    },
+    {
+     "do": "Fill in title and place",
+     "check": "both are in their boxes"
+    },
+    {
+     "do": "Set day, start and end",
+     "check": "the day of the week fits the date"
+    },
+    {
+     "do": "Set the reminder",
+     "check": "it shows the wanted time before"
+    },
+    {
+     "do": "Add nobody unless the user asked for it",
+     "check": "there is no Send button, only save"
+    },
+    {
+     "do": "Save it",
+     "check": "it is in the calendar on the right day"
+    }
+   ],
+   "usual_mistake": "Adding people: it becomes a meeting and mails an invitation.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make an appointment repeat",
+   "needs": "how often and until when",
+   "steps": [
+    {
+     "do": "Open the appointment in the calendar",
+     "check": "its window is open"
+    },
+    {
+     "do": "Choose Recurrence on the ribbon (ctrl+g in English classic Outlook)",
+     "check": "a box for the pattern is open"
+    },
+    {
+     "do": "Choose daily, weekly, monthly or yearly and the days",
+     "check": "the pattern reads right"
+    },
+    {
+     "do": "Set an end",
+     "check": "no endless series"
+    },
+    {
+     "do": "Confirm and save",
+     "check": "the next dates are in the calendar"
+    }
+   ],
+   "usual_mistake": "Changing one date of the series and choosing the whole series when Outlook asks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Sort messages into a new folder",
+   "needs": "the name of the folder and which messages",
+   "steps": [
+    {
+     "do": "Create the folder with ctrl+shift+e (classic) under the right account",
+     "check": "it is in the list of folders"
+    },
+    {
+     "do": "Search for the messages",
+     "check": "the list shows only the wanted ones"
+    },
+    {
+     "do": "Select the first, then the last with shift held",
+     "check": "the number of selected messages is shown"
+    },
+    {
+     "do": "Move them with ctrl+shift+v (classic) and pick the folder",
+     "check": "they are gone from the list"
+    },
+    {
+     "do": "Open the new folder",
+     "check": "the same number of messages is in it"
+    }
+   ],
+   "usual_mistake": "Moving while the search shows more than wanted: read the list first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Remind oneself to answer a message later",
+   "needs": "the message and the day",
+   "steps": [
+    {
+     "do": "Select the message",
+     "check": "it is marked in the list"
+    },
+    {
+     "do": "Open the flag box with ctrl+shift+g (classic)",
+     "check": "a box with start, end and reminder is open"
+    },
+    {
+     "do": "Set the day and tick the reminder",
+     "check": "date and time are right"
+    },
+    {
+     "do": "Confirm",
+     "check": "a flag is on the message"
+    },
+    {
+     "do": "Check that Options, Advanced, Show reminders is on",
+     "check": "it is ticked"
+    }
+   ],
+   "usual_mistake": "Only pressing insert: that sets a flag but no reminder for a certain time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Keep a message as a file outside Outlook",
+   "needs": "the message and the folder",
+   "steps": [
+    {
+     "do": "Open the message in its own window",
+     "check": "the title shows the subject"
+    },
+    {
+     "do": "Press f12 (classic)",
+     "check": "Save As is open with the subject as the name"
+    },
+    {
+     "do": "Take signs out of the name that Windows does not allow and choose the folder",
+     "check": "the name is valid"
+    },
+    {
+     "do": "Save",
+     "check": "the window closes without asking to replace a file"
+    },
+    {
+     "do": "Look in the folder",
+     "check": "the file is there"
+    }
+   ],
+   "usual_mistake": "Copying only the text: sender, date and attachments are then missing.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "sends_with_enter": true,
+ "search_fields": [
+  "field Search"
+ ],
+ "names": {
+  "Automatic replies": {
+   "es": "Respuestas automáticas",
+   "from": "docs"
+  },
+  "Schedule send": {
+   "es": "Programar envío",
+   "from": "docs"
+  },
+  "Signatures": {
+   "es": "Firmas",
+   "from": "docs"
+  }
+ }
+}

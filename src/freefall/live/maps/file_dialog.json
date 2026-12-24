@@ -1,0 +1,656 @@
+{
+ "format": 1,
+ "app": "file_dialog",
+ "title": "Open and Save windows shared by most apps",
+ "seen_version": "Windows 11 build 26300 (comdlg32)",
+ "docs_version": "Windows 11 build 26300 (comdlg32); keyboard page read 2026-12-22",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "open": {
+   "kind": "dialog",
+   "mark": [
+    "window Open|Abrir",
+    "field File name|Nombre",
+    "button Open|Abrir",
+    "button Cancel|Cancelar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as": {
+   "kind": "dialog",
+   "mark": [
+    "window Save As|Guardar como",
+    "field File name|Nombre",
+    "button Save|Guardar",
+    "list Save as type|Tipo"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "replace_question": {
+   "kind": "dialog",
+   "mark": [
+    "window Confirm Save As|Confirmar Guardar como",
+    "button Yes",
+    "button No"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "select_folder": {
+   "kind": "dialog",
+   "mark": [
+    "window Select Folder|Seleccionar carpeta",
+    "field Folder|Carpeta",
+    "button Select Folder|Seleccionar carpeta"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "save_as",
+   "how": [
+    "button Save"
+   ],
+   "names": {
+    "en": [
+     "Save"
+    ],
+    "es": [
+     "Guardar"
+    ]
+   },
+   "to": "replace_question",
+   "risk": "save",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs",
+   "note": "Only when a file with that name exists."
+  }
+ ],
+ "facts": [
+  {
+   "text": "Most Windows apps share the same Open and Save windows, so what works in one app works in the others.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A full path typed into the File name box is enough; there is no need to click through folders.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+n goes to the File name box in English Windows; in Spanish of Spain the box is Nombre and the key alt+m, in Spanish of Mexico alt+n.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+t goes to the list of file types, in English (Save as type) and in Spanish (Tipo).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The list shows only files of the chosen type; pick All files when a file seems to be missing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Typing *.png or another pattern with * or ? into File name and pressing enter filters the list, it opens nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a file with that name exists, the window Confirm Save As asks first: Yes replaces it for good, No goes back.",
+   "screen": "replace_question",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The question whether to replace a file means the name is taken; choose another name unless replacing was asked for.",
+   "screen": "replace_question",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Path does not exist means the folder is missing: Save does not create folders, so make the folder first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File not found in the Open window means the name or its ending is wrong; look in the list for the exact name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The message that the file is in use means another program has it open: close it there or save under a new name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Some system folders refuse saving; the window then offers a personal folder instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The small Save window has no folder list until Browse Folders is chosen; Hide Folders makes it small again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f4 opens the list that is active, tab goes to the next field, and space switches a check box.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With a folder selected in the Open or Save window, backspace goes up to the parent folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A window titled Select Folder picks a folder, not a file, and its box is called Folder.",
+   "screen": "select_folder",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A read-only file cannot be saved over: use another name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Names such as CON, PRN, AUX, NUL, COM1 or LPT1 are reserved by Windows and are refused as file names.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several files can be opened together only when they are all in the same folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+tab goes back one field, ctrl+tab to the next tab page of a window that has pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt with the underlined letter of a name presses that button or goes to that field.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The type list decides the real format in apps that can write several; changing only the ending in the name may not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The chosen type can add its own ending: notes.csv may become notes.csv.txt when the type is Text documents.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After saving, check that the file exists at the path; a closed window alone does not prove it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A name must not contain < > : \" / \\ | ? * and must not end with a space or a period.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "save_to_path": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "window": "Save As"
+   },
+   "lines": [
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 10"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": [
+     "Confirm Save As",
+     "File name"
+    ]
+   },
+   "changes": "file",
+   "note": "Full path with its ending. If the name is taken it stops at the question and replaces nothing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_to_path_es": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "window": "Guardar como"
+   },
+   "lines": [
+    "press alt+m",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Guardar\"",
+    "wait gone \"Nombre\" 10"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": [
+     "Confirmar Guardar como",
+     "Nombre"
+    ]
+   },
+   "changes": "file",
+   "note": "The same for Windows in Spanish of Spain; in Spanish of Mexico the key is alt+n.",
+   "ui_language": "es",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_path": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "open",
+    "see": "File name"
+   },
+   "lines": [
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Open\"",
+    "wait gone \"File name\" 10"
+   ],
+   "after": {
+    "gone": [
+     "File name",
+     "File not found"
+    ]
+   },
+   "changes": "none",
+   "note": "Full path with its ending.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_path_es": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "open",
+    "see": "Nombre"
+   },
+   "lines": [
+    "press alt+m",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Abrir\"",
+    "wait gone \"Nombre\" 10"
+   ],
+   "after": {
+    "gone": [
+     "Nombre",
+     "No se encuentra el archivo"
+    ]
+   },
+   "changes": "none",
+   "note": "The same for Windows in Spanish of Spain; in Spanish of Mexico the key is alt+n.",
+   "ui_language": "es",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "choose_folder": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "select_folder",
+    "see": "Select Folder"
+   },
+   "lines": [
+    "fill \"Folder\" \"{path}\"",
+    "click @\"Select Folder\"",
+    "wait gone \"Select Folder\" 10"
+   ],
+   "after": {
+    "gone": [
+     "Select Folder",
+     "Path does not exist"
+    ]
+   },
+   "changes": "none",
+   "note": "The folder must exist.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "filter_list": {
+   "args": [
+    "pattern"
+   ],
+   "needs": {
+    "screen": "open",
+    "see": "File name"
+   },
+   "lines": [
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{pattern}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "open"
+   },
+   "changes": "none",
+   "note": "For example *.pdf; the window stays open.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pick_file_type": {
+   "args": [
+    "type"
+   ],
+   "needs": {
+    "screen": "save_as",
+    "see": "Save as type"
+   },
+   "lines": [
+    "fill \"Save as type\" \"{type}\"",
+    "wait 1"
+   ],
+   "after": {
+    "equals": {
+     "list Save as type": "{type}"
+    }
+   },
+   "changes": "none",
+   "note": "type as it stands in the list.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "keep_the_old_file": {
+   "args": [],
+   "needs": {
+    "window": "Confirm Save As"
+   },
+   "lines": [
+    "click @\"No\"",
+    "wait gone \"Confirm Save As\" 5"
+   ],
+   "after": {
+    "gone": "Confirm Save As",
+    "see": "File name"
+   },
+   "changes": "none",
+   "note": "Answers No to replacing, so another name can be typed.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "cancel_window": {
+   "args": [],
+   "needs": {
+    "see": [
+     "File name",
+     "Cancel"
+    ]
+   },
+   "lines": [
+    "click @\"Cancel\"",
+    "wait gone \"File name\" 5"
+   ],
+   "after": {
+    "gone": "File name"
+   },
+   "changes": "none",
+   "note": "Closes the window without opening or saving.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Save a file in a certain folder under a new name",
+   "needs": "The full path with the file's ending",
+   "steps": [
+    {
+     "do": "Open the save window of the app, mostly with ctrl+shift+s or f12",
+     "check": "The window Save As is in front"
+    },
+    {
+     "do": "Press alt+n and ctrl+a",
+     "check": "The old name is marked"
+    },
+    {
+     "do": "Type the full path with the new name",
+     "check": "It stands in File name"
+    },
+    {
+     "do": "Look at Save as type",
+     "check": "It fits the ending"
+    },
+    {
+     "do": "Choose Save",
+     "check": "The window closes without a question"
+    },
+    {
+     "do": "Look for the file at that path",
+     "check": "It exists"
+    }
+   ],
+   "usual_mistake": "Typing only a name, so the file lands in the folder used last",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save in another format",
+   "needs": "The format, such as PDF, PNG or CSV",
+   "steps": [
+    {
+     "do": "Open the save window of the app",
+     "check": "Save As is in front"
+    },
+    {
+     "do": "Press alt+t",
+     "check": "The list of types is active"
+    },
+    {
+     "do": "Choose the format",
+     "check": "It shows in the list"
+    },
+    {
+     "do": "Press alt+n and give a new name",
+     "check": "The ending fits the format"
+    },
+    {
+     "do": "Choose Save and answer questions about lost features with the user",
+     "check": "The window is closed"
+    },
+    {
+     "do": "Open the new file",
+     "check": "The content is right"
+    }
+   ],
+   "usual_mistake": "Changing the ending by hand while the type stays the same",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Open a file whose place is known",
+   "needs": "The full path",
+   "steps": [
+    {
+     "do": "Press ctrl+o in the app",
+     "check": "The window Open is in front"
+    },
+    {
+     "do": "Press alt+n and ctrl+a, then type the full path",
+     "check": "It stands in File name"
+    },
+    {
+     "do": "Choose Open",
+     "check": "The window closes"
+    },
+    {
+     "do": "Look at the title of the app",
+     "check": "It shows the name of the file"
+    }
+   ],
+   "usual_mistake": "A wrong ending; then File not found shows",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Open several files together",
+   "needs": "Files that lie in one folder",
+   "steps": [
+    {
+     "do": "Open the Open window and go to the folder",
+     "check": "The files show"
+    },
+    {
+     "do": "Click the first, then the others with ctrl held",
+     "check": "All are marked"
+    },
+    {
+     "do": "Look at File name",
+     "check": "All names stand there in quotation marks"
+    },
+    {
+     "do": "Choose Open",
+     "check": "Each file is open in the app"
+    }
+   ],
+   "usual_mistake": "A click without ctrl, which drops the others",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find a file that does not show in the Open window",
+   "needs": "Its name or ending",
+   "steps": [
+    {
+     "do": "Look at the list of types beside File name",
+     "check": "It may show only one kind"
+    },
+    {
+     "do": "Choose All files",
+     "check": "More files show"
+    },
+    {
+     "do": "If it is still missing type *.pdf or a part of the name with * and press enter",
+     "check": "Only fitting files are left"
+    },
+    {
+     "do": "Check the folder in the address bar",
+     "check": "It is the right one"
+    },
+    {
+     "do": "Click the file and choose Open",
+     "check": "The app shows it"
+    }
+   ],
+   "usual_mistake": "Opening a file of a kind this app cannot read",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Answer the question about replacing a file",
+   "needs": "Whether the old file may be lost",
+   "steps": [
+    {
+     "do": "Read the name in the window Confirm Save As",
+     "check": "It is the file in question"
+    },
+    {
+     "do": "Choose No unless the user asked to replace it",
+     "check": "The save window is back"
+    },
+    {
+     "do": "Press alt+n and type another name, for example with the date",
+     "check": "It stands in File name"
+    },
+    {
+     "do": "Choose Save",
+     "check": "No question comes"
+    },
+    {
+     "do": "Look in the folder",
+     "check": "The old and the new file are both there"
+    }
+   ],
+   "usual_mistake": "Choosing Yes; the old content is then gone for good",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make the folder first when the path does not exist",
+   "needs": "The path",
+   "steps": [
+    {
+     "do": "Read the message Path does not exist and close it",
+     "check": "The save window is back"
+    },
+    {
+     "do": "Make the missing folder in File Explorer with ctrl+shift+n",
+     "check": "The folder exists"
+    },
+    {
+     "do": "Go back to the save window and type the path again",
+     "check": "It stands in File name"
+    },
+    {
+     "do": "Choose Save",
+     "check": "The window closes and the file is in the new folder"
+    }
+   ],
+   "usual_mistake": "Expecting Save to make folders",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Choose a folder for an export or a download",
+   "needs": "The path of the folder",
+   "steps": [
+    {
+     "do": "Look at the title",
+     "check": "It says Select Folder"
+    },
+    {
+     "do": "Click the box Folder and type the path",
+     "check": "It stands there"
+    },
+    {
+     "do": "Choose Select Folder",
+     "check": "The window closes"
+    },
+    {
+     "do": "Look at the path in the app",
+     "check": "It is the chosen folder"
+    }
+   ],
+   "usual_mistake": "Going one level too deep or giving a file name",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

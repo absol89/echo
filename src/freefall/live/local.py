@@ -25,6 +25,7 @@ from ..early_start import (
     final_confirms_partial,
 )
 from ..types import Frame, ToolSpec
+from . import media
 from .base import LiveEvent
 from .pending import InstantPlan, InstantScroll
 from .recent import asks_for_secret
@@ -47,6 +48,42 @@ _SELF_CTRL_PATTERNS: list[tuple[str, str]] = [
     ("forget", r"^(?:please\s+)?(?:forget\s+(?:that|everything|what\s+i\s+(?:said|asked))|(?:forget|clear)\s+(?:the\s+|my\s+|all\s+)*(?:recent|last|earlier|previous)\s+requests?)(?:\s+please)?[.!]*$"),
     ("clear_ui", r"^(?:please\s+)?(?:clear\s+(?:that|it|the\s+bubble|the\s+screen|the\s+notes?|notes?)|dismiss(?:\s+that)?|quita\s+eso|borra\s+eso)(?:\s+please)?[.!]*$"),
 ]
+
+
+# What Echo learned from earlier tasks: the whole sentence or nothing ("forget that meeting" is a task).
+_LEARNED = [(what, lang, re.compile(r"^(?:(?:hey\s+)?echo[,.]?\s+)?(?:please\s+|por\s+favor[,]?\s+)?(?:" + rx + r")(?:[,]?\s+(?:please|por\s+favor|echo))?[\s.!?]*$", re.I))
+            for what, lang, rx in (
+    ("show", "en", r"what\s+(?:have\s+you|did\s+you|you(?:'ve|\s+have)|'?ve\s+you)\s+learn(?:ed|t)?(?:\s+(?:so\s+far|from\s+me))?|show\s+(?:me\s+)?what\s+you(?:'ve|\s+have)?\s+learn(?:ed|t)"),
+    ("show", "es", r"¿?\s*qu[eé]\s+(?:has|h[aá]s)\s+aprendido(?:\s+(?:hasta\s+ahora|de\s+m[ií]))?|¿?\s*qu[eé]\s+aprendiste|(?:mu[eé]strame|ens[eé][nñ]ame|dime)\s+(?:lo\s+)?que\s+has\s+aprendido"),
+    ("all", "en", r"forget\s+(?:everything|all)\s+(?:that\s+)?(?:you(?:'ve|\s+have)?\s+learn(?:ed|t))"),
+    ("all", "es", r"(?:olvida|borra)\s+todo\s+lo\s+que\s+(?:has\s+aprendido|aprendiste)"),
+    ("last", "en", r"forget\s+that(?:\s+one)?"),
+    ("last", "es", r"olvida\s+(?:eso|esto|[eé]s[ae])"))]
+_YES = re.compile(r"^\W*(?:yes|yeah|yep|yes\s+please|yes,?\s+(?:do\s+it|forget\s+(?:it|everything))|do\s+it|s[ií]|s[ií],?\s+(?:por\s+favor|hazlo|b[oó]rralo|olv[ií]dalo)|claro|hazlo)\W*$", re.I)
+_ACK = re.compile(r"^\W*(?:(?:oh|ah|uh|um|hm+|mhm|yeah|yep|yup|right|okay|ok|alright|all right|cool|nice|great|i see|sure|vale|ya|bueno|s[ií]|ajá)\W*){1,3}$", re.I)
+_NO = re.compile(r"^\W*(?:no|nope|no\s+(?:thanks|thank\s+you|gracias)|don'?t|cancel|stop|never\s*mind|cancela|d[eé]jalo|para)\W*$", re.I)
+
+
+def about_learning(text: str) -> tuple[str, str] | None:
+    """("show" | "all" | "last", "en" | "es") for a request about what Echo learned."""
+    s = " ".join((text or "").replace("\u2019", "'").split())
+    return next(((what, lang) for what, lang, rx in _LEARNED if rx.match(s)), None) if len(s) <= 80 else None
+
+
+def learned_reply(ways: list[str], apps: list[str], lang: str) -> str:
+    es = lang == "es"
+    if not ways and not apps:
+        return "Todavía nada." if es else "Nothing yet."
+    said = []
+    if ways:
+        names = "; ".join(w[:70].rstrip(" .") for w in ways[:3]) + (("; y más" if es else "; and more") if len(ways) > 3 else "")
+        n = len(ways)
+        said.append((f"Sé repetir {n} {'tarea' if n == 1 else 'tareas'}: " if es else f"I can repeat {n} {'task' if n == 1 else 'tasks'}: ") + names + ".")
+    if apps:
+        names = ", ".join(apps[:6]) + ((" y más" if es else " and more") if len(apps) > 6 else "")
+        said.append(("Tengo pistas de tareas anteriores para: " if es else "I have hints from earlier tasks for: ") + names + ".")
+    said.append("Para borrarlo, di: olvida todo lo que has aprendido." if es else "To clear it, say: forget everything you learned.")
+    return " ".join(said)
 
 
 # Teaching requests: open the place AND point at the thing, so never an instant open.
@@ -82,6 +119,9 @@ def _short_done_reply(summary: str, goal: str = "") -> str:
         return "Done."
     if _re.search(r"\?|\b(?:what|who|where|when|why|how|which|tell\s+me|read\s+me|explain|summarize|convert)\b", goal or "", _re.I):
         return s[:220]
+    # What was left out or not found is news: "Moved three files, but Budget.xlsx is open in Excel" is no "Done." (2026-12-23).
+    if _re.search(r"\b(?:not|no|only|except|but|without|missing|already|cannot|instead|however|skipped|left out)\b|n['\u2019]t\b", s, _re.I):
+        return s[:300]
     if len(s) > 48 or _re.match(r"^(?:opened|navigated|clicked|typed|scrolled|created|saved|switched|set|went)\b", s, _re.I):
         return "Done."
     return s[:120]
@@ -230,6 +270,7 @@ class LocalLiveBackend:
         self._last_voiced_t: float | None = None
         self._final_task: asyncio.Task | None = None
         self._closed = False
+        self._forget_asked: tuple[float, str] | None = None  # (when, language): "Forget everything?" waits for yes or no
 
     async def connect(self, system: str, tools: Sequence[ToolSpec]) -> None:
         if not any(getattr(t, "name", "") == "operate" for t in tools):
@@ -407,13 +448,15 @@ class LocalLiveBackend:
         if secrets.contains_assignment(cleaned):
             return
         clause = self._clauses.feed(cleaned, paused=paused)
-        if not clause:
-            return
+        if not clause or (media.enabled() and media.parse(clause)):
+            return  # the player and the volume wait for the whole sentence
         await self._start_speculative(clause, gen)
 
     async def _start_speculative(self, clause: str, gen: int) -> None:
         """Start planning or running a reversible instant clause while the user
         is still speaking; irreversible steps hold in LiveAgent until final."""
+        if about_learning(clause) or self._forget_asked:
+            return  # about Echo itself: the whole sentence decides
         prefix = self._instant_reversible_lines(clause)
         if prefix:
             # Only the instant prefix ran. The rest still needs a planner,
@@ -497,8 +540,10 @@ class LocalLiveBackend:
 
         captured = secrets.capture(text)  # before the transcript goes anywhere
         if gen is not None and gen == self._spec_gen and self._spec_clause:
-            await self._reconcile_speculative(captured)
-            return
+            if not (media.enabled() and media.parse(captured)):
+                await self._reconcile_speculative(captured)
+                return
+            await self._cancel_speculative()  # it was only the first words of a volume or player request
         await self.understand(captured)
 
     async def _cancel_speculative(self, text: str = "", verdict: str = "cancelled") -> None:
@@ -597,12 +642,24 @@ class LocalLiveBackend:
         from ..audio.utterance import is_stop
         from .agent import is_cancel_phrase, is_resume_phrase
 
+        if self._forget_asked and (_YES.match(text) or _NO.match(text)):  # before "no" is taken for noise or for a stop
+            await self._q.put(LiveEvent("user_said", text=text))
+            if self.host is not None:
+                self.host.hold(False)
+            if await self._answer_forget(text):
+                return
         if self._question and self._question_t and time.monotonic() - self._question_t > QUESTION_S:
             self._question = ""  # nobody answered: later talk is not the answer
         if not re.search(r"\w", text):  # silence or a cough: never an answer, never a request
             if self.host is not None:
                 self.host.hold(False)
             return
+        # The player and the volume, before "stop"/"pause" are read as being about a task. A running or
+        # paused task goes on. With a question open the words are the answer (voice.py decides).
+        if not self._question and not (self.host is not None and self.host.open_confirm()):
+            paused = getattr(self.host, "active_paused_task", None)
+            if await self._media(text, task=self._busy or bool(paused and paused() is not None), heard=True):
+                return
         if self.host is not None and hasattr(self.host, "active_paused_task") and self.host.active_paused_task() is not None:
             if is_resume_phrase(text):
                 await self._q.put(LiveEvent("user_said", text=text))
@@ -612,6 +669,9 @@ class LocalLiveBackend:
                 await self._q.put(LiveEvent("user_said", text=text))
                 self.host.clear_paused(notify=True)
                 await self._say("Okay, stopped.")
+                return
+            if _ACK.match(text):  # "yeah", said while a task waits, is no new request: the task stays paused
+                self.host.hold(False)
                 return
             # A brand-new spoken request supersedes the paused task.
             if len(text.strip(" .!?,")) >= 3 and text.lower().strip(" .!") not in NOISE:
@@ -731,10 +791,19 @@ class LocalLiveBackend:
     async def _start(self, goal: str) -> None:
         if not goal:
             return
+        if await self._answer_forget(goal):
+            return
+        if (about := about_learning(goal)) is not None and hasattr(self.host, "learned"):
+            await self._about_learning(*about)
+            return
         self_action = classify_self_control(goal)
         if self_action is not None:
             await self._handle_self_control(self_action)
             return
+        if await self._media(goal):
+            return
+        if getattr(self.host, "last_replay", None) is not None:
+            self.host.last_replay = None  # "forget that" is about the task just done
         self._begin(goal)
         self._goal, self._tries, self._busy = goal, 0, True
         lines = self._instant_lines(goal) or await self._named_clicks(goal)
@@ -744,6 +813,71 @@ class LocalLiveBackend:
             await self._call("act", {"lines": lines})
             return
         await self._call("operate", {"goal": goal})
+
+    async def _media(self, text: str, *, task: bool = False, heard: bool = False) -> bool:
+        """ "pause the music", "volume to 30": done at once (media.py). False: the normal way."""
+        if not media.enabled():
+            return False
+        state = getattr(getattr(self.host, "s", None), "state", None) or {}
+        cmd = media.for_words(text, f"{state.get('front_program') or ''} {state.get('front_title') or ''}")
+        if cmd is None or (task and cmd.bare):  # a bare "pause" during a task may mean the task
+            return False
+        try:
+            reply = await asyncio.to_thread(media.run, cmd)
+        except Exception:
+            return False
+        if reply is None:
+            return False
+        self._forget_asked = None  # "Forget everything?" was not answered: a later yes is not for it
+        if heard:
+            if task:
+                await self._q.put(LiveEvent("user_said", text=text))
+            else:
+                await self._q.put(LiveEvent("activity", active=True))
+                await self._q.put(LiveEvent("transcript_in", text=text, final=True))
+                await self._q.put(LiveEvent("activity", active=False))
+            if self.host is not None:
+                self.host.hold(False)
+        else:
+            task = False
+        if not task:
+            self._busy = False
+        await self._say(reply, done=not task)
+        return True
+
+    async def _about_learning(self, what: str, lang: str) -> None:
+        """What Echo learned: say it, or forget it. No planner, nothing leaves the PC."""
+        es, host = lang == "es", self.host
+        if what == "show":
+            await self._say(learned_reply(*await asyncio.to_thread(host.learned), lang))
+        elif what == "all":
+            if not host.workflows.path.exists() and not host.skills.path.exists():  # a damaged file is emptied too
+                await self._say(learned_reply([], [], lang))
+                return
+            self._forget_asked = (time.monotonic(), lang)
+            await self._say("¿Olvido todo lo que he aprendido de tus tareas? ¿Sí o no?" if es else "Forget everything I learned from your tasks? Yes or no?")
+        else:
+            done = await host.forget_last(self._goal)
+            if (recent := self._recent()) is not None and recent.hint():  # Echo's memory of the last few requests goes too
+                recent.clear()
+                done = True if done is None else done
+            await self._say(("No había nada que olvidar." if es else "There was nothing to forget.") if done is None else
+                            ("Olvidado." if es else "Forgotten.") if done else ("No he podido borrarlo." if es else "I couldn't remove it."))
+
+    async def _answer_forget(self, text: str) -> bool:
+        """The answer to "Forget everything?". Only a plain yes empties it; other words are a request of their own."""
+        asked, self._forget_asked = self._forget_asked, None
+        if asked is None or time.monotonic() - asked[0] > QUESTION_S:
+            return False
+        es = asked[1] == "es"
+        if _YES.match(text):
+            ok = await self.host.forget_learned()
+            await self._say(("Olvidado." if es else "Forgotten.") if ok else ("No he podido borrarlo todo." if es else "I couldn't clear all of it."))
+            return True
+        if _NO.match(text):
+            await self._say("Vale, no borro nada." if es else "Okay, I kept it.")
+            return True
+        return False
 
     async def _named_clicks(self, goal: str) -> list[str] | None:
         """ "click Export" with Export in front of the user: Windows lists it by name, so nobody has
@@ -836,6 +970,8 @@ class LocalLiveBackend:
                     pass
             if getattr(self.host, "_screen_notes", None):
                 self.host._screen_notes.clear()
+            if action == "clear_ui":
+                await self._q.put(LiveEvent("transcript_out", text="Done."))  # else the request never ends
             await self._q.put(LiveEvent("turn_complete"))
             return
         if action == "update_echo":
@@ -857,7 +993,11 @@ class LocalLiveBackend:
             self._busy = False
             self._end(getattr(self, "_summary", "") if text == "Done." else text)
         await self._q.put(LiveEvent("transcript_out", text=text))
-        if self.tts is not None and not getattr(self, "_muted", False):
+        if (said := getattr(self.host, "said_on_screen", None)) is not None:
+            said(text)
+        # A bare "Done." is never spoken ("that's annoying", 2026-12-23): the check by the arrow is enough.
+        bare = text.strip().rstrip(".!").lower() in ("done", "all done", "hecho", "listo")
+        if self.tts is not None and not bare and not getattr(self, "_muted", False):
             try:
                 pcm = await self.tts(text)
                 for i in range(0, len(pcm), 9600):  # 200 ms chunks at 24 kHz
@@ -948,14 +1088,17 @@ class LocalLiveBackend:
                 await self._say(f"I couldn't finish that: {summary[:200].rstrip('.') or 'it did not work'}.")
         elif phase == "done":
             if result.get("ok") and not result.get("unverified"):
-                await self._say(_short_done_reply(getattr(self, "_summary", ""), self._goal))
+                said = getattr(self, "_summary", "").strip()
+                # Only talked (a greeting, a remark): the answer stays as it is. "Sorry you had such a long
+                # day." was followed by "Done." (2026-12-23).
+                await self._say("Done." if result.get("cards") else said if said and result.get("talk") else _short_done_reply(said, self._goal))
             elif result.get("ok"):
-                await self._say("I couldn't confirm whether it worked.")
+                await self._say(self._not_seen() or "I couldn't confirm whether it worked.")
             elif self._tries < (POPUP_RETRIES if result.get("popup") else RETRIES):
                 self._tries += 1
                 prev = f" You previously reported: {self._summary[:160]}." if getattr(self, "_summary", "") else ""
                 # What the check saw (a dialog still open, a missing file): the retry must know.
-                why = f" {str(result['error'])[:240]}" if result.get("error") else ""
+                why = f" {str(result['error'])[:520]}" if result.get("error") else ""
                 await self._call(
                     "operate",
                     {
@@ -969,7 +1112,13 @@ class LocalLiveBackend:
                     },
                 )
             else:
-                await self._say("I tried, but the screen does not show it done.")
+                await self._say(self._not_seen() or "I tried, but the screen does not show it done.")
+
+    def _not_seen(self) -> str:
+        """What was done and found, when the check of the screen did not see it. 2026-12-23: ten seats were green and saved, and all
+        the user heard was "I tried": not that one name on the list has no seat."""
+        said = re.sub(r"^\s*(?:all )?done[.!:]?\s*", "", getattr(self, "_summary", "") or "", flags=re.I).strip()
+        return f"{said.rstrip('.!')}. I couldn't confirm it on the screen, so please have a look." if len(said) >= 8 else ""
 
     async def events(self) -> AsyncIterator[LiveEvent]:
         while not self._closed:

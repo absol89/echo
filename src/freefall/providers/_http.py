@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
+import time
+from contextlib import asynccontextmanager
 from typing import Any, AsyncIterator
 
 import httpx
@@ -32,6 +35,17 @@ def timeout_for(url: str) -> httpx.Timeout:
 
 USER_AGENT = "freefall/0.1"
 
+# Echo: one connection stays open between two looks of the planner. httpx drops an idle one after 5 s, and a reply that is
+# left before its last byte closes it too, so every call paid for a new one (TCP and TLS: about 0.02 s near a data centre,
+# 0.2 s and more far from one). ECHO_KEEP_CONNECTION=0 is the old way.
+IDLE_S = 60.0
+LAST_BYTES_S = 0.1  # how long the end of a reply that is complete may take
+RESEND_S = 1.0  # a kept connection that the server closed in the same moment fails at once: sent again on a new one
+
+
+def keeps() -> bool:
+    return os.environ.get("ECHO_KEEP_CONNECTION", "1") != "0"
+
 # base URL -> (event loop, pooled client). An httpx.AsyncClient belongs to
 # the loop that first used it (its pool holds loop-owned sockets and locks),
 # so a client from a finished loop must never be handed to the next one: the
@@ -55,6 +69,7 @@ def client(base_url: str = "") -> httpx.AsyncClient:
             timeout=timeout_for(base_url),
             headers={"user-agent": USER_AGENT},
             trust_env=not _is_loopback(httpx.URL(base_url).host),
+            limits=httpx.Limits(max_connections=100, max_keepalive_connections=20, keepalive_expiry=IDLE_S if keeps() else 5.0),
         )
         _clients[base_url] = (loop, c)
     else:
@@ -94,10 +109,42 @@ def _safe_error_text(body: bytes, limit: int = 400) -> str:
     return redact_provider_text(text)[:limit]
 
 
+async def _read_out(rest: AsyncIterator) -> None:
+    """The last bytes of a reply that is complete, so that its connection can be used again. Never waits long."""
+    if not keeps():
+        return
+    try:
+        async with asyncio.timeout(LAST_BYTES_S):
+            async for _ in rest:
+                pass
+    except (TimeoutError, httpx.HTTPError):
+        pass
+
+
+@asynccontextmanager
+async def _post(c: httpx.AsyncClient, url: str, headers: dict[str, str], payload: dict[str, Any]):
+    """c.stream("POST", ...), once more when a kept connection turns out to be closed before anything came back."""
+    for again in (keeps(), False):
+        started = time.monotonic()
+        opened = c.stream("POST", url, headers=headers, json=payload)
+        try:
+            resp = await opened.__aenter__()
+        except (httpx.RemoteProtocolError, httpx.ReadError, httpx.WriteError):
+            if not again or time.monotonic() - started > RESEND_S:
+                raise
+            continue
+        try:
+            yield resp
+        finally:
+            await opened.__aexit__(None, None, None)
+        return
+
+
 async def _sse_data(resp: httpx.Response) -> AsyncIterator[str | None]:
     """Mark event boundaries with None, including a missing final blank line."""
     saw_data = False
-    async for line in resp.aiter_lines():
+    lines = resp.aiter_lines()
+    async for line in lines:
         if not line:
             yield None
         elif line.startswith("data:"):
@@ -106,6 +153,7 @@ async def _sse_data(resp: httpx.Response) -> AsyncIterator[str | None]:
                 continue
             saw_data = True
             if data == "[DONE]":
+                await _read_out(lines)
                 break
             yield data
     if not saw_data:
@@ -133,11 +181,13 @@ async def sse_json(
     timing: StreamTiming | None = None,
     base_url: str = "",
     model_spec: str = "",
+    last: str = "",
 ) -> AsyncIterator[dict[str, Any]]:
     """POST `payload` and yield each SSE `data:` JSON object as it arrives.
-    `model_spec` ("ollama:qwen2.5vl:7b") is named when the server answers 404."""
+    `model_spec` ("ollama:qwen2.5vl:7b") is named when the server answers 404.
+    `last`: the type of the event that ends a reply. Whoever asks on after it lets the connection stay open."""
     c = client(base_url or _origin(url))
-    async with c.stream("POST", url, headers=headers, json=payload) as resp:
+    async with _post(c, url, headers, payload) as resp:
         if timing:
             timing.mark_headers()
         if resp.status_code >= 400:
@@ -151,7 +201,8 @@ async def sse_json(
                 retry_after=parse_retry_after(resp.headers.get("retry-after")),
             )
         pending: list[str] = []
-        async for data in _sse_data(resp):
+        parts = _sse_data(resp)
+        async for data in parts:
             if data is None:
                 if not pending:
                     continue
@@ -172,6 +223,9 @@ async def sse_json(
                 continue
             if isinstance(event, dict):
                 yield event
+                if last and event.get("type") == last:
+                    await _read_out(parts)
+                    return
 
 
 async def post_json(

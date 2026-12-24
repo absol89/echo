@@ -1,0 +1,704 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "paintdotnet",
+ "name": "paint.net",
+ "seen_version": null,
+ "docs_version": "paint.net online documentation (getpaint.net/doc/latest), read 2026-12-22; the app itself was not available",
+ "note": "Not the same as Microsoft Paint. The program file is paintdotnet. Shortcuts are from the documentation in English.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Image",
+    "menu Layers",
+    "menu Adjustments",
+    "menu Effects"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "resize": {
+   "kind": "dialog",
+   "mark": [
+    "window Resize",
+    "option By percentage",
+    "option By absolute size",
+    "check Maintain aspect ratio"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "canvas_size": {
+   "kind": "dialog",
+   "mark": [
+    "window Canvas Size",
+    "text Anchor",
+    "list Fill"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_image": {
+   "kind": "dialog",
+   "mark": [
+    "window New",
+    "check Maintain aspect ratio",
+    "text Resolution"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "layer_properties": {
+   "kind": "dialog",
+   "mark": [
+    "window Layer Properties",
+    "text Opacity",
+    "text Blend Mode"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Image",
+    "item Resize..."
+   ],
+   "to": "resize",
+   "key": "ctrl+r",
+   "names": {
+    "en": [
+     "Image",
+     "Resize..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Image",
+    "item Canvas Size..."
+   ],
+   "to": "canvas_size",
+   "key": "ctrl+shift+r",
+   "names": {
+    "en": [
+     "Image",
+     "Canvas Size..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item New..."
+   ],
+   "to": "new_image",
+   "key": "ctrl+n",
+   "names": {
+    "en": [
+     "File",
+     "New..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Layers",
+    "item Layer Properties..."
+   ],
+   "to": "layer_properties",
+   "key": "f4",
+   "names": {
+    "en": [
+     "Layers",
+     "Layer Properties..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Tools by key: s select, m move, b paintbrush, e eraser, t text, k color picker, l clone stamp, f paint bucket, z zoom.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pressing the same tool key again quickly takes the next tool of its group: s four times is the Magic Wand.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Enter removes the selection when no tool is waiting; the Deselect command does the same.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While a selection exists, painting and effects work only inside it. If nothing seems to happen, remove the selection.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drawing and effects change only the active layer, the one marked in the list of layers.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Image menu changes all layers, the Layers menu only the active one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The four small windows are switched with F5 tools, F6 history, F7 layers, F8 colors.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With ctrl+shift held these keys, such as F7, put a lost small window back in its place.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F4 opens name, visibility, blending and opacity of the active layer.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layer opacity goes from 0 to 255, not to 100: half visible is about 128.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Resize (ctrl+r) changes the size of the picture; Canvas Size (ctrl+shift+r) only adds or cuts space around it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When resizing with the proportions kept, type only width or height: the other number follows.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Crop to Selection (ctrl+shift+x) is gray until something is selected.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Cropping to a round or free selection leaves see-through corners, as pictures are always rectangles.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A gray and white checkerboard means transparent; it is not part of the picture.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+h turns the picture right by 90 degrees, ctrl+g left. Other angles: Layers > Rotate / Zoom or the move tool.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Paste into New Layer (ctrl+shift+v) keeps the picture below; a plain paste overwrites the active layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Paste into New Image (ctrl+alt+v) makes a picture with exactly the size of what was copied, good for screenshots.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a pasted picture is larger than the canvas, a question asks whether to enlarge the canvas.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layers > Import From File puts other pictures into this one as new layers.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copy Flattened (ctrl+shift+c) copies what is seen from all layers.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text can be changed only until it is finished with escape or the Finish button; then it is just pixels.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Put text on its own new layer first, so that it can be moved or deleted later.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text takes the primary color; font and size are in the bar at the top while the text tool is on.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many tools stay open for changes until Finish in the tool bar or enter is pressed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Magic Wand selects similar color; Tolerance in the tool bar can still be changed after the click.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With shift held, the magic wand or paint bucket takes the color everywhere, not only the connected area.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The delete key makes the selected area transparent, backspace fills it with the primary color.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For the clone stamp hold ctrl and click the place to copy from, then paint.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Moving selected pixels leaves a transparent hole on that layer.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save a .pdn file to keep layers, also hidden ones. A type such as JPEG cannot take added layers: paint.net warns or asks.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "JPEG cannot be see-through; use PNG when the background must stay transparent.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save writes over the opened file. Use Save As (ctrl+shift+s) with a new name to keep the original.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After choosing the name a second window asks for the quality or color depth and shows the file size.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The history lists every step; a click goes back to it. Closing the picture clears it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new action after going back in the history deletes all later steps.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+f repeats the last effect with the same values, without a window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Effects with a puzzle piece beside them were added by the user, so other PCs do not have them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The bar at the bottom shows the picture's width and height and the zoom.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several pictures can be open: ctrl+tab goes to the next one shown at the top.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_image": {
+   "args": [
+    "full_path",
+    "file_name"
+   ],
+   "needs": {
+    "app": "paintdotnet"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait 2",
+    "press alt+n",
+    "type \"{full_path}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "window": "{file_name}"
+   },
+   "changes": "none",
+   "note": "file_name is the last part of the path.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_resize": {
+   "args": [],
+   "needs": {
+    "app": "paintdotnet"
+   },
+   "lines": [
+    "press ctrl+r",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "By percentage",
+     "By absolute size"
+    ]
+   },
+   "changes": "none",
+   "note": "Then set the new width by looking and press OK.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_canvas_size": {
+   "args": [],
+   "needs": {
+    "app": "paintdotnet"
+   },
+   "lines": [
+    "press ctrl+shift+r",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Canvas Size",
+     "Anchor"
+    ]
+   },
+   "changes": "none",
+   "note": "Anchor says on which side space is added or cut.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_layer_properties": {
+   "args": [],
+   "needs": {
+    "app": "paintdotnet"
+   },
+   "lines": [
+    "press f4",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Layer Properties",
+     "Opacity"
+    ]
+   },
+   "changes": "none",
+   "note": "For the active layer: click it in the list first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_brightness": {
+   "args": [],
+   "needs": {
+    "app": "paintdotnet"
+   },
+   "lines": [
+    "press ctrl+shift+t",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Brightness",
+     "Contrast"
+    ]
+   },
+   "changes": "none",
+   "note": "Works on the active layer or selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_copy": {
+   "args": [
+    "full_path"
+   ],
+   "needs": {
+    "app": "paintdotnet"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait 2",
+    "press alt+n",
+    "type \"{full_path}\"",
+    "click @\"Save\"",
+    "wait for \"OK\" 10",
+    "click @\"OK\"",
+    "wait 2"
+   ],
+   "after": {
+    "file": "{full_path}",
+    "gone": [
+     "Confirm Save As",
+     "Save Options"
+    ]
+   },
+   "changes": "file",
+   "note": "A new name ending in .png or .jpg; .pdn has no second window. OK takes the shown quality.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Crop and resize a photo",
+   "needs": "photo; target size",
+   "steps": [
+    {
+     "do": "Open the photo",
+     "check": "its size shows at the bottom"
+    },
+    {
+     "do": "Draw a rectangle selection around the part to keep",
+     "check": "the outline is right"
+    },
+    {
+     "do": "Use Crop to Selection",
+     "check": "only that part is left"
+    },
+    {
+     "do": "Open Resize, keep the proportions and type the width",
+     "check": "the height follows"
+    },
+    {
+     "do": "Save As with a new name",
+     "check": "the original is unchanged"
+    }
+   ],
+   "usual_mistake": "Using Canvas Size instead of Resize: it cuts the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a plain background transparent",
+   "needs": "photo with an even background",
+   "steps": [
+    {
+     "do": "Open the photo and duplicate the layer, hide the lower one",
+     "check": "two layers show"
+    },
+    {
+     "do": "Click the background with the Magic Wand",
+     "check": "an outline runs along the object"
+    },
+    {
+     "do": "Change the Tolerance until only the background is taken",
+     "check": "the object is not touched"
+    },
+    {
+     "do": "Finish and press delete",
+     "check": "a checkerboard shows there"
+    },
+    {
+     "do": "Repeat for parts that are not connected",
+     "check": "no rest is left"
+    },
+    {
+     "do": "Remove the hidden layer and save as PNG",
+     "check": "the PNG is see-through"
+    }
+   ],
+   "usual_mistake": "Saving as JPEG: the background is filled again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add text to a picture",
+   "needs": "text; place; color",
+   "steps": [
+    {
+     "do": "Add a new layer",
+     "check": "it is the active one"
+    },
+    {
+     "do": "Choose the primary color",
+     "check": "it shows in Colors"
+    },
+    {
+     "do": "Take the text tool, click the place and choose font and size",
+     "check": "the cursor blinks"
+    },
+    {
+     "do": "Type the text and drag it with its small arrow icon",
+     "check": "it is in the right place"
+    },
+    {
+     "do": "Read it once more, then finish",
+     "check": "the spelling is right"
+    },
+    {
+     "do": "Save a .pdn and a PNG",
+     "check": "both exist"
+    }
+   ],
+   "usual_mistake": "Finishing too early: the text cannot be edited any more.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put two pictures side by side",
+   "needs": "two files; which is left",
+   "steps": [
+    {
+     "do": "Open the first and note its size",
+     "check": "width and height are known"
+    },
+    {
+     "do": "Enlarge the canvas width by the width of the second, anchor left",
+     "check": "empty space is on the right"
+    },
+    {
+     "do": "Import the second from file",
+     "check": "a new layer shows it"
+    },
+    {
+     "do": "Move it into the empty space",
+     "check": "no gap or overlap"
+    },
+    {
+     "do": "If the heights differ, scale the second layer with shift held",
+     "check": "both are equally high"
+    },
+    {
+     "do": "Save As a new name",
+     "check": "the new file shows both"
+    }
+   ],
+   "usual_mistake": "Pasting onto the first picture's layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a photo look better",
+   "needs": "photo; what is wrong",
+   "steps": [
+    {
+     "do": "Open it and duplicate the layer",
+     "check": "the copy is active"
+    },
+    {
+     "do": "Try Auto-Level",
+     "check": "colors are not worse, or undo it"
+    },
+    {
+     "do": "Set brightness and contrast, small steps",
+     "check": "bright parts still have detail"
+    },
+    {
+     "do": "Correct colors with Hue / Saturation if needed",
+     "check": "skin looks natural"
+    },
+    {
+     "do": "Sharpen a little as the last step",
+     "check": "edges have no light border"
+    },
+    {
+     "do": "Hide and show the copy to compare",
+     "check": "it is really better"
+    },
+    {
+     "do": "Save As a new name",
+     "check": "the original stays"
+    }
+   ],
+   "usual_mistake": "Too much of everything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Hide private data in a screenshot",
+   "needs": "which parts",
+   "steps": [
+    {
+     "do": "Paste the screenshot into a new image",
+     "check": "it has the right size"
+    },
+    {
+     "do": "Select the private part with a rectangle",
+     "check": "all of it is inside"
+    },
+    {
+     "do": "Fill the selection with a solid color",
+     "check": "nothing can be read"
+    },
+    {
+     "do": "Do the same for the other parts",
+     "check": "none was forgotten"
+    },
+    {
+     "do": "Save as PNG under a new name",
+     "check": "the opened file shows only blocks"
+    }
+   ],
+   "usual_mistake": "Blurring instead of filling, or a block on its own layer in a .pdn file: the text may be found again.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

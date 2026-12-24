@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from contextlib import suppress
 
 from ..types import Frame
-from . import owl_plan
+from . import marks, owl_plan, rows, shapes
 from .pending import foreground, same_patch
 from .resolve import Found
 from .screen_stream import ClickPrewarm
@@ -265,7 +265,11 @@ class PlannerLookahead:
             if m:
                 next_desc = m.group(1) or m.group(2)
                 break
-        if not next_desc or next_desc in self._pregrounded:
+        if not next_desc or next_desc in self._pregrounded or shapes.exact(next_desc) or rows.in_a_row(next_desc):
+            return
+        if marks.said(next_desc):
+            # "#7 (highlighter)" is found by its number (marks.find). The click model looked for it on the whole screen all the same:
+            # a second of its time for an answer nobody took, while the look at the icon itself waited behind it (2026-12-23).
             return
         if self._preground_task is not None and not self._preground_task.done():
             return

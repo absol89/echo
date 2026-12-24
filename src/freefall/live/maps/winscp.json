@@ -1,0 +1,905 @@
+{
+ "format": 1,
+ "app": "winscp",
+ "exe": [
+  "winscp.exe"
+ ],
+ "name": "WinSCP",
+ "seen_version": null,
+ "docs_version": "WinSCP 6.7.2 (December 2026), official documentation; labels from the program's own source at tag 6.7.2",
+ "sends_with_enter": false,
+ "note": "File manager for servers. In the usual Commander view the left side is this PC and the right side is the server. What is changed on the right is changed on the real server at once.",
+ "screens": {
+  "login": {
+   "kind": "dialog",
+   "mark": [
+    "window Login",
+    "text New Site",
+    "field Hostname",
+    "button Login"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "commander": {
+   "kind": "main",
+   "mark": [
+    "menu Local",
+    "menu Mark",
+    "menu Files",
+    "menu Commands",
+    "menu Remote"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "transfer": {
+   "kind": "dialog",
+   "mark": [
+    "button Transfer settings",
+    "checkbox Do not show this dialog box again"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "synchronize": {
+   "kind": "dialog",
+   "mark": [
+    "window Synchronize",
+    "checkbox Preview changes",
+    "checkbox Delete files",
+    "radio Mirror files"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "checklist": {
+   "kind": "dialog",
+   "mark": [
+    "window Synchronization checklist",
+    "button Check All",
+    "button Uncheck All"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find": {
+   "kind": "dialog",
+   "mark": [
+    "window Find",
+    "field File mask",
+    "field Search in",
+    "button Start"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "properties": {
+   "kind": "dialog",
+   "mark": [
+    "text Permissions",
+    "text Owner",
+    "text Group"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "commander",
+   "how": [
+    "menu Commands",
+    "menu Synchronize..."
+   ],
+   "to": "synchronize",
+   "names": {
+    "en": [
+     "Commands",
+     "Synchronize..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "commander",
+   "how": [
+    "menu Commands",
+    "menu Find Files..."
+   ],
+   "key": "alt+f7",
+   "to": "find",
+   "names": {
+    "en": [
+     "Commands",
+     "Find Files..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "commander",
+   "how": [
+    "menu Files",
+    "menu Properties"
+   ],
+   "to": "properties",
+   "names": {
+    "en": [
+     "Files",
+     "Properties"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "commander",
+   "how": [
+    "menu Tabs",
+    "menu New Tab"
+   ],
+   "key": "ctrl+n",
+   "to": "login",
+   "names": {
+    "en": [
+     "Tabs",
+     "New Tab"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "The window Login comes at the start and again when the last connection is closed; saved sites are on the left.",
+   "screen": "login",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A double-click on a saved site connects at once; one click only marks it.",
+   "screen": "login",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New connection: New Site, then File protocol, Hostname and Username. The user types the password.",
+   "screen": "login",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File protocol must fit the server: SFTP for SSH servers, FTP for many web hosts, also WebDAV, S3 and SCP.",
+   "screen": "login",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "FTP without encryption sends the password openly; choose TLS under Encryption where the host allows it.",
+   "screen": "login",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The port is filled in by itself; change it only if the host names another one.",
+   "screen": "login",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save keeps a site for later. Saving the password with it is not recommended.",
+   "screen": "login",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While a site is being edited it cannot be opened: press Save or Cancel first.",
+   "screen": "login",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Typing letters in the list searches for a site with that name.",
+   "screen": "login",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Manage holds Rename, Delete, New Folder and Clone to New Site.",
+   "screen": "login",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting a site folder deletes every site in it.",
+   "screen": "login",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "At the first connection a question about an unknown server and its host key is normal: the user decides on Accept.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A warning of a potential security breach means the server's key has changed: stop, and let the user ask the host.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > Import Sites takes over sites from FileZilla, PuTTY, KiTTY or an OpenSSH config file.",
+   "screen": "login",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A master password in Preferences > Security protects saved passwords; if it is forgotten, they are lost.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Left is this PC, right is the server; the Tab key changes the side.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Commands work on the active side: the same key uploads from the left and downloads from the right.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The other look, Explorer, shows only the server, with a View menu; files are dragged to and from Windows' own Explorer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Preferences are in Options > Preferences; in the Explorer look they are in View > Preferences.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F5 means copy in the Commander key set but refresh in the Explorer key set; the menu Files is always sure.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Commander style the space bar or Insert marks a file, and marks stay when moving on.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The command line below the panels really runs commands: on the server if the right side is active.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keys: Ctrl+R reads the folder again, Backspace goes up, Ctrl+H goes to the home folder.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keys: F2 rename, F4 edit, F7 new folder, F9 properties, Alt+F7 find.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F6 moves: after the transfer the original is deleted. F8 and Del delete.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Alt+H shows or hides hidden files, such as .htaccess or .ssh.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+A marks all, Ctrl+Alt+F filters the list; a filter hides files that are still there.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+O opens the bookmarks, Ctrl+B adds the present folder to them.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+P opens the same server in PuTTY for typing commands.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging a file to the other side copies it; holding Shift while dragging moves it.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The window is named Upload or Download and shows the target folder; read it before going on.",
+   "screen": "transfer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Transfer in background lets the user go on working; without it the window is blocked until the end.",
+   "screen": "transfer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After ticking not to show the dialog again, transfers start at once; Preferences brings it back.",
+   "screen": "transfer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file that exists already brings Yes, No and Cancel; Yes to All and Newer only are under Yes. Ask the user before overwriting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The queue at the bottom only shows while transfers run; each line is one job, not one file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file ending in .filepart is a transfer that was cut off; starting it again offers to resume.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A double-click on a server file opens it in an editor; each save uploads it to the server.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files > New > File makes an empty file on the active side and opens it.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Before editing an important server file, download a copy: each save replaces the file on the server.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing the encoding in the internal editor loads the file again and drops unsaved changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The direction names the side that is changed: Remote changes the server, Local changes this PC.",
+   "screen": "synchronize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Synchronize files copies newer files only; Mirror files also replaces newer ones by older ones.",
+   "screen": "synchronize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Delete files removes on the target all that the source does not have; leave it off unless the user wants it.",
+   "screen": "synchronize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keep Preview changes ticked: the checklist then shows each action before anything happens.",
+   "screen": "synchronize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Unticked lines are left out; OK starts the rest.",
+   "screen": "checklist",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Commands > Keep Remote Directory up to Date uploads each local change by itself for as long as it runs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Commands > Compare Directories only marks the files that differ and changes nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Permissions can be ticked or typed as a number; the box is grey if the protocol does not allow it.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Set owner, group and permissions recursively changes everything inside the folder too.",
+   "screen": "properties",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Recommended for keys: folder .ssh has 700 and the file authorized_keys has 600.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tabs > Install Public Key into Server sets up signing in with a key while still connected by password.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tabs > Save Session as Site saves the present connection with its folders.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A generated session address can hold the password in readable form; do not pass it on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several servers can be open in tabs; look at the tab's name before changing or deleting anything.",
+   "screen": "commander",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_download": {
+   "does": "Opens the download window for the marked server files",
+   "args": [],
+   "needs": {
+    "screen": "commander"
+   },
+   "lines": [
+    "click @\"Files\"",
+    "wait 1",
+    "click @\"Download\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "transfer"
+   },
+   "changes": "none",
+   "note": "The right side must be active and files marked. A submenu may open first. Nothing is copied before OK.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "compare_folders": {
+   "does": "Marks the files that differ on both sides",
+   "args": [],
+   "needs": {
+    "screen": "commander"
+   },
+   "lines": [
+    "press shift+f2",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "commander"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_on_server": {
+   "does": "Looks for files by name below the present folder",
+   "args": [
+    "mask"
+   ],
+   "needs": {
+    "screen": "commander"
+   },
+   "lines": [
+    "press alt+f7",
+    "wait 2",
+    "click @\"File mask\"",
+    "press ctrl+a",
+    "type \"{mask}\"",
+    "click @\"Start\"",
+    "wait 5",
+    "read"
+   ],
+   "after": {
+    "window": "Find"
+   },
+   "changes": "none",
+   "note": "Example for mask: *.php. The results also have a Delete button; do not use it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_hidden_files": {
+   "does": "Shows or hides hidden files",
+   "args": [],
+   "needs": {
+    "screen": "commander"
+   },
+   "lines": [
+    "press ctrl+alt+h",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "commander"
+   },
+   "changes": "app-setting",
+   "note": "It switches back and forth.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "reload_folder": {
+   "does": "Reads the present folder again",
+   "args": [],
+   "needs": {
+    "screen": "commander"
+   },
+   "lines": [
+    "press ctrl+r",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "commander"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_connection": {
+   "does": "Opens the Login window for one more server",
+   "args": [],
+   "needs": {
+    "screen": "commander"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait 2"
+   ],
+   "after": {
+    "window": "Login"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Connect to a server for the first time",
+   "needs": "Host name, protocol, user name; the user has the password",
+   "steps": [
+    {
+     "do": "Start WinSCP and mark New Site in the window Login",
+     "check": "The fields are empty"
+    },
+    {
+     "do": "Choose the File protocol the host has named",
+     "check": "The port changes by itself"
+    },
+    {
+     "do": "Fill in Hostname and Username",
+     "check": "They show"
+    },
+    {
+     "do": "Press Save and give the site a name, without the password",
+     "check": "It is in the list"
+    },
+    {
+     "do": "Press Login",
+     "check": "It connects"
+    },
+    {
+     "do": "A question about an unknown host key: show it to the user",
+     "check": "The user decides on Accept"
+    },
+    {
+     "do": "Let the user type the password",
+     "check": "The two panels show"
+    },
+    {
+     "do": "Read the tab's name",
+     "check": "It is the right server"
+    }
+   ],
+   "usual_mistake": "Choosing FTP where the server only takes SFTP; it then times out.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Upload files to a website",
+   "needs": "The files, the target folder and the user's yes",
+   "steps": [
+    {
+     "do": "Connect to the site",
+     "check": "The server is on the right"
+    },
+    {
+     "do": "Open the site's folder on the right; the web host names it",
+     "check": "Its files show"
+    },
+    {
+     "do": "Open the folder with the new files on the left",
+     "check": "They show"
+    },
+    {
+     "do": "Download the present version of files that will be replaced",
+     "check": "A copy is on the PC"
+    },
+    {
+     "do": "Mark the new files on the left",
+     "check": "They are marked"
+    },
+    {
+     "do": "Choose Files > Upload",
+     "check": "The window Upload shows the target"
+    },
+    {
+     "do": "Check the target folder and press OK",
+     "check": "It runs"
+    },
+    {
+     "do": "A question about overwriting: tell the user the name",
+     "check": "The user answers"
+    },
+    {
+     "do": "Open the web page and press Ctrl+F5",
+     "check": "The new version shows"
+    }
+   ],
+   "usual_mistake": "Being one folder too high or too low, so that the site does not change.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Download a folder as a backup",
+   "needs": "The server folder and a place with space",
+   "steps": [
+    {
+     "do": "Open the target folder on the left",
+     "check": "It shows"
+    },
+    {
+     "do": "Mark the folder on the right",
+     "check": "It is marked"
+    },
+    {
+     "do": "Choose Files > Download, not Download and Delete",
+     "check": "The window Download shows"
+    },
+    {
+     "do": "Tick Transfer in background if it is large",
+     "check": "It is ticked"
+    },
+    {
+     "do": "Press OK",
+     "check": "The queue shows it"
+    },
+    {
+     "do": "Wait until the queue is empty",
+     "check": "No line is left"
+    },
+    {
+     "do": "Compare the number of files, or use Commands > Compare Directories",
+     "check": "Nothing is marked"
+    }
+   ],
+   "usual_mistake": "Using F6, which deletes the files on the server.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change a line in a file on the server",
+   "needs": "The path of the file",
+   "steps": [
+    {
+     "do": "Open its folder on the right",
+     "check": "The file shows"
+    },
+    {
+     "do": "Not there: press Ctrl+Alt+H for hidden files",
+     "check": "It shows"
+    },
+    {
+     "do": "Download a copy first",
+     "check": "It is on the left"
+    },
+    {
+     "do": "Double-click the server file",
+     "check": "The editor opens"
+    },
+    {
+     "do": "Find the place with Ctrl+F and change it",
+     "check": "It is right"
+    },
+    {
+     "do": "Save with Ctrl+S after the user's yes",
+     "check": "It is uploaded"
+    },
+    {
+     "do": "Test the site or service",
+     "check": "It works"
+    },
+    {
+     "do": "If not, upload the copy again",
+     "check": "It is as before"
+    }
+   ],
+   "usual_mistake": "Editing the local copy and wondering why nothing changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring a server folder up to date from the PC",
+   "needs": "Both folders and the direction",
+   "steps": [
+    {
+     "do": "Open the same folder on both sides",
+     "check": "Both show"
+    },
+    {
+     "do": "Choose Commands > Synchronize",
+     "check": "The window opens"
+    },
+    {
+     "do": "Choose Remote",
+     "check": "The server is what will change"
+    },
+    {
+     "do": "Leave Synchronize files on and Delete files off",
+     "check": "They are so"
+    },
+    {
+     "do": "Tick Preview changes and press OK",
+     "check": "The checklist shows"
+    },
+    {
+     "do": "Read the number of uploads and any deletion",
+     "check": "It is what the user wants"
+    },
+    {
+     "do": "Untick what should stay",
+     "check": "It is unticked"
+    },
+    {
+     "do": "Press OK after the user's yes",
+     "check": "It runs"
+    },
+    {
+     "do": "Choose Commands > Compare Directories",
+     "check": "Nothing is marked"
+    }
+   ],
+   "usual_mistake": "The wrong direction: old files then replace the new ones.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Fix Permission denied",
+   "needs": "The file and what was tried",
+   "steps": [
+    {
+     "do": "Read the whole message",
+     "check": "It names the file"
+    },
+    {
+     "do": "Look at Owner and Permissions in Files > Properties",
+     "check": "They show"
+    },
+    {
+     "do": "See whether the signed-in user is the owner",
+     "check": "Known"
+    },
+    {
+     "do": "Owner is right: set the permissions the host recommends after the user's yes",
+     "check": "It is accepted"
+    },
+    {
+     "do": "Owner is another: ask the host or administrator",
+     "check": "The user knows whom to ask"
+    },
+    {
+     "do": "Try the first step again",
+     "check": "It works"
+    }
+   ],
+   "usual_mistake": "Giving everyone the right to write, which is unsafe.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take over sites from FileZilla",
+   "needs": "FileZilla was used by the same Windows user",
+   "steps": [
+    {
+     "do": "Open the window Login",
+     "check": "It shows"
+    },
+    {
+     "do": "Choose Tools > Import Sites",
+     "check": "A window opens"
+    },
+    {
+     "do": "Choose FileZilla",
+     "check": "Its sites are listed"
+    },
+    {
+     "do": "Tick the ones wanted and press OK",
+     "check": "They are in the list on the left"
+    },
+    {
+     "do": "Connect to one",
+     "check": "It works, or the user types the password"
+    }
+   ],
+   "usual_mistake": "Looking for the command in the main window; it is in Login.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find a file on the server",
+   "needs": "A part of the name",
+   "steps": [
+    {
+     "do": "Open the folder to start from, not the root of the server",
+     "check": "It shows"
+    },
+    {
+     "do": "Press Alt+F7",
+     "check": "The window Find opens"
+    },
+    {
+     "do": "Type a mask such as *config*",
+     "check": "It shows"
+    },
+    {
+     "do": "Press Start and wait",
+     "check": "Results come in"
+    },
+    {
+     "do": "Mark the right one and press Focus",
+     "check": "The panel shows it in its folder"
+    }
+   ],
+   "usual_mistake": "Searching from the root, which can take very long.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

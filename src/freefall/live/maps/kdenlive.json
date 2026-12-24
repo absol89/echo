@@ -1,0 +1,910 @@
+{
+ "format": 1,
+ "app": "kdenlive",
+ "exe": [
+  "kdenlive.exe"
+ ],
+ "name": "Kdenlive",
+ "seen_version": null,
+ "docs_version": "Kdenlive 26.12 (manual for 26.12, menus from the source at release/26.12)",
+ "sends_with_enter": false,
+ "note": "Video editor. Clips are gathered in the Project Bin, cut on the Timeline and made into a film with Render. Older guides show other menus: what was Project and Timeline is now Media and Sequence.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu Media",
+    "menu Sequence",
+    "menu Tool",
+    "menu Monitor",
+    "menu Markers"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "render": {
+   "kind": "dialog",
+   "mark": [
+    "window Rendering",
+    "tab Render Project",
+    "tab Job Queue",
+    "button Render to File"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "project_settings": {
+   "kind": "dialog",
+   "mark": [
+    "window Project Settings",
+    "tab Proxy Settings",
+    "tab Project Metadata"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "title_editor": {
+   "kind": "dialog",
+   "mark": [
+    "window Title",
+    "button Create Title"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "menu Render…"
+   ],
+   "key": "ctrl+enter",
+   "to": "render",
+   "names": {
+    "en": [
+     "File",
+     "Render…"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "menu Project Settings"
+   ],
+   "to": "project_settings",
+   "names": {
+    "en": [
+     "File",
+     "Project Settings"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Saving makes a .kdenlive project, which only Kdenlive opens; a film for others comes from File > Render.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The project only points to the videos: moving or deleting them breaks it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clips go first into the Project Bin at the upper left; from there they are dragged to the timeline.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Clip Monitor shows the source clip, the Project Monitor the edited film: look which tab is in front.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With the first clip it offers to take over its size and frame rate: say yes unless another size is wanted.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Size, frame rate and upright or wide format are set here; best before the first cut.",
+   "screen": "project_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Kdenlive warns if the project is already open in another window; do not open it twice.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tracks named V are for picture, A for sound. A clip with sound lands on both and moves as one group.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A higher V track covers the ones below it: text and small pictures belong on a higher track.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Click a clip first: keys work on the marked clip or the active track, and on the place of the playhead.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+R cuts at the playhead only on the active track; Ctrl+Shift+R cuts all tracks that are not locked.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging a clip's edge trims it; nothing is lost and it can be drawn out again.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Del leaves a gap; Shift+Del takes the clip out and closes the gap.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right-click on a gap > Remove Space closes it on this track only; others may then no longer fit.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Spacer tool (key M) moves everything to the right of the mouse on all tracks together.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "S is the normal arrow, X the razor. A click that cuts by mistake means the razor is on: press S.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Moving only the picture or only the sound: hold Alt while dragging. Trimming only one: hold Shift.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A double-click on a clip opens its duration as hours:minutes:seconds:frames.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl and dragging an edge changes the speed; the right-click menu has Change Speed with exact numbers.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A lock or an eye at the left of a track explains why nothing moves or nothing is seen.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The upper corners of a clip drag a fade in or fade out.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Space plays and stops; J, K and L go back, stop and forward, faster with each press.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The arrows left and right move one frame, with Shift one second; Ctrl+Home goes to the start.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "I and O set the start and end of the zone; G sets or removes a marker on the timeline.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "V inserts the zone of the Clip Monitor at the playhead; B writes it over what is there.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "T changes between Clip Monitor and Project Monitor.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+M shows or hides the menu bar: press it if the menus are gone.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Alt+I finds every command by its name.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Letter keys such as X or S type letters while a text field is active: click the timeline first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two clips side by side on one track: mark one and press U for a dissolve of one second.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "U fails if the clips have no hidden rest: trim about half a second from both ends first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clips on two tracks must overlap for a transition; it is chosen at the corner of the upper clip.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An effect is double-clicked in the tab Effects while the clip is marked; its values are in Effect/Composition Stack.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Effect/Composition Stack always belongs to the marked clip; empty means nothing is marked.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New clips already have Flip, Transform and Volume built in; they only need to be switched on.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Size and place of a picture: the effect Transform; its frame can also be dragged in the Project Monitor.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Values that change over time need keyframes: set the playhead, add one, change the value, repeat.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The eye at an effect switches it off for comparing.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text: right-click in the Project Bin > Add Title Clip; the finished title must be dragged to a track above the video.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Nothing else in Kdenlive reacts while this window is open; Create Title closes it.",
+   "screen": "title_editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keep text inside the inner frame, or it may be cut off on other screens.",
+   "screen": "title_editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A double-click on a title clip opens it again; a copy is needed if two places should have different text.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+S adds a subtitle at the playhead; a double-click in the subtitle track does it too.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Subtitles from speech: Sequence > Subtitles; an engine and a language model must be set up in the settings first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "MP4-H264/AAC in the group Generic plays nearly everywhere.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Full project makes all; Selected zone only the part between I and O.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Presets under Audio only make a sound file; those with Alpha keep the see-through background.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "More options shows quality, new size and whether proxy clips are used.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Wrong effects or black frames in the result: switch off Parallel Processing in More options.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A warning about muted sound means the master in the Audio Mixer is off: cancel and switch it on.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The progress is in the tab Job Queue; editing can go on meanwhile.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A black end: a forgotten small clip far to the right makes the project longer. Ctrl+End shows it.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Playback jerks: right-click the clip in the bin > Proxy Clip. The film is still made from the originals.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Monitor > Preview Resolution makes only the preview coarser and playback smoother.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Open Backup File brings back older versions; Kdenlive keeps one for each save.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Archive Project copies all files into one folder or .zip, for another PC or for keeping.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Crackling sound: Settings > Configure Kdenlive > Playback, choose another audio driver and restart.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Missing icons or strange behaviour: Settings > Reset Configuration; the user's own settings are then lost.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_project": {
+   "does": "Opens a project. path is the full path of a .kdenlive file, name the file name without ending",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 8"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "A question about unsaved changes or missing clips: ask the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_project_as": {
+   "does": "Saves the project under a new name. path is the full path of a new .kdenlive file",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_render": {
+   "does": "Opens the window for making the film",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+enter",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "render"
+   },
+   "changes": "none",
+   "note": "Nothing is made before Render to File.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_start": {
+   "does": "Puts the playhead at the start",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+home",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "cut_at_playhead": {
+   "does": "Cuts the clip on the active track at the playhead",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press shift+r",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "note": "The timeline must have the keyboard; mark the clip first. Look for the new line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_media": {
+   "does": "Opens the window for adding videos, sound and pictures",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Media\"",
+    "wait 1",
+    "click @\"Add Media\"",
+    "wait 1",
+    "click @\"Add Clip or Folder…\"",
+    "wait 2"
+   ],
+   "after": {
+    "window_any": [
+     "Add Clip",
+     "Open"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Cut a mistake out of a video",
+   "needs": "The video and the place",
+   "steps": [
+    {
+     "do": "Add the video to the Project Bin and drag it to the track V1",
+     "check": "Picture and sound are on the timeline"
+    },
+    {
+     "do": "Click the clip",
+     "check": "It has a frame"
+    },
+    {
+     "do": "Put the playhead at the start of the mistake with the arrow keys",
+     "check": "The Project Monitor shows it"
+    },
+    {
+     "do": "Press Shift+R",
+     "check": "A line shows"
+    },
+    {
+     "do": "Put the playhead at its end and press Shift+R again",
+     "check": "A middle piece stands alone"
+    },
+    {
+     "do": "Click the middle piece",
+     "check": "Only it has a frame"
+    },
+    {
+     "do": "Press Shift+Del",
+     "check": "It is gone and there is no gap"
+    },
+    {
+     "do": "Play over the place",
+     "check": "Picture and sound fit"
+    }
+   ],
+   "usual_mistake": "Pressing the keys while a text field or the bin is active.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make the finished film",
+   "needs": "The project; where the file goes",
+   "steps": [
+    {
+     "do": "Press Ctrl+End",
+     "check": "The playhead is at the real end"
+    },
+    {
+     "do": "Delete forgotten pieces after it",
+     "check": "None are there"
+    },
+    {
+     "do": "Press Ctrl+Enter",
+     "check": "The window Rendering opens"
+    },
+    {
+     "do": "Choose a new file under Output file",
+     "check": "It shows"
+    },
+    {
+     "do": "Choose Generic > MP4-H264/AAC",
+     "check": "It is marked"
+    },
+    {
+     "do": "See that Full project is chosen",
+     "check": "It is"
+    },
+    {
+     "do": "Press Render to File",
+     "check": "The job runs in the tab Job Queue"
+    },
+    {
+     "do": "Wait until it says finished",
+     "check": "The file name is in a coloured line"
+    },
+    {
+     "do": "Open the file in a player",
+     "check": "It plays with sound to the end"
+    }
+   ],
+   "usual_mistake": "Sending the .kdenlive file instead of the film.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a title over the video",
+   "needs": "The text",
+   "steps": [
+    {
+     "do": "Right-click in the Project Bin and choose Add Title Clip",
+     "check": "The title window opens"
+    },
+    {
+     "do": "Click in the picture and type the text",
+     "check": "It shows"
+    },
+    {
+     "do": "Set font, size and colour, and put it inside the inner frame",
+     "check": "It looks right"
+    },
+    {
+     "do": "Press Create Title",
+     "check": "The title is in the Project Bin"
+    },
+    {
+     "do": "Drag it to the track V2, above the video",
+     "check": "It lies over the clip"
+    },
+    {
+     "do": "Draw its edge to the wanted length",
+     "check": "It fits"
+    },
+    {
+     "do": "Play it",
+     "check": "Text and video are seen together"
+    }
+   ],
+   "usual_mistake": "Putting it on the same track, which pushes the video away.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Fade from one clip to the next",
+   "needs": "Two clips side by side on one track",
+   "steps": [
+    {
+     "do": "Trim about a second from the end of the first and the start of the second",
+     "check": "They have hidden rests"
+    },
+    {
+     "do": "Push them together",
+     "check": "There is no gap"
+    },
+    {
+     "do": "Click one of them",
+     "check": "It has a frame"
+    },
+    {
+     "do": "Press U",
+     "check": "A small field lies over the cut"
+    },
+    {
+     "do": "Play it",
+     "check": "One picture melts into the other"
+    },
+    {
+     "do": "Another look: click the field and choose another composition type",
+     "check": "It changes"
+    },
+    {
+     "do": "Set the length in its values",
+     "check": "It is right"
+    }
+   ],
+   "usual_mistake": "No hidden rest at the clips; then an error is shown.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add music under a voice",
+   "needs": "The music file",
+   "steps": [
+    {
+     "do": "Add the file to the Project Bin",
+     "check": "It shows"
+    },
+    {
+     "do": "Drag it to a free A track",
+     "check": "A wave shows"
+    },
+    {
+     "do": "Draw its end to the end of the film",
+     "check": "They are equal"
+    },
+    {
+     "do": "Mark it and lower Volume in the Effect/Composition Stack",
+     "check": "It is softer"
+    },
+    {
+     "do": "Play while someone talks",
+     "check": "The voice is easy to understand"
+    },
+    {
+     "do": "Drag the upper right corner for a fade out",
+     "check": "A slope shows"
+    },
+    {
+     "do": "Watch the meters in the Audio Mixer",
+     "check": "They stay below red"
+    }
+   ],
+   "usual_mistake": "Lowering the whole track where the voice also is.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Show a small picture in a corner",
+   "needs": "Two clips of the same time",
+   "steps": [
+    {
+     "do": "Put the large video on V1",
+     "check": "It shows"
+    },
+    {
+     "do": "Put the second one above it on V2",
+     "check": "It covers the first"
+    },
+    {
+     "do": "Mark it and open the Effect/Composition Stack",
+     "check": "Transform is there"
+    },
+    {
+     "do": "Switch Transform on and set Size to about 30 percent",
+     "check": "It is small"
+    },
+    {
+     "do": "Drag it in the Project Monitor to the corner",
+     "check": "It is in place"
+    },
+    {
+     "do": "Play it",
+     "check": "Both are seen"
+    },
+    {
+     "do": "Mute one of the sounds if both talk",
+     "check": "Only one is heard"
+    }
+   ],
+   "usual_mistake": "The small one on the lower track, where it is hidden.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make an upright video for phones",
+   "needs": "The video",
+   "steps": [
+    {
+     "do": "Open File > Project Settings",
+     "check": "The window opens"
+    },
+    {
+     "do": "Choose an upright profile, such as 1080 x 1920",
+     "check": "It shows"
+    },
+    {
+     "do": "Put the clip on the timeline",
+     "check": "It has black areas or is too small"
+    },
+    {
+     "do": "Mark it and switch on Transform",
+     "check": "The frame shows"
+    },
+    {
+     "do": "Raise Size until the height is filled",
+     "check": "No black is left"
+    },
+    {
+     "do": "Move it so that the person is in the middle",
+     "check": "It is"
+    },
+    {
+     "do": "Render it as MP4-H264/AAC",
+     "check": "The file is upright"
+    }
+   ],
+   "usual_mistake": "Turning the video by 90 degrees instead of changing the project's format.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make playback smooth on a slow PC",
+   "needs": "The clips",
+   "steps": [
+    {
+     "do": "Choose a lower Monitor > Preview Resolution",
+     "check": "It plays more smoothly"
+    },
+    {
+     "do": "Still jerky: right-click the clip in the bin and tick Proxy Clip",
+     "check": "A bar runs, then a small P shows"
+    },
+    {
+     "do": "Do it for all large clips",
+     "check": "All are ready"
+    },
+    {
+     "do": "Play again",
+     "check": "It is smooth"
+    },
+    {
+     "do": "Render without Use Proxy Clips",
+     "check": "The film has full quality"
+    }
+   ],
+   "usual_mistake": "Rendering with proxy clips, which gives a poor picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Get back an older version",
+   "needs": "The project was saved before",
+   "steps": [
+    {
+     "do": "Open the project",
+     "check": "It shows"
+    },
+    {
+     "do": "Choose File > Open Backup File",
+     "check": "A list with times opens"
+    },
+    {
+     "do": "Choose a time before the damage",
+     "check": "It is marked"
+    },
+    {
+     "do": "Press Open",
+     "check": "The old state shows"
+    },
+    {
+     "do": "Look at the timeline",
+     "check": "It is right"
+    },
+    {
+     "do": "Save it under a new name",
+     "check": "Both versions exist"
+    }
+   ],
+   "usual_mistake": "Saving many times over the damaged one before looking.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

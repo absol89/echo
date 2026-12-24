@@ -1,0 +1,703 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "affinity",
+ "name": "Affinity",
+ "seen_version": null,
+ "docs_version": "Affinity Help Center of the present single Affinity app (affinity.studio, 2026), read 2026-12-22; step lists are hidden from automated readers, so menu paths are few; the app itself was not available",
+ "note": "For the one Affinity app that replaced Designer, Photo and Publisher; older version 2 apps differ. Shortcuts are the Windows defaults and are supported for US/English keyboards; they can be changed and differ between Studios. A third-party package names the program Affinity.exe; Canva's own pages do not say.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Window",
+    "button Vector",
+    "button Pixel",
+    "button Layout"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "dialog",
+   "mark": [
+    "window Export",
+    "list Area",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "document_setup": {
+   "kind": "dialog",
+   "mark": [
+    "window Document Setup",
+    "text Resize"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "menu Export",
+    "item Export..."
+   ],
+   "to": "export",
+   "key": "ctrl+alt+shift+w",
+   "names": {
+    "en": [
+     "File",
+     "Export",
+     "Export..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Affinity is one app with several Studios: each shows other tools and shortcuts for the same document.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F2 is the Vector Studio for shapes and logos, F3 Pixel for photos, F4 Layout for pages with text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A tool or shortcut that is missing or does something else usually belongs to another Studio: switch the Studio first.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+b is bold while writing text, but opens Brightness/Contrast for a picture; ctrl+i is italic or inverts colors.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The default shortcuts fit US/English keyboards; signs such as [ or ; may differ on other keyboards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The tab key hides and shows all panels and tools.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A lost panel comes back in the Window menu; Layers is under Window > General.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save writes Affinity's own file. For PNG, JPG or PDF use Export.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Export > Export (ctrl+alt+shift+w): choose the preset at the left, look at the settings, then Export.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The exported file has too few pages? Area in the export window must be the whole document or all pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export can take only the selection, with or without other layers that lie over it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+0 fits the page in the window, ctrl+1 shows it at 100%.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hold the space bar and drag to move the view.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "V is the Move tool, A the Node tool for single points, P the Pen, T text, U shapes, Z zoom.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keys such as T, U or M hold several tools: press the key again to get the next one.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+click picks an object hidden behind another.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+j makes a copy of the object, ctrl+g groups, ctrl+shift+g ungroups.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When dragging a corner watch the proportions: the Move Tool option Aspect Constrain decides whether they are kept.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+d removes the selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Number keys set the opacity of the selected layer, for example 4 for 40%: do not type numbers with an object selected by mistake.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A placed photo is an image layer, not a pixel layer: it keeps its quality, but painting on it needs it turned into pixels.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Placed files can be embedded or only linked; a linked file must stay where it is.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With a picture or text frame selected, a placed file goes into that frame.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Place is ctrl+shift+m; dropping a file on the page works too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text in a frame flows anew when the frame changes; artistic text gets larger and stretches when it is dragged.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Red triangles at a text frame mean that not all text fits; the eye beside them shows the rest.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text that does not fit: make it smaller, link another frame, or use autoflow, which adds pages with frames.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Autoflow works once: text added later can be too long again.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Convert to Curves (ctrl+enter) turns text into shapes; after that the words cannot be edited any more. Keep a copy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Adjustments such as Levels or Curves become layers of their own and can be changed or removed later.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Levels is ctrl+l, Curves ctrl+m, HSL ctrl+u.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Adjustments have a mask inside: paint on them to limit where they work. A selection made before becomes the mask.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An adjustment or mask lying under a layer in the list, moved in, works only on that layer; above others it works on all below.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New masks are attached to the selected layer; Settings > Assistant changes this.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filters are normally live and can be changed later.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing the canvas adds or cuts space around the picture; changing the image size changes the picture itself.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+alt+i opens Resize Document, ctrl+alt+c Resize Canvas, ctrl+shift+p Document Setup.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing only the DPI keeps all pixels and changes just the printed size.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The crop tool keeps the hidden parts, unless its mode is set to resample.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "J holds the repair tools: Inpainting Brush, Healing, Blemish Removal, Patch. Paint over what should go.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Inpainting turns an image layer into pixels; work on a copy.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "W holds the Selection Brush and Flood Select, M the marquee selections, L the Freehand Selection tool.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+shift+i turns a pixel selection inside out; ctrl+alt+r refines its edge, good for hair.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Remove Background with Canva AI needs a paid Canva plan; without it use Selection Brush, Refine and a mask.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "RAW photos are worked on in the Develop Studio; Develop applies the changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Layout, ctrl+page down goes to the next page, ctrl+shift+page down adds one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Master pages hold what repeats, such as headers and page numbers: a change there shows on all pages using it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Parts from a master page cannot be moved on a normal page until they are detached or edited on the master.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A page number is a field from the Text menu or Fields panel; on a master page it shows as #.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Preflight lists problems such as text that does not fit or missing pictures before export.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+f in the Layout Studio opens Find and Replace.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Photoshop, Illustrator, InDesign and PDF files can be opened, but are saved as Affinity files, not back into their own format.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_export": {
+   "args": [],
+   "needs": {
+    "app": "affinity"
+   },
+   "lines": [
+    "press esc",
+    "press ctrl+alt+shift+w",
+    "wait 3"
+   ],
+   "after": {
+    "see": [
+     "Area",
+     "Export"
+    ]
+   },
+   "changes": "none",
+   "note": "Opens the window; preset and area are chosen by looking.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as_new": {
+   "args": [
+    "full_path"
+   ],
+   "needs": {
+    "app": "affinity"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"Save As\" 15",
+    "press alt+n",
+    "type \"{full_path}\"",
+    "click @\"Save\"",
+    "wait 5"
+   ],
+   "after": {
+    "file": "{full_path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "A new name with Affinity's own ending. Use it before big changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_file": {
+   "args": [
+    "full_path",
+    "file_name"
+   ],
+   "needs": {
+    "app": "affinity"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait 3",
+    "press alt+n",
+    "type \"{full_path}\"",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "window": "{file_name}"
+   },
+   "changes": "none",
+   "note": "file_name is what the title should show.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_document_setup": {
+   "args": [],
+   "needs": {
+    "app": "affinity"
+   },
+   "lines": [
+    "press esc",
+    "press ctrl+shift+p",
+    "wait 2"
+   ],
+   "after": {
+    "see": "Document Setup"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_resize_document": {
+   "args": [],
+   "needs": {
+    "app": "affinity"
+   },
+   "lines": [
+    "press esc",
+    "press ctrl+alt+i",
+    "wait 2"
+   ],
+   "after": {
+    "see": "Resize"
+   },
+   "changes": "none",
+   "note": "Changes the picture with its content; the numbers are typed after looking.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_find_replace": {
+   "args": [],
+   "needs": {
+    "app": "affinity"
+   },
+   "lines": [
+    "press esc",
+    "press f4",
+    "wait 1",
+    "press ctrl+f",
+    "wait 2"
+   ],
+   "after": {
+    "see": "Find and Replace"
+   },
+   "changes": "none",
+   "note": "Only in the Layout Studio.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Cut out a person or object",
+   "needs": "which picture; new background",
+   "steps": [
+    {
+     "do": "Open the photo and switch to the Pixel Studio (F3)",
+     "check": "its tools show"
+    },
+    {
+     "do": "Paint over the subject with the Selection Brush (W)",
+     "check": "the moving line follows it"
+    },
+    {
+     "do": "Refine the edge with ctrl+alt+r, paint over hair",
+     "check": "fine parts are inside"
+    },
+    {
+     "do": "With the photo layer and selection active, add a mask layer",
+     "check": "the background is a checker pattern"
+    },
+    {
+     "do": "Place a new background and move it below",
+     "check": "the subject stands in front"
+    },
+    {
+     "do": "Export as PNG for transparency",
+     "check": "the file opens without a background"
+    }
+   ],
+   "usual_mistake": "Deleting the background instead of masking it: it cannot be brought back later.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Remove something from a photo",
+   "needs": "what should go",
+   "steps": [
+    {
+     "do": "Copy the photo layer with ctrl+j",
+     "check": "two layers are in the list"
+    },
+    {
+     "do": "Take the Inpainting Brush from the J tools",
+     "check": "the pointer is a circle"
+    },
+    {
+     "do": "Make it a bit larger than the object with ]",
+     "check": "the circle covers it"
+    },
+    {
+     "do": "Paint over the object and its shadow, let go",
+     "check": "it is filled from around"
+    },
+    {
+     "do": "Repeat on places that look wrong",
+     "check": "nothing catches the eye at 100%"
+    }
+   ],
+   "usual_mistake": "Too much at once: do large objects in parts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Correct light and color of a photo",
+   "needs": "what looks wrong",
+   "steps": [
+    {
+     "do": "Select the photo layer",
+     "check": "it is marked in the list"
+    },
+    {
+     "do": "Add Levels (ctrl+l) and set dark and bright ends",
+     "check": "a new layer is in the list"
+    },
+    {
+     "do": "Add HSL (ctrl+u) and change the saturation a little",
+     "check": "skin looks natural"
+    },
+    {
+     "do": "Hide and show the adjustments",
+     "check": "the photo is really better"
+    },
+    {
+     "do": "Paint in the adjustment's mask where it is too much",
+     "check": "only that part changes"
+    },
+    {
+     "do": "Export with a new name",
+     "check": "the original is unchanged"
+    }
+   ],
+   "usual_mistake": "Changing the photo layer itself instead of using adjustments.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Design a logo",
+   "needs": "name; style; colors",
+   "steps": [
+    {
+     "do": "Make a new document and switch to Vector (F2)",
+     "check": "the vector tools show"
+    },
+    {
+     "do": "Draw shapes with U and the pen, align them",
+     "check": "the form is even"
+    },
+    {
+     "do": "Write the name with artistic text",
+     "check": "the spelling is right"
+    },
+    {
+     "do": "Save this file, then make a copy of the text and convert it to curves",
+     "check": "the copy has nodes instead of letters"
+    },
+    {
+     "do": "Test it in one color and very small",
+     "check": "it is still clear"
+    },
+    {
+     "do": "Export SVG or PDF, and PNG with transparency",
+     "check": "all files open"
+    }
+   ],
+   "usual_mistake": "Converting the only text: the name can no longer be changed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a brochure or magazine",
+   "needs": "pages; size; texts; pictures",
+   "steps": [
+    {
+     "do": "New document with size, pages, margins and bleed",
+     "check": "the pages panel shows all pages"
+    },
+    {
+     "do": "Put header, footer and page number on the master page",
+     "check": "each page shows its number"
+    },
+    {
+     "do": "Draw text frames, place the text and link the frames",
+     "check": "no red triangle is left"
+    },
+    {
+     "do": "Draw picture frames and place the photos",
+     "check": "the frames are filled"
+    },
+    {
+     "do": "Set text styles for headings and body",
+     "check": "they are the same on all pages"
+    },
+    {
+     "do": "Look at Preflight and correct the faults",
+     "check": "no errors are listed"
+    },
+    {
+     "do": "Export PDF with a print preset and all pages",
+     "check": "the PDF has the right number of pages"
+    }
+   ],
+   "usual_mistake": "Leaving Area on the present page: only one page is exported.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change the size of a picture",
+   "needs": "new size; screen or print",
+   "steps": [
+    {
+     "do": "Save under a new name",
+     "check": "the title shows it"
+    },
+    {
+     "do": "Open Resize Document with ctrl+alt+i",
+     "check": "the present size shows"
+    },
+    {
+     "do": "Keep the proportions locked and set width or height",
+     "check": "the other number follows"
+    },
+    {
+     "do": "Confirm",
+     "check": "the picture still looks sharp at 100%"
+    },
+    {
+     "do": "Export with a new name",
+     "check": "the file has the new size"
+    }
+   ],
+   "usual_mistake": "Using Resize Canvas: it cuts the picture or adds empty space.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Edit the text of a PDF",
+   "needs": "which PDF; what to change",
+   "steps": [
+    {
+     "do": "Open the PDF",
+     "check": "the pages show and text can be selected"
+    },
+    {
+     "do": "Look if fonts are reported missing",
+     "check": "none, or the user chose a replacement"
+    },
+    {
+     "do": "Change the words with the text tool",
+     "check": "the new text fits in its line"
+    },
+    {
+     "do": "Compare with the original page",
+     "check": "nothing else has moved"
+    },
+    {
+     "do": "Export as PDF with a new name and all pages",
+     "check": "the page count is the same"
+    }
+   ],
+   "usual_mistake": "A scanned or flattened PDF holds only pictures: its words cannot be edited as text.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

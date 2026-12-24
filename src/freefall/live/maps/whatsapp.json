@@ -1,0 +1,383 @@
+{
+ "format": 1,
+ "app": "whatsapp",
+  "sends_with_enter": true,
+ "name": "WhatsApp",
+ "seen_version": null,
+ "docs_version": "WhatsApp for Windows, help centre read 2026-12-22 through search extracts because the pages do not load for a program",
+ "note": "Small on purpose. The shortcut lists of WhatsApp's help centre and of other sites contradict each other between versions, so no program here uses them. Nothing here sends, posts, calls or invites.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button New chat",
+    "tab Chats"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "attach": {
+   "kind": "menu",
+   "mark": [
+    "item Photos & Videos",
+    "item Document"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "ctrl+alt+n starts a new chat (older versions: ctrl+n). If a key does nothing, use the button New chat.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Do not press ctrl+shift+d: lists disagree whether it changes the dark theme or deletes the chat.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One list gives ctrl+shift+c and ctrl+shift+v as calls: paste with ctrl+v only, never with shift, in this app.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Enter sends the message; shift+enter starts a new line inside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape closes the open chat, so do not press it to leave only a menu when no menu is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The search box above the list of chats finds people and groups by name.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Inside a chat, the magnifying glass at its top searches only that chat; a click on a hit jumps to the message.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A link wa.me/NUMBER?text=TEXT opens the chat with that number and puts the text in the box; it is not sent.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The number in a wa.me link is the full international one, without plus, brackets, dashes or leading zeros.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A wa.me link with only a text and no number shows a list of contacts to choose from.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The number is the only sure sign of who a chat is with: names come from the user's own contacts and can repeat.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The user can write to themselves: New chat, then their own name or number. Good for notes and trials.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add, the plus sign next to the message box, attaches things: Photos & Videos or Document.",
+   "screen": "attach",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files and pictures can also be dragged into an open chat.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A document may be up to 2 GB, and up to 100 photos or videos go in one batch.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After a file is chosen, a preview comes first; the send button in that preview sends at once.",
+   "screen": "attach",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text formatting is typed: *bold*, _italic_, ~struck through~ and `code`, with the signs right at the word.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A sent message can be edited for only 15 minutes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Delete for everyone is possible for about two days; after that a message can only be deleted for the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Archived chats are not deleted: find them under More, Archived, or by name with the search box.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right click on an archived chat offers Unarchive chat.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mark as unread is only a reminder for the user: the sender still sees that the message was read.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Opening a chat can show the sender blue ticks, so do not open chats only to look around.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two blue ticks mean read; with read receipts switched off they never turn blue. In groups they are always on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a group, two blue ticks appear only when everybody has read the message.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mute notifications is in the right-click menu of a chat, with 8 hours, 1 week or always.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Muting on the phone also mutes the chat on the PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The theme is in Settings, Chats, Theme: light, dark or the same as Windows.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Starred messages are in the menu above the list of chats.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the window shows a QR code, the PC is not linked: only the user can link it with their phone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A linked PC is logged out when the phone has not used WhatsApp for 14 days.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "find_person_in_new_chat": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"New chat\"",
+    "wait 1",
+    "type \"{name}\"",
+    "wait for \"{name}\" 5"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "note": "Stops at the list: read all rows and pick the exact person. Groups can carry the same words.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_chat_by_number": {
+   "args": [
+    "number"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://wa.me/{number}\"",
+    "wait for \"WhatsApp\" 10",
+    "read"
+   ],
+   "after": {
+    "window": "WhatsApp"
+   },
+   "changes": "none",
+   "note": "number: country code first, only digits. A page asks whether to open the app or go on in the browser. Nothing is written or sent.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Write a message to one person and leave it for the user to send",
+   "needs": "the person's name as in the user's contacts, better the phone number, and the text",
+   "steps": [
+    {
+     "do": "Click New chat and write the name",
+     "check": "people and groups with that name show"
+    },
+    {
+     "do": "Read all rows; if two fit, ask the user which one",
+     "check": "exactly one row is right, and it is a person and not a group"
+    },
+    {
+     "do": "Open it",
+     "check": "the name is at the top of the chat"
+    },
+    {
+     "do": "Click the name at the top and compare the phone number when the name is common",
+     "check": "it is the number the user means"
+    },
+    {
+     "do": "Read the last messages",
+     "check": "they fit this person"
+    },
+    {
+     "do": "Click the message box and write, with shift+enter for new lines",
+     "check": "the whole text is in the box, nothing was sent"
+    },
+    {
+     "do": "Stop and ask the user: name the chat and read the text back",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Taking the first hit, which may be a family or work group with the same name, or pressing enter for a new line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Open the chat of an exact phone number with a draft",
+   "needs": "the full international number and the text",
+   "steps": [
+    {
+     "do": "Write the number without plus, spaces or leading zeros",
+     "check": "only digits are left, beginning with the country code"
+    },
+    {
+     "do": "Open https://wa.me/NUMBER?text=TEXT with spaces as %20",
+     "check": "a WhatsApp page for that number shows"
+    },
+    {
+     "do": "Let the page open the app or WhatsApp in the browser",
+     "check": "a chat with the text in the box is open"
+    },
+    {
+     "do": "Compare the name or number at the top",
+     "check": "it is the right one"
+    },
+    {
+     "do": "Stop and ask the user",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Leaving out the country code: the link then opens nothing or a stranger.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Attach a document or a photo",
+   "needs": "the right chat open, and the full path of the file",
+   "steps": [
+    {
+     "do": "Read the name at the top of the chat",
+     "check": "it is the right one"
+    },
+    {
+     "do": "Click the plus sign next to the message box",
+     "check": "Photos & Videos and Document show"
+    },
+    {
+     "do": "Choose Document for a file as it is, or Photos & Videos for a picture",
+     "check": "a Windows file window opens"
+    },
+    {
+     "do": "Press alt+n, write the full path and click Open",
+     "check": "a preview with the file shows"
+    },
+    {
+     "do": "Write a caption if the user wants one",
+     "check": "it shows under the preview"
+    },
+    {
+     "do": "Stop and ask the user: the button in the preview sends at once",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Pressing enter in the preview to go on: that sends the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find something someone wrote",
+   "needs": "a word from it, and the chat if known",
+   "steps": [
+    {
+     "do": "Open the chat if it is known, else use the search box above the chats",
+     "check": "the right place is open"
+    },
+    {
+     "do": "Click the magnifying glass at the top of the chat and write the word",
+     "check": "hits with dates show"
+    },
+    {
+     "do": "Click the hit",
+     "check": "the message is on screen"
+    }
+   ],
+   "usual_mistake": "Searching in the list of chats for a very common word: every chat shows up.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Mute a chat",
+   "needs": "the chat's name and for how long",
+   "steps": [
+    {
+     "do": "Right-click the chat in the list",
+     "check": "a menu shows"
+    },
+    {
+     "do": "Choose Mute notifications",
+     "check": "8 hours, 1 week and always show"
+    },
+    {
+     "do": "Choose the time the user said and confirm",
+     "check": "a mute sign is on the chat"
+    }
+   ],
+   "usual_mistake": "Opening the chat first, which can mark its messages as read.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

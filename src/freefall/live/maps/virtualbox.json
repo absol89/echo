@@ -1,0 +1,863 @@
+{
+ "format": 1,
+ "app": "virtualbox",
+ "exe": [
+  "virtualbox.exe",
+  "virtualboxvm.exe"
+ ],
+ "name": "Oracle VirtualBox",
+ "seen_version": null,
+ "docs_version": "VirtualBox 7.2.24 (15 December 2026), official user guide for 7.2; labels also from the program's text file on GitHub, main branch, December 2026",
+ "sends_with_enter": false,
+ "note": "Two kinds of windows: VirtualBox Manager with the list of machines, and one window for each running machine. Inside that window another computer is running, with its own keys and dangers.",
+ "screens": {
+  "manager": {
+   "kind": "main",
+   "mark": [
+    "window VirtualBox Manager",
+    "button Home",
+    "button Machines",
+    "menu File",
+    "menu Machine"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "home": {
+   "kind": "page",
+   "mark": [
+    "button New",
+    "button Import",
+    "button Home"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "vm_window": {
+   "kind": "main",
+   "mark": [
+    "menu Machine",
+    "menu View",
+    "menu Input",
+    "menu Devices"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_vm": {
+   "kind": "dialog",
+   "mark": [
+    "window New Virtual Machine",
+    "text ISO Image",
+    "text VM Folder"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "vm_settings": {
+   "kind": "dialog",
+   "mark": [
+    "window Settings",
+    "text System",
+    "text Storage",
+    "text Network",
+    "text Shared Folders"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "close_vm": {
+   "kind": "dialog",
+   "mark": [
+    "window Close Virtual Machine",
+    "radio Save the machine state",
+    "radio Power off the machine"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "snapshots": {
+   "kind": "page",
+   "mark": [
+    "button Take",
+    "button Restore",
+    "text Current State"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "manager",
+   "how": [
+    "button Home"
+   ],
+   "to": "home",
+   "names": {
+    "en": [
+     "Home"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "home",
+   "how": [
+    "button New"
+   ],
+   "to": "new_vm",
+   "names": {
+    "en": [
+     "New"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "manager",
+   "how": [
+    "button Settings"
+   ],
+   "to": "vm_settings",
+   "names": {
+    "en": [
+     "Settings"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "The host is the real PC, the guest is the computer inside the window; what is done in the guest stays in the guest.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Machines lists all virtual machines with their state: Running, Saved or Powered Off. A double-click starts one.",
+   "screen": "manager",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Nearly all commands for a machine are in the right-click menu on its name.",
+   "screen": "manager",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings can hardly be changed while a machine is Running or Saved: shut it down first.",
+   "screen": "manager",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A saved machine is not off: start it and shut it down properly before changing its memory.",
+   "screen": "manager",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Host key is the right Ctrl key; the lower right corner of the machine's window shows it.",
+   "screen": "vm_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mouse or keyboard is caught in the machine? Press the right Ctrl key once.",
+   "screen": "vm_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While the machine has the keyboard, Alt+Tab and other keys go into it, not to the real Windows.",
+   "screen": "vm_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Never press Ctrl+Alt+Delete for the guest: Input > Keyboard > Insert Ctrl+Alt+Delete, or Host key and Delete.",
+   "screen": "vm_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Host key and C is scaled mode, where the menu is gone: the same keys bring it back.",
+   "screen": "vm_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Host key and L is seamless mode: the guest's windows stand between the real ones; the same keys end it.",
+   "screen": "vm_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Devices > Optical Drives puts an ISO file into the machine's drive while it runs.",
+   "screen": "vm_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save the machine state keeps all as it is, like sleep; Send the shutdown signal asks the guest to end properly.",
+   "screen": "close_vm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Power off the machine is like pulling the plug: unsaved work is lost and the guest's disk can be damaged.",
+   "screen": "close_vm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Restore current snapshot throws away all that was done since that snapshot.",
+   "screen": "close_vm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Machine > Reset restarts at once without saving; it does not bring back a clean state.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "VirtualBox brings no system with it: the user needs an ISO file, and a licence for Windows.",
+   "screen": "new_vm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The guide with single steps comes in the experience level Basic; Expert shows all fields on one page.",
+   "screen": "new_vm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With an ISO chosen it installs by itself with the given user name and password; the user types these.",
+   "screen": "new_vm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To answer the setup's questions by hand, turn off the unattended installation.",
+   "screen": "new_vm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The name helps: with Ubuntu or Windows 11 in it the right type is chosen by itself.",
+   "screen": "new_vm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Base Memory is taken from the PC while the machine runs: leave the PC enough for itself. Windows 11 needs 4 GB or more.",
+   "screen": "new_vm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Processors: not more than half of the PC's threads.",
+   "screen": "new_vm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The disk grows as it is filled, up to the size given; it does not take all the space at once.",
+   "screen": "new_vm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The VM Folder needs much free space: Windows 11 asks for a disk of 64 GB, snapshots come on top.",
+   "screen": "new_vm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Guest Additions are drivers inside the guest; without them there is no shared clipboard, shared folder or fitting screen size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Devices > Insert Guest Additions CD image only puts the disc in; its setup must then be run inside the guest.",
+   "screen": "vm_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After installing the Guest Additions the guest must be restarted.",
+   "screen": "vm_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Devices > Shared Clipboard > Bidirectional turns on copying between both; it is off at first.",
+   "screen": "vm_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Devices > Drag and Drop is off at first too, and works less surely than a shared folder.",
+   "screen": "vm_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shared folders: Settings > Shared Folders; tick automatic mounting, and permanent if it is made while the machine runs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a Windows guest a shared folder is a network drive; in a Linux guest it is under /media with sf_ before its name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a Linux guest the user must be in the group vboxsf to open shared folders.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A shared folder is the real folder: what the guest deletes there is deleted on the PC. Read-only is safer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A snapshot keeps the state of a machine to go back to; take one before every risky change.",
+   "screen": "snapshots",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Restore loses everything done since then, files of the guest too: take a new snapshot first.",
+   "screen": "snapshots",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting a snapshot does not change the machine; it joins the data and can take long.",
+   "screen": "snapshots",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Snapshots are no backup: they depend on the same disk file. A backup is Clone or File > Export Appliance.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Remove asks: only from the list, or with all files. The files hold the whole guest; ask the user.",
+   "screen": "manager",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Move changes the folder of a machine properly; with Explorer it is no longer found.",
+   "screen": "manager",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clone: Full Clone is independent, a linked one needs the first machine for ever.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export Appliance makes one .ova file for another PC; Import on the page Home takes it in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "USB sticks: Devices > USB while the machine runs; the stick is then gone from the real PC until it is given back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Network NAT is the usual: the guest gets to the internet, but others cannot reach it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Bridged gives the guest its own address in the home network; Host-only is only between PC and guests.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A green turtle at the bottom means that another hypervisor, such as Windows' own Hyper-V, is running on the PC.",
+   "screen": "vm_window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Do not run machines of other programs, such as VMware, at the same time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Making the disk larger is two jobs: the file on the PC, then the partition inside the guest.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The VBoxManage program in the VirtualBox folder can list all machines (list vms) or only the running ones (list runningvms).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "VBoxManage startvm and a name starts a machine; controlvm, the name and savestate saves and ends a running one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "VBoxManage takes a snapshot with: snapshot, the machine's name, take, a name for the snapshot.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "show_machines": {
+   "does": "Shows the list of machines and their states",
+   "args": [],
+   "needs": {
+    "screen": "manager"
+   },
+   "lines": [
+    "click @\"Machines\"",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "window": "VirtualBox"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_machine": {
+   "does": "Starts a machine",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "manager"
+   },
+   "lines": [
+    "click @\"Machines\"",
+    "wait 1",
+    "double @\"{name}\"",
+    "wait 15"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "A double-click on a running machine only shows it. The name must be as in the list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "begin_new_machine": {
+   "does": "Opens the steps for a new machine",
+   "args": [],
+   "needs": {
+    "screen": "manager"
+   },
+   "lines": [
+    "click @\"Home\"",
+    "wait 1",
+    "click @\"New\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "VM Folder",
+     "ISO Image"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_snapshots": {
+   "does": "Shows the snapshots of a machine",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "manager"
+   },
+   "lines": [
+    "click @\"Machines\"",
+    "wait 1",
+    "click @\"{name}\"",
+    "wait 1",
+    "click @\"Snapshots\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": [
+     "Current State"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_guest_additions": {
+   "does": "Puts the disc with the Guest Additions into the running machine",
+   "args": [],
+   "needs": {
+    "screen": "vm_window"
+   },
+   "lines": [
+    "click @\"Devices\"",
+    "wait 1",
+    "click @\"Insert Guest Additions CD image...\"",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "screen": "vm_window"
+   },
+   "changes": "document",
+   "note": "A question about downloading the disc: ask the user. The setup must then be run in the guest.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "ask_take_snapshot": {
+   "does": "Opens the window for a new snapshot of the running machine",
+   "args": [],
+   "needs": {
+    "screen": "vm_window"
+   },
+   "lines": [
+    "click @\"Machine\"",
+    "wait 1",
+    "click @\"Take Snapshot...\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Snapshot Description"
+    ]
+   },
+   "changes": "none",
+   "note": "Then type a name and press OK.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Set up a new virtual machine",
+   "needs": "An ISO file of the system, enough memory and space; the user types name and password",
+   "steps": [
+    {
+     "do": "In the Manager press Home and then New",
+     "check": "The steps for a new machine open"
+    },
+    {
+     "do": "Type a telling name, such as Ubuntu test, and check the folder",
+     "check": "It has enough free space"
+    },
+    {
+     "do": "Choose the ISO file",
+     "check": "Type and version are filled in"
+    },
+    {
+     "do": "Let the user type the user name and password, or turn off the unattended installation",
+     "check": "It is filled in or off"
+    },
+    {
+     "do": "Set Base Memory to what the guest system asks for",
+     "check": "The PC keeps enough for itself"
+    },
+    {
+     "do": "Set 2 to 4 processors and the disk size",
+     "check": "They show"
+    },
+    {
+     "do": "Press Finish",
+     "check": "The machine is in the list"
+    },
+    {
+     "do": "Double-click it",
+     "check": "Its window opens and the setup runs"
+    },
+    {
+     "do": "Wait until the desktop shows",
+     "check": "The guest can be used"
+    },
+    {
+     "do": "Take a snapshot named fresh installation",
+     "check": "It is in the list"
+    }
+   ],
+   "usual_mistake": "Giving it so much memory that the real PC becomes very slow.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Copy text between PC and machine",
+   "needs": "A running guest",
+   "steps": [
+    {
+     "do": "See whether the guest's screen fits itself to the window's size",
+     "check": "If so the Guest Additions are there"
+    },
+    {
+     "do": "If not, choose Devices > Insert Guest Additions CD image",
+     "check": "A disc shows in the guest"
+    },
+    {
+     "do": "Run its setup inside the guest and restart the guest",
+     "check": "The screen now fits the window"
+    },
+    {
+     "do": "Choose Devices > Shared Clipboard > Bidirectional",
+     "check": "It is ticked"
+    },
+    {
+     "do": "Copy a word on the PC and paste it in the guest",
+     "check": "It is there"
+    },
+    {
+     "do": "Try it the other way",
+     "check": "It works too"
+    }
+   ],
+   "usual_mistake": "Turning on the clipboard without the Guest Additions.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Share a folder with the machine",
+   "needs": "The folder; the Guest Additions in the guest",
+   "steps": [
+    {
+     "do": "Choose Settings > Shared Folders for this machine",
+     "check": "The list shows"
+    },
+    {
+     "do": "Add a folder and choose the path on the PC",
+     "check": "Path and name show"
+    },
+    {
+     "do": "Tick automatic mounting, and read-only if the guest should not change anything",
+     "check": "They are ticked"
+    },
+    {
+     "do": "Press OK and start or restart the guest",
+     "check": "It runs"
+    },
+    {
+     "do": "Windows guest: look at This PC in Explorer; Linux: open /media",
+     "check": "The folder is there"
+    },
+    {
+     "do": "Linux says no access: add the user to the group vboxsf and sign in again",
+     "check": "It opens"
+    },
+    {
+     "do": "Open a file from it",
+     "check": "It is the right one"
+    }
+   ],
+   "usual_mistake": "Sharing a whole drive or the user's folder with all its files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Try something risky and go back",
+   "needs": "The machine and what will be tried",
+   "steps": [
+    {
+     "do": "Shut the guest down, or leave it running",
+     "check": "Its state is known"
+    },
+    {
+     "do": "Take a snapshot and call it before the test",
+     "check": "It is in the list"
+    },
+    {
+     "do": "Try it in the guest",
+     "check": "The result is seen"
+    },
+    {
+     "do": "Copy out files that should be kept",
+     "check": "They are in a shared folder"
+    },
+    {
+     "do": "Shut the guest down",
+     "check": "It is Powered Off"
+    },
+    {
+     "do": "Open Snapshots, mark the snapshot and press Restore",
+     "check": "A question comes"
+    },
+    {
+     "do": "Tell the user that all since then is lost, and go on after a yes",
+     "check": "Current State is below this snapshot"
+    },
+    {
+     "do": "Start it",
+     "check": "It is as before"
+    }
+   ],
+   "usual_mistake": "Restoring without having saved the new files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "End a machine properly",
+   "needs": "The running machine",
+   "steps": [
+    {
+     "do": "Save open work inside the guest",
+     "check": "Nothing is unsaved"
+    },
+    {
+     "do": "Shut down from the guest's own menu",
+     "check": "The guest ends its programs"
+    },
+    {
+     "do": "Or close the window and choose Save the machine state to go on later at the same place",
+     "check": "The window closes"
+    },
+    {
+     "do": "Look at the list in the Manager",
+     "check": "It says Powered Off or Saved"
+    },
+    {
+     "do": "If the guest hangs for a long time, ask the user before Power Off",
+     "check": "The user decides"
+    }
+   ],
+   "usual_mistake": "Choosing Power Off every time because it is quick.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give a machine more memory or processors",
+   "needs": "The machine and what the PC has",
+   "steps": [
+    {
+     "do": "Shut the guest down, not only saved",
+     "check": "It says Powered Off"
+    },
+    {
+     "do": "Press Settings and open System",
+     "check": "Base Memory shows"
+    },
+    {
+     "do": "Raise it to what the guest needs, leaving the PC enough for itself",
+     "check": "The PC keeps enough for itself"
+    },
+    {
+     "do": "Open Processor and set the number",
+     "check": "It is not more than half"
+    },
+    {
+     "do": "Press OK",
+     "check": "The window closes"
+    },
+    {
+     "do": "Start it and look inside the guest",
+     "check": "It shows the new size"
+    },
+    {
+     "do": "Look whether the real PC is still quick",
+     "check": "It is"
+    }
+   ],
+   "usual_mistake": "Greyed-out fields because the machine is only saved.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Move a machine to another PC",
+   "needs": "The machine and space for a large file",
+   "steps": [
+    {
+     "do": "Shut it down",
+     "check": "It says Powered Off"
+    },
+    {
+     "do": "Choose File > Export Appliance and mark it",
+     "check": "It is marked"
+    },
+    {
+     "do": "Choose the file, ending in .ova, on a disk with enough space",
+     "check": "It is shown"
+    },
+    {
+     "do": "Go on and press Finish",
+     "check": "A bar runs, which can take long"
+    },
+    {
+     "do": "Copy the file to the other PC",
+     "check": "Its size is the same"
+    },
+    {
+     "do": "There press Home > Import and choose the file",
+     "check": "Its settings show"
+    },
+    {
+     "do": "Lower the memory if this PC has less, and press Finish",
+     "check": "The machine is in the list"
+    },
+    {
+     "do": "Start it",
+     "check": "It works; only then delete the old one, if the user wants this"
+    }
+   ],
+   "usual_mistake": "Copying only the .vbox file, which holds no disk.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make the machine's screen larger",
+   "needs": "A running guest",
+   "steps": [
+    {
+     "do": "Drag the window larger",
+     "check": "The guest fits itself, or grey edges stay"
+    },
+    {
+     "do": "Grey edges: install the Guest Additions and restart the guest",
+     "check": "It fits now"
+    },
+    {
+     "do": "Without them choose the resolution in the guest's own settings",
+     "check": "The picture is larger"
+    },
+    {
+     "do": "Too small letters: choose a scale in View",
+     "check": "All is larger"
+    },
+    {
+     "do": "For the whole screen choose Full-screen Mode in View and remember the right Ctrl key",
+     "check": "The note with the keys was read"
+    }
+   ],
+   "usual_mistake": "Not knowing how to get back: the right Ctrl key gives the mouse free.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

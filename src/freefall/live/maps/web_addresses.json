@@ -1,0 +1,832 @@
+{
+ "format": 1,
+ "app": "web",
+ "name": "Direct addresses of widely used sites",
+ "seen_version": "addresses as documented or answering in December 2026",
+ "docs_version": "Google's Maps URL and search help pages read 2026-12-22; other addresses as documented or answering in December 2026",
+ "ui_languages": [
+  "en",
+  "es"
+ ],
+ "note": "WORDS stands for the search words, joined with + and without spaces. Sites can change their addresses; those of the makers' own documents are the safest.",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {},
+ "links": [],
+ "facts": [
+  {
+   "text": "In an address write search words with + between them, never with spaces, and stay below 200 characters.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Letters with accents and signs such as & or # must be written as percent codes in an address, for example %26 for &.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Google search: https://www.google.com/search?q=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Google search takes site:example.com for one site, a minus before a word to leave it out, and %22WORDS%22 for exact words.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Google search takes filetype:pdf for one kind of file, and before:2024 or after:2023 for the time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Bing: https://www.bing.com/search?q=WORDS and for pictures https://www.bing.com/images/search?q=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "DuckDuckGo: https://duckduckgo.com/?q=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "DuckDuckGo sends a search on to another site when the words start with a short code, such as !w for Wikipedia.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Google Maps, find a place: https://www.google.com/maps/search/?api=1&query=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Google Maps, a route: https://www.google.com/maps/dir/?api=1&origin=PLACE&destination=PLACE&travelmode=driving",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "travelmode in a Google Maps route can be driving, walking, bicycling or transit; without origin it mostly starts at the user's place.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Google Maps needs api=1 in these addresses; without it the other parts are not used.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "OpenStreetMap, find a place: https://www.openstreetmap.org/search?query=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "OpenStreetMap shows a point with https://www.openstreetmap.org/#map=ZOOM/LATITUDE/LONGITUDE, for example #map=15/59.91/10.75",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Wikipedia: https://en.wikipedia.org/wiki/Special:Search?search=WORDS, Spanish https://es.wikipedia.org/wiki/Especial:Buscar?search=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Wikipedia opens the article at once when its title fits exactly; put ~ before the words to get the list of results.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A Wikipedia page takes ?action=history for its earlier versions and ?action=info for facts about the page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "YouTube: https://www.youtube.com/results?search_query=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Reddit: https://www.reddit.com/search/?q=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "GitHub: https://github.com/search?q=WORDS; add &type=repositories to see only projects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Searching code on GitHub needs a signed-in account; searching projects does not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The newest release of a GitHub project: https://github.com/OWNER/PROJECT/releases/latest",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "GitHub gives the source of a branch as a zip: https://github.com/OWNER/PROJECT/archive/refs/heads/BRANCH.zip",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "https://github.com/OWNER/PROJECT/issues/new?title=WORDS&body=WORDS only fills the form in; the user still has to send it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python packages: https://pypi.org/search/?q=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "JavaScript packages: https://www.npmjs.com/search?q=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Docker images: https://hub.docker.com/search?q=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Stack Overflow: https://stackoverflow.com/search?q=WORDS; it may first ask for proof that a person is there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Web documentation of MDN: https://developer.mozilla.org/en-US/search?q=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Amazon: https://www.amazon.com/s?k=WORDS; the same works with amazon.es and amazon.de.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "eBay: https://www.ebay.com/sch/i.html?_nkw=WORDS; ebay.es, ebay.de and ebay.co.uk work the same way.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "IKEA: https://www.ikea.com/us/en/search/?query=WORDS; us/en stands for the country and the language.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Steam: https://store.steampowered.com/search/?term=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Recipes on Allrecipes: https://www.allrecipes.com/search?q=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pinterest: https://www.pinterest.com/search/pins/?q=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Twitch: https://www.twitch.tv/search?term=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "SoundCloud: https://soundcloud.com/search?q=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Medical papers in PubMed: https://pubmed.ncbi.nlm.nih.gov/?term=WORDS; add &sort=pubdate for the newest first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "arXiv: https://arxiv.org/search/?query=WORDS&searchtype=all",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A paper on arXiv: https://arxiv.org/abs/NUMBER for the summary and https://arxiv.org/pdf/NUMBER for the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Books in Open Library: https://openlibrary.org/search?q=WORDS&mode=everything",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Internet Archive: https://archive.org/search?query=WORDS",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Old copies of a page: https://web.archive.org/web/*/ADDRESS lists them all by day.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "https://web.archive.org/web/20200101/ADDRESS opens the old copy that is closest to that day, written as year, month, day.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Spanish dictionary of the RAE: https://dle.rae.es/?w=WORD",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Wolfram Alpha calculates: https://www.wolframalpha.com/input?i=2%2B2, where %2B is the plus sign.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "docs.new, sheets.new, slides.new and forms.new open an empty Google file; the user must be signed in to Google.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "https://wa.me/NUMBER?text=WORDS prepares a WhatsApp message; the user sends it. The number has the country code, no + and no 0 before it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add #:~:text=WORDS to the address of any page to jump to those words; here spaces are written as %20.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Google Maps, stops on the way: add &waypoints=PLACE%7CPLACE to a route; up to 9, shown in the order given.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Google Maps, no toll roads: add &avoid=tolls to a route; highways and ferries work too, joined with %2C.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Google Maps, a map with traffic: https://www.google.com/maps/@?api=1&map_action=map&center=LAT%2CLONG&zoom=12&layer=traffic",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "layer in a Google map can be traffic, transit or bicycling; basemap can be satellite or terrain; zoom goes from 0 to 21.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Street View: https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=LAT%2CLONG shows the picture nearest to the point.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "There must be no space after site: in a Google search; site:example.com works, site: example.com does not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Google takes before: also with a whole day, such as before:2025/11/01.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A minus in a Google search stands directly before the word, with a space in front of it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An address with search words only opens a list of hits; read it before saying that something was found.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "google_search": {
+   "does": "searches with Google",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://www.google.com/search?q={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "Google"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "bing_search": {
+   "does": "searches with Bing",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://www.bing.com/search?q={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "Bing"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "duckduckgo_search": {
+   "does": "searches with DuckDuckGo",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://duckduckgo.com/?q={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "DuckDuckGo"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "maps_place": {
+   "does": "finds a place in Google Maps",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://www.google.com/maps/search/?api=1&query={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "Google Maps"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "youtube_search": {
+   "does": "searches videos on YouTube",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://www.youtube.com/results?search_query={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "YouTube"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "wikipedia_search": {
+   "does": "finds an article in the English Wikipedia",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://en.wikipedia.org/wiki/Special:Search?search={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "Wikipedia"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "wikipedia_es_search": {
+   "does": "finds an article in the Spanish Wikipedia",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://es.wikipedia.org/wiki/Especial:Buscar?search={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "Wikipedia"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "github_projects": {
+   "does": "searches projects on GitHub",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://github.com/search?type=repositories&q={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "GitHub"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "reddit_search": {
+   "does": "searches Reddit",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://www.reddit.com/search/?q={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "Reddit"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "openstreetmap_place": {
+   "does": "finds a place in OpenStreetMap",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://www.openstreetmap.org/search?query={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "OpenStreetMap"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pubmed_search": {
+   "does": "searches medical papers, newest first",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://pubmed.ncbi.nlm.nih.gov/?sort=pubdate&term={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "PubMed"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "arxiv_search": {
+   "does": "searches papers on arXiv",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://arxiv.org/search/?searchtype=all&query={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "arXiv"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "steam_search": {
+   "does": "searches games on Steam",
+   "args": [
+    "words_with_plus"
+   ],
+   "lines": [
+    "open \"https://store.steampowered.com/search/?term={words_with_plus}\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": "Steam"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "maps_route": {
+   "does": "shows a route in Google Maps; travelmode is driving, walking, bicycling or transit",
+   "args": [
+    "from_with_plus",
+    "to_with_plus",
+    "travelmode"
+   ],
+   "lines": [
+    "open \"https://www.google.com/maps/dir/?api=1&origin={from_with_plus}&destination={to_with_plus}&travelmode={travelmode}\"",
+    "wait 4"
+   ],
+   "after": {
+    "window": "Google Maps"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "github_latest_release": {
+   "does": "opens the newest release of a GitHub project",
+   "args": [
+    "owner",
+    "project"
+   ],
+   "lines": [
+    "open \"https://github.com/{owner}/{project}/releases/latest\"",
+    "wait 3"
+   ],
+   "after": {
+    "window": [
+     "Release",
+     "{owner}/{project}"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "old_copies": {
+   "does": "lists the old copies of a page in the Internet Archive",
+   "args": [
+    "address"
+   ],
+   "lines": [
+    "open \"https://web.archive.org/web/*/{address}\"",
+    "wait 4"
+   ],
+   "after": {
+    "window": "Wayback Machine"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Search inside one website",
+   "needs": "The site's name and the words",
+   "steps": [
+    {
+     "do": "Build a Google address with q=site:example.com+WORDS",
+     "check": "There is no space after site:"
+    },
+    {
+     "do": "Go to this address",
+     "check": "Hits show"
+    },
+    {
+     "do": "Look at the addresses of the hits",
+     "check": "All belong to the site"
+    },
+    {
+     "do": "If there are none leave out a word",
+     "check": "Hits show or the user is told that there are none"
+    }
+   ],
+   "usual_mistake": "Writing www.example.com/ with a space or a long path after site:",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find a PDF manual or form",
+   "needs": "The product or form and its exact name",
+   "steps": [
+    {
+     "do": "Build a Google address with q=NAME+manual+filetype:pdf",
+     "check": "The words are joined with +"
+    },
+    {
+     "do": "Go to this address",
+     "check": "Hits marked PDF show"
+    },
+    {
+     "do": "Prefer the site of the maker or the office",
+     "check": "Its name stands in the address"
+    },
+    {
+     "do": "Open it",
+     "check": "The title fits the product and model"
+    }
+   ],
+   "usual_mistake": "Taking a page that asks for an account or money for a free manual",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Plan a route with stops in between",
+   "needs": "Start, end, stops and how to travel",
+   "steps": [
+    {
+     "do": "Build a Google Maps route with api=1, origin, destination and travelmode",
+     "check": "Each place has + for spaces"
+    },
+    {
+     "do": "Add waypoints with %7C between the stops",
+     "check": "They are in the right order"
+    },
+    {
+     "do": "Add avoid=tolls if wished",
+     "check": "It stands in the address"
+    },
+    {
+     "do": "Go to this address",
+     "check": "The map shows a line with all stops"
+    },
+    {
+     "do": "Read time and distance",
+     "check": "Start and end are the right towns"
+    }
+   ],
+   "usual_mistake": "Places with a common name; add the town and country",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "See a place in Street View",
+   "needs": "The place",
+   "steps": [
+    {
+     "do": "Find the place with a Google Maps search",
+     "check": "A pin shows at the right town"
+    },
+    {
+     "do": "Take latitude and longitude from the address of the page",
+     "check": "Two numbers are known"
+    },
+    {
+     "do": "Build the Street View address with map_action=pano and viewpoint",
+     "check": "Both numbers stand in it"
+    },
+    {
+     "do": "Go to this address",
+     "check": "A picture of the street shows"
+    },
+    {
+     "do": "Compare names on signs",
+     "check": "It is the right place"
+    }
+   ],
+   "usual_mistake": "Swapping latitude and longitude",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Read a page that has disappeared or was changed",
+   "needs": "The old address and, if known, a date",
+   "steps": [
+    {
+     "do": "Put the address after https://web.archive.org/web/*/",
+     "check": "It is written without spaces"
+    },
+    {
+     "do": "Go there",
+     "check": "A calendar with marked days shows, or there is no copy"
+    },
+    {
+     "do": "Choose a day before the change",
+     "check": "The old page opens"
+    },
+    {
+     "do": "Look at the date at the top",
+     "check": "It is the wished time"
+    }
+   ],
+   "usual_mistake": "Taking the old copy for the present state",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Download the newest version of a GitHub project",
+   "needs": "Owner and project name",
+   "steps": [
+    {
+     "do": "Go to https://github.com/OWNER/PROJECT/releases/latest",
+     "check": "The page shows a version number"
+    },
+    {
+     "do": "Check owner and name",
+     "check": "It is the real project and not a copy"
+    },
+    {
+     "do": "Look under Assets for the Windows file",
+     "check": "Its name fits the PC, such as x64"
+    },
+    {
+     "do": "Stop and ask the user before downloading or starting it",
+     "check": "The user has confirmed"
+    }
+   ],
+   "usual_mistake": "Taking Source code, which is not a finished program",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Look something up in Wikipedia",
+   "needs": "The subject and the language",
+   "steps": [
+    {
+     "do": "Build the Wikipedia search address with the words",
+     "check": "en or es stands in front"
+    },
+    {
+     "do": "Go there",
+     "check": "The article or a list of articles opens"
+    },
+    {
+     "do": "Read the first sentence",
+     "check": "It is about the right thing"
+    },
+    {
+     "do": "If the word has several meanings put ~ before it",
+     "check": "A list shows to choose from"
+    }
+   ],
+   "usual_mistake": "Reading the article about another person of the same name",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare a WhatsApp message in the browser",
+   "needs": "The number with country code and the text",
+   "steps": [
+    {
+     "do": "Write the number with digits only, without + or 0 in front",
+     "check": "It starts with the country code"
+    },
+    {
+     "do": "Put the text after ?text= with codes for spaces and signs",
+     "check": "The address has no spaces"
+    },
+    {
+     "do": "Go to https://wa.me/NUMBER?text=TEXT",
+     "check": "A page of WhatsApp shows the number"
+    },
+    {
+     "do": "Stop and ask the user to check receiver and text",
+     "check": "Only the user sends it"
+    }
+   ],
+   "usual_mistake": "A wrong country code, so a stranger is addressed",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find only recent pages about something",
+   "needs": "The words and the time",
+   "steps": [
+    {
+     "do": "Build a Google address with the words and after:2026",
+     "check": "The year is right"
+    },
+    {
+     "do": "Go there",
+     "check": "Hits show"
+    },
+    {
+     "do": "Read the dates beside the hits",
+     "check": "They are from this time"
+    },
+    {
+     "do": "Open two of different sites",
+     "check": "They agree"
+    }
+   ],
+   "usual_mistake": "Trusting the date alone; old texts can have a new date",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Compare prices for a product",
+   "needs": "The exact product name",
+   "steps": [
+    {
+     "do": "Go to the search address of the first shop with the words",
+     "check": "Its hits show"
+    },
+    {
+     "do": "Note name, price and seller of the right model",
+     "check": "They are written down"
+    },
+    {
+     "do": "Do the same at the second shop",
+     "check": "Both have the same model"
+    },
+    {
+     "do": "Tell the user the prices with shipping",
+     "check": "Nothing was put in a basket"
+    }
+   ],
+   "usual_mistake": "Comparing a used item or an accessory with the new product",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

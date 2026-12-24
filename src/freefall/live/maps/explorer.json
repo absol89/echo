@@ -1,0 +1,952 @@
+{
+ "format": 1,
+ "app": "explorer",
+ "title": "File Explorer",
+ "seen_version": "Windows 11 (build 26300; support pages for 22H2 to 24H2)",
+ "docs_version": "Windows 11 22H2 to 26H2; support pages read 2026-12-22, Microsoft's 26H2 notes; bulk renaming, sorting and copying a path from two independent guides",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window File Explorer|Explorador de archivos",
+    "button View|Ver",
+    "button New"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "results": {
+   "kind": "page",
+   "mark": [
+    "window Search Results",
+    "button View"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "context_menu": {
+   "kind": "menu",
+   "mark": [
+    "item Show more options",
+    "item Properties"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "recycle_bin": {
+   "kind": "page",
+   "mark": [
+    "button Empty Recycle Bin",
+    "button Restore all items"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "key": "shift+f10",
+   "to": "context_menu",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "alt+d, ctrl+l and f4 all put the cursor in the address bar, where a full folder path can be typed and entered.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+up goes to the parent folder, alt+left back and alt+right forward; backspace also goes back, not up.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Search boxes: ctrl+e, ctrl+f and f3 all go to the search box of the folder that is open.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+n makes a new folder in the open folder; plain ctrl+n opens a new window instead.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+t opens a new tab, ctrl+tab goes to the next one, and ctrl+1 to ctrl+9 go to a tab by its number.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+w closes only the tab in front, but it closes the whole window when that is the last tab.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "delete moves the selected item to the Recycle Bin; shift+delete removes it for good, without the bin.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+enter shows the properties of the selected item, such as its size and dates.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift with a number changes the view: 2 is large icons and 6 is the details list with columns.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+p shows or hides the preview pane; alt+shift+p does the same for the details pane.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Dragging a file with ctrl held copies it, with shift held moves it, and with alt held makes a shortcut to it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Windows 11 context menu is short; Show more options, or shift with a right click, gives the full older menu.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "shift+f10 opens the context menu of the selected item without the mouse.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Cut, Copy, Paste, Rename, Share and Delete are icons at the top of the context menu; their names show on hover.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Endings such as .txt can be hidden: View, then Show, then File name extensions makes them visible.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hidden files appear after View, then Show, then Hidden items; the same menu has Item check boxes.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "If the folder list at the left is gone, View, then Show, then Navigation pane brings it back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Since Windows 11 22H2, Desktop, Documents and the other user folders are under Quick access, no longer under This PC.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "To make Explorer start in This PC, use See more, then Options, then the list Open File Explorer to.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Files listed in Quick access cannot be cut and pasted there; open the item's real location first.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Zip: in the context menu use Compress to; older versions have it under Show more options, Send to.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Unpack a whole zip with Extract All in its context menu; dragging a file out of the open zip takes only that one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Windows 11 24H2 opens ZIP, RAR, 7z and TAR archives, but not encrypted ones as a rule.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Zipping JPEG photos saves almost no space, because they are compressed already.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file name cannot contain < > : \" / \\ | ? * and must not end with a space or a period.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Upper and lower case make no difference in Windows file names: Report.txt and report.txt are the same file.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Search words like size: or date: work only in the display language; names such as System.Size: work in every language.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several search words must all match; OR and NOT must be in capitals, and quotes keep a phrase together.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two dots make a range in a search, for example System.Size:5kb..10kb.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing the ending of a file name does not convert the file and can make it unusable; Explorer asks before it does so.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Items in the Recycle Bin go back to their old place with Restore; the bin has its own buttons for one or all items.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The key right arrow opens a folder in the left tree and left arrow closes it; ctrl+shift+e expands the tree.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "f5 reads the folder again when a new file does not show yet.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl with a click selects single files, shift with a click everything between; ctrl+a selects all in the folder.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "With the keyboard ctrl+arrow moves without selecting, and space adds the item to the selection.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "f2 renames the selected item; the ending stays unmarked, so typing changes only the name.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "While renaming, the Tab key goes on to the name of the next file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Renaming several selected files at once gives them one name with (1), (2) and so on; ctrl+z takes it back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+z also takes back the last move, copy or rename in Explorer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The bar above the files has New, Cut, Copy, Paste, Rename, Share, Delete, Sort, View and See more, the three dots.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sort changes the order; its Group by puts headings such as Today or Last week between the files, None removes them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Downloads is grouped by date at first, so a new file is under Today at the top and not in the order of the alphabet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the details view a click on a column title sorts by it; a second click turns the order round.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "View, Compact view, reduces the space between the lines.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl with the mouse wheel changes the size of the icons.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Pin to Quick access in the context menu keeps a folder at the left; Unpin from Quick access removes only the pin.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Home shows Quick access, favourites and recent files; the files themselves stay in their own folders.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If Desktop, Documents or Downloads are gone from the left side, only the pin is missing: open Home, press the up arrow and pin again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copy as path in the context menu copies the full path as text with quotation marks around it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the results of a search Open file location in the context menu goes to the folder of the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Search looks only in the open folder and those below it; choose This PC first to look everywhere.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a search * stands for any letters: *.mp3 finds all files with this ending.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new zip lies beside the original files and has the name of one of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files dragged onto an existing zip are added to it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Explorer cannot make archives with a password and opens few that have one; 7-Zip can do both.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "26H2 also opens uu, cpio, xar and nupkg archives and keeps the chosen view and order in Downloads and Documents.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Windows 10 has tabs File, Home, Share and View at the top; Options and Hidden items are in its View tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "win+e opens a window of files and folders from anywhere.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/es-es/windows/experience/fileexplorer/file-explorer-in-windows"
+  }
+ ],
+ "programs": {
+  "go_to_folder": {
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "window_any": [
+     "File Explorer",
+     "Explorador de archivos"
+    ]
+   },
+   "lines": [
+    "press alt+d",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"{name}\" 10"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "name is the last part of the path; it stands in the window title.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_folder_in_new_tab": {
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "window_any": [
+     "File Explorer",
+     "Explorador de archivos"
+    ]
+   },
+   "lines": [
+    "press ctrl+t",
+    "wait 1",
+    "press alt+d",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"{name}\" 10"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "name is the last part of the path.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_folder_here": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "window_any": [
+     "File Explorer",
+     "Explorador de archivos"
+    ]
+   },
+   "lines": [
+    "press ctrl+shift+n",
+    "wait 1",
+    "type \"{name}\"",
+    "press enter",
+    "wait for \"{name}\" 5"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "file",
+   "note": "The name box of the new folder is ready for typing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_this_folder": {
+   "args": [
+    "words"
+   ],
+   "needs": {
+    "window": "File Explorer"
+   },
+   "lines": [
+    "press ctrl+f",
+    "type \"{words}\"",
+    "press enter",
+    "wait for \"Search Results\" 15"
+   ],
+   "after": {
+    "window": "Search Results"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_by_extension": {
+   "args": [
+    "ending"
+   ],
+   "needs": {
+    "window": "File Explorer"
+   },
+   "lines": [
+    "press ctrl+f",
+    "type \"System.FileExtension:=.{ending}\"",
+    "press enter",
+    "wait for \"Search Results\" 15"
+   ],
+   "after": {
+    "window": "Search Results"
+   },
+   "changes": "none",
+   "note": "ending without the dot, for example pdf.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_bigger_than": {
+   "args": [
+    "megabytes"
+   ],
+   "needs": {
+    "window": "File Explorer"
+   },
+   "lines": [
+    "press ctrl+f",
+    "type \"System.Size:>{megabytes}mb\"",
+    "press enter",
+    "wait for \"Search Results\" 15"
+   ],
+   "after": {
+    "window": "Search Results"
+   },
+   "changes": "none",
+   "note": "Microsoft's own examples use kb; mb is the same way of writing.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "properties_of_selected": {
+   "args": [],
+   "needs": {
+    "window": "File Explorer"
+   },
+   "lines": [
+    "press alt+enter",
+    "wait for \"Properties\" 5",
+    "read"
+   ],
+   "after": {
+    "window": "Properties"
+   },
+   "changes": "none",
+   "note": "One item must be selected; without one it shows the open folder.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "zip_and_show": {
+   "args": [
+    "source",
+    "zip_path",
+    "folder"
+   ],
+   "needs": {
+    "app": "explorer"
+   },
+   "lines": [
+    "file.zip \"{zip_path}\" \"{source}\"",
+    "open \"{folder}\""
+   ],
+   "after": {
+    "file": "{zip_path}"
+   },
+   "changes": "file",
+   "note": "folder is where the zip is. Echo's own file commands, no clicking.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "unzip_and_show": {
+   "args": [
+    "zip_path",
+    "folder"
+   ],
+   "needs": {
+    "app": "explorer"
+   },
+   "lines": [
+    "file.unzip \"{zip_path}\" \"{folder}\"",
+    "open \"{folder}\""
+   ],
+   "after": {
+    "file": "{folder}"
+   },
+   "changes": "file",
+   "note": "Echo's own file commands, no clicking.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "make_folder_and_show": {
+   "args": [
+    "folder"
+   ],
+   "needs": {
+    "app": "explorer"
+   },
+   "lines": [
+    "file.mkdir \"{folder}\"",
+    "open \"{folder}\""
+   ],
+   "after": {
+    "file": "{folder}"
+   },
+   "changes": "file",
+   "note": "Echo's own file commands, no clicking.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "copy_and_show": {
+   "args": [
+    "source",
+    "folder",
+    "copied_path"
+   ],
+   "needs": {
+    "app": "explorer"
+   },
+   "lines": [
+    "file.copy \"{source}\" \"{folder}\"",
+    "open \"{folder}\""
+   ],
+   "after": {
+    "file": "{copied_path}"
+   },
+   "changes": "file",
+   "note": "copied_path is the folder plus the file's name.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Find a lost file",
+   "needs": "A part of its name, its kind or date",
+   "steps": [
+    {
+     "do": "Open This PC, or the folder where it probably is",
+     "check": "Its name stands in the address bar"
+    },
+    {
+     "do": "Press ctrl+f and type a part of the name, or *.pdf for a kind",
+     "check": "Hits show"
+    },
+    {
+     "do": "Sort the hits by date",
+     "check": "The newest are at the top"
+    },
+    {
+     "do": "If it is not there open Recycle Bin and look for it",
+     "check": "It is there or not"
+    },
+    {
+     "do": "Select the right hit and choose Open file location",
+     "check": "The folder with the file opens"
+    }
+   ],
+   "usual_mistake": "Searching in Downloads only while the file is somewhere else",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Rename many files at once",
+   "needs": "The files and the common name",
+   "steps": [
+    {
+     "do": "Open the folder and sort the files in the wanted order",
+     "check": "The order is right"
+    },
+    {
+     "do": "Select them with ctrl or shift, or ctrl+a for all",
+     "check": "The number of items at the bottom is right"
+    },
+    {
+     "do": "Press f2",
+     "check": "The name of one file can be typed"
+    },
+    {
+     "do": "Type the common name without an ending and press enter",
+     "check": "All have this name with a number in brackets"
+    },
+    {
+     "do": "If it went wrong press ctrl+z",
+     "check": "The old names are back"
+    }
+   ],
+   "usual_mistake": "Selecting files of other kinds with them",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Move or copy files to another folder",
+   "needs": "Which files and the target folder",
+   "steps": [
+    {
+     "do": "Open the folder and select the files",
+     "check": "They are marked and their number is right"
+    },
+    {
+     "do": "Press ctrl+x to move or ctrl+c to copy",
+     "check": "Cut files look paler"
+    },
+    {
+     "do": "Open the target folder",
+     "check": "Its name stands in the address bar"
+    },
+    {
+     "do": "Press ctrl+v",
+     "check": "The files show there"
+    },
+    {
+     "do": "If a question about files with the same name comes, stop and ask the user",
+     "check": "The user has chosen"
+    }
+   ],
+   "usual_mistake": "Choosing Replace, which destroys the other file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Zip files to share them",
+   "needs": "The files",
+   "steps": [
+    {
+     "do": "Select all files that belong together",
+     "check": "Their number is right"
+    },
+    {
+     "do": "Right click one, choose Compress to and ZIP File",
+     "check": "A new zip is in the same folder"
+    },
+    {
+     "do": "Type a clear name for it and press enter",
+     "check": "The name shows"
+    },
+    {
+     "do": "Open the zip",
+     "check": "All files are inside"
+    }
+   ],
+   "usual_mistake": "Expecting photos to become much smaller, or a password",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Unzip a downloaded archive",
+   "needs": "The zip file",
+   "steps": [
+    {
+     "do": "Select the zip in its folder",
+     "check": "It is marked"
+    },
+    {
+     "do": "Right click it and choose Extract All",
+     "check": "A window asks for the folder"
+    },
+    {
+     "do": "Check the folder and choose Extract",
+     "check": "A folder with the files opens"
+    },
+    {
+     "do": "Work with the files in this new folder",
+     "check": "The address bar no longer shows the zip"
+    }
+   ],
+   "usual_mistake": "Starting a program from inside the closed zip",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Restore a deleted file",
+   "needs": "Its name or when it was deleted",
+   "steps": [
+    {
+     "do": "Open Recycle Bin on the desktop",
+     "check": "Deleted items show"
+    },
+    {
+     "do": "Search or sort for the file",
+     "check": "It is found"
+    },
+    {
+     "do": "Select it, right click and choose Restore",
+     "check": "It is gone from the bin"
+    },
+    {
+     "do": "Open the folder where it was before",
+     "check": "The file is there"
+    }
+   ],
+   "usual_mistake": "Pressing Empty Recycle Bin or Restore all items",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Show file endings and hidden files",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Open a folder",
+     "check": "Files show"
+    },
+    {
+     "do": "Choose View, then Show, then File name extensions",
+     "check": "Names end in .txt, .jpg and so on"
+    },
+    {
+     "do": "For hidden files choose View, Show, Hidden items",
+     "check": "Paler items show too"
+    },
+    {
+     "do": "Switch Hidden items off again when done",
+     "check": "The pale items are gone"
+    }
+   ],
+   "usual_mistake": "Deleting unknown hidden files, which programs need",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Pin a folder to the left side",
+   "needs": "The folder",
+   "steps": [
+    {
+     "do": "Go to the place where the folder lies",
+     "check": "It shows"
+    },
+    {
+     "do": "Right click it and choose Pin to Quick access",
+     "check": "It stands at the left with a pin"
+    },
+    {
+     "do": "Click it there",
+     "check": "The right folder opens"
+    }
+   ],
+   "usual_mistake": "Dragging it, which can move the folder",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "See what takes up space in a folder",
+   "needs": "The folder",
+   "steps": [
+    {
+     "do": "Open the folder and press ctrl+shift+6",
+     "check": "A list with columns shows"
+    },
+    {
+     "do": "Click the column Size",
+     "check": "The largest files are at the top or bottom"
+    },
+    {
+     "do": "For a subfolder select it and press alt+enter",
+     "check": "Properties shows its size"
+    },
+    {
+     "do": "For the whole disk open This PC",
+     "check": "Free space stands below each drive"
+    },
+    {
+     "do": "Tell the user the largest ones",
+     "check": "Nothing was deleted"
+    }
+   ],
+   "usual_mistake": "Reading the empty size column of folders as zero",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Stop Downloads from grouping by date",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Open Downloads",
+     "check": "Headings such as Today show"
+    },
+    {
+     "do": "Choose Sort in the bar above, then Group by, then None",
+     "check": "The headings are gone"
+    },
+    {
+     "do": "Choose Sort, then Name or Date modified",
+     "check": "The files are in this order"
+    },
+    {
+     "do": "Close and open the folder again",
+     "check": "The order is still the same"
+    }
+   ],
+   "usual_mistake": "Older versions can go back to groups by themselves",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Connect a network folder as a drive",
+   "needs": "The path of the shared folder, which starts with two backslashes",
+   "steps": [
+    {
+     "do": "Open This PC",
+     "check": "The drives show"
+    },
+    {
+     "do": "Choose See more, the three dots, then Map network drive",
+     "check": "A window with Drive and Folder opens"
+    },
+    {
+     "do": "Choose a free letter and type the path in Folder",
+     "check": "Both show"
+    },
+    {
+     "do": "Leave Reconnect at sign-in on if it should stay",
+     "check": "It is marked"
+    },
+    {
+     "do": "Choose Finish; the user types a password if one is asked",
+     "check": "The new drive shows under This PC"
+    }
+   ],
+   "usual_mistake": "Typing the path with normal slashes in place of backslashes",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

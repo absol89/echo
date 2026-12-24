@@ -437,6 +437,10 @@ def parse_line(
         if verb == "point" and not (text.strip() and len(text) <= MAX_POINT_CHARS and text.isprintable()):
             return bad(f"point needs one short instruction (1-{MAX_POINT_CHARS} printable chars)")
         if verb == "open":
+            if not text.isprintable() and "\\" in rest and _unquote(rest) != rest.strip():
+                # "Documents\poster\neon.png": there is no new line in the name of a file.
+                raw = rest.strip()[1:-1]
+                text = "\\" * (2 if raw.startswith("\\\\") else 0) + re.sub(r"\\+", r"\\", raw.lstrip("\\") if raw.startswith("\\\\") else raw)
             if not (text.strip() and len(text) <= MAX_OPEN_CHARS and text.isprintable()):
                 return bad(f"open needs an app, folder or link (1-{MAX_OPEN_CHARS} printable chars)")
             if error := link_error(text):

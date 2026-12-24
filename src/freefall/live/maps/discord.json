@@ -1,0 +1,997 @@
+{
+ "format": 1,
+ "app": "discord",
+ "sends_with_enter": true,
+ "name": "Discord",
+ "seen_version": null,
+ "docs_version": "desktop app, help centre articles up to 16 December 2026 (they name no app number)",
+ "note": "No program here writes or sends a message, calls anybody or joins a voice channel. After a jump the cursor stands in the message box, where enter sends at once to other people. English names only: no Spanish source could be read.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Discord",
+    "button User Settings"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "page",
+   "mark": [
+    "text Voice & Video",
+    "text Keybinds",
+    "text Notifications"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "server_notifications": {
+   "kind": "dialog",
+   "mark": [
+    "text Mute Server",
+    "text Only @mentions",
+    "text All Messages"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button User Settings"
+   ],
+   "key": "ctrl+comma",
+   "to": "settings",
+   "names": {
+    "en": [
+     "User Settings"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "item Notification Settings"
+   ],
+   "to": "server_notifications",
+   "names": {
+    "en": [
+     "Notification Settings"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "ctrl+k opens the Quick Switcher, the surest way to a server, channel or person: type the name, then enter.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/115000070311-Quick-Switcher",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In the Quick Switcher # finds text channels, @ people, * servers and ! voice channels.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/115000070311-Quick-Switcher",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Opening a voice channel (! in the Quick Switcher) joins it: the others hear the microphone. Only if asked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f searches in the open channel or chat, ctrl+shift+f in all channels.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/31232432266647-Discord-Commands-Shortcuts-and-Navigation-Guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The search bar is at the upper right; from: a person, in: a channel, mentions: a person and has: a kind of content narrow it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Search filters can be combined, such as from: and in: in one search.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/115000468588-How-to-Use-Search-on-Discord",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+slash shows the full list of shortcuts of this version.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+comma opens User Settings, the same as the cogwheel at the bottom left.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/31232432266647-Discord-Commands-Shortcuts-and-Navigation-Guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "escape closes an open menu or window first; without one it goes to the message box.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape also marks the open channel as read; shift+escape marks the whole server as read in older shortcut lists only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+enter on a highlighted message marks it as unread again.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/1500000056121-Keyboard-Navigation-FAQ",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+up and alt+down move through the channels; with shift only through unread ones.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f6 moves the keyboard between the server list, channel list, chat and member list.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://discord.com/blog/how-to-navigate-discord-using-only-your-keyboard",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "shift+page up jumps to the oldest unread message of the channel.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://discord.com/blog/how-to-navigate-discord-using-only-your-keyboard",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+p shows or hides the pinned messages of the channel.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/31232432266647-Discord-Commands-Shortcuts-and-Navigation-Guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "With a message highlighted: r replies, e edits, p pins, f forwards and backspace deletes it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Up arrow in the message box opens the last own message for editing instead of scrolling the chat.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+u chooses a file to attach to a message.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/31232432266647-Discord-Commands-Shortcuts-and-Navigation-Guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+n creates or joins a server; it is not a new window.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/31232432266647-Discord-Commands-Shortcuts-and-Navigation-Guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+m mutes the microphone, even while another program is in front; pressing it again opens it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/31232432266647-Discord-Commands-Shortcuts-and-Navigation-Guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+d deafens: the user hears nobody and is heard by nobody.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/31232432266647-Discord-Commands-Shortcuts-and-Navigation-Guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+' calls the person of the open direct message at once; never press it by accident.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://discord.com/blog/how-to-use-keyboard-shortcuts-on-discord-create-custom-keybinds",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+enter answers an incoming call and escape declines it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://discord.com/blog/how-to-navigate-discord-using-only-your-keyboard",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Discord has no ready shortcut for leaving a voice channel; one can be set under User Settings, Keybinds.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://discord.com/blog/how-to-use-keyboard-shortcuts-on-discord-create-custom-keybinds",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Own shortcuts are in User Settings, Keybinds, and work only in the desktop app.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://discord.com/blog/how-to-use-keyboard-shortcuts-on-discord-create-custom-keybinds",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The microphone is chosen in User Settings, Voice & Video, Input Device; Mic Test there lets the user listen.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/360045138471-Discord-Voice-and-Video-Troubleshooting-Guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Push to talk or voice activation is chosen as the input mode in Voice & Video.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/211376518-Voice-Input-Modes-101-Push-to-Talk-Voice-Activated",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Noise Suppression with Krisp is in Voice & Video; switch it off if the voice sounds chopped.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/360045138471-Discord-Voice-and-Video-Troubleshooting-Guide",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Do Not Disturb silences Discord's sounds; Idle and Invisible do not, they only change what others see.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The status is changed by a click on the own picture at the bottom left; Do Not Disturb can have an end time.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Notifications of one server: right click on its icon, Notification Settings.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://discord.com/blog/how-to-manage-your-discord-desktop-notifications",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A channel can have its own notification setting, which counts more than the server's.",
+   "screen": "server_notifications",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "@everyone, @here and role mentions have their own switches in the server's notification window.",
+   "screen": "server_notifications",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Single sounds are under User Settings, Notifications, Sounds.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://discord.com/blog/how-to-manage-your-discord-desktop-notifications",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Pop-ups on the desktop are switched by Enable Desktop Notifications; the sounds stay on.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://discord.com/blog/how-to-manage-your-discord-desktop-notifications",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "If no pop-ups come at all, Windows Do not disturb (Focus Assist) may hide them, not Discord.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://discord.com/blog/how-to-manage-your-discord-desktop-notifications",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Text between ** is bold, between * italic, between ~~ struck out and between || a hidden spoiler.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One, two or three # and a space at the start of a line make a big, medium or small heading.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Three backticks before and after make a code block; the language name after the first three colours it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Since August 2026 files up to 20 MB can be sent for free; larger ones need Nitro or a link.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hits of a search can be sorted by Newest, Oldest or Most Relevant; a click on a hit jumps to the message.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/115000468588",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "More filters in the search has dates and the kind of author.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/115000468588",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Search covers only the server or chat that is open; searching all direct messages at once is still a test on the desktop.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Inbox at the upper right has the tabs Mentions and Unreads, and mentions vanish after 7 days.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A pinned message stays easy to find for all; in a server pinning needs a right that not everybody has.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Bookmarks and reminders for messages exist only with Nitro; they are in the Inbox, tab Bookmarks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Forward sends a copy of a message to up to 5 places; it does not show who wrote the original.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/24640649961367",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A reply pings the author of the message; the @ switch beside the reply turns that off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The plus sign in the message box has Upload a File and Poll.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/22163184112407",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A poll has up to 10 answers and runs from 1 hour to 1 week; Post publishes it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/22163184112407",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Several files can go in one message, with a text; they are sent when enter is pressed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Voice messages can only be recorded in the phone app; the desktop app plays them.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/13091096725527",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "To share the screen join a voice channel or start a call first; then choose a window or a screen and Go Live.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/360040816151",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Without Nitro a shared screen has at most 720p and 30 pictures a second.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sharing a window is safer than sharing the whole screen, where everyone sees messages and other programs too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The volume of one person: right click on the name and use the volume slider in the menu.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/205287897",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A voice channel has a speaker sign, a text channel does not; one click on it joins at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mic Test starts with Let's Check; during the test the user is muted and deafened in the voice channel.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/360020641332",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Theme is in User Settings, Appearance: Light, Ash, Dark, Onyx or Sync with computer.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/207260127",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Appearance, Message Display, has Compact Mode, which shows more messages and no pictures of the authors.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Whether Discord starts with the PC is in User Settings, Windows Settings, Open Discord.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/211339918",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Add a Keybind in Keybinds makes an own shortcut, such as Toggle Mute or Push to Talk.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Own name in one server: right click on it in the member list, Edit per-server profile.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging one server onto another makes a folder; dragging it out takes it away again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A group chat has a member limit, usually 10; New Group DM is at the top of the friends list.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/223657667",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The Friends tab has Online, All, Pending and Blocked; requests from others wait under Pending.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A custom status is cleared after one day unless Clear After says something else.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A thread is a side talk below a message: three dots on the message, Create Thread.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Spell check: right click in the message box to switch it or to add a word to the dictionary.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.discord.com/hc/en-us/articles/360000877191",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Tabs at the top of the window are a test for some users; there ctrl+t makes one and ctrl+tab goes to the next.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Phoenix, a rebuilt faster app, is open to Nitro members since December 2026; places of buttons can differ there.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "find_channel": {
+   "args": [
+    "channel"
+   ],
+   "needs": {
+    "app": "discord"
+   },
+   "lines": [
+    "press ctrl+k",
+    "type \"#{channel}\"",
+    "wait for \"{channel}\" 5"
+   ],
+   "after": {
+    "see": [
+     "{channel}"
+    ]
+   },
+   "changes": "none",
+   "note": "Stops before enter on purpose: look that the Quick Switcher list is open and the right server stands beside the name, then press enter once. Text channels only. After the jump the cursor is in the message box: do not press enter again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_server": {
+   "args": [
+    "server"
+   ],
+   "needs": {
+    "app": "discord"
+   },
+   "lines": [
+    "press ctrl+k",
+    "type \"*{server}\"",
+    "wait for \"{server}\" 5"
+   ],
+   "after": {
+    "see": [
+     "{server}"
+    ]
+   },
+   "changes": "none",
+   "note": "Stops before enter as find_channel does. After the jump the cursor is in the message box: do not press enter again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_direct_messages": {
+   "args": [
+    "person"
+   ],
+   "needs": {
+    "app": "discord"
+   },
+   "lines": [
+    "press ctrl+k",
+    "type \"@{person}\"",
+    "wait for \"{person}\" 5"
+   ],
+   "after": {
+    "see": [
+     "{person}"
+    ]
+   },
+   "changes": "none",
+   "note": "Stops before enter as find_channel does. Enter in the Quick Switcher only opens the chat; nothing is sent. After the jump the cursor is in the message box: do not press enter again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "type_search_in_channel": {
+   "args": [
+    "words"
+   ],
+   "needs": {
+    "app": "discord"
+   },
+   "lines": [
+    "press ctrl+f",
+    "press ctrl+a",
+    "type \"{words}\""
+   ],
+   "after": {
+    "see": [
+     "{words}"
+    ]
+   },
+   "changes": "none",
+   "note": "Stops before enter on purpose: first look that the words stand in the search field and not in the message box, then press enter. words may use from:, in:, has:, mentions:.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "type_search_everywhere": {
+   "args": [
+    "words"
+   ],
+   "needs": {
+    "app": "discord"
+   },
+   "lines": [
+    "press ctrl+shift+f",
+    "press ctrl+a",
+    "type \"{words}\""
+   ],
+   "after": {
+    "see": [
+     "{words}"
+    ]
+   },
+   "changes": "none",
+   "note": "Stops before enter for the same reason as type_search_in_channel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_settings_page": {
+   "args": [
+    "page"
+   ],
+   "needs": {
+    "app": "discord"
+   },
+   "lines": [
+    "press ctrl+comma",
+    "wait for \"Keybinds\" 8",
+    "click @\"{page}\""
+   ],
+   "after": {
+    "screen": "settings",
+    "see": [
+     "{page}"
+    ]
+   },
+   "changes": "none",
+   "note": "page such as Voice & Video, Notifications or Keybinds. Escape closes the settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_server_notifications": {
+   "args": [
+    "server"
+   ],
+   "needs": {
+    "app": "discord"
+   },
+   "lines": [
+    "click @\"{server}\" right",
+    "click @\"Notification Settings\"",
+    "wait for \"Mute Server\" 5"
+   ],
+   "after": {
+    "screen": "server_notifications"
+   },
+   "changes": "none",
+   "note": "server: the name of its icon in the server list. Only opens the window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_shortcuts": {
+   "args": [],
+   "needs": {
+    "app": "discord"
+   },
+   "lines": [
+    "press ctrl+slash",
+    "wait for \"Keyboard Shortcuts\" 5"
+   ],
+   "after": {
+    "see": [
+     "Keyboard Shortcuts"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Find an old message or file someone posted",
+   "needs": "The person or a word, and the server or chat",
+   "steps": [
+    {
+     "do": "Open the server or chat",
+     "check": "Its name shows at the top"
+    },
+    {
+     "do": "Press ctrl+f and look where the cursor is",
+     "check": "It is in the search bar, not in the message box"
+    },
+    {
+     "do": "Type a word, or from: and the person, or has: file",
+     "check": "It stands in the search bar"
+    },
+    {
+     "do": "Press enter",
+     "check": "Hits show at the right side"
+    },
+    {
+     "do": "Change the order to Newest or Oldest if there are many",
+     "check": "The order is right"
+    },
+    {
+     "do": "Click the hit",
+     "check": "The chat jumps to the message"
+    }
+   ],
+   "usual_mistake": "Typing in the message box, where enter sends the words",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Write a message to one person and leave it for the user to send",
+   "needs": "The person and the text",
+   "steps": [
+    {
+     "do": "Press ctrl+k and type the name with @ in front",
+     "check": "The person is in the list"
+    },
+    {
+     "do": "Check name and picture and press enter once",
+     "check": "The chat with this person is open"
+    },
+    {
+     "do": "Click the message box and write with shift+enter for new lines",
+     "check": "The text stands there and is not sent"
+    },
+    {
+     "do": "Stop and ask the user: name the person and read the text back",
+     "check": "The user has confirmed"
+    }
+   ],
+   "usual_mistake": "Pressing enter for a new line, which sends at once",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Attach a picture or file to a message",
+   "needs": "The file and the chat",
+   "steps": [
+    {
+     "do": "Look at the size",
+     "check": "It is not over 20 MB without Nitro"
+    },
+    {
+     "do": "Open the right chat or channel",
+     "check": "Its name shows at the top"
+    },
+    {
+     "do": "Choose the plus sign in the message box, then Upload a File",
+     "check": "The Open window shows"
+    },
+    {
+     "do": "Choose the file",
+     "check": "It shows above the message box and is not sent"
+    },
+    {
+     "do": "Stop and ask the user: name the chat and the file",
+     "check": "The user has confirmed"
+    }
+   ],
+   "usual_mistake": "Pressing enter before the right chat was checked",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Mute a noisy server or channel",
+   "needs": "Which one and for how long",
+   "steps": [
+    {
+     "do": "Open the server, click its name at the top left and choose Notification Settings",
+     "check": "A window with Mute Server shows"
+    },
+    {
+     "do": "For the whole server switch Mute Server on and choose a Mute duration",
+     "check": "Both show"
+    },
+    {
+     "do": "For one channel add it under Notification Overrides, or use the bell at the top right of the channel",
+     "check": "It is marked as muted"
+    },
+    {
+     "do": "Close the window and wait for new messages",
+     "check": "No unread mark shows for it"
+    }
+   ],
+   "usual_mistake": "Leaving the server in place of muting it; mentions can still come through",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Share the screen in a voice channel",
+   "needs": "Which window, and that the user wants to be heard",
+   "steps": [
+    {
+     "do": "Ask the user before joining, as others hear the microphone",
+     "check": "The user has confirmed"
+    },
+    {
+     "do": "Click the voice channel",
+     "check": "The own name stands below it"
+    },
+    {
+     "do": "Choose the screen icon in the panel at the lower left",
+     "check": "Windows and screens show"
+    },
+    {
+     "do": "Choose only the window that was asked for",
+     "check": "It is marked"
+    },
+    {
+     "do": "Stop and let the user press Go Live",
+     "check": "The user has confirmed what will be seen"
+    },
+    {
+     "do": "Look at the panel",
+     "check": "It shows that the stream runs"
+    }
+   ],
+   "usual_mistake": "Sharing the whole screen with private messages on it",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Test the microphone before a call",
+   "needs": "The microphone is connected",
+   "steps": [
+    {
+     "do": "Press ctrl+comma and open Voice & Video",
+     "check": "The page shows"
+    },
+    {
+     "do": "Look at the input device",
+     "check": "The right microphone is chosen"
+    },
+    {
+     "do": "Choose Let's Check under Mic Test and speak",
+     "check": "The bar moves and the voice is heard"
+    },
+    {
+     "do": "Choose Stop Testing",
+     "check": "The test is over"
+    },
+    {
+     "do": "Press escape",
+     "check": "The chat is back"
+    }
+   ],
+   "usual_mistake": "Leaving the test on: others hear nothing meanwhile",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change the volume of one person in a call",
+   "needs": "The person's name",
+   "steps": [
+    {
+     "do": "Find the person in the voice channel or member list",
+     "check": "The name shows"
+    },
+    {
+     "do": "Right click the name",
+     "check": "A menu with a volume slider opens"
+    },
+    {
+     "do": "Move the slider",
+     "check": "The number changes"
+    },
+    {
+     "do": "Listen to the person",
+     "check": "It is loud or quiet enough"
+    }
+   ],
+   "usual_mistake": "Changing the volume of Windows, which changes everybody",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Set a status text",
+   "needs": "The text and how long it should stay",
+   "steps": [
+    {
+     "do": "Click the own picture at the lower left",
+     "check": "The profile menu opens"
+    },
+    {
+     "do": "Choose the bubble Add Status and type the text",
+     "check": "It shows"
+    },
+    {
+     "do": "Choose a time at Clear After",
+     "check": "It shows"
+    },
+    {
+     "do": "Ask the user, because all friends can see it, then choose Save",
+     "check": "The text stands below the name"
+    }
+   ],
+   "usual_mistake": "Mistaking it for Do Not Disturb, which is the status itself",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change Discord to dark or light",
+   "needs": "The theme",
+   "steps": [
+    {
+     "do": "Press ctrl+comma",
+     "check": "The settings open"
+    },
+    {
+     "do": "Choose Appearance",
+     "check": "Themes show at the top"
+    },
+    {
+     "do": "Choose Light, Ash, Dark, Onyx or Sync with computer",
+     "check": "The colours change at once"
+    },
+    {
+     "do": "Press escape",
+     "check": "The chat has the new colours"
+    }
+   ],
+   "usual_mistake": "Changing the mode of Windows while Discord has its own theme",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Catch up on what was missed",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Choose the Inbox at the upper right",
+     "check": "Mentions and Unreads show"
+    },
+    {
+     "do": "Read Mentions first",
+     "check": "Messages with the user's name show"
+    },
+    {
+     "do": "Open Unreads",
+     "check": "Channels with new messages show"
+    },
+    {
+     "do": "Tell the user the important ones",
+     "check": "Nothing was answered or marked as read"
+    }
+   ],
+   "usual_mistake": "Pressing Mark Inbox As Read before the user has read them",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Stop Discord from starting with the PC",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Press ctrl+comma",
+     "check": "The settings open"
+    },
+    {
+     "do": "Choose Windows Settings",
+     "check": "A switch Open Discord shows"
+    },
+    {
+     "do": "Switch it off if the user asked",
+     "check": "It is off"
+    },
+    {
+     "do": "If it is not there use the Startup page of Windows Settings",
+     "check": "Discord is off in that list"
+    }
+   ],
+   "usual_mistake": "Only closing the window, which does not change the start",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -1,0 +1,616 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "spotify",
+ "name": "Spotify",
+ "seen_version": null,
+ "docs_version": "desktop app, Spotify help pages read in December 2026 (they name no app number)",
+ "note": "The app changes often and shows different things to different people. Nothing here buys, shares or follows. Shortcuts are the Windows ones from Spotify's list.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "text Your Library|Tu biblioteca",
+    "button Create|Crear"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "queue": {
+   "kind": "page",
+   "mark": [
+    "text Queue|Cola",
+    "button Clear queue|Borrar cola"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "page",
+   "mark": [
+    "text Audio quality|Calidad del audio",
+    "text Normalize volume|Normalizar el volumen",
+    "text Equalizer|Ecualizador",
+    "text Show Local Files|Mostrar archivos locales"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button Settings"
+   ],
+   "key": "ctrl+comma",
+   "to": "settings",
+   "names": {
+    "en": [
+     "Settings"
+    ],
+    "es": [
+     "Configuración"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Queue"
+   ],
+   "key": "alt+shift+q",
+   "to": "queue",
+   "names": {
+    "en": [
+     "Queue"
+    ],
+    "es": [
+     "Cola"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "ctrl+k goes to the search from anywhere in the app.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/keyboard-shortcuts/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "space plays or pauses the current song.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/keyboard-shortcuts/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "m mutes and unmutes the player.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/keyboard-shortcuts/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+s switches shuffle and ctrl+r repeat; in Spotify ctrl+s never saves anything.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/keyboard-shortcuts/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+shift+b likes the song that plays; pressing it again takes the like away.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/keyboard-shortcuts/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+shift+s opens Liked Songs, alt+shift+q the queue, alt+shift+h the home page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+1 to 5 open playlists, podcasts, artists, albums and audiobooks; alt+shift+0 the whole library.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/keyboard-shortcuts/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+shift+l hides or shows the library at the side, alt+shift+r the view of the current song.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/keyboard-shortcuts/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+shift+m opens Made For You, alt+shift+n new releases, alt+shift+c the charts.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/keyboard-shortcuts/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+shift+f6 logs the user out: never press it by mistake.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/keyboard-shortcuts/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+comma opens the settings; they are also behind the profile picture at the top.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+j opens the right-click menu of the selected item.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/keyboard-shortcuts/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+f filters the list that is open, such as a long playlist; it does not search all of Spotify.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A filter word stays in a playlist: if songs seem to be missing, empty the filter field at its top.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Search words can be narrowed: artist:, album:, track:, year:, genre: and label: before the word.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Search terms can be combined, for example genre:jazz year:1965.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/search/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "If the title is unknown, search for at least three words of the lyrics; hits say Lyrics match.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/search/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Right click on a song has Add to queue and Add to playlist.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/create-playlists/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In the queue, songs can be dragged to another place or removed with a right click.",
+   "screen": "queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clear queue asks for confirmation and removes only what was added to the queue, not a playlist.",
+   "screen": "queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+n makes a new playlist; then its name and other details can be edited and saved.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/create-playlists/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Create at the top of Your Library makes a playlist or a folder.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/create-playlists/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A song leaves a playlist by right click, Remove from this playlist.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/create-playlists/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Playlists go into a folder with right click, Move to folder; a folder can hold other folders.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/playlist-folders/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Clicking a column heading such as Title, Album or Date added sorts the playlist; a second click reverses it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/sort-and-filter/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Columns can be missing in a narrow window; make it wider to see Album and Date added.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right click, Pin keeps a playlist at the top of Your Library.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving an album or an artist does not add its songs to Liked Songs.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/your-library/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The song volume can jump between songs; Normalize volume (Premium) in the settings evens it out.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/volume-normalization/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The equalizer is in the settings under Playback.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/equalizer/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Crossfade and Automix are in the settings under Playback; both need Premium.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Very high and lossless quality need Premium; the choice is in the settings under Audio quality.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Equalizer, Normalize volume and crossfade cannot be changed while the music plays on another device through Spotify Connect.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/equalizer/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "No sound from this PC can mean that the music plays on another device: look at the device button at the bottom.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/equalizer/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "After more than ten minutes of pause the connection to another device can be lost; choose it again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Own music files: settings, Library, switch on Show Local Files and add the folder.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/local-files/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Own files then stand in Your Library under Local Files.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/local-files/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Single songs cannot be downloaded, only playlists and albums; free accounts can download only podcasts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Downloads stop working when Spotify was not online for 30 days.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/listen-offline/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A private session hides what is played from friends; it ends after six hours or when Spotify restarts.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/private-listening/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Private session is in the menu of the profile picture and counts for all devices of the account.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.spotify.com/us/article/private-listening/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The lyrics button is at the bottom beside the player; not every song has lyrics.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Podcasts can be moved 15 seconds forward or back and played faster with the buttons at the bottom.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right click, Share, Copy link copies a web address; nobody gets it until it is pasted somewhere.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two people can see different buttons in the same version, because Spotify tests changes.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "search": {
+   "args": [
+    "words"
+   ],
+   "needs": {
+    "app": "spotify"
+   },
+   "lines": [
+    "press ctrl+l",
+    "press ctrl+a",
+    "type \"{words}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": [
+     "{words}"
+    ]
+   },
+   "changes": "none",
+   "note": "Only shows results, plays nothing. words may use artist:, album:, track:, year: or genre:.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_song_of_artist": {
+   "args": [
+    "song",
+    "artist"
+   ],
+   "needs": {
+    "app": "spotify"
+   },
+   "lines": [
+    "press ctrl+l",
+    "press ctrl+a",
+    "type \"track:{song} artist:{artist}\"",
+    "press enter",
+    "wait for \"{song}\" 8"
+   ],
+   "after": {
+    "see": [
+     "{song}",
+     "{artist}"
+    ]
+   },
+   "changes": "none",
+   "note": "If nothing is found, use search with the plain words: a small spelling mistake is enough.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "filter_open_list": {
+   "args": [
+    "words"
+   ],
+   "needs": {
+    "app": "spotify"
+   },
+   "lines": [
+    "press ctrl+f",
+    "press ctrl+a",
+    "type \"{words}\""
+   ],
+   "after": {
+    "see": [
+     "{words}"
+    ]
+   },
+   "changes": "none",
+   "note": "A playlist or Liked Songs must be open. Empty the field afterwards, or songs seem to be missing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_liked_songs": {
+   "args": [],
+   "needs": {
+    "app": "spotify"
+   },
+   "lines": [
+    "press alt+shift+s",
+    "wait for \"Liked Songs\" 8"
+   ],
+   "after": {
+    "see_any": [
+     "Liked Songs"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_queue": {
+   "args": [],
+   "needs": {
+    "app": "spotify"
+   },
+   "lines": [
+    "press alt+shift+q",
+    "wait for \"Queue\" 8"
+   ],
+   "after": {
+    "see": [
+     "Queue"
+    ]
+   },
+   "changes": "none",
+   "note": "The same key may close it again when it is already open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "queue_song": {
+   "args": [
+    "song"
+   ],
+   "needs": {
+    "app": "spotify"
+   },
+   "lines": [
+    "click @\"{song}\" right",
+    "click @\"Add to queue\"",
+    "press alt+shift+q",
+    "wait for \"Queue\" 8"
+   ],
+   "after": {
+    "see": [
+     "Queue",
+     "{song}"
+    ]
+   },
+   "changes": "app-setting",
+   "note": "The song must be seen in a list or in the search results. Does not interrupt what plays.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_settings": {
+   "args": [],
+   "needs": {
+    "app": "spotify"
+   },
+   "lines": [
+    "press ctrl+comma",
+    "wait for \"Audio quality\" 8"
+   ],
+   "after": {
+    "screen": "settings"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a playlist with certain songs",
+   "needs": "the names of the songs and of the playlist",
+   "steps": [
+    {
+     "do": "Press ctrl+n, or Create in Your Library and then Playlist",
+     "check": "an empty new playlist is open"
+    },
+    {
+     "do": "Click its name, type the wanted name and press Save",
+     "check": "the new name stands at the top and in Your Library"
+    },
+    {
+     "do": "Search one song with its artist",
+     "check": "the right song and artist are in the results"
+    },
+    {
+     "do": "Right click it, Add to playlist, and choose the new playlist",
+     "check": "the song is not added anywhere else"
+    },
+    {
+     "do": "Repeat for each song, then open the playlist",
+     "check": "all songs are there once"
+    }
+   ],
+   "usual_mistake": "Taking the first hit: it is often a cover or a live version. Look at the artist.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Play music files from this PC in Spotify",
+   "needs": "the folder with the files",
+   "steps": [
+    {
+     "do": "Open the settings and go to the part Library",
+     "check": "Show Local Files is seen"
+    },
+    {
+     "do": "Switch it on",
+     "check": "folders are listed below it"
+    },
+    {
+     "do": "Switch on the folder, or press Add a source and choose it",
+     "check": "the folder is in the list and on"
+    },
+    {
+     "do": "Open Your Library and then Local Files",
+     "check": "the songs are listed"
+    }
+   ],
+   "usual_mistake": "Looking for the files with the normal search before the folder was added.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why Spotify plays but nothing is heard",
+   "needs": "a song is playing",
+   "steps": [
+    {
+     "do": "Look at the bottom bar for another device name",
+     "check": "no other device is playing, or you choose this computer"
+    },
+    {
+     "do": "Look at the volume at the right of the bar; m switches mute",
+     "check": "it is not at zero"
+    },
+    {
+     "do": "Look at the volume of Windows and its output device",
+     "check": "it is the right device and not muted"
+    },
+    {
+     "do": "Listen again",
+     "check": "the user hears it"
+    }
+   ],
+   "usual_mistake": "Changing sound settings first, although the music plays in another room.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "names": {
+  "Add to queue": {
+   "es": "Añadir a la cola",
+   "from": "docs"
+  }
+ }
+}

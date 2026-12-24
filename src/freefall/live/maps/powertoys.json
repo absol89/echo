@@ -1,0 +1,454 @@
+{
+ "format": 1,
+ "app": "powertoys.settings",
+ "name": "PowerToys",
+ "seen_version": "PowerToys documentation as of December 2026, default shortcuts",
+ "ui_languages": "en",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "rename": {
+   "kind": "dialog",
+   "mark": [
+    "field Search for",
+    "field Replace with",
+    "checkbox Use regular expressions"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "resize": {
+   "kind": "dialog",
+   "mark": [
+    "text Select a size",
+    "button Resize",
+    "checkbox Overwrite files"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "PowerToys is a set of tools; each works only when PowerToys runs in the background and that tool is switched on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shortcuts can be changed by the user. If one does nothing, look at the tool's page in PowerToys Settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Switching tools on or off and changing shortcuts are settings: ask the user first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The search box at the top of PowerToys Settings finds any tool or setting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command Palette opens with win+alt+space: type an app name and press enter to start it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Command Palette a calculation such as 23*47 shows the result; ?? before a text searches the web; $ finds Windows settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Command Palette > runs a command, and system commands can restart the PC or empty the bin. Only with the user's yes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PowerToys Run is the older launcher: alt+space, then type.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text Extractor: win+shift+t, then drag over a part of the screen; the text in it is copied, also from pictures.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text Extractor makes reading errors; compare numbers and names with the picture. Escape leaves it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Color Picker: win+shift+c, then click a point; its colour value is copied.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Always On Top: win+ctrl+t pins the window in front above all others; the same keys release it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "FancyZones: hold shift while dragging a window and drop it in a zone; win+shift+grave opens the editor for zones.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "win+page up and win+page down change between windows in the same FancyZones zone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Workspaces stores a group of apps with their places and opens them together; its editor opens with win+ctrl+grave.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Peek shows a preview of the file selected in File Explorer; space by default, arrows go to the next file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PowerRename: select files in File Explorer, right-click, Rename with PowerRename.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PowerRename shows the new names before anything happens; read this list first. It covers files in subfolders too.",
+   "screen": "rename",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without Match all occurrences PowerRename replaces only the first match in each name.",
+   "screen": "rename",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Apply to decides whether PowerRename changes the name, the extension or both. Leave the extension alone normally.",
+   "screen": "rename",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With Enumerate items the text ${} in Replace with becomes a number from 0 up; ${start=1;padding=3} gives 001, 002 and so on.",
+   "screen": "rename",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+z in File Explorer takes back the last PowerRename.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image Resizer: select pictures in File Explorer, right-click, Resize with Image Resizer, choose a size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image Resizer makes copies unless Overwrite files is ticked; keep it unticked so that the originals stay.",
+   "screen": "resize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fit keeps the whole picture, Fill cuts off what does not fit, Stretch distorts it.",
+   "screen": "resize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image Resizer does not convert file types.",
+   "screen": "resize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File Locksmith tells which program holds a file that cannot be deleted: right-click it, Unlock with File Locksmith.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "End task in File Locksmith closes that program and unsaved work is lost: only the user decides.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Advanced Paste: win+shift+v offers pasting as plain text, Markdown, JSON or as a file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Paste with AI may use an online service with an API key; other actions of Advanced Paste work on the PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Awake keeps the PC from sleeping for a time or without end; while the PC is locked the screen can still turn off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Screen Ruler: win+ctrl+shift+m measures distances on the screen in pixels; escape closes it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pressing the left ctrl key twice shows where the mouse pointer is; win+shift+h switches coloured marks for clicks on or off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Quick Accent: hold a letter and press space or an arrow to choose an accent.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keyboard Manager changes keys; if a key writes something odd, look there. The change ends when PowerToys is closed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ZoomIt: ctrl+1 zooms, ctrl+2 draws on the screen, ctrl+3 starts a break clock, ctrl+5 records. In other apps they then do not work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Hosts File Editor changes which address a website name leads to; a wrong entry blocks sites. Only the user decides.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_command_palette": {
+   "does": "Opens the launcher; does nothing else",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "press win+alt+space",
+    "wait 1"
+   ],
+   "after": {
+    "window": "Command Palette"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "calculate": {
+   "does": "Shows the result of a calculation such as 23*47; read it from the list",
+   "args": [
+    "calculation"
+   ],
+   "needs": {},
+   "lines": [
+    "press win+alt+space",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{calculation}\"",
+    "wait 1"
+   ],
+   "after": {
+    "window": "Command Palette",
+    "see": "{calculation}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "fill_power_rename": {
+   "does": "Fills in both boxes; the files are not renamed yet, only previewed",
+   "args": [
+    "old",
+    "new"
+   ],
+   "needs": {
+    "screen": "rename"
+   },
+   "lines": [
+    "fill \"Search for\" \"{old}\"",
+    "fill \"Replace with\" \"{new}\"",
+    "wait 1"
+   ],
+   "after": {
+    "equals": {
+     "field Search for": "{old}",
+     "field Replace with": "{new}"
+    }
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_workspaces_editor": {
+   "does": "Opens the editor for groups of apps",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "press win+ctrl+`",
+    "wait 3"
+   ],
+   "after": {
+    "see": "Create Workspace"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Rename many files at once",
+   "needs": "Folder, what to replace by what",
+   "steps": [
+    {
+     "do": "Select the files in File Explorer",
+     "check": "The number of selected files is right"
+    },
+    {
+     "do": "Right-click > Rename with PowerRename",
+     "check": "A window with all names"
+    },
+    {
+     "do": "Fill in Search for and Replace with",
+     "check": "The preview shows the new names"
+    },
+    {
+     "do": "Read the preview: no equal names, no changed extension, no unwanted subfolders",
+     "check": "All names are as wished"
+    },
+    {
+     "do": "Stop and ask, then apply",
+     "check": "File Explorer shows the new names"
+    }
+   ],
+   "usual_mistake": "Forgetting that files in subfolders are included",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make smaller copies of pictures",
+   "needs": "Pictures and the wanted size",
+   "steps": [
+    {
+     "do": "Select the pictures in File Explorer",
+     "check": "The number is right"
+    },
+    {
+     "do": "Right-click > Resize with Image Resizer",
+     "check": "The window with sizes"
+    },
+    {
+     "do": "Choose a size, or Custom with width and height",
+     "check": "The size is shown"
+    },
+    {
+     "do": "Check that Overwrite files is not ticked",
+     "check": "The box is empty"
+    },
+    {
+     "do": "Click Resize",
+     "check": "New files stand beside the originals"
+    },
+    {
+     "do": "Look at the size of one new file",
+     "check": "It is smaller"
+    }
+   ],
+   "usual_mistake": "Leaving Overwrite files ticked: the originals are gone",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Copy text out of a picture or a video",
+   "needs": "The text is visible on the screen",
+   "steps": [
+    {
+     "do": "Bring the picture to the front, as large as possible",
+     "check": "The text is readable"
+    },
+    {
+     "do": "Press win+shift+t",
+     "check": "The screen gets darker"
+    },
+    {
+     "do": "Drag from the upper left to the lower right of the text",
+     "check": "The layer disappears"
+    },
+    {
+     "do": "Paste into a new document",
+     "check": "The text is there"
+    },
+    {
+     "do": "Compare it with the picture",
+     "check": "Numbers and names are right"
+    }
+   ],
+   "usual_mistake": "Trusting the result without reading it",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why a file cannot be deleted",
+   "needs": "The file",
+   "steps": [
+    {
+     "do": "Right-click the file in File Explorer, Show more options if needed",
+     "check": "The long menu"
+    },
+    {
+     "do": "Choose Unlock with File Locksmith",
+     "check": "A list of programs"
+    },
+    {
+     "do": "Tell the user the names of the programs",
+     "check": "The user knows what is open"
+    },
+    {
+     "do": "Let the user save and close the program normally",
+     "check": "The list is empty after a refresh"
+    },
+    {
+     "do": "Only if that fails, stop and ask about End task",
+     "check": "The user decided"
+    }
+   ],
+   "usual_mistake": "Ending the program at once and losing unsaved work",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Open a set of apps in fixed places every day",
+   "needs": "The apps and where they should stand",
+   "steps": [
+    {
+     "do": "Open the Workspaces editor and choose Create workspace",
+     "check": "The capture view; the desktop stays usable"
+    },
+    {
+     "do": "Open and arrange the apps",
+     "check": "All are in place"
+    },
+    {
+     "do": "Choose Capture",
+     "check": "A picture of the arrangement"
+    },
+    {
+     "do": "Give it a name and tick the desktop shortcut if wanted",
+     "check": "The name is shown"
+    },
+    {
+     "do": "Save and then start it once",
+     "check": "All apps open in their places"
+    }
+   ],
+   "usual_mistake": "Capturing with private windows open that do not belong to it",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

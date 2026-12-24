@@ -39,7 +39,8 @@ RISKY = re.compile(
 BACKS_OUT = re.compile(
     r"^(cancel|no|not now|don['’]?t\b.*|keep\b.*|close|back|dismiss|never mind|"
     # Echo: a pop-up's opt-out (a plain "Decline" can answer an invite, so it still asks).
-    r"no,? thanks?|no thank you|maybe later|not interested|reject all|"
+    r"no,? thanks?|no thank you|maybe later|not interested|reject all|(?:decline|dismiss|skip) (?:the |this )?offer|"
+    r"(?:close|dismiss) (?:the |this )?(?:dialog|window|pop-?up|banner|message|notification|notice)|cerrar (?:el )?(?:di[aá]logo|aviso|mensaje)|"
     r"cancelar|cerrar|no|annuler|fermer|non|abbrechen|schließen|nein|fechar|não|"
     r"отмена|отменить|закрыть|нет|إلغاء|الغاء|إغلاق|اغلاق|لا|रद्द करें|रद्द|बंद करें|नहीं|"
     r"取消|关闭|關閉|否|キャンセル|閉じる|いいえ|취소|닫기|아니요|아니오)$",
@@ -48,7 +49,7 @@ BACKS_OUT = re.compile(
 MILD = re.compile(r"\b(save|download|install|accept|allow|share|invite|reply|forward|close|quit)\b", re.I)
 IMPERATIVE = re.compile(
     r"\b(open|search|click|go to|find|show|type|scroll|close|play|send|write|move|start|stop|"
-    r"can you|could you|please|help me|let'?s|freefall)\b",
+    r"can you|could you|please|help me|let'?s|echo|freefall)\b",
     re.I,
 )
 
@@ -191,8 +192,26 @@ def readings(text: str) -> list[str]:
     return [n, s, n.translate(_LOOKALIKES), s.translate(_LOOKALIKES)]
 
 
+# Echo: what throws work or files away for good. The lists above know "Empty Trash", but not the Recycle Bin, and in "Save changes?"
+# the button that loses the work is "Don't Save", which BACKS_OUT reads as a harmless no (2026-12-23). "Reset" or "Clear" alone, of
+# a filter, is not meant.
+_UNSAVED = (r"do\s?n['\u2019]?t\s+save|do not save|(?:close|exit|quit|leave|continue) without saving|discard(?:s|ing)?|no guardar|descartar|nicht speichern|verwerfen|"
+            r"ne pas enregistrer|n\u00e3o salvar|n\u00e3o guardar|non salvare|\u043d\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0442\u044c")
+_UNSAVED_PLAIN = "\u4e0d\u4fdd\u5b58|\u4e0d\u5132\u5b58|\u4fdd\u5b58\u3057\u306a\u3044|\uc800\uc7a5 \uc548 \ud568|\uc800\uc7a5\ud558\uc9c0 \uc54a"  # zh, ja, ko: no spaces between words
+THROWS_AWAY = re.compile(
+    rf"\b(?:{_UNSAVED})\b|{_UNSAVED_PLAIN}|"
+    r"\b(?:overwrit(?:e|es|ing)|empty(?:ing)?\s+(?:the\s+)?(?:recycle\s+)?bin|factory\s+(?:data\s+)?reset|"
+    r"reset\s+(?:this|my|the|your)?\s*(?:pc|computer|device)|(?:clear|clearing)\s+(?:all\s+|your\s+|my\s+)?(?:browsing\s+)?(?:data|history)|"
+    r"sobrescribir|vaciar (?:la )?papelera|restablecer (?:este |el )?(?:pc|equipo)|"
+    r"\u00fcberschreiben|papierkorb leeren|\u00e9craser|vider la corbeille|"
+    r"sobrescrever|esvaziar (?:a )?lixeira|sovrascrivi|svuota cestino)\b", re.I)
+# Word's own words in "Want to save your changes?": 'If you click "Don't Save", a recent copy ...'. They are about the button beside it: Save loses nothing.
+UNSAVED = re.compile(rf"\b(?:{_UNSAVED})\b|{_UNSAVED_PLAIN}", re.I)
+SAVES = re.compile(r"^\W*(?:save|guardar|speichern|enregistrer|salvar|salva|\u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c|\u4fdd\u5b58|\u5132\u5b58|\uc800\uc7a5)(?: (?:as|all|changes|and (?:close|exit|quit)))?\W*(?:\(\w\))?$", re.I)
+
+
 def _match(text: str) -> bool:
-    return bool(RISKY.search(text) or RISKY_I18N.search(text) or RISKY_I18N_PLAIN.search(text))
+    return bool(THROWS_AWAY.search(text) or RISKY.search(text) or RISKY_I18N.search(text) or RISKY_I18N_PLAIN.search(text))
 
 
 def risky(text: str) -> bool:

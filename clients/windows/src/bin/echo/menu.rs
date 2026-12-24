@@ -54,6 +54,12 @@ pub enum Act {
     Tour,
     Eve,
     Forget,
+    /// Plan with a model on this PC: opens the setup step that picks it.
+    Local,
+    /// What Echo asks about before it does it.
+    OpenAsk,
+    AskRisky,
+    AskMore,
 }
 
 /// A key typed into the menu, waiting for the bar to send it (env name, key).
@@ -72,6 +78,9 @@ pub const PLANNERS: [(&str, &str, Act); 4] = [
     ("luna", "GPT-6 Luna", Act::KeyOpenai),
     ("deepseek", "DeepSeek V4.1 Flash", Act::KeyDeepseek),
 ];
+/// `State::model` when Echo plans on this PC.
+pub const LOCAL: u8 = PLANNERS.len() as u8;
+const ON_PC: &str = "Qwen4 (on this PC)"; // the only one in installer/local_planners.json
 /// Key rows: (act, provider name, env name). Bit i of `State::keys` = saved.
 pub const KEYS: [(Act, &str, &str); 4] = [
     (Act::KeyAnthropic, "Anthropic", "ANTHROPIC_API_KEY"),
@@ -107,7 +116,7 @@ impl Act {
         use Act::*;
         [
             Stop, Live, Voice, Haiku, Luna, Deep, Autostart, Update, Hide, Quit, OpenPlanner, OpenKeys,
-            KeyAnthropic, KeyOpenai, KeyDeepseek, KeyGemini, KeySave, Tour, Eve, Forget,
+            KeyAnthropic, KeyOpenai, KeyDeepseek, KeyGemini, KeySave, Tour, Eve, Forget, Local, OpenAsk, AskRisky, AskMore,
         ]
             .into_iter()
             .find(|a| *a as usize == n)
@@ -120,10 +129,14 @@ pub struct State {
     pub busy: bool,
     pub live: bool,
     pub voice: bool,
-    /// Index into PLANNERS.
+    /// Index into PLANNERS; `LOCAL` is a model on this PC.
     pub model: u8,
+    /// This PC can run a planner itself.
+    pub local: bool,
     /// Saved keys, one bit per KEYS row.
     pub keys: u8,
+    /// Echo also asks before it closes a tab, a window or an app.
+    pub ask_more: bool,
     pub autostart: bool,
     pub hotkey: bool,
     /// A newer Echo is out (the bridge checks GitHub on start and every few hours).
@@ -192,9 +205,13 @@ fn label(a: Act, s: &State) -> (&'static str, Option<&'static str>) {
         Act::Quit => ("Quit Echo", None),
         Act::Tour => ("How to use Echo", None),
         Act::Forget => ("Forget my recent requests", None),
-        Act::OpenPlanner => ("Planner", Some(PLANNERS[(s.model as usize).min(PLANNERS.len() - 1)].1)),
+        Act::OpenPlanner => ("Planner", Some(PLANNERS.get(s.model as usize).map_or(ON_PC, |p| p.1))),
         Act::OpenKeys => ("API keys", None),
+        Act::OpenAsk => ("Ask me before", Some(if s.ask_more { "More things" } else { "Risky things" })),
+        Act::AskRisky => ("Risky things", Some("pay, send, delete")),
+        Act::AskMore => ("More things", Some("also closing apps")),
         Act::KeySave => ("Save", None),
+        Act::Local => (ON_PC, None),
         Act::Eve | Act::Haiku | Act::Luna | Act::Deep => (PLANNERS[planner(a).unwrap_or(0)].1, None),
         Act::KeyAnthropic | Act::KeyOpenai | Act::KeyDeepseek | Act::KeyGemini => {
             let i = KEYS.iter().position(|k| k.0 == a).unwrap_or(0);
@@ -245,6 +262,9 @@ fn build(state: &State, open: Option<Act>, editing: Option<Act>) -> Vec<Row> {
     ]);
     if open == Some(Act::OpenPlanner) {
         rows.extend([Row::Sub(Act::Eve), Row::Sub(Act::Haiku), Row::Sub(Act::Luna), Row::Sub(Act::Deep)]);
+        if state.local {
+            rows.push(Row::Sub(Act::Local));
+        }
     }
     rows.push(Row::Expand(Act::OpenKeys));
     if open == Some(Act::OpenKeys) {
@@ -254,6 +274,10 @@ fn build(state: &State, open: Option<Act>, editing: Option<Act>) -> Vec<Row> {
                 rows.push(Row::Edit(k.0));
             }
         }
+    }
+    rows.push(Row::Expand(Act::OpenAsk));
+    if open == Some(Act::OpenAsk) {
+        rows.extend([Row::Sub(Act::AskRisky), Row::Sub(Act::AskMore)]);
     }
     rows.extend([Row::Line, Row::Plain(Act::Forget), Row::Plain(Act::Tour), Row::Plain(Act::Update), Row::Plain(Act::Hide), Row::Plain(Act::Quit)]);
     rows
@@ -524,6 +548,22 @@ fn draw(m: &Menu, pen: &Pen) -> Result<Vec<(Hot, (f32, f32, f32, f32))>, String>
                     pen.text(&ht, right - 16.0 * k - ht.width, y + (rh - ht.height) / 2.0, pen.solid(white(0.50)));
                 }
             }
+            Row::Sub(Act::Local) => {
+                if m.state.model == LOCAL {
+                    let (dx, dy) = (x + 16.0 * k, y + rh / 2.0);
+                    pen.circle(dx, dy, 4.0 * k, accent(pen, &p, dx - 4.0 * k, dx + 4.0 * k));
+                }
+                let ht = paint::text("experimental", 11.5 * k, 400, rw, false)?;
+                pen.text(&ht, right - ht.width, y + (rh - ht.height) / 2.0, pen.solid(white(0.45)));
+            }
+            Row::Sub(a @ (Act::AskRisky | Act::AskMore)) => {
+                if (*a == Act::AskMore) == m.state.ask_more {
+                    let (dx, dy) = (x + 16.0 * k, y + rh / 2.0);
+                    pen.circle(dx, dy, 4.0 * k, accent(pen, &p, dx - 4.0 * k, dx + 4.0 * k));
+                }
+                let ht = paint::text(hint.unwrap_or(""), 11.5 * k, 400, rw, false)?;
+                pen.text(&ht, right - ht.width, y + (rh - ht.height) / 2.0, pen.solid(white(0.45)));
+            }
             Row::Sub(a) => {
                 if let Some(j) = planner(*a) {
                     if j == m.state.model as usize {
@@ -608,7 +648,7 @@ fn choose(hot: Hot) {
                 m.state.autostart = !m.state.autostart;
                 (true, true)
             }
-            Act::OpenPlanner | Act::OpenKeys => {
+            Act::OpenPlanner | Act::OpenKeys | Act::OpenAsk => {
                 m.open = if m.open == Some(act) { None } else { Some(act) };
                 m.editing = None;
                 m.rows = build(&m.state, m.open, None);
@@ -640,6 +680,10 @@ fn choose(hot: Hot) {
                 m.editing = None;
                 m.rows = build(&m.state, m.open, None);
                 m.hover = None;
+                (true, true)
+            }
+            Act::AskRisky | Act::AskMore => {
+                m.state.ask_more = act == Act::AskMore;
                 (true, true)
             }
             Act::Eve | Act::Haiku | Act::Luna | Act::Deep => {
@@ -872,5 +916,44 @@ mod tests {
         assert_eq!(planner(Act::Tour), None);
         assert_eq!(Act::from(Act::Eve as usize), Some(Act::Eve));
         assert_eq!(Act::from(Act::Forget as usize), Some(Act::Forget));
+    }
+
+    /// The menu with one section open, drawn off screen (ECHO_MENU_PNG=folder saves the pictures).
+    #[test]
+    fn every_section_opens_and_shows_its_choice() {
+        let _ = freefall_windows::win::init();
+        for (name, open, more) in [("closed", None, false), ("ask-risky", Some(Act::OpenAsk), false), ("ask-more", Some(Act::OpenAsk), true)] {
+            let state = State { model: 0, keys: 1, ask_more: more, ..Default::default() };
+            let k = 2.0;
+            let m = Menu {
+                rows: build(&state, open, None),
+                state,
+                open,
+                k,
+                hwnd: HWND::default(),
+                owner: HWND::default(),
+                front: HWND::default(),
+                hover: None,
+                pos: (0, 0),
+                hits: Vec::new(),
+                surface: None,
+                tracking: false,
+                editing: None,
+                buf: Vec::new(),
+            };
+            let (w, h) = size(&m.rows, k);
+            let mut s = Surface::new_software(w.ceil() as i32, h.ceil() as i32).unwrap();
+            let mut hits = Vec::new();
+            s.draw(|pen| {
+                hits = draw(&m, pen)?;
+                Ok(())
+            })
+            .unwrap();
+            assert_eq!(hits.len(), m.rows.iter().filter(|r| **r != Row::Line).count());
+            if let Ok(dir) = std::env::var("ECHO_MENU_PNG") {
+                paint::save_png(&s, &std::path::Path::new(&dir).join(format!("menu-{name}.png"))).unwrap();
+            }
+        }
+        assert_eq!(Act::from(Act::AskMore as usize), Some(Act::AskMore));
     }
 }

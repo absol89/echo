@@ -1,0 +1,863 @@
+{
+ "format": 1,
+ "app": "orca-slicer",
+ "exe": [
+  "orca-slicer.exe",
+  "orcaslicer.exe"
+ ],
+ "name": "OrcaSlicer",
+ "seen_version": null,
+ "docs_version": "OrcaSlicer 2.5.4 (14 December 2026); official wiki, labels from the makers' English text file of that version",
+ "sends_with_enter": false,
+ "note": "Keys are the defaults; Help > Keyboard Shortcuts shows and changes them. Bambu Studio looks alike but is another program with a map of its own.",
+ "screens": {
+  "prepare": {
+   "kind": "main",
+   "mark": [
+    "tab Prepare",
+    "tab Preview",
+    "button Slice plate",
+    "text Process",
+    "text Filament"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "preview": {
+   "kind": "main",
+   "mark": [
+    "text Line Type",
+    "text Total time",
+    "tab Prepare"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "unsaved_preset": {
+   "kind": "dialog",
+   "mark": [
+    "button Discard",
+    "button Transfer",
+    "button Save"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "preferences": {
+   "kind": "dialog",
+   "mark": [
+    "window Preferences",
+    "text Developer"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "prepare",
+   "how": [
+    "tab Preview"
+   ],
+   "key": "tab",
+   "to": "preview",
+   "names": {
+    "en": [
+     "Preview"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "preview",
+   "how": [
+    "tab Prepare"
+   ],
+   "key": "tab",
+   "to": "prepare",
+   "names": {
+    "en": [
+     "Prepare"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Order of work: choose printer, filament and process at the left, add the model, place it, slice, look at Preview, export.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tabs at the top: Prepare is for placing and settings, Preview for the sliced layers, Device for the printer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Preview is only right after slicing; every change of model or setting makes slicing necessary again.",
+   "screen": "preview",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Letter keys work only while the 3D view has the focus: click an empty place on the plate first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A letter means different things: C is Cut in Prepare, the G-code window in Preview, a circle while painting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "M moves, R rotates, S scales, F lays a face on the bed, C cuts, L paints supports, N paints colours, U measures.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The same letter, or Esc, closes a tool again.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Q turns models the best way by itself, A arranges all; both change places the user chose, Ctrl+Z takes it back.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+K makes copies of the marked object, + and - add or take one copy.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+D deletes ALL objects here, it does not duplicate as in other programs. Delete removes only the marked one.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "V switches an object off for printing; it stays on the plate but is not in the print.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+0 is the usual view, Ctrl+1 from above, Ctrl+3 from the front. Dragging with the left button turns the view.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+Tab hides or shows the settings at the left; settings that seem lost are often just hidden.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+F searches a setting by name: much quicker than looking through all pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Shift+G prints: it starts a real printer. Only after the user has said yes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+R slices the plate, Ctrl+G saves the sliced file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A setting is missing? The mode is Simple: Advanced and Expert show more.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add models with Ctrl+I, by dragging, or with Add in the toolbar: STL, STEP, 3MF, OBJ, AMF, SVG.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+O opens a project (.3mf) and replaces what is open; Ctrl+I adds a model to it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save project keeps models and settings in a .3mf; a printer needs G-code, which is another file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Exports are in File > Export: models as STL, G-code after slicing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The arrow beside Slice plate chooses all plates; the arrow beside Print plate offers Export G-code file or Send.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "STEP files keep round shapes better than STL.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Transfer takes the changed values into the new preset, Discard drops them, Save writes them into the old one.",
+   "screen": "unsaved_preset",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "None of these buttons saves the project: Ctrl+S is still needed.",
+   "screen": "unsaved_preset",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Lay on Face (F): click the flat side that should be down. A model on an edge or in the air prints badly.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scale (S): Size sets millimetres, Scale percent; with Uniform scale on the shape stays the same.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A model as small as a grain was drawn in inches: right-click it > Convert from Inches.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Auto orient looks for few supports, not for strength: layers break most easily between each other.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Supports are off until Enable support is ticked in Process, page Support.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Support type Tree (auto) saves material and comes off easily, Normal (auto) suits large flat overhangs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The types with (manual) make support only where it was painted; nothing painted means no support at all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On build plate only keeps supports from standing on the model; places above the model then stay without.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Process has the pages Quality, Strength, Speed, Support, Multimaterial and Others.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layer height is in Quality: 20 to 80 percent of the nozzle; for 0.4 mm that is 0.08 to 0.32 mm. Smaller is finer and slower.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Stronger parts: more Wall loops in Strength helps more than much infill.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sparse infill density is in Strength; more than half rarely pays, it costs time and filament.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Corners lift or a thin part falls over: Brim type in Others, for example Outer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Spiral vase in Others prints one single wall without a top: only for vases.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Print sequence By object finishes one after another; the print head needs room between them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Global shows settings for all, Objects those of one object; a value in Objects beats the global one.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One file with several things in it: Split to objects makes single ones that can be moved on their own.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click > Fix Model repairs a broken mesh; look at the result, small parts can be lost.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A model over the edge of the plate or too high cannot be sliced: move, turn, scale or cut it.",
+   "screen": "prepare",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Up and Down go through the layers, Shift+G jumps to a layer, L shows a single one, Left and Right the moves in it.",
+   "screen": "preview",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Calibration makes test prints: first Temperature, then Max flowrate, Pressure advance and Flow ratio, for each filament.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A calibration opens a new project; save the own one before, and start a new project afterwards to leave this mode.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: orca-slicer.exe model.stl --info tells the size of a model without opening a window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: orca-slicer.exe project.3mf --slice 0 --export-3mf new.3mf slices all plates of a project.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_project": {
+   "does": "Opens a .3mf project; it replaces the open one. path is the full path, name the name without ending",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "orca-slicer"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 8"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "A question about unsaved changes: ask the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "import_model": {
+   "does": "Adds a model file to the plate. name is the file name without ending",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "screen": "prepare"
+   },
+   "lines": [
+    "press ctrl+i",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 8"
+   ],
+   "after": {
+    "see": [
+     "{name}"
+    ],
+    "gone": "Import"
+   },
+   "changes": "document",
+   "note": "A question about inches, several parts or STEP detail can come: read it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "slice_plate": {
+   "does": "Slices the plate and shows the layers",
+   "args": [],
+   "needs": {
+    "app": "orca-slicer"
+   },
+   "lines": [
+    "press ctrl+r",
+    "wait for \"Total time\" 120"
+   ],
+   "after": {
+    "see_any": [
+     "Total time",
+     "Line Type"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_sliced": {
+   "does": "Saves the sliced plate as a new file. path is a full path",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "preview"
+   },
+   "lines": [
+    "press ctrl+g",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 4"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "Slice first. The ending must be one the window offers.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_project_as": {
+   "does": "Saves the project as a new .3mf. path is a full path",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "orca-slicer"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 4"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_prepare": {
+   "does": "Goes to placing and settings",
+   "args": [],
+   "needs": {
+    "app": "orca-slicer"
+   },
+   "lines": [
+    "click @\"Prepare\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Slice plate",
+     "Process"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_preview": {
+   "does": "Goes to the layers",
+   "args": [],
+   "needs": {
+    "app": "orca-slicer"
+   },
+   "lines": [
+    "click @\"Preview\"",
+    "wait 5"
+   ],
+   "after": {
+    "see_any": [
+     "Line Type",
+     "Total time"
+    ]
+   },
+   "changes": "none",
+   "note": "Without slicing before, there is nothing to see.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_setting": {
+   "does": "Searches a print setting by its name",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "prepare"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{name}\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "prepare"
+   },
+   "changes": "none",
+   "note": "Click the right line in the list; it opens the page with this setting.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a printable file from an STL",
+   "needs": "The model, the printer, the nozzle and the filament",
+   "steps": [
+    {
+     "do": "Choose the printer with the right nozzle at the left",
+     "check": "Its name shows"
+    },
+    {
+     "do": "Choose filament and process, for example 0.20mm Standard",
+     "check": "They show"
+    },
+    {
+     "do": "Press Ctrl+I and choose the file",
+     "check": "The model stands on the plate"
+    },
+    {
+     "do": "Press F and click its best flat side",
+     "check": "It lies flat"
+    },
+    {
+     "do": "Look whether parts hang in the air; if so tick Enable support",
+     "check": "It is ticked"
+    },
+    {
+     "do": "Press Slice plate",
+     "check": "Preview opens with Total time"
+    },
+    {
+     "do": "Go through the layers from bottom to top",
+     "check": "Nothing begins in the air"
+    },
+    {
+     "do": "Press Ctrl+G and save under a new name",
+     "check": "The file is there"
+    }
+   ],
+   "usual_mistake": "Another printer or nozzle chosen than the real one: this can damage it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Print several copies",
+   "needs": "The number",
+   "steps": [
+    {
+     "do": "Slice one and look at time and filament",
+     "check": "Both are known"
+    },
+    {
+     "do": "In Prepare click the model",
+     "check": "It is marked"
+    },
+    {
+     "do": "Press Ctrl+K and type the number",
+     "check": "Copies show"
+    },
+    {
+     "do": "Press A",
+     "check": "They stand apart from each other"
+    },
+    {
+     "do": "If some lie outside, add a plate or take fewer",
+     "check": "All are inside a plate"
+    },
+    {
+     "do": "Slice plate, or slice all with several plates",
+     "check": "No warning shows"
+    },
+    {
+     "do": "Export each plate",
+     "check": "One file for each"
+    }
+   ],
+   "usual_mistake": "Ctrl+D, which here deletes everything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give a model the right size",
+   "needs": "A measure, for example 80 mm high",
+   "steps": [
+    {
+     "do": "Click the model",
+     "check": "Its size shows"
+    },
+    {
+     "do": "If it is tiny, right-click > Convert from Inches",
+     "check": "It is 25.4 times larger"
+    },
+    {
+     "do": "Press S",
+     "check": "The fields for the size show"
+    },
+    {
+     "do": "Leave Uniform scale on",
+     "check": "It is ticked"
+    },
+    {
+     "do": "Type the known measure at Size",
+     "check": "The others follow"
+    },
+    {
+     "do": "Press Esc and look at the size again",
+     "check": "It is right"
+    },
+    {
+     "do": "See whether it still stands on the plate and inside it",
+     "check": "No warning"
+    }
+   ],
+   "usual_mistake": "Scaling a part that must fit on another one: holes change too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add supports only where they are needed",
+   "needs": "The model in its final position",
+   "steps": [
+    {
+     "do": "Tick Enable support in Support",
+     "check": "More fields show"
+    },
+    {
+     "do": "Choose Tree (auto) and slice",
+     "check": "Preview shows supports in their own colour"
+    },
+    {
+     "do": "Look where they are too many",
+     "check": "The places are known"
+    },
+    {
+     "do": "Go back, press L and paint blockers there, or enforcers where some are missing",
+     "check": "The places are coloured"
+    },
+    {
+     "do": "Slice again",
+     "check": "Supports are only where wanted"
+    },
+    {
+     "do": "Compare time and filament",
+     "check": "Both are less"
+    }
+   ],
+   "usual_mistake": "Choosing a manual type without painting: no supports come.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a part stronger",
+   "needs": "What load it carries and from where",
+   "steps": [
+    {
+     "do": "Turn it so that the load does not pull the layers apart",
+     "check": "It lies this way"
+    },
+    {
+     "do": "Open Strength in Process",
+     "check": "Wall loops shows"
+    },
+    {
+     "do": "Set Wall loops to 4 or more",
+     "check": "It is set"
+    },
+    {
+     "do": "Set Sparse infill density to about 25 to 40 percent",
+     "check": "It is set"
+    },
+    {
+     "do": "Slice",
+     "check": "Time and weight are higher"
+    },
+    {
+     "do": "Compare with the time before",
+     "check": "The user agrees"
+    }
+   ],
+   "usual_mistake": "Only raising the infill to 100 percent.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Cut a model that is too large",
+   "needs": "Where it can be divided",
+   "steps": [
+    {
+     "do": "Click the model and press C",
+     "check": "A plane goes through it"
+    },
+    {
+     "do": "Move the plane to the wanted height or turn it",
+     "check": "It is at the right place"
+    },
+    {
+     "do": "Choose to keep both parts, with connectors if they are wanted",
+     "check": "Both are ticked"
+    },
+    {
+     "do": "Press Perform cut",
+     "check": "Two objects are in the list"
+    },
+    {
+     "do": "Lay each on its cut face with F",
+     "check": "Both lie flat"
+    },
+    {
+     "do": "Press A",
+     "check": "They fit on the plate, or on a second one"
+    },
+    {
+     "do": "Slice",
+     "check": "No warning about the size"
+    }
+   ],
+   "usual_mistake": "Cutting first and scaling later: the parts no longer fit.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Print in several colours",
+   "needs": "A printer that can change filament, and the colours",
+   "steps": [
+    {
+     "do": "Add the filaments in the Filament list in the same order as in the printer",
+     "check": "Each has a number and colour"
+    },
+    {
+     "do": "Click the model and press N",
+     "check": "Painting opens"
+    },
+    {
+     "do": "Choose a colour and Fill, then click an area",
+     "check": "It changes colour"
+    },
+    {
+     "do": "Use Height Range for bands",
+     "check": "They show"
+    },
+    {
+     "do": "Press Esc and slice",
+     "check": "Preview shows the colours and a prime tower"
+    },
+    {
+     "do": "Look at the flushed filament and the time",
+     "check": "The user agrees"
+    }
+   ],
+   "usual_mistake": "Many small colours in every layer: most filament then goes to waste.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Keep changed settings for later",
+   "needs": "The changed values",
+   "steps": [
+    {
+     "do": "Change the values in Process",
+     "check": "The changed ones are marked"
+    },
+    {
+     "do": "Press the save sign beside the process name",
+     "check": "A field for a name shows"
+    },
+    {
+     "do": "Type a new name and save",
+     "check": "It is under user presets"
+    },
+    {
+     "do": "Choose another process and then the new one",
+     "check": "The values come back"
+    },
+    {
+     "do": "Save the project too with Ctrl+S",
+     "check": "The star in the title is gone"
+    }
+   ],
+   "usual_mistake": "Trying to save over a preset of the system: only a new name works.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why slicing does not work",
+   "needs": "The words of the warning",
+   "steps": [
+    {
+     "do": "Read the message at the lower right of the view",
+     "check": "Its words are known"
+    },
+    {
+     "do": "Over the boundary: press A, or move and scale the model",
+     "check": "It is inside"
+    },
+    {
+     "do": "Empty layers or floating parts: press F for a flat side, or enable support",
+     "check": "It stands on the plate"
+    },
+    {
+     "do": "Errors in the mesh: right-click > Fix Model",
+     "check": "The mark in the list is gone"
+    },
+    {
+     "do": "Layer height outside the limits: choose a process for this nozzle",
+     "check": "The message is gone"
+    },
+    {
+     "do": "Slice again",
+     "check": "Preview shows the layers"
+    }
+   ],
+   "usual_mistake": "Clicking the warning away and printing anyway.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

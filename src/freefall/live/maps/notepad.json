@@ -1,0 +1,917 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "notepad",
+ "title": "Notepad",
+ "seen_version": "11.2609.11.0 (names); release notes for 11.2606 and older for behaviour",
+ "docs_version": "names 11.2609.11.0; release notes to 11.2606.15.0 (July 2026); Windows Insider posts March 2024, May 2025, November 2025 and January 2026",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Notepad",
+    "item File",
+    "item Edit",
+    "item View"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find": {
+   "kind": "page",
+   "mark": [
+    "field Find",
+    "button Find next",
+    "button Find previous"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "replace": {
+   "kind": "page",
+   "mark": [
+    "field Replace",
+    "button Replace all",
+    "field Find"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_line": {
+   "kind": "dialog",
+   "mark": [
+    "window Go to line",
+    "field Line number"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_question": {
+   "kind": "dialog",
+   "mark": [
+    "button Save",
+    "button Don't save",
+    "button Cancel"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "page",
+   "mark": [
+    "text Settings",
+    "text App theme",
+    "text Recent Files",
+    "text When Notepad starts"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Find"
+   ],
+   "names": {
+    "en": [
+     "Edit",
+     "Find"
+    ]
+   },
+   "key": "ctrl+f",
+   "to": "find",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Replace"
+   ],
+   "names": {
+    "en": [
+     "Edit",
+     "Replace"
+    ]
+   },
+   "key": "ctrl+h",
+   "to": "replace",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Go to"
+   ],
+   "names": {
+    "en": [
+     "Edit",
+     "Go to"
+    ]
+   },
+   "key": "ctrl+g",
+   "to": "go_to_line",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Settings"
+   ],
+   "names": {
+    "en": [
+     "Settings"
+    ]
+   },
+   "to": "settings",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "ctrl+n makes a new tab, not a new window; ctrl+shift+n makes a new window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+w closes the tab in front, ctrl+shift+w the whole window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Notepad can bring back the tabs of last time with their unsaved text, so an old note may be in front at the start.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text kept from the last session is not a saved file: save it before saying that the file exists.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The setting When Notepad starts chooses between going on with the last session and a new one without unsaved text.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+s saves; for a tab without a file it asks for a name first. ctrl+shift+s always asks for a new name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The title and the tab say Untitled until the text has a file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Closing a changed file can ask about saving, with Save, Don't save and Cancel; Don't save throws the changes away.",
+   "screen": "save_question",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f finds, f3 goes to the next match and shift+f3 to the one before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text that is selected when Find opens is put into the search box.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows-insider/archive/new-for-business",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Match case and Wrap around are in the options of the find bar.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows-insider/archive/new-for-business",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+h opens the find bar with a second box, Replace; Replace all changes every match at once.",
+   "screen": "replace",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+g opens Go to line, which needs only a line number.",
+   "screen": "go_to_line",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f5 types the current time and date at the cursor; it does not reload the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The status bar shows line, column, zoom, line ending and encoding; View has a switch for it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+plus, ctrl+minus and ctrl+0 change only the zoom of the view, never the size of the text in the file.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows-insider/archive/new-for-business",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "New files are saved as UTF-8 without BOM; the Encoding list in the save window has the other encodings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The save window offers Text documents (.txt), Markdown file (.md) and All files as types.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For another ending such as .csv or .html, choose All files in the save window and type the whole name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Bold, italic, headings, lists, links and tables are Markdown: a plain .txt file does not keep them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving formatted text as .txt opens a question: save as Markdown to keep the formatting, or as text without it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "View, then Markdown, switches between the formatted text and the Markdown signs behind it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://blogs.windows.com/windows-insider/2025/05/30/text-formatting-in-notepad-begin-rolling-out-to-windows-insiders/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+i is italic, ctrl+k a link and ctrl+space clears formatting; the tooltip of Bold shows its key, which may vary by language.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Spell check and Autocorrect are switches in Notepad's own Settings page, not in Windows Settings.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings also decides whether a file opens in a new tab or in a new window.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "First line .LOG adds time and date at the end at each opening, but only if Settings start Notepad with a new session.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save all is in the File menu and saves every open tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Misspelled words have a red line below; a click or shift+f10 on the word shows suggestions.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://blogs.windows.com/windows-insider/2024/03/21/spellcheck-in-notepad-begins-rolling-out-to-windows-insiders/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A suggestion that is chosen replaces the word at once; the same menu can ignore the word or add it to the dictionary.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Spell check is off at first in log files and code files, so no red lines there does not mean no mistakes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Spell check can be switched for one file in the context menu, and for all files or by file type in Settings.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://blogs.windows.com/windows-insider/2024/03/21/spellcheck-in-notepad-begins-rolling-out-to-windows-insiders/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The formatting toolbar has headings, lists, bold, italic, strikethrough, links and tables.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://blogs.windows.com/windows-insider/2025/05/30/text-formatting-in-notepad-begin-rolling-out-to-windows-insiders/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Clear all formatting is in the formatting toolbar and in the Edit menu and gives plain text again.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://blogs.windows.com/windows-insider/2025/05/30/text-formatting-in-notepad-begin-rolling-out-to-windows-insiders/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A button in the status bar switches between formatted text and Markdown signs, like the View menu.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://blogs.windows.com/windows-insider/2025/05/30/text-formatting-in-notepad-begin-rolling-out-to-windows-insiders/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Formatting can be switched off completely in Settings; Notepad is then a plain text editor.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tables come from Table in the formatting toolbar; rows and columns are added in its menu or by a right click in the table.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://blogs.windows.com/windows-insider/2025/11/21/notepad-update-begins-rolling-out-to-windows-insiders/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Lists can have levels: Increase indent moves an item one level in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When a search finds nothing the find bar says so; without Wrap around it also says that the end or beginning was reached.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows-insider/release-notes/apps/notepad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Replace all also changes the text inside longer words; look at Match case and at a few hits first.",
+   "screen": "replace",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Write, Rewrite and Summarize need the user's Microsoft account; everything else in Notepad works without it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://blogs.windows.com/windows-insider/2025/11/21/notepad-update-begins-rolling-out-to-windows-insiders/",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Formatting works for files ending in .md or .markdown.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows-insider/release-notes/apps/notepad",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Markdown signs such as # or ** in a file are formatting, not mistakes; the formatted view hides them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The plus button beside the tabs makes a new tab, the same as ctrl+n.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows-insider/release-notes/apps/notepad",
+   "documented": "2026-12-23"
+  }
+ ],
+ "programs": {
+  "new_note": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "notepad"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait 1",
+    "type \"{text}\""
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "document",
+   "note": "Opens its own tab, so an older note is not touched. One line of text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_note_as": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "notepad"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 10"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": [
+     "Confirm Save As",
+     "File name"
+    ]
+   },
+   "changes": "file",
+   "note": "Full path with its ending. Stops at the question when the name is taken.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_note_with_encoding": {
+   "args": [
+    "path",
+    "encoding"
+   ],
+   "needs": {
+    "app": "notepad"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"File name\" 10",
+    "fill \"Encoding\" \"{encoding}\"",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 10"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": [
+     "Confirm Save As",
+     "File name"
+    ]
+   },
+   "changes": "file",
+   "note": "encoding: ANSI, UTF-16 LE, UTF-16 BE, UTF-8 or UTF-8 with BOM.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_file": {
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "notepad"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Open\"",
+    "wait gone \"File name\" 10"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "name is the file's name; it stands in the window title.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_text": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "notepad"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait for \"Find next\" 5",
+    "fill \"Find\" \"{text}\"",
+    "press enter"
+   ],
+   "after": {
+    "equals": {
+     "field Find": "{text}"
+    }
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "replace_everywhere": {
+   "args": [
+    "old",
+    "new"
+   ],
+   "needs": {
+    "app": "notepad"
+   },
+   "lines": [
+    "press ctrl+h",
+    "wait for \"Replace all\" 5",
+    "fill \"Find\" \"{old}\" \"Replace\" \"{new}\"",
+    "click @\"Replace all\"",
+    "wait 1",
+    "press escape"
+   ],
+   "after": {
+    "see": "{new}",
+    "gone": "{old}"
+   },
+   "changes": "document",
+   "note": "Not for a new text that contains the old one: the check would then fail. Does not save.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_line": {
+   "args": [
+    "line"
+   ],
+   "needs": {
+    "app": "notepad"
+   },
+   "lines": [
+    "press ctrl+g",
+    "wait for \"Line number\" 5",
+    "fill \"Line number\" \"{line}\"",
+    "click @\"Go to\"",
+    "wait gone \"Line number\" 5"
+   ],
+   "after": {
+    "see": "Ln {line}"
+   },
+   "changes": "none",
+   "note": "The status bar must be visible for the check.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "normal_zoom": {
+   "args": [],
+   "needs": {
+    "app": "notepad"
+   },
+   "lines": [
+    "press ctrl+0",
+    "wait 1"
+   ],
+   "after": {
+    "see": "100%"
+   },
+   "changes": "app-setting",
+   "note": "The status bar must be visible for the check.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_notepad_settings": {
+   "args": [],
+   "needs": {
+    "app": "notepad",
+    "see": "Settings"
+   },
+   "lines": [
+    "click @\"Settings\"",
+    "wait for \"App theme\" 5"
+   ],
+   "after": {
+    "see": [
+     "App theme",
+     "When Notepad starts"
+    ]
+   },
+   "changes": "none",
+   "note": "Only opens the page.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "write_text_file": {
+   "args": [
+    "path",
+    "text"
+   ],
+   "needs": {
+    "app": "notepad"
+   },
+   "lines": [
+    "file.write \"{path}\" \"{text}\"",
+    "open \"{path}\""
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "file",
+   "note": "Quickest way to a new text file; it never overwrites.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Write a note and save it as a text file",
+   "needs": "The text, a name and a folder",
+   "steps": [
+    {
+     "do": "Press ctrl+n",
+     "check": "An empty tab called Untitled is in front"
+    },
+    {
+     "do": "Type the text",
+     "check": "It stands in the window"
+    },
+    {
+     "do": "Press ctrl+shift+s",
+     "check": "The save window opens"
+    },
+    {
+     "do": "Type the full path with a new name ending in .txt",
+     "check": "It stands in File name"
+    },
+    {
+     "do": "Choose Save",
+     "check": "The window closes and the tab shows the name"
+    }
+   ],
+   "usual_mistake": "Typing into an old tab that came back from last time",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Replace a word everywhere in a text",
+   "needs": "The old and the new word",
+   "steps": [
+    {
+     "do": "Press ctrl+h",
+     "check": "Find and Replace boxes show"
+    },
+    {
+     "do": "Fill in both words",
+     "check": "They stand in the right boxes"
+    },
+    {
+     "do": "Open the options and set Match case if capitals matter",
+     "check": "The option is marked"
+    },
+    {
+     "do": "Press Find next once or twice",
+     "check": "The hits are really meant"
+    },
+    {
+     "do": "Press Replace all",
+     "check": "The new word shows in the text"
+    },
+    {
+     "do": "Search for the old word again",
+     "check": "The find bar says that nothing was found"
+    },
+    {
+     "do": "Press ctrl+shift+s and give a new name",
+     "check": "The new file exists, the old one is unchanged"
+    }
+   ],
+   "usual_mistake": "Replacing a short word that is also part of longer words",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Correct the spelling of a text",
+   "needs": "The file is open",
+   "steps": [
+    {
+     "do": "Look for red lines below words",
+     "check": "They show, or spell check is off for this file type"
+    },
+    {
+     "do": "If it is off right click in the text and turn it on for this file",
+     "check": "Red lines show"
+    },
+    {
+     "do": "Click a marked word",
+     "check": "Suggestions open"
+    },
+    {
+     "do": "Choose the right one, or ignore names",
+     "check": "The red line is gone"
+    },
+    {
+     "do": "Repeat to the end",
+     "check": "No red lines are left"
+    },
+    {
+     "do": "Save",
+     "check": "The tab shows no unsaved change"
+    }
+   ],
+   "usual_mistake": "Accepting a suggestion for a name or a foreign word",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a list with headings and bold words",
+   "needs": "The text",
+   "steps": [
+    {
+     "do": "Select the line for the heading",
+     "check": "It is marked"
+    },
+    {
+     "do": "Choose the heading in the formatting toolbar",
+     "check": "The line is larger"
+    },
+    {
+     "do": "Select the lines for the list and choose the list button",
+     "check": "Each line has a sign or number"
+    },
+    {
+     "do": "Select words and choose bold",
+     "check": "They are bold"
+    },
+    {
+     "do": "Press ctrl+shift+s and choose Markdown file (.md)",
+     "check": "The name ends in .md"
+    },
+    {
+     "do": "Open the file again",
+     "check": "The formatting is still there"
+    }
+   ],
+   "usual_mistake": "Saving as .txt, which keeps no formatting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a table into a note",
+   "needs": "Number of rows and columns",
+   "steps": [
+    {
+     "do": "Click the place for the table",
+     "check": "The cursor is there"
+    },
+    {
+     "do": "Choose Table in the formatting toolbar and set the size",
+     "check": "An empty table shows"
+    },
+    {
+     "do": "Click each cell and type its text",
+     "check": "The text is in the right cell"
+    },
+    {
+     "do": "Right click in the table for more rows or columns",
+     "check": "The new row or column shows"
+    },
+    {
+     "do": "Save as Markdown file",
+     "check": "The name ends in .md"
+    }
+   ],
+   "usual_mistake": "Using it for sums: Notepad cannot calculate",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn formatted text into plain text",
+   "needs": "The file is open",
+   "steps": [
+    {
+     "do": "Press ctrl+a",
+     "check": "All text is marked"
+    },
+    {
+     "do": "Choose Clear all formatting in the Edit menu",
+     "check": "Headings and bold look like normal text"
+    },
+    {
+     "do": "Press ctrl+shift+s, choose Text documents and a new name",
+     "check": "The name ends in .txt"
+    },
+    {
+     "do": "Look at the text",
+     "check": "No words are missing"
+    }
+   ],
+   "usual_mistake": "Saving over the formatted original",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a text with another ending such as csv or html",
+   "needs": "The text and the wanted ending",
+   "steps": [
+    {
+     "do": "Press ctrl+shift+s",
+     "check": "The save window opens"
+    },
+    {
+     "do": "Choose All files as the type",
+     "check": "The list shows All files"
+    },
+    {
+     "do": "Type the whole name with its ending",
+     "check": "It ends in .csv or .html"
+    },
+    {
+     "do": "Look at Encoding; UTF-8 is right for most programs",
+     "check": "The choice shows"
+    },
+    {
+     "do": "Choose Save",
+     "check": "The tab shows the name with the right ending"
+    }
+   ],
+   "usual_mistake": "Leaving the type at Text documents, which can give name.csv.txt",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Fix strange letters in a text file",
+   "needs": "The file and, if known, the program it came from",
+   "steps": [
+    {
+     "do": "Look at the encoding in the status bar",
+     "check": "It is known"
+    },
+    {
+     "do": "Press ctrl+shift+s",
+     "check": "The save window has a list Encoding"
+    },
+    {
+     "do": "Give a new name and choose the encoding the other program needs",
+     "check": "It shows"
+    },
+    {
+     "do": "Choose Save",
+     "check": "The new file exists"
+    },
+    {
+     "do": "Open the new file in the other program",
+     "check": "Accented letters are right"
+    }
+   ],
+   "usual_mistake": "Saving over the only copy while the letters already look wrong",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Print a text",
+   "needs": "The file is open and a printer is known",
+   "steps": [
+    {
+     "do": "Look at the text to its end",
+     "check": "It is the right file"
+    },
+    {
+     "do": "Choose Print in the File menu",
+     "check": "The print window opens"
+    },
+    {
+     "do": "Check printer, pages and copies",
+     "check": "They are right"
+    },
+    {
+     "do": "Stop and ask the user before printing",
+     "check": "The user has confirmed"
+    }
+   ],
+   "usual_mistake": "Printing a long log file with hundreds of pages",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

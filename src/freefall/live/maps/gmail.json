@@ -1,0 +1,1101 @@
+{
+ "format": 1,
+ "app": "gmail",
+ "site": [
+  "mail.google.com"
+ ],
+ "sends_with_enter": true,
+ "search_fields": [
+  "field Search mail"
+ ],
+ "name": "Gmail (in the browser)",
+ "docs_version": "Gmail on the web for a computer, Gmail Help and Google Workspace Updates read 2026-12-22, newest change of 2026-11-19 (the site has no version number)",
+ "note": "Runs in a browser tab. Single letters work only after the user has turned keyboard shortcuts on, and never while a text box has the cursor. Sending, replying, forwarding, blocking and unsubscribing reach other people: they are left to the user.",
+ "seen_version": null,
+ "screens": {
+  "mail": {
+   "kind": "main",
+   "mark": [
+    "button Compose",
+    "item Inbox",
+    "item Starred",
+    "field Search mail"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "results": {
+   "kind": "page",
+   "mark": [
+    "button Has attachment",
+    "button Any time",
+    "button Compose"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "compose": {
+   "kind": "dialog",
+   "mark": [
+    "button Send",
+    "field Subject",
+    "button More send options"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "page",
+   "mark": [
+    "item Filters and Blocked Addresses",
+    "item Advanced",
+    "item General"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "subscriptions": {
+   "kind": "page",
+   "mark": [
+    "text Manage subscriptions",
+    "button Unsubscribe"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "scheduled": {
+   "kind": "page",
+   "mark": [
+    "button Cancel send",
+    "item Scheduled"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "mail",
+   "how": [
+    "button Compose"
+   ],
+   "to": "compose",
+   "names": {
+    "en": [
+     "Compose"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "mail",
+   "how": [
+    "button Settings",
+    "button See all settings"
+   ],
+   "to": "settings",
+   "names": {
+    "en": [
+     "Settings",
+     "See all settings"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "mail",
+   "how": [
+    "item More",
+    "item Manage subscriptions"
+   ],
+   "to": "subscriptions",
+   "names": {
+    "en": [
+     "More",
+     "Manage subscriptions"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "mail",
+   "how": [
+    "item Scheduled"
+   ],
+   "to": "scheduled",
+   "names": {
+    "en": [
+     "Scheduled"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Compose at the top left opens a new message in a small window at the bottom of the same page, not in a new window.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+enter sends the message at once; plain enter in the text only makes a new line.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Send sends without asking again; look at To, Subject and the attachments before it.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After sending, Undo shows at the bottom left for a few seconds and takes the message back; after that nothing can.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Undo Send can be 5, 10, 20 or 30 seconds: Settings, See all settings, General.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several addresses in To are kept apart with commas.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "People in Bcc are not seen by the others; people in Cc are seen by all.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The arrow beside Send, More send options, holds Schedule send.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A scheduled message waits under Scheduled at the left; Cancel send turns it back into a draft.",
+   "screen": "scheduled",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To change a scheduled message use Cancel send, edit the draft and schedule it again; it cannot be edited while it waits.",
+   "screen": "scheduled",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files over 25 MB in all are put in Google Drive and the message holds a link instead; work accounts can have another limit.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Attach opens the Windows file window; a picture dragged into the message lands inside the text, not as a file.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Programs such as .exe files cannot be attached; Gmail blocks them.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To save a received file, open the message, point at the attachment at its bottom and click Download.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.google.com/mail/answer/30719?hl=en&co=GENIE.Platform%3DDesktop"
+  },
+  {
+   "text": "Single-letter shortcuts do nothing until Keyboard shortcuts on is chosen in Settings, See all settings, General, and Save Changes is pressed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+? shows the list of shortcuts, also when they are switched off, with a link to enable them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With shortcuts on: c writes, / goes to the search box, j and k move to the older and newer message, enter opens it, u goes back to the list.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With shortcuts on: x ticks the message, e archives, # deletes, s stars, shift+i marks as read, shift+u as unread, z undoes.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With shortcuts on, g and then a letter opens a place: i Inbox, s Starred, b Snoozed, t Sent, d Drafts, a All mail.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With shortcuts on, * and then a ticks all of the page, * n none, * u the unread, * r the read ones.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With shortcuts on, r, a and f start a reply, a reply to all and a forward: text typed outside a box can start these by accident.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+c adds Cc, ctrl+shift+b adds Bcc and ctrl+k puts in a link; these work without turning shortcuts on.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+7 makes a numbered list, ctrl+shift+8 bullets, ctrl+shift+9 a quote and ctrl+\\ takes the formatting away.",
+   "screen": "compose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Archive takes a message out of the Inbox but keeps it: it is under More, All Mail, and in every search.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An archived message comes back to the Inbox when someone answers it.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleted messages lie in More, Trash for 30 days and then are gone for good.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A deleted draft does not go to Trash and cannot be brought back.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Delete forever and Empty Trash now cannot be undone.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The box above the list ticks only the page in view; a line then offers to select all conversations of this place.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The buttons for archive, delete, snooze and labels appear above the list only after a message is ticked or opened.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The buttons are pictures without words; Settings, General, Button labels, Text gives them words.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A right click on a message shows Reply, Forward, Find emails from and more.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The gear at the top right opens Quick settings with density, theme, inbox type and reading pane; the full settings are one click further.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Nothing is kept until Save Changes at the bottom of the page is pressed; opening another tab first loses the change.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Messages of one subject are stacked as one conversation, newest at the bottom; Conversation view off in the settings shows them one by one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A search looks in all mail except Spam and Trash; in:anywhere adds those two.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "from:, to:, subject: and filename: narrow a search, for example from:amy filename:pdf.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Words with spaces need brackets or quotes: subject:(summer trip) or \"summer trip\".",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dates are year first: after:2026/01/31 before:2026/03/01; older_than:1y and newer_than:7d count back from today.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "is:unread, is:starred, has:attachment, larger:10M and in:archive are the most useful filters.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A minus leaves out, OR in capitals means either, for example invoice OR receipt -newsletter.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A minus works on messages, but whole conversations show: one that still holds the unwanted word can appear.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Results may be ordered by Most relevant; click it and choose Most recent when the newest message is wanted.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Below the search box chips such as From, Any time, Has attachment and To narrow the results without operators.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When nothing fits, Gmail shows related results instead: read the subject before taking a hit for the right one.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With paid plans an AI Overview can stand above the results; it is a summary and not the messages themselves.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Labels take the place of folders: one message can have several, and deleting the message removes it from all.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new label is made with the plus sign beside Labels at the left; Nest label under puts it inside another.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Move to takes a message out of the Inbox and into a label; Labels only adds the label and leaves it in the Inbox.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A rule for incoming mail is called a filter: Show search options in the search box, fill in, Create filter.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filters are changed and deleted in See all settings, Filters and Blocked Addresses.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Snooze hides a message until the chosen time; until then it is under Snoozed at the left.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The absence reply is Vacation responder at the bottom of the General tab; it needs a first day, a subject and a text.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The vacation reply starts at 0:00 on the first day and goes to each person once; again after four days, or if you change its text.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While the vacation reply is on, a bar at the top of the Inbox shows End now.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new signature is used by itself only when it is chosen under the signature defaults for new messages and for replies.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Templates are off at first: turn them on in the Advanced tab; afterwards they are in the message under More options, Templates.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Block sends later mail of that person to Spam; it does not take the user off the mailing list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "More, Manage subscriptions lists the newsletters with an Unsubscribe button each; this asks the sender and can take days.",
+   "screen": "subscriptions",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A message that did not come is often in More, Spam: tick it and choose Not spam.",
+   "screen": "mail",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Print all at the top right prints the whole conversation; one message only: More beside Reply, then Print.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Messages in confidential mode cannot be printed, forwarded or copied.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mail without internet works only in Chrome and only after Enable offline mail was ticked; messages then wait in Outbox.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Reply all warns when the user is not in To or Cc, for example as a hidden Bcc receiver: answering shows everyone that they got it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Help me write and AI Overview summaries show only for adults with smart features on; do not expect the buttons on every account.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_gmail": {
+   "does": "Opens Gmail in the browser",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://mail.google.com\"",
+    "wait for \"Compose\" 25"
+   ],
+   "after": {
+    "screen": "mail"
+   },
+   "changes": "none",
+   "note": "If a sign-in page shows, only the user signs in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_mail": {
+   "does": "Searches the mail. text may hold operators such as from:amy has:attachment newer_than:30d",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "window": "Gmail"
+   },
+   "lines": [
+    "click @\"Search mail\"",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "press enter",
+    "wait for \"Has attachment\" 15",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "Has attachment",
+     "Exclude calendar updates"
+    ]
+   },
+   "changes": "none",
+   "note": "Click the box first; Enter is pressed only when the cursor is in Search mail.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_unread": {
+   "does": "Lists all unread mail",
+   "args": [],
+   "needs": {
+    "window": "Gmail"
+   },
+   "lines": [
+    "click @\"Search mail\"",
+    "press ctrl+a",
+    "type \"is:unread in:inbox\"",
+    "press enter",
+    "wait for \"Has attachment\" 15",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "Has attachment",
+     "Exclude calendar updates"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_message": {
+   "does": "Opens a new message, fills subject and text and leaves it open without an address, so it cannot go out",
+   "args": [
+    "subject",
+    "text"
+   ],
+   "needs": {
+    "screen": "mail"
+   },
+   "lines": [
+    "click @\"Compose\"",
+    "wait for \"Subject\" 10",
+    "fill \"Subject\" \"{subject}\"",
+    "press tab",
+    "type \"{text}\"",
+    "wait 3"
+   ],
+   "after": {
+    "equals": {
+     "Subject": "{subject}"
+    }
+   },
+   "changes": "document",
+   "note": "tab goes from Subject into the text. The user adds the people and sends it. It is kept in Drafts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_trash": {
+   "does": "Shows deleted mail",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://mail.google.com/mail/u/0/#trash\"",
+    "wait for \"Compose\" 25",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "Trash"
+   },
+   "changes": "none",
+   "note": "u/0 is the first signed-in account.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_offline_settings": {
+   "does": "Opens the settings page for mail without internet",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://mail.google.com/mail/u/0/#settings/offline\"",
+    "wait for \"Enable offline mail\" 25"
+   ],
+   "after": {
+    "see": "Enable offline mail"
+   },
+   "changes": "none",
+   "note": "Only looks. Works in Chrome; u/0 is the first signed-in account.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_accounts_settings": {
+   "does": "Opens the settings page for other addresses and imported mail",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://mail.google.com/mail/u/0/#settings/accounts\"",
+    "wait for \"Send mail as\" 25",
+    "read"
+   ],
+   "after": {
+    "see": "Send mail as"
+   },
+   "changes": "none",
+   "note": "Only looks; changing it is for the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_scheduled": {
+   "does": "Shows mail that waits to be sent later",
+   "args": [],
+   "needs": {
+    "window": "Gmail"
+   },
+   "lines": [
+    "click @\"Scheduled\"",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "window": "Scheduled"
+   },
+   "changes": "none",
+   "note": "Scheduled is at the left; it may be under More.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_snoozed": {
+   "does": "Shows snoozed mail",
+   "args": [],
+   "needs": {
+    "window": "Gmail"
+   },
+   "lines": [
+    "click @\"Search mail\"",
+    "press ctrl+a",
+    "type \"in:snoozed\"",
+    "press enter",
+    "wait for \"Has attachment\" 15",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "Has attachment",
+     "Exclude calendar updates"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_big_mail": {
+   "does": "Lists mail over 10 MB, the way to free space",
+   "args": [],
+   "needs": {
+    "window": "Gmail"
+   },
+   "lines": [
+    "click @\"Search mail\"",
+    "press ctrl+a",
+    "type \"larger:10M\"",
+    "press enter",
+    "wait for \"Has attachment\" 15",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "Has attachment",
+     "Exclude calendar updates"
+    ]
+   },
+   "changes": "none",
+   "note": "It only shows them; deleting is for the user to decide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_shortcuts": {
+   "does": "Shows the list of shortcuts",
+   "args": [],
+   "needs": {
+    "window": "Gmail"
+   },
+   "lines": [
+    "press shift+?",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see": "Keyboard shortcuts"
+   },
+   "changes": "none",
+   "note": "No text box may have the cursor.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Find a certain message and tell what is in it",
+   "needs": "who sent it, or a word, or about when",
+   "steps": [
+    {
+     "do": "Click the search box at the top",
+     "check": "the cursor is in the search box"
+    },
+    {
+     "do": "Write what is known, for example from:amy subject:invoice, and press enter",
+     "check": "chips such as Has attachment show below the box"
+    },
+    {
+     "do": "If there are too many, add after: with a date or has:attachment",
+     "check": "the list gets shorter"
+    },
+    {
+     "do": "If it says Most relevant and the newest is wanted, choose Most recent",
+     "check": "the dates go down from today"
+    },
+    {
+     "do": "Open the message that fits by sender, subject and date",
+     "check": "its text shows"
+    },
+    {
+     "do": "Read the text and tell the user",
+     "check": "sender and date were the right ones"
+    }
+   ],
+   "usual_mistake": "Taking a related result for the right one when nothing fits exactly.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Write a message and leave it for the user to send",
+   "needs": "to whom, the subject and what it says",
+   "steps": [
+    {
+     "do": "Click Compose",
+     "check": "a small window with To and Subject opens"
+    },
+    {
+     "do": "Write the address in To and press tab",
+     "check": "the name turns into a chip"
+    },
+    {
+     "do": "Write the subject",
+     "check": "it shows in Subject"
+    },
+    {
+     "do": "Write the text in the large field",
+     "check": "the text shows, with its lines"
+    },
+    {
+     "do": "For a file click Attach and choose it",
+     "check": "its name shows at the bottom of the message, no longer loading"
+    },
+    {
+     "do": "Read To, Subject and text to the user and ask whether to send",
+     "check": "the user has answered"
+    },
+    {
+     "do": "Only after a clear yes click Send",
+     "check": "Message sent shows at the bottom left with Undo"
+    }
+   ],
+   "usual_mistake": "Pressing ctrl+enter to make a new line: it sends.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Send a message later",
+   "needs": "the finished text and the time",
+   "steps": [
+    {
+     "do": "Write the message with Compose",
+     "check": "To, Subject and text are right"
+    },
+    {
+     "do": "Ask the user to confirm the people and the time",
+     "check": "the user has said yes"
+    },
+    {
+     "do": "Click the arrow beside Send, More send options",
+     "check": "Schedule send shows"
+    },
+    {
+     "do": "Choose Schedule send and a time, or pick date and time",
+     "check": "a line says it is scheduled"
+    },
+    {
+     "do": "Open Scheduled at the left",
+     "check": "the message is there with the right time"
+    }
+   ],
+   "usual_mistake": "Clicking Send itself instead of the arrow beside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put an absence reply on",
+   "needs": "first and last day, subject, text, and whether only contacts get it",
+   "steps": [
+    {
+     "do": "Open Settings, See all settings, and scroll to the end of General",
+     "check": "the Vacation responder part shows"
+    },
+    {
+     "do": "Choose Vacation responder on",
+     "check": "the circle is filled"
+    },
+    {
+     "do": "Set the first day and tick and set the last day",
+     "check": "both dates are right"
+    },
+    {
+     "do": "Write subject and message",
+     "check": "both show"
+    },
+    {
+     "do": "Tick contacts only if the user wants that",
+     "check": "the box is as wanted"
+    },
+    {
+     "do": "Ask the user to look at it, then click Save Changes at the bottom",
+     "check": "a bar in the Inbox shows End now"
+    }
+   ],
+   "usual_mistake": "Leaving the page without Save Changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Sort mail of one sender into a label by itself",
+   "needs": "the sender and the label's name",
+   "steps": [
+    {
+     "do": "Click Show search options in the search box",
+     "check": "a form with From and To opens"
+    },
+    {
+     "do": "Write the sender in From",
+     "check": "it shows"
+    },
+    {
+     "do": "Click Search to see what would be caught, then open the options again",
+     "check": "only the wanted mail shows"
+    },
+    {
+     "do": "Click Create filter",
+     "check": "a list of actions with boxes shows"
+    },
+    {
+     "do": "Tick the action for a label and choose or make the label",
+     "check": "the label's name shows"
+    },
+    {
+     "do": "Tick other actions, such as leaving the Inbox out, only if the user asked for them",
+     "check": "only the wanted boxes are ticked"
+    },
+    {
+     "do": "Click Create filter",
+     "check": "the filter is in Settings, Filters and Blocked Addresses"
+    }
+   ],
+   "usual_mistake": "Ticking an action that deletes or hides mail the user still wants to see.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Clean the Inbox of old newsletters",
+   "needs": "which kind and how old",
+   "steps": [
+    {
+     "do": "Search for category:promotions older_than:1y",
+     "check": "only old advertising shows"
+    },
+    {
+     "do": "Read some subjects to the user",
+     "check": "the user agrees they can go"
+    },
+    {
+     "do": "Tick the box above the list",
+     "check": "a line tells how many of the page are selected"
+    },
+    {
+     "do": "Click the line that selects all conversations of this search",
+     "check": "the number is the full one"
+    },
+    {
+     "do": "Tell the number and ask again",
+     "check": "the user says yes"
+    },
+    {
+     "do": "Click Delete",
+     "check": "the list is empty; the mail is in Trash for 30 days"
+    }
+   ],
+   "usual_mistake": "Thinking the box above the list ticks everything: it ticks one page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Stop newsletters",
+   "needs": "which senders",
+   "steps": [
+    {
+     "do": "Click More at the left and Manage subscriptions",
+     "check": "a list of senders with Unsubscribe shows"
+    },
+    {
+     "do": "Read the senders and how much they send to the user",
+     "check": "the user chooses"
+    },
+    {
+     "do": "Click the sender's name if in doubt",
+     "check": "its messages show"
+    },
+    {
+     "do": "After a yes click Unsubscribe beside the right one",
+     "check": "a notice confirms it"
+    },
+    {
+     "do": "If it offers Go to website, leave that to the user",
+     "check": "no form was filled in"
+    }
+   ],
+   "usual_mistake": "Blocking the sender and thinking the subscription is over.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Get back a deleted or missing message",
+   "needs": "sender or words",
+   "steps": [
+    {
+     "do": "Search with in:anywhere and the words",
+     "check": "results from Spam and Trash show too"
+    },
+    {
+     "do": "Look which label stands beside the message",
+     "check": "Trash, Spam or none"
+    },
+    {
+     "do": "For Trash tick it, click Move to and choose Inbox",
+     "check": "it leaves the list"
+    },
+    {
+     "do": "For Spam tick it and click Not spam",
+     "check": "it leaves the list"
+    },
+    {
+     "do": "Open Inbox",
+     "check": "the message is there"
+    }
+   ],
+   "usual_mistake": "Waiting too long: after 30 days Trash is emptied.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make or change the signature",
+   "needs": "the text, and whether also for replies",
+   "steps": [
+    {
+     "do": "Open Settings, See all settings, General and scroll to Signature",
+     "check": "the part Signature shows"
+    },
+    {
+     "do": "Make a new one with a name, or choose the old one",
+     "check": "a text box shows"
+    },
+    {
+     "do": "Write the text, one line each",
+     "check": "it looks right"
+    },
+    {
+     "do": "Under the defaults choose it for new messages and for replies",
+     "check": "its name shows in both lists as wanted"
+    },
+    {
+     "do": "Click Save Changes at the bottom",
+     "check": "the page goes back to the Inbox"
+    },
+    {
+     "do": "Click Compose",
+     "check": "the signature stands in the empty message"
+    }
+   ],
+   "usual_mistake": "Making it without choosing it as the default for new messages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Use a text again and again as a template",
+   "needs": "the text and its name",
+   "steps": [
+    {
+     "do": "Open Settings, See all settings, Advanced and look at Templates",
+     "check": "Enable is chosen"
+    },
+    {
+     "do": "Save Changes if it was off",
+     "check": "Gmail loads again"
+    },
+    {
+     "do": "Click Compose and write the text",
+     "check": "the text shows"
+    },
+    {
+     "do": "Open More options, Templates, Save draft as template, Save as new template",
+     "check": "a box asks for the name"
+    },
+    {
+     "do": "Give the name and save",
+     "check": "no message was sent"
+    },
+    {
+     "do": "Later: Compose, More options, Templates and choose it",
+     "check": "the text stands in the new message"
+    }
+   ],
+   "usual_mistake": "Choosing a name under Overwrite Template, which replaces that one for good.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "names": {
+  "Download": {
+   "es": "Descargar",
+   "from": "docs"
+  }
+ }
+}

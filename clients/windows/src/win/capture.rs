@@ -11,7 +11,7 @@
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
-use freefall_client_core::backend::{Capture, Frame, NativeCrop};
+use freefall_client_core::backend::{Capture, Frame, NativeCrop, ReadLines};
 use freefall_client_core::privacy::{CapturePlan, TargetBinding, WindowInfo};
 use freefall_client_core::protocol::DisplayInfo;
 use windows::Graphics::Capture::{Direct3D11CaptureFramePool, GraphicsCaptureItem, GraphicsCaptureSession};
@@ -35,6 +35,7 @@ use windows::Win32::UI::WindowsAndMessaging::MONITORINFOF_PRIMARY;
 use windows::core::{BOOL, Interface};
 
 use super::jpeg::Jpeg;
+use super::ocr::{self, Reader};
 use super::probe;
 use crate::frame::{self, Bgra, Layer};
 use crate::winlist;
@@ -306,6 +307,8 @@ pub struct WinCapture {
     last: Option<(Area, Bgra)>,
     /// Echo: when a frame was last encoded (the 1 s heartbeat).
     last_encoded: Option<std::time::Instant>,
+    /// Echo: reads the words in a picture. None: not on this Windows.
+    reader: Option<Reader>,
 }
 
 impl WinCapture {
@@ -333,6 +336,7 @@ impl WinCapture {
             retained: HashMap::new(),
             last: None,
             last_encoded: None,
+            reader: Reader::new(),
         })
     }
 
@@ -486,6 +490,10 @@ impl Capture for WinCapture {
         Some(probe::window_stamp(self.target).unwrap_or_default())
     }
 
+    fn front_rect(&self) -> Option<[f64; 4]> {
+        probe::front_rect()
+    }
+
     fn supports_crop(&self) -> bool {
         true
     }
@@ -503,6 +511,26 @@ impl Capture for WinCapture {
         let size = [image.pixels.width, image.pixels.height];
         let jpeg = self.jpeg.encode(&part, true).ok()?;
         Some(NativeCrop { jpeg, rect, size })
+    }
+
+    fn supports_text(&self) -> bool {
+        self.reader.is_some()
+    }
+
+    fn read_text(&mut self, display: u32, seq: u32, rect: [u32; 4]) -> Option<std::sync::mpsc::Receiver<ReadLines>> {
+        let image = self.retained.get(&display)?;
+        let monitor = *monitors().get(display.checked_sub(1)? as usize)?;
+        let (rect, part) = image.region(seq, monitor, &self.windows(), rect)?;
+        let scale = [
+            image.frame[0] as f64 / image.pixels.width as f64,
+            image.frame[1] as f64 / image.pixels.height as f64,
+        ];
+        self.reader.as_ref()?.start(ocr::Job {
+            part,
+            larger: ocr::wants_larger(monitor.handle),
+            at: [rect[0] as f64 * scale[0], rect[1] as f64 * scale[1]],
+            scale,
+        })
     }
 
     fn force_next(&mut self) {

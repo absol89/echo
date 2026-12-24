@@ -1,0 +1,789 @@
+{
+ "format": 1,
+ "app": "figma",
+ "name": "Figma",
+ "seen_version": null,
+ "docs_version": "Figma Help Center for Figma Design, read 2026-12-22 (the web app changes without version numbers); the desktop app itself was not available",
+ "note": "Shortcuts follow a US keyboard; the layout can be changed in the shortcuts panel. The canvas is one drawn picture: Windows may see few of its parts until Adapt content for screen readers is on.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "list Layers",
+    "tab Design",
+    "tab Prototype",
+    "button Share"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "actions": {
+   "kind": "menu",
+   "mark": [
+    "window Actions",
+    "tab Assets",
+    "text Plugins"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_replace": {
+   "kind": "page",
+   "mark": [
+    "field Find",
+    "item Replace",
+    "field Replace with"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "rename_layers": {
+   "kind": "dialog",
+   "mark": [
+    "window Rename layers",
+    "button Rename",
+    "button Current Name"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_all": {
+   "kind": "dialog",
+   "mark": [
+    "window Export",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Main menu",
+    "menu File",
+    "item Export"
+   ],
+   "to": "export_all",
+   "key": "shift+ctrl+e",
+   "names": {
+    "en": [
+     "Main menu",
+     "File",
+     "Export"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Actions"
+   ],
+   "to": "actions",
+   "key": "ctrl+k",
+   "names": {
+    "en": [
+     "Actions"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Find"
+   ],
+   "to": "find_replace",
+   "key": "ctrl+f",
+   "names": {
+    "en": [
+     "Find"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Ctrl+k opens Actions, a search over commands and plugins: type what you want, then enter. Best way when a button is hard to find.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+shift+? shows all shortcuts; on another keyboard layout some are different until the Layout tab there is set.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Figma has no Save: it saves online by itself all the time. A file on the PC is only a copy.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Main menu > File > Save local copy puts a .fig file in the downloads folder, without comments and version history.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A Figma file from the PC is not opened in place: importing it makes a new online file with no tie to the old one.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without internet only pages already loaded can be edited; keep the file open, the changes go online later.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Older states of a file: with nothing selected, the arrow by the file name > Show version history.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On the free plan version history reaches back 30 days.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Frames are the pages or screens of a design: they have their own size, can clip what sticks out, and can be nested.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F is the Frame tool. While it is active the right side lists ready sizes for phone, desktop, presentation, paper and social media.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "T is the text tool: a click makes text that grows in width, dragging makes a box of fixed width where lines wrap.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A group is only as large as what is in it; a frame keeps the size you give it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+g groups, ctrl+alt+g puts a frame around the selection, shift+ctrl+g ungroups.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click selects the outer frame or group. Double-click or enter goes one level in, shift+enter one level out.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+click selects the deepest object at once; right-click > Select layer lists everything under the pointer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+1 shows the File tab with the Layers list: selecting by name there is safer than clicking on the canvas.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tab goes to the next object at the same level, shift+tab to the one before.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A locked layer cannot be clicked on the canvas but can be selected in the Layers list. Ctrl+shift+l locks and unlocks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+1 zooms so that all fits, shift+2 zooms to the selection: use it when the canvas looks empty.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hold the space bar and drag to move the view without moving objects.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Position, width and height are number boxes in the Design tab at the right: type values there instead of dragging.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging a corner changes the size but not text size and lines. The Scale tool (K) scales all of it together.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Align with alt+a left, alt+d right, alt+w top, alt+s bottom, alt+h and alt+v centers; one object aligns to its parent.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tidy up arranges selected objects with the same spacing; distribute keeps the outer two where they are.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+a adds auto layout: the frame then places its content in a row, column or grid with the same gap.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Inside an auto layout frame objects cannot be placed freely: change their order, the gap or padding, or choose Ignore auto layout.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hug contents makes an auto layout frame as large as its content; Fill container stretches an item to the free space.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Constraints say which side of the frame an object sticks to when the frame changes size; they do not work in groups or auto layout.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A component (ctrl+alt+k) is the original; its copies, called instances, follow every change of it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing an instance changes only that copy. To change all of them, edit the main component.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Detach instance (ctrl+alt+b) makes a normal frame out of a copy; it no longer gets updates.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+2 opens Assets with all components; drag one onto the canvas to use it. Shift+i is the quick way.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A picture in Figma is the fill of a shape: put it into any shape, and change how it sits with Fill, Fit, Crop or Tile.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+ctrl+k places pictures from the PC: after Open, click once on the canvas or on a shape for each picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Cropping a picture does not delete the hidden parts; they can be shown again later.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A fill on a text layer colors the letters. For a colored box behind text, put the text in a frame and fill the frame.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Figma uses fonts installed in Windows, only TTF and OTF; the desktop app needs no extra font helper.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text with a missing font cannot be edited until the font is installed or replaced.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Styles save a color, text look or effect under a name: change the style once and all places with it follow.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+f finds layers and text in the whole file; its Replace option changes text layers, one, several or all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+r with several layers selected renames all of them together, also with numbers.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To export, select a frame or layer, press the plus at Export at the bottom of the Design tab, choose the format, then Export.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+ctrl+e exports everything that already has export settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export formats are PNG, JPG, SVG and PDF: PNG or SVG when the background must stay transparent, JPG has none.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export at 2x or 3x gives a sharper picture with more pixels than the size shown in the design.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Slice tool exports any rectangle of the canvas, also across several objects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Prototype tab, drag the round plus from a button to another frame: a click on the button then goes there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+space plays the prototype in a small window; Present plays it large in its own tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A prototype plays only what lies in frames; loose objects on the canvas are not shown.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Flatten joins layers for good: text can no longer be edited as text. Keep a copy first.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Share gives others access to the file; look at who has access and if they can edit before a link is copied.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "C is the comment tool. Comments are seen by all who can open the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With only view access nothing can be changed: ask for edit access, or duplicate the file if that is allowed.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pages in the left bar are separate canvases in one file; add one with the plus, right-click for rename or delete.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+shift+h hides or shows the selected layer.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://help.figma.com/hc/en-us/articles/360041112614-Toggle-visibility-to-hide-layers"
+  },
+  {
+   "text": "To copy an object as a picture for another app, right-click it and choose Copy/Paste as, then Copy as PNG or Copy as SVG.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://help.figma.com/hc/en-us/articles/360040028114-Export-from-Figma-Design"
+  }
+ ],
+ "programs": {
+  "run_action": {
+   "args": [
+    "action",
+    "expected_text"
+   ],
+   "needs": {
+    "app": "figma"
+   },
+   "lines": [
+    "press esc",
+    "press ctrl+k",
+    "wait 1",
+    "type \"{action}\"",
+    "wait 1",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{expected_text}"
+   },
+   "changes": "document",
+   "note": "action is the English command name, such as Tidy up. expected_text is a word that must show afterwards. Never use it for publishing or deleting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_layers": {
+   "args": [],
+   "needs": {
+    "app": "figma"
+   },
+   "lines": [
+    "press esc",
+    "press alt+1",
+    "wait 1"
+   ],
+   "after": {
+    "see": "Layers"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_rename": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "figma"
+   },
+   "lines": [
+    "press ctrl+r",
+    "wait for \"Rename\" 5",
+    "type \"{name}\"",
+    "wait 1",
+    "click @\"Rename\"",
+    "wait 1"
+   ],
+   "after": {
+    "gone": "Rename layers"
+   },
+   "changes": "document",
+   "note": "Layers must be selected first. Look at the preview in the window before the last click.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_shortcuts": {
+   "args": [],
+   "needs": {
+    "app": "figma"
+   },
+   "lines": [
+    "press esc",
+    "press ctrl+k",
+    "wait 1",
+    "type \"Keyboard shortcuts\"",
+    "wait 1",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "Layout"
+   },
+   "changes": "none",
+   "note": "Opens the panel with all shortcuts and the keyboard layout.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_local_copy": {
+   "args": [],
+   "needs": {
+    "app": "figma"
+   },
+   "lines": [
+    "click @\"Main menu\"",
+    "wait 1",
+    "click @\"File\"",
+    "wait 1",
+    "click @\"Save local copy\"",
+    "wait 5"
+   ],
+   "after": {
+    "see_any": [
+     "Save",
+     "Saved",
+     "Downloads"
+    ]
+   },
+   "changes": "file",
+   "note": "A .fig file goes to the downloads folder or a save window asks. The planner checks the folder.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Design a mobile app screen",
+   "needs": "what the screen shows; colors; phone type",
+   "steps": [
+    {
+     "do": "Press F and choose a phone size at the right",
+     "check": "a frame with that name is on the canvas"
+    },
+    {
+     "do": "Add the header, texts and shapes inside the frame",
+     "check": "in Layers they are listed under the frame"
+    },
+    {
+     "do": "Select items that belong together and add auto layout",
+     "check": "they stand in a row or column with one gap"
+    },
+    {
+     "do": "Set gap and padding with the number boxes",
+     "check": "spacing is the same everywhere"
+    },
+    {
+     "do": "Make a component of a part used more than once",
+     "check": "its icon in Layers has changed"
+    },
+    {
+     "do": "Save colors and text looks as styles",
+     "check": "the names show in the lists"
+    },
+    {
+     "do": "Fit to the window and look at it",
+     "check": "nothing sticks out of the frame"
+    }
+   ],
+   "usual_mistake": "Drawing next to the frame: such parts are missing in export and prototype.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export a design as PNG or PDF",
+   "needs": "which frame; format; size",
+   "steps": [
+    {
+     "do": "Select the frame in the Layers list",
+     "check": "its name is marked"
+    },
+    {
+     "do": "At Export in the Design tab press the plus",
+     "check": "a line with size and format shows"
+    },
+    {
+     "do": "Choose the format, and 2x for a sharper picture",
+     "check": "both are right"
+    },
+    {
+     "do": "Press Preview",
+     "check": "the picture is complete"
+    },
+    {
+     "do": "Press Export and choose folder and a new name",
+     "check": "the file is there"
+    },
+    {
+     "do": "Open the file",
+     "check": "size and content are right"
+    }
+   ],
+   "usual_mistake": "Selecting one object in the frame instead of the frame.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a clickable prototype",
+   "needs": "which button goes where",
+   "steps": [
+    {
+     "do": "Check that each screen is a frame of its own",
+     "check": "the frames are at the top level in Layers"
+    },
+    {
+     "do": "Open the Prototype tab",
+     "check": "Interactions shows at the right"
+    },
+    {
+     "do": "Select the button and drag its plus to the next screen",
+     "check": "an arrow joins both"
+    },
+    {
+     "do": "Set On click and Navigate to",
+     "check": "the details show the right screen"
+    },
+    {
+     "do": "Add a way back on the second screen",
+     "check": "a second arrow shows"
+    },
+    {
+     "do": "Play it with shift+space and click through",
+     "check": "each button goes to its screen"
+    }
+   ],
+   "usual_mistake": "Connecting to an object in a frame: the goal must be the frame.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Replace text in the whole design",
+   "needs": "old and new text",
+   "steps": [
+    {
+     "do": "Press ctrl+f and choose Replace",
+     "check": "a second box shows"
+    },
+    {
+     "do": "Enter the old text",
+     "check": "the hits are listed"
+    },
+    {
+     "do": "Enter the new text at Replace with",
+     "check": "it is spelled right"
+    },
+    {
+     "do": "Select some hits or use Replace all",
+     "check": "the old text is not found any more"
+    },
+    {
+     "do": "Look at places with longer words",
+     "check": "no text runs over its box"
+    }
+   ],
+   "usual_mistake": "Replace all works on the page: repeat it on other pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn a row of items into auto layout",
+   "needs": "which items; gap",
+   "steps": [
+    {
+     "do": "Select all items of the row",
+     "check": "all are marked"
+    },
+    {
+     "do": "Press shift+a",
+     "check": "one frame is around them"
+    },
+    {
+     "do": "Choose horizontal or vertical",
+     "check": "the direction is right"
+    },
+    {
+     "do": "Type gap and padding",
+     "check": "the numbers show in the boxes"
+    },
+    {
+     "do": "Set the frame to Hug or a fixed width",
+     "check": "it reacts as wanted when a text gets longer"
+    }
+   ],
+   "usual_mistake": "Items keep a fixed size: set those that should stretch to Fill container.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put photos into a layout",
+   "needs": "the picture files; where",
+   "steps": [
+    {
+     "do": "Draw or select the shapes for the photos",
+     "check": "each has the right size"
+    },
+    {
+     "do": "Press shift+ctrl+k and choose the files",
+     "check": "the pointer shows how many wait"
+    },
+    {
+     "do": "Click each shape once",
+     "check": "the photo fills the shape"
+    },
+    {
+     "do": "Choose Fill, Fit or Crop at the image fill",
+     "check": "the important part is visible"
+    },
+    {
+     "do": "Round corners or add a border if wanted",
+     "check": "all photos look alike"
+    }
+   ],
+   "usual_mistake": "Clicking on the empty canvas: the photo comes in at full size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a reusable button",
+   "needs": "text; color; size",
+   "steps": [
+    {
+     "do": "Write the text and add auto layout to it",
+     "check": "a frame hugs the text"
+    },
+    {
+     "do": "Set padding, fill and corner radius",
+     "check": "it looks like a button"
+    },
+    {
+     "do": "Create a component with ctrl+alt+k",
+     "check": "Layers shows it as a component"
+    },
+    {
+     "do": "Drag a copy from Assets and change its text",
+     "check": "the button grows with the text"
+    },
+    {
+     "do": "Change the color of the main component",
+     "check": "the copy changes too"
+    }
+   ],
+   "usual_mistake": "Copying a detached button: later changes do not reach it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring back an older version",
+   "needs": "about when it was good",
+   "steps": [
+    {
+     "do": "Click an empty spot so that nothing is selected",
+     "check": "the right side shows the page"
+    },
+    {
+     "do": "Open the menu by the file name and Show version history",
+     "check": "dates are listed at the right"
+    },
+    {
+     "do": "Click a date",
+     "check": "the canvas shows that state"
+    },
+    {
+     "do": "Ask the user if this is the one",
+     "check": "the user says yes"
+    },
+    {
+     "do": "Restore it, or duplicate it as a new file",
+     "check": "the canvas shows the old state and can be edited"
+    }
+   ],
+   "usual_mistake": "Restoring when others work in the file: tell them first.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -1,0 +1,715 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "onenote",
+ "name": "Microsoft OneNote",
+ "seen_version": null,
+ "docs_version": "OneNote desktop app for Windows, help pages read 2026-12-22 (no version number given); not the ended OneNote for Windows 10",
+ "note": "Shortcuts are for a US keyboard; signs such as the full stop or the slash can lie elsewhere on other keyboards. Notebooks can be shared, so others may see changes. Nothing here mails or shares.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "tab File",
+    "tab History",
+    "field Search"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "page",
+   "mark": [
+    "text Export Current",
+    "text Select Format",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "move_copy": {
+   "kind": "dialog",
+   "mark": [
+    "window Move or Copy",
+    "button Move",
+    "button Copy"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "key": "ctrl+alt+m",
+   "to": "move_copy",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab File",
+    "item Export"
+   ],
+   "to": "export",
+   "names": {
+    "en": [
+     "File",
+     "Export"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Notes are saved by themselves all the time; there is no save command to look for.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+s does not save, it synchronizes the notebook with the cloud now.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The order is notebook, section, page, subpage: open the right notebook and section before making a page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+n (ctrl+u in Spanish OneNote) adds a page at the end of the open section, not beside the present page.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+alt+n makes a subpage below the present page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+t makes a new section, not a new tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+t jumps to the page's title and marks it, so typing then replaces the title.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+e searches all open notebooks and ctrl+f only the present page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the ctrl+e search, the down arrow shows the next hit already and enter goes there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The place that is searched can be changed: ctrl+e, tab, then space.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+tab goes to the next section and ctrl+pagedown to the next page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+home goes to the first page of the section and alt+end to the last.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+g goes to the list of notebooks; arrow keys and enter then choose one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+left goes back to the page visited before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+a marks only the present paragraph or box at first; pressed again it marks more, up to the whole page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "tab after a word at the start of a line makes a table; tab again gives the next column.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a table enter in the last cell adds a row, and a second enter ends the table.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a table ctrl+enter adds a row below, ctrl+alt+r a column to the right and ctrl+alt+e one to the left.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+enter starts a new line inside a table cell.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 puts a to-do box on a line and pressed again ticks it; ctrl+0 removes all marks from the line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+2 marks a line as important and ctrl+3 as a question.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+1 to ctrl+alt+6 make headings; ctrl+shift+n takes all formatting away again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+h highlights marked text, ctrl+k (ctrl+alt+k in Spanish) makes a link, alt+- strikes it through.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+n removes formatting here; it does not make anything new.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+d writes today's date, alt+shift+t the time (alt+shift+h in Spanish) and alt+shift+f both.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+enter starts a new line in the same paragraph.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+n then f puts a file on the page as an attachment; alt+n then o puts its pages there as pictures.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+n then p puts a picture from a file on the page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+m opens a small window for a quick note; it is not part of the page that was open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+e mails the page: never press it to export.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+1 to ctrl+shift+5 make Outlook tasks from a note; the plain to-do box is ctrl+1.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+up and alt+shift+down move the paragraph, or the page when its tab is chosen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+m moves or copies the present page to another section.",
+   "screen": "move_copy",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f11 hides the lists of pages and sections and shows them again; if they are missing, press it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export is under File; Export Current decides whether page, section or notebook goes into the file.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An exported PDF is a copy of this moment; later changes in the notes do not get into it.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleted pages stay in the Notebook Recycle Bin for up to 60 days; it is on the History tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+z right after deleting a page brings it back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A section with a password shows nothing until the user unlocks it; ctrl+alt+l locks all of them again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For programs on the PC the desktop app offers a COM interface: GetHierarchy lists everything, GetPageContent reads a page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Its UpdatePageContent changes a page and Publish saves one as PDF; xs2013 should be named as the version.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "new_page": {
+   "args": [
+    "title"
+   ],
+   "needs": {
+    "app": "onenote"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait 1",
+    "press ctrl+shift+t",
+    "type \"{title}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{title}"
+   },
+   "changes": "document",
+   "note": "At the end of the section that is open: check notebook and section first.",
+   "status": "unverified",
+   "from": "docs",
+   "ui_language": "en"
+  },
+  "search_all_notebooks": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "onenote"
+   },
+   "lines": [
+    "press ctrl+e",
+    "wait 1",
+    "type \"{text}\"",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_on_page": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "onenote"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_todo_at_end": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "onenote"
+   },
+   "lines": [
+    "press ctrl+end",
+    "press enter",
+    "type \"{text}\"",
+    "press ctrl+1",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "document",
+   "note": "The cursor must already be in the text of the right page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_date": {
+   "args": [],
+   "needs": {
+    "app": "onenote"
+   },
+   "lines": [
+    "press alt+shift+d",
+    "wait 1"
+   ],
+   "after": {
+    "app": "onenote"
+   },
+   "changes": "document",
+   "note": "Writes the date where the cursor is.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "next_page": {
+   "args": [],
+   "needs": {
+    "app": "onenote"
+   },
+   "lines": [
+    "press ctrl+pagedown",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "onenote"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "previous_page": {
+   "args": [],
+   "needs": {
+    "app": "onenote"
+   },
+   "lines": [
+    "press ctrl+pageup",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "onenote"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "next_section": {
+   "args": [],
+   "needs": {
+    "app": "onenote"
+   },
+   "lines": [
+    "press ctrl+tab",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "onenote"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "synchronize": {
+   "args": [],
+   "needs": {
+    "app": "onenote"
+   },
+   "lines": [
+    "press ctrl+s",
+    "wait 3"
+   ],
+   "after": {
+    "app": "onenote"
+   },
+   "changes": "none",
+   "note": "Only brings the notebook up to date with the cloud.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_move_copy": {
+   "args": [],
+   "needs": {
+    "app": "onenote"
+   },
+   "lines": [
+    "press ctrl+alt+m",
+    "wait for \"Move or Copy\" 5"
+   ],
+   "after": {
+    "screen": "move_copy"
+   },
+   "changes": "none",
+   "note": "Only opens the window. English name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "quick_note": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "onenote"
+   },
+   "lines": [
+    "press ctrl+shift+m",
+    "wait 2",
+    "type \"{text}\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "rename_page": {
+   "args": [
+    "title"
+   ],
+   "needs": {
+    "app": "onenote"
+   },
+   "lines": [
+    "press ctrl+shift+t",
+    "wait 1",
+    "type \"{title}\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{title}"
+   },
+   "changes": "document",
+   "note": "The old title is marked by the shortcut and replaced.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Write notes with headings and tasks on a new page",
+   "needs": "notebook, section, title and text",
+   "steps": [
+    {
+     "do": "Press ctrl+g and choose the notebook, then the section",
+     "check": "both names are marked"
+    },
+    {
+     "do": "Press ctrl+n (ctrl+u in Spanish OneNote) and write the title",
+     "check": "the title is at the top and in the list of pages"
+    },
+    {
+     "do": "Press enter and write the first heading, then ctrl+alt+1",
+     "check": "the line looks like a heading"
+    },
+    {
+     "do": "Write or paste the text",
+     "check": "it stands below the heading"
+    },
+    {
+     "do": "Write each task on its own line and press ctrl+1 on it",
+     "check": "an empty box is before each task"
+    },
+    {
+     "do": "Read the page",
+     "check": "nothing is missing"
+    }
+   ],
+   "usual_mistake": "Beginning to write before the notebook is chosen: the page then lies in a shared or wrong section.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a small table",
+   "needs": "the headings and the rows",
+   "steps": [
+    {
+     "do": "Click an empty line and write the first heading",
+     "check": "the text is there"
+    },
+    {
+     "do": "Press tab and write the next one, and so on",
+     "check": "a table with one row grows"
+    },
+    {
+     "do": "Press enter for the next row and fill it with tab",
+     "check": "each value is in its own cell"
+    },
+    {
+     "do": "Press enter twice at the end",
+     "check": "the cursor is below the table"
+    },
+    {
+     "do": "Compare rows and columns with the data",
+     "check": "the numbers are the same"
+    }
+   ],
+   "usual_mistake": "Lists with more than about twenty rows: a spreadsheet file put on the page is easier to work with.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a page, section or notebook as PDF",
+   "needs": "what to save, and a new file name",
+   "steps": [
+    {
+     "do": "Open the page or section",
+     "check": "its name is marked"
+    },
+    {
+     "do": "Click File, then Export",
+     "check": "the parts Export Current and Select Format show"
+    },
+    {
+     "do": "Choose page, section or notebook",
+     "check": "the right one is marked"
+    },
+    {
+     "do": "Choose PDF and click Export",
+     "check": "Windows asks where to save"
+    },
+    {
+     "do": "Write a new full path and save",
+     "check": "the PDF is there and opens"
+    }
+   ],
+   "usual_mistake": "Pressing ctrl+shift+e, which makes a mail instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring back a deleted page",
+   "needs": "the title or a word from it",
+   "steps": [
+    {
+     "do": "If it was deleted just now, press ctrl+z",
+     "check": "the page is back"
+    },
+    {
+     "do": "Else open the notebook it was in, the History tab and Notebook Recycle Bin",
+     "check": "deleted pages show"
+    },
+    {
+     "do": "Right-click the page and choose Move or Copy",
+     "check": "a window with the sections opens"
+    },
+    {
+     "do": "Choose the section and Move",
+     "check": "the page is in that section again"
+    }
+   ],
+   "usual_mistake": "Searching the Windows recycle bin: OneNote's pages never go there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Move a page to another section",
+   "needs": "the page and where it should go",
+   "steps": [
+    {
+     "do": "Open the page",
+     "check": "its title is at the top"
+    },
+    {
+     "do": "Press ctrl+alt+m",
+     "check": "the window Move or Copy opens"
+    },
+    {
+     "do": "Choose the notebook and section",
+     "check": "the right section is marked"
+    },
+    {
+     "do": "Choose Move, or Copy to keep the first one",
+     "check": "the window is gone"
+    },
+    {
+     "do": "Open the other section",
+     "check": "the page is at its end"
+    }
+   ],
+   "usual_mistake": "Choosing a section with the same name in another notebook.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find something in all notes",
+   "needs": "one or two words",
+   "steps": [
+    {
+     "do": "Press ctrl+e and write the word",
+     "check": "a list of hits with their sections shows"
+    },
+    {
+     "do": "Go down with the arrow key",
+     "check": "each hit is shown in turn"
+    },
+    {
+     "do": "Press enter on the right one",
+     "check": "the page is open with the word marked"
+    },
+    {
+     "do": "If nothing shows, look whether all notebooks are open",
+     "check": "a closed notebook is not searched"
+    }
+   ],
+   "usual_mistake": "Using ctrl+f, which looks only at the page that is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a document on a page",
+   "needs": "the full path of the file, and whether it should be readable on the page",
+   "steps": [
+    {
+     "do": "Click the place on the page",
+     "check": "the cursor is there"
+    },
+    {
+     "do": "Press alt+n and then f for a file sign, or o for its pages as pictures",
+     "check": "a Windows file window opens"
+    },
+    {
+     "do": "Write the full path after alt+n and click the button that inserts it",
+     "check": "the window is gone"
+    },
+    {
+     "do": "Wait until it is there",
+     "check": "the sign or the pages show on the page"
+    }
+   ],
+   "usual_mistake": "Taking pages as pictures for a long file: the page then gets very long.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

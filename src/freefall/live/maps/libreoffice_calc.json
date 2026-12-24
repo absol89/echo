@@ -1,0 +1,1105 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "libreoffice_calc",
+ "exe": ["soffice.bin", "soffice"],
+ "window_ends": ["LibreOffice Calc"],
+ "name": "LibreOffice Calc",
+ "seen_version": null,
+ "docs_version": "LibreOffice 26.8, the version of the online help read for this map",
+ "status": "unverified",
+ "from": "docs",
+ "note": "On Windows all LibreOffice programs run as soffice.bin, so this map has to be chosen by the window title (it ends in LibreOffice Calc), not by the program. Menu names are English and from the help for 26.8; the ribbon-like tabbed view, which the user can switch on, has other places.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window LibreOffice Calc",
+    "menu Sheet",
+    "menu Data",
+    "field Name Box"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_replace": {
+   "kind": "dialog",
+   "mark": [
+    "window Find and Replace|Find & Replace",
+    "button Replace All",
+    "button Find Next"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pdf_options": {
+   "kind": "dialog",
+   "mark": [
+    "window PDF Options|Export as PDF",
+    "tab Initial View",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as": {
+   "kind": "dialog",
+   "mark": [
+    "window Save As",
+    "field File name",
+    "button Save"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "format_cells": {
+   "kind": "dialog",
+   "mark": [
+    "window Format Cells",
+    "tab Numbers",
+    "tab Background"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "sort": {
+   "kind": "dialog",
+   "mark": [
+    "window Sort",
+    "tab Sort Criteria"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "validity": {
+   "kind": "dialog",
+   "mark": [
+    "window Validity",
+    "tab Criteria",
+    "tab Input Help",
+    "tab Error Alert"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "condition": {
+   "kind": "dialog",
+   "mark": [
+    "window Conditional Formatting",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pivot_source": {
+   "kind": "dialog",
+   "mark": [
+    "window Select Source",
+    "radio Current selection"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "chart_wizard": {
+   "kind": "dialog",
+   "mark": [
+    "window Chart Wizard",
+    "button Finish"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "function_wizard": {
+   "kind": "dialog",
+   "mark": [
+    "window Function Wizard",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "csv_import": {
+   "kind": "dialog",
+   "mark": [
+    "window Text Import",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Find & Replace"
+   ],
+   "to": "find_replace",
+   "key": "ctrl+h",
+   "names": {
+    "en": [
+     "Edit",
+     "Find & Replace"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "any_language": true,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Export As",
+    "item Export as PDF"
+   ],
+   "to": "pdf_options",
+   "names": {
+    "en": [
+     "File",
+     "Export As",
+     "Export as PDF"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Save As"
+   ],
+   "to": "save_as",
+   "key": "ctrl+shift+s",
+   "names": {
+    "en": [
+     "File",
+     "Save As"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "ui_language": "en",
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Format",
+    "item Cells"
+   ],
+   "to": "format_cells",
+   "key": "ctrl+1",
+   "names": {
+    "en": [
+     "Format",
+     "Cells"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "any_language": true,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Data",
+    "item Sort"
+   ],
+   "to": "sort",
+   "names": {
+    "en": [
+     "Data",
+     "Sort"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Data",
+    "item Validity"
+   ],
+   "to": "validity",
+   "names": {
+    "en": [
+     "Data",
+     "Validity"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Format",
+    "item Conditional",
+    "item Condition"
+   ],
+   "to": "condition",
+   "names": {
+    "en": [
+     "Format",
+     "Conditional",
+     "Condition"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Insert",
+    "item Pivot Table"
+   ],
+   "to": "pivot_source",
+   "names": {
+    "en": [
+     "Insert",
+     "Pivot Table"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Insert",
+    "item Chart"
+   ],
+   "to": "chart_wizard",
+   "names": {
+    "en": [
+     "Insert",
+     "Chart"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [],
+   "to": "function_wizard",
+   "key": "ctrl+f2",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "any_language": true,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Making, reading or changing an .xlsx is quicker without the screen: Echo's python script tool has save_xlsx, set_cells and add_rows.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save As is ctrl+shift+s; f12 is a different command here than in Microsoft Office.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Excel files open and can be saved here, but some formatting may be lost: save as .ods first, then in the other format.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save As adds the ending of the chosen file type to the name, so set the file type first and then the name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PDF comes from File, Export As, Export as PDF; the Export button then asks for the name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without the screen: soffice --headless --convert-to pdf --outdir FOLDER FILE turns a document into a PDF in another folder.",
+   "route": "CLI",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Echo's open cannot give switches to soffice, so the command line is for other tools; use the export menu.",
+   "route": "CLI",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Echo cannot read .ods files without opening them; for a look without the screen save a copy as .xlsx first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+m takes hand-made formatting off the selection, so that the style shows again.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+h opens Find & Replace; ctrl+f only opens the search bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+shift+v pastes text without its formatting; ctrl+shift+v opens the list of ways to paste.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+q closes all of LibreOffice, not only this document; ctrl+f4 closes one document.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A menu shows its shortcuts at the right edge; f10 opens the first menu and escape closes it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without a menu bar at the top, ctrl+alt+shift+home shows or hides it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A command that is grey or missing in a menu needs another selection first: text, a cell, a table or an object.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Escape closes a dialog without keeping the changes.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a dialog, alt+down opens the list that has the focus and space changes a ticked box.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A cell of another sheet is written Sheet1.A1 with a dot, not Sheet1!A1 as in Excel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "=SUM(Sheet1.A1:Sheet3.A1) adds the same cell of a row of sheets.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Name Box left of the formula line shows the current cell; type a cell or range into it and press enter to go there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+t puts the cursor into the Name Box.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f2 opens the content of a cell for editing.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+enter makes a new line inside a cell; alt+enter puts the typed formula into all selected cells. Excel has it the other way round.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "delete empties cells at once; backspace opens a window that asks what to delete.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After copying cells, enter alone pastes them, so do not press enter to finish a copy.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f4 changes a reference between A1, $A$1, A$1 and $A1 while a formula is edited.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+home goes to A1 and ctrl+end to the last cell with data.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+a selects the block of data around the cursor, up to the next empty row and column.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+space selects the row and ctrl+space the column.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+pagedown goes to the next sheet, ctrl+pageup to the one before.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+1 opens Format Cells; ctrl+shift+1 is a number with two decimals, 3 date, 4 currency, 5 percent, 6 standard.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f2 opens the Function Wizard and ctrl+f3 the names of ranges.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "### in a cell means the column is too narrow, not an error in the formula.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Err:508 is a missing bracket, Err:509 a missing operator, Err:504 a wrong kind of value in a function.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The bar at the bottom explains the error of the cell that has the cursor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A leading zero is kept when the entry starts with an apostrophe or the cell has the format Text before typing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Setting the format Text afterwards does not turn numbers into text; they have to be typed or edited again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A format only changes what is shown: the cell still calculates with all decimals.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The difference of two dates may be shown as a date; give the cell a number format to see the days.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Data, AutoFilter puts arrows into the first row of the selection; select the whole table first, or it ends at an empty cell.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filtered rows are hidden, not deleted; jumps in the row numbers and a coloured arrow show that a filter is on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "SUM also counts rows hidden by a filter; SUBTOTAL counts only what is shown.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Before Data, Sort select the whole table; tick the option for column labels so that the header row stays on top.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Freeze: click the cell below and right of what shall stay, then View, Freeze Rows and Columns; the same entry ends it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pivot table: cursor into the data, Insert, Pivot Table, Current selection, then drag the fields into the areas.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Conditional formatting only works while Data, Calculate, AutoCalculate is ticked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Numbers that do not change after an edit: f9 recalculates, ctrl+shift+f9 everything; check AutoCalculate on Data, Calculate.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Data, Validity, List gives a cell a fixed choice. Values that are pasted in are not checked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only the print range is printed and exported once one is set with Format, Print Ranges, Define.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If one sheet has a print range and others have none, the others are left out of the PDF, except in Excel files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving as CSV keeps only the current sheet and only the values; formulas and formats are lost.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A CSV can open with the settings of the last import, unasked; tick Edit filter settings in the Open window to choose the separator.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Merging cells can break formulas; if several cells hold something, a window asks what to do with it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert, Chart starts with the cells around the cursor; Finish on any page makes the chart.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A chart copied to another file is no longer tied to its cells.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drag the small square at the corner of a cell to go on with a series; with ctrl held the value is only repeated.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Find & Replace looks only at the current sheet until All sheets is ticked; Search in chooses formulas or shown values.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "save_document_as": {
+   "does": "Saves the document under a new name and goes on with that file.",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"Save As\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 20"
+   ],
+   "after": {
+    "file": "{path}",
+    "window": "{name}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .ods; name: the file name for the title. Stops at the question if the name is taken. Needs the Windows file window, which can be switched off in the options.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_pdf": {
+   "does": "Exports the document as a new PDF.",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Export As\"",
+    "click @\"Export as PDF\"",
+    "click @\"Export\"",
+    "wait for \"File name\" 10",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 60"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "path: full path ending in .pdf. The name box must have the focus when the file window opens, with the old name selected.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "replace_everywhere": {
+   "does": "Replaces a text on the current sheet.",
+   "args": [
+    "old",
+    "new"
+   ],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "press ctrl+h",
+    "wait for \"Find and Replace\" 5",
+    "fill \"Find\" \"{old}\" \"Replace\" \"{new}\"",
+    "click @\"Replace All\"",
+    "wait 2",
+    "press escape"
+   ],
+   "after": {
+    "see": "{new}",
+    "gone": "Replace All"
+   },
+   "changes": "document",
+   "note": "Old ticks in the window, such as Current selection only, still count.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "clear_formatting": {
+   "does": "Takes hand-made formatting off the selected text or cells.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "press ctrl+m",
+    "wait 1"
+   ],
+   "after": {
+    "window": "LibreOffice Calc"
+   },
+   "changes": "document",
+   "any_language": true,
+   "note": "Something has to be selected first. The check is weak: look at the text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_cell": {
+   "does": "Selects a cell or a range.",
+   "args": [
+    "cell"
+   ],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "press ctrl+shift+t",
+    "press ctrl+a",
+    "type \"{cell}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "equals": {
+     "Name Box": "{cell}"
+    }
+   },
+   "changes": "none",
+   "note": "cell in capitals, such as B7 or A1:C20.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "write_cell": {
+   "does": "Writes a value or formula into one cell.",
+   "args": [
+    "cell",
+    "value"
+   ],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "press ctrl+shift+t",
+    "press ctrl+a",
+    "type \"{cell}\"",
+    "press enter",
+    "type \"{value}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{value}",
+    "window": "LibreOffice Calc"
+   },
+   "changes": "document",
+   "note": "Overwrites what is in the cell. A formula shows its result: go back to the cell and read the formula line.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "read_cell": {
+   "does": "Goes to a cell so that the formula line shows what is really in it.",
+   "args": [
+    "cell"
+   ],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "press ctrl+shift+t",
+    "press ctrl+a",
+    "type \"{cell}\"",
+    "press enter",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "equals": {
+     "Name Box": "{cell}"
+    }
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "toggle_autofilter": {
+   "does": "Puts filter arrows on the table around the cursor, or takes them off.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "press ctrl+a",
+    "click @\"Data\"",
+    "click @\"AutoFilter\"",
+    "wait 1"
+   ],
+   "after": {
+    "window": "LibreOffice Calc"
+   },
+   "changes": "document",
+   "note": "Weak check: arrows must be in the first row.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "freeze_top_row": {
+   "does": "Keeps the first row in view while scrolling.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "press ctrl+shift+t",
+    "press ctrl+a",
+    "type \"A2\"",
+    "press enter",
+    "click @\"View\"",
+    "click @\"Freeze Rows and Columns\"",
+    "wait 1"
+   ],
+   "after": {
+    "equals": {
+     "Name Box": "A2"
+    }
+   },
+   "changes": "document",
+   "note": "If rows are frozen already, this ends it. Check: scroll down, row 1 stays.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_format_cells": {
+   "does": "Opens Format Cells for the selected cells.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "press ctrl+1",
+    "wait for \"Format Cells\" 5"
+   ],
+   "after": {
+    "screen": "format_cells"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_sort": {
+   "does": "Opens the window for sorting the table around the cursor.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "press ctrl+a",
+    "click @\"Data\"",
+    "click @\"Sort\"",
+    "wait for \"Sort Criteria\" 5"
+   ],
+   "after": {
+    "screen": "sort"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_pivot": {
+   "does": "Starts a pivot table from the data around the cursor.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "click @\"Insert\"",
+    "click @\"Pivot Table\"",
+    "wait for \"Select Source\" 5"
+   ],
+   "after": {
+    "screen": "pivot_source"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_chart_wizard": {
+   "does": "Starts a chart from the data around the cursor.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "click @\"Insert\"",
+    "click @\"Chart\"",
+    "wait for \"Finish\" 5"
+   ],
+   "after": {
+    "screen": "chart_wizard"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "recalculate_all": {
+   "does": "Calculates all formulas of the file again.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "press ctrl+shift+f9",
+    "wait 2"
+   ],
+   "after": {
+    "window": "LibreOffice Calc"
+   },
+   "changes": "document",
+   "note": "Weak check: read a formula cell before and after.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "define_print_range": {
+   "does": "Makes the selected cells the part that is printed and exported.",
+   "args": [],
+   "needs": {
+    "window": "LibreOffice Calc"
+   },
+   "lines": [
+    "click @\"Format\"",
+    "click @\"Print Ranges\"",
+    "click @\"Define\"",
+    "wait 1"
+   ],
+   "after": {
+    "window": "LibreOffice Calc"
+   },
+   "changes": "document",
+   "note": "Select the cells first. Check it in the page preview.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Sum per group with a pivot table",
+   "needs": "the table and which column to sum",
+   "steps": [
+    {
+     "do": "Check that every column has a name in the first row and no row is empty",
+     "check": "the table is one block"
+    },
+    {
+     "do": "Put the cursor into it and choose Insert, Pivot Table",
+     "check": "Select Source is open"
+    },
+    {
+     "do": "Confirm Current selection",
+     "check": "the layout window lists the column names"
+    },
+    {
+     "do": "Drag the group to Row Fields and the number to Data Fields",
+     "check": "the data field shows Sum"
+    },
+    {
+     "do": "Confirm",
+     "check": "a new table with one row per group is there"
+    },
+    {
+     "do": "Compare the total with a SUM of the column",
+     "check": "both are equal"
+    }
+   ],
+   "usual_mistake": "Confirming before a column is in Data Fields: then nothing is summed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Mark high values in colour",
+   "needs": "the cells and the limit",
+   "steps": [
+    {
+     "do": "Select the cells without the header",
+     "check": "only the numbers are marked"
+    },
+    {
+     "do": "Look at Data, Calculate, AutoCalculate",
+     "check": "it is ticked"
+    },
+    {
+     "do": "Choose Format, Conditional, Condition",
+     "check": "the window is open"
+    },
+    {
+     "do": "Set greater than and the limit, and pick or make a style with a colour",
+     "check": "the condition reads right"
+    },
+    {
+     "do": "Confirm",
+     "check": "cells over the limit have the colour, others not"
+    },
+    {
+     "do": "Change one value over and under the limit and undo it",
+     "check": "the colour follows"
+    }
+   ],
+   "usual_mistake": "Colouring by hand: the colour stays when the value changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring a CSV in and save it as a sheet",
+   "needs": "the file, its separator",
+   "steps": [
+    {
+     "do": "Choose File, Open, the file, and tick Edit filter settings",
+     "check": "the window Text Import shows a preview"
+    },
+    {
+     "do": "Choose the separator until every value has its own column",
+     "check": "the preview has columns"
+    },
+    {
+     "do": "Set columns with leading zeros, such as postcodes, to Text",
+     "check": "the header of the column says so"
+    },
+    {
+     "do": "Confirm",
+     "check": "the data is in the sheet with zeros kept"
+    },
+    {
+     "do": "Save under a new name as .ods or .xlsx",
+     "check": "the title shows the new name"
+    }
+   ],
+   "usual_mistake": "Saving over the .csv: formats and formulas are lost.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Print a wide table on few pages",
+   "needs": "which part to print",
+   "steps": [
+    {
+     "do": "Select the part to print and define it with Format, Print Ranges, Define",
+     "check": "the range is set"
+    },
+    {
+     "do": "Choose View, Page Break Preview",
+     "check": "the range has a blue border and page numbers"
+    },
+    {
+     "do": "Drag the blue lines until the breaks are right",
+     "check": "the wanted columns are on one page"
+    },
+    {
+     "do": "Go back with View, Normal",
+     "check": "the normal view is there"
+    },
+    {
+     "do": "Export it as PDF under a new name",
+     "check": "the PDF has the expected pages"
+    }
+   ],
+   "usual_mistake": "Leaving other sheets without a print range: they are missing in the PDF.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -1,0 +1,1146 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "vlc",
+ "name": "VLC media player",
+ "seen_version": null,
+ "docs_version": "3.0.x (source branch 3.0.x at 3.0.25, user documentation 3.0)",
+ "note": "Shortcuts are the defaults; the user can change them under Preferences, Hotkeys. Lines with names on buttons use the English interface. A playlist file (.m3u8) made with file.write is the way to give VLC a start time, an end time or subtitles without clicking.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window VLC media player|VLC",
+    "menu Media|Medio",
+    "menu Playback|Reproducción",
+    "menu Subtitle|Subtítulo"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_media": {
+   "kind": "dialog",
+   "mark": [
+    "window Open Media|Abrir medio",
+    "tab File|Archivo",
+    "tab Network|Red",
+    "button Add...|Añadir..."
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "convert": {
+   "kind": "dialog",
+   "mark": [
+    "window Convert|Convertir",
+    "field Destination file:|Archivo destino:",
+    "button Start|Iniciar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "goto_time": {
+   "kind": "dialog",
+   "mark": [
+    "window Go to Time|Ir a tiempo",
+    "button Go|Ir"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "effects": {
+   "kind": "dialog",
+   "mark": [
+    "window Adjustments and Effects|Efectos y filtros",
+    "tab Audio Effects|Efectos de audio",
+    "tab Video Effects|Efectos de vídeo",
+    "tab Synchronization|Sincronización"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "preferences": {
+   "kind": "dialog",
+   "mark": [
+    "window Simple Preferences|Preferencias simples",
+    "button Reset Preferences|Restaurar preferencias",
+    "radio Simple|Sencillo"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "media_info": {
+   "kind": "dialog",
+   "mark": [
+    "window Current Media Information|Información actual del medio",
+    "tab Metadata|Metadatos",
+    "tab Codec|Códec"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "bookmarks": {
+   "kind": "dialog",
+   "mark": [
+    "window Edit Bookmarks|Editar favoritos",
+    "button Create|Crear",
+    "button Extract|Extraer"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "messages": {
+   "kind": "dialog",
+   "mark": [
+    "window Messages|Mensajes",
+    "button Close|Cerrar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Media",
+    "item Open Multiple Files..."
+   ],
+   "key": "ctrl+shift+o",
+   "to": "open_media",
+   "names": {
+    "en": [
+     "Media",
+     "Open Multiple Files..."
+    ],
+    "es": [
+     "Medio",
+     "Abrir múltiples archivos..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Media",
+    "item Open Network Stream..."
+   ],
+   "key": "ctrl+n",
+   "to": "open_media",
+   "names": {
+    "en": [
+     "Media",
+     "Open Network Stream..."
+    ],
+    "es": [
+     "Medio",
+     "Abrir ubicación de red..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Media",
+    "item Convert / Save..."
+   ],
+   "key": "ctrl+r",
+   "to": "open_media",
+   "names": {
+    "en": [
+     "Media",
+     "Convert / Save..."
+    ],
+    "es": [
+     "Medio",
+     "Convertir..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "open_media",
+   "how": [
+    "button Convert / Save"
+   ],
+   "to": "convert",
+   "names": {
+    "en": [
+     "Convert / Save"
+    ],
+    "es": [
+     "Convertir / Guardar"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Playback",
+    "item Jump to Specific Time"
+   ],
+   "key": "ctrl+t",
+   "to": "goto_time",
+   "names": {
+    "en": [
+     "Playback",
+     "Jump to Specific Time"
+    ],
+    "es": [
+     "Reproducción",
+     "Ir a tiempo específico..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Tools",
+    "item Effects and Filters"
+   ],
+   "key": "ctrl+e",
+   "to": "effects",
+   "names": {
+    "en": [
+     "Tools",
+     "Effects and Filters"
+    ],
+    "es": [
+     "Herramientas",
+     "Efectos y filtros"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Tools",
+    "item Track Synchronization"
+   ],
+   "to": "effects",
+   "names": {
+    "en": [
+     "Tools",
+     "Track Synchronization"
+    ],
+    "es": [
+     "Herramientas",
+     "Sincronización de pista"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Tools",
+    "item Media Information"
+   ],
+   "key": "ctrl+i",
+   "to": "media_info",
+   "names": {
+    "en": [
+     "Tools",
+     "Media Information"
+    ],
+    "es": [
+     "Herramientas",
+     "Información multimedia"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Tools",
+    "item Codec Information"
+   ],
+   "key": "ctrl+j",
+   "to": "media_info",
+   "names": {
+    "en": [
+     "Tools",
+     "Codec Information"
+    ],
+    "es": [
+     "Herramientas",
+     "Información del códec"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Tools",
+    "item Preferences"
+   ],
+   "key": "ctrl+p",
+   "to": "preferences",
+   "names": {
+    "en": [
+     "Tools",
+     "Preferences"
+    ],
+    "es": [
+     "Herramientas",
+     "Preferencias"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Playback",
+    "item Custom Bookmarks",
+    "item Manage"
+   ],
+   "key": "ctrl+b",
+   "to": "bookmarks",
+   "names": {
+    "en": [
+     "Playback",
+     "Custom Bookmarks",
+     "Manage"
+    ],
+    "es": [
+     "Reproducción",
+     "Favoritos personalizados",
+     "Administrar"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "space plays or pauses; s stops; n is the next item of the playlist and p the previous one.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/src/libvlc-module.c",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "shift+s takes a picture of the video frame; the PNG goes to the Pictures folder, named vlcsnap- and more.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/src/libvlc-module.c",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Jumps: shift+left or right 3 seconds, alt 10 seconds, ctrl 1 minute, ctrl+alt 5 minutes.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/src/libvlc-module.c",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+t opens Go to Time; its time field starts at the current position and is split into hours, minutes, seconds.",
+   "screen": "goto_time",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "e shows the next single frame of the video, for finding an exact moment.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/src/libvlc-module.c",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "+ plays faster, - slower, = back to normal speed; the new speed is shown on the video.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/src/libvlc-module.c",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "l goes round three states: repeat all, repeat one, off; the word on the video tells which one is on now.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "r switches random order on or off for the playlist.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "m mutes; ctrl+up and ctrl+down change VLC's own volume, not the volume of Windows.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/src/libvlc-module.c",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "VLC's volume slider goes past 100 percent, up to 125 by default.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f switches full screen; escape only leaves it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.videolan.me/vlc-user/desktop/3.0/en/basic/video.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "v goes to the next subtitle track and shift+v switches subtitles on or off; b goes to the next audio track.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Subtitle shift: h shows subtitles later and g earlier, 50 milliseconds a press.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/src/libvlc-module.c",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Lip sync: k delays the sound, j brings it forward, 50 milliseconds a press; the total is shown on the video.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/src/libvlc-module.c",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Under Tools, Track Synchronization the delays can be typed as numbers instead of pressing keys many times.",
+   "screen": "effects",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A subtitle file beside the video with the same name is loaded by itself; no menu is needed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add Subtitle File does nothing while no video is loaded: start the video first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "a changes the picture's shape and c crops it; press again for the next value, shown on the video.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Jumping between chapters: shift+n next, shift+p previous; n and p alone change the file.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/src/libvlc-module.c",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+l shows or hides the playlist inside the main window; pressing it a second time takes it away again.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+h hides menus and buttons (minimal interface); if the menu bar is missing, press ctrl+h again.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right after opening a film seen before, a bar asks Continue playback?; Continue jumps to where it stopped.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With something playing the window title is its title, then VLC media player; when stopped only the program name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files opened from Explorer reuse the VLC window that is already open, by default.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+o opens one file or several and plays them; ctrl+shift+o is the longer dialog with subtitles and options.",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/modules/gui/qt/menus.cpp",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In Open Media, Show more options sets a start time and can add a second file, such as another sound track.",
+   "screen": "open_media",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The button at the bottom of Open Media changes with how it was opened: Play, Enqueue, Stream or Convert / Save.",
+   "screen": "open_media",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Stream in the Media menu sends the video over the network; saving a file is Convert / Save.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.videolan.me/vlc-user/desktop/3.0/en/basic/tipsandtricks/index.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In Convert the destination box cannot be typed into: use Browse, then give the name in the save window.",
+   "screen": "convert",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Convert never overwrites: if the destination exists already the conversion fails, so choose a new name.",
+   "screen": "convert",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/modules/gui/qt/dialogs/convert.cpp",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Convert adds the right ending only to a name without a dot; Start stays grey until a destination is chosen.",
+   "screen": "convert",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pick the profile by its ending: H.264 + MP3 (MP4) for video, MP3 or FLAC under Audio for sound only.",
+   "screen": "convert",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With several files Convert puts results beside the originals; tick Append '-converted' to get new names.",
+   "screen": "convert",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Record (shift+r) saves what is being played from now on; pressing it again ends the recording.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/src/libvlc-module.c",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Recordings go to the Videos or Music folder with names that start with vlc-record-.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.videolan.me/vlc-user/desktop/3.0/en/basic/recording/playing.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Where snapshots go is under Preferences, Video; where recordings go is under Input / Codecs.",
+   "screen": "preferences",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://docs.videolan.me/vlc-user/desktop/3.0/en/basic/recording/playing.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Preferences change only with Save; closing the window or Cancel throws the changes away.",
+   "screen": "preferences",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Reset Preferences clears all of the user's VLC settings; it is not an undo for the last change.",
+   "screen": "preferences",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many settings show only after choosing All under Show settings, at the bottom left.",
+   "screen": "preferences",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing the subtitle font counts only after the video is started again.",
+   "screen": "preferences",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The equalizer does nothing until its Enable box is ticked.",
+   "screen": "effects",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Brightness and contrast: Video Effects, Essential, and tick Image adjust first.",
+   "screen": "effects",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Turning a sideways video: Video Effects, Geometry, tick Transform; this changes the view, not the file.",
+   "screen": "effects",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+j shows the codecs, resolution and frame rate of what is playing; ctrl+i its title, artist and tags.",
+   "screen": "media_info",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/modules/gui/qt/menus.cpp",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "If a file does not play, ctrl+m opens Messages with the reason.",
+   "screen": "messages",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://raw.githubusercontent.com/videolan/vlc/3.0.x/modules/gui/qt/menus.cpp",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Edit Bookmarks (ctrl+b): Create marks the current place, Clear removes all marks at once.",
+   "screen": "bookmarks",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In an .m3u8 playlist, a line #EXTVLCOPT:start-time=90 before a file makes VLC start it at second 90.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The same playlist line works with stop-time, and with sub-file= and a full path for subtitles.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Playlist files may hold full Windows paths or web addresses, one a line; use the ending .m3u8 for accents.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: vlc --start-time=90 --stop-time=120 --fullscreen file; times are in seconds.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://wiki.videolan.org/VLC_command-line_help/",
+   "documented": "2026-12-23"
+  }
+ ],
+ "programs": {
+  "play_file": {
+   "args": [
+    "path"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"{path} in VLC\"",
+    "wait for \"VLC\" 10"
+   ],
+   "after": {
+    "app": "vlc",
+    "window": "VLC"
+   },
+   "changes": "none",
+   "note": "path as Echo writes it: Videos\\\\film.mp4. VLC's installer registers the program name, so this works whatever the default player is.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_file_dialog": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "vlc"
+   },
+   "lines": [
+    "press ctrl+o",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter"
+   ],
+   "after": {
+    "app": "vlc",
+    "window": "VLC"
+   },
+   "changes": "none",
+   "note": "For files that open cannot take, such as playlists. path is the full path.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "play_from": {
+   "args": [
+    "path",
+    "seconds",
+    "playlist"
+   ],
+   "needs": {
+    "app": "vlc"
+   },
+   "lines": [
+    "file.write \"{playlist}\" \"#EXTM3U\\n#EXTVLCOPT:start-time={seconds}\\n{path}\"",
+    "press ctrl+o",
+    "press alt+n",
+    "type \"{playlist}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{playlist}",
+    "window": "VLC"
+   },
+   "changes": "file",
+   "note": "path and playlist are full paths; playlist is a new file ending in .m3u8. Check with the time in the window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "play_part": {
+   "args": [
+    "path",
+    "from_second",
+    "to_second",
+    "playlist"
+   ],
+   "needs": {
+    "app": "vlc"
+   },
+   "lines": [
+    "file.write \"{playlist}\" \"#EXTM3U\\n#EXTVLCOPT:start-time={from_second}\\n#EXTVLCOPT:stop-time={to_second}\\n{path}\"",
+    "press ctrl+o",
+    "press alt+n",
+    "type \"{playlist}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{playlist}",
+    "window": "VLC"
+   },
+   "changes": "file",
+   "note": "Plays only that part; the file itself is not cut.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "play_with_subtitles": {
+   "args": [
+    "path",
+    "subtitles",
+    "playlist"
+   ],
+   "needs": {
+    "app": "vlc"
+   },
+   "lines": [
+    "file.write \"{playlist}\" \"#EXTM3U\\n#EXTVLCOPT:sub-file={subtitles}\\n{path}\"",
+    "press ctrl+o",
+    "press alt+n",
+    "type \"{playlist}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{playlist}",
+    "window": "VLC"
+   },
+   "changes": "file",
+   "note": "All three are full paths. Not needed when the subtitle file has the video's name and lies beside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "play_list_of_files": {
+   "args": [
+    "files",
+    "playlist"
+   ],
+   "needs": {
+    "app": "vlc"
+   },
+   "lines": [
+    "file.write \"{playlist}\" \"#EXTM3U\\n{files}\"",
+    "press ctrl+o",
+    "press alt+n",
+    "type \"{playlist}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{playlist}",
+    "window": "VLC"
+   },
+   "changes": "file",
+   "note": "files: full paths, one a line, in the order wanted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "play_web_address": {
+   "args": [
+    "address",
+    "playlist"
+   ],
+   "needs": {
+    "app": "vlc"
+   },
+   "lines": [
+    "file.write \"{playlist}\" \"#EXTM3U\\n{address}\"",
+    "press ctrl+o",
+    "press alt+n",
+    "type \"{playlist}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{playlist}",
+    "window": "VLC"
+   },
+   "changes": "file",
+   "note": "A direct media address or radio stream, not a normal web page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_convert_dialog": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "vlc"
+   },
+   "lines": [
+    "press ctrl+r",
+    "wait for \"Open Media\" 5",
+    "click @\"Add...\"",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "click @\"Convert / Save\""
+   ],
+   "after": {
+    "screen": "convert"
+   },
+   "changes": "none",
+   "note": "Next: choose the profile, then the program convert_to.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "convert_to": {
+   "args": [
+    "destination"
+   ],
+   "needs": {
+    "screen": "convert"
+   },
+   "lines": [
+    "click @\"Browse\"",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{destination}\"",
+    "press enter",
+    "click @\"Start\""
+   ],
+   "after": {
+    "file": "{destination}"
+   },
+   "changes": "file",
+   "note": "destination: a full path that does not exist yet, with the ending of the chosen profile. The file appears at once and grows; converting ends later.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Convert a video or sound file to another format",
+   "needs": "the file; a new name and format",
+   "steps": [
+    {
+     "do": "Look with file.list that the wanted output name does not exist yet",
+     "check": "the name is not in the list"
+    },
+    {
+     "do": "Open Convert / Save (ctrl+r), press Add... and give the file",
+     "check": "the file stands in the list"
+    },
+    {
+     "do": "Press Convert / Save at the bottom",
+     "check": "the window is now called Convert"
+    },
+    {
+     "do": "Choose the profile whose ending in brackets is the wanted format",
+     "check": "the profile list shows it"
+    },
+    {
+     "do": "Press Browse and give the full path of the new file with that ending",
+     "check": "the path stands in Destination file"
+    },
+    {
+     "do": "Press Start",
+     "check": "the main window shows the job with a moving time bar"
+    },
+    {
+     "do": "Wait until the bar has stopped, then look at the new file with file.list",
+     "check": "it is there and its size no longer grows"
+    }
+   ],
+   "usual_mistake": "Typing into Destination file: it is read-only. And calling it done while the file is still growing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Get only the sound of a video as MP3",
+   "needs": "the video; a new name ending in .mp3",
+   "steps": [
+    {
+     "do": "Open Convert / Save (ctrl+r), press Add... and give the video",
+     "check": "the video stands in the list"
+    },
+    {
+     "do": "Press Convert / Save",
+     "check": "the window is called Convert"
+    },
+    {
+     "do": "Choose the profile Audio - MP3",
+     "check": "it shows in the profile list"
+    },
+    {
+     "do": "Press Browse, give the new path ending in .mp3, then Start",
+     "check": "the time bar in the main window moves"
+    },
+    {
+     "do": "Wait and look at the file",
+     "check": "it exists and stays the same size"
+    }
+   ],
+   "usual_mistake": "Leaving the video profile and only writing .mp3 as the ending: the content would still be video.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Show the user one scene of a film",
+   "needs": "the file and the time",
+   "steps": [
+    {
+     "do": "Turn the time into seconds (1:12:30 is 4350)",
+     "check": "the number is right"
+    },
+    {
+     "do": "Write a new .m3u8 file with #EXTM3U, a line #EXTVLCOPT:start-time= with the seconds, then the full path",
+     "check": "file.read shows three lines"
+    },
+    {
+     "do": "Open that playlist in VLC with ctrl+o",
+     "check": "the title is the film"
+    },
+    {
+     "do": "Look at the time at the left of the time bar",
+     "check": "it is at or just after the wanted time"
+    },
+    {
+     "do": "Pause with space if the user wants to look at it",
+     "check": "the picture stands still"
+    }
+   ],
+   "usual_mistake": "Dragging the time bar with the mouse: it is far too coarse for an exact time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take a picture of a certain moment",
+   "needs": "the video plays in VLC",
+   "steps": [
+    {
+     "do": "Go near the moment (ctrl+t or the jump keys) and pause with space",
+     "check": "the picture stands still"
+    },
+    {
+     "do": "Press e until the exact frame shows",
+     "check": "the wanted picture is on screen"
+    },
+    {
+     "do": "Press shift+s",
+     "check": "a small preview or the path shows on the video for a moment"
+    },
+    {
+     "do": "Look in Pictures for the newest file whose name starts with vlcsnap",
+     "check": "it is there"
+    }
+   ],
+   "usual_mistake": "A normal screenshot instead: it also has the buttons and is not in the video's own size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Repair subtitles that are too early or too late",
+   "needs": "a video with subtitles runs",
+   "steps": [
+    {
+     "do": "Watch one spoken line and see whether the text comes before or after it",
+     "check": "you know the direction"
+    },
+    {
+     "do": "Text too early: press h; text too late: press g",
+     "check": "the video shows the new delay in ms"
+    },
+    {
+     "do": "For big differences type the number under Tools, Track Synchronization",
+     "check": "the value stands in the field"
+    },
+    {
+     "do": "Watch another line",
+     "check": "text and voice fit"
+    }
+   ],
+   "usual_mistake": "Using j and k: those shift the sound, not the subtitles.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Repair sound that does not fit the lips",
+   "needs": "a video runs",
+   "steps": [
+    {
+     "do": "Look whether the sound comes before or after the lips",
+     "check": "you know the direction"
+    },
+    {
+     "do": "Sound too early: press k; too late: press j",
+     "check": "the video shows the audio delay in ms"
+    },
+    {
+     "do": "Watch another place in the film",
+     "check": "lips and voice fit"
+    }
+   ],
+   "usual_mistake": "Changing the playback speed: that does not remove a fixed delay.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a playlist from a folder and play it",
+   "needs": "the folder",
+   "steps": [
+    {
+     "do": "List the media files of the folder with file.list",
+     "check": "you have all names in the right order"
+    },
+    {
+     "do": "Write a new .m3u8 file: #EXTM3U, then one full path a line",
+     "check": "file.read shows all of them"
+    },
+    {
+     "do": "Open it in VLC with ctrl+o",
+     "check": "playback starts with the first"
+    },
+    {
+     "do": "Show the playlist with ctrl+l",
+     "check": "all items are listed"
+    }
+   ],
+   "usual_mistake": "Opening the files one after another: each new one starts at once and pushes the other away.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Record a part of a stream or film that is playing",
+   "needs": "it plays now; the user may record it",
+   "steps": [
+    {
+     "do": "Go to just before the wanted part",
+     "check": "the time is right"
+    },
+    {
+     "do": "Press shift+r",
+     "check": "the video shows the word Recording"
+    },
+    {
+     "do": "Wait until the part is over, then press shift+r again",
+     "check": "it shows Recording done"
+    },
+    {
+     "do": "Look in Videos (or Music) for the newest vlc-record- file",
+     "check": "it is there and has a size"
+    }
+   ],
+   "usual_mistake": "Forgetting the second key press: then it goes on recording.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change a VLC setting for good",
+   "needs": "which setting",
+   "steps": [
+    {
+     "do": "Open Preferences with ctrl+p",
+     "check": "the window Simple Preferences is open"
+    },
+    {
+     "do": "Choose the group at the top: Interface, Audio, Video, Subtitles / OSD, Input / Codecs or Hotkeys",
+     "check": "its settings show"
+    },
+    {
+     "do": "If it is not there, choose All at the bottom left and look in the tree",
+     "check": "the setting is found"
+    },
+    {
+     "do": "Change only that setting and press Save",
+     "check": "the window closes without a message"
+    },
+    {
+     "do": "Start the video again and look, or open Preferences again",
+     "check": "the new value is there"
+    }
+   ],
+   "usual_mistake": "Closing with the X or Cancel: nothing is kept. Reset Preferences wipes everything.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "resources": {
+  "gettext": "%ProgramFiles%/VideoLAN/VLC/locale/{lang}/LC_MESSAGES/vlc.mo"
+ }
+}

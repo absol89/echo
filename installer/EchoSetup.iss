@@ -3,7 +3,7 @@
 ; clean uninstaller, and no setup wizard: Echo's welcome tour offers the vision model and the API key.
 
 #define MyAppName "Echo"
-#define MyAppVersion "1.0.4"
+#define MyAppVersion "1.0.5"
 #define MyAppPublisher "Echo"
 #define MyAppExeName "Echo.exe"
 

@@ -1,0 +1,1146 @@
+{
+ "format": 1,
+ "app": "unrealeditor",
+ "name": "Unreal Engine 5 (Unreal Editor)",
+ "seen_version": null,
+ "docs_version": "Epic's Unreal Engine documentation, 5.9 pages, Python API 5.7, read 2026-12-22",
+ "note": "The process is UnrealEditor.exe. Shortcuts are the defaults; they can be changed in Editor Preferences > General > Keyboard Shortcuts. Menu names are for an editor set to English. The editor draws its own controls and gives screen readers their names only when Accessibility.Enable is set, so most targets must be found in the picture.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu Window",
+    "menu Select",
+    "button Content Drawer"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "content_browser": {
+   "kind": "page",
+   "mark": [
+    "button Import",
+    "button Save All",
+    "button Add"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "details": {
+   "kind": "page",
+   "mark": [
+    "text Transform",
+    "text Location",
+    "text Mobility"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "place_actors": {
+   "kind": "page",
+   "mark": [
+    "tab Shapes",
+    "tab Lights",
+    "tab Volumes"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_level": {
+   "kind": "dialog",
+   "mark": [
+    "window New Level",
+    "button Create"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "project_settings": {
+   "kind": "page",
+   "mark": [
+    "text Maps & Modes",
+    "text Packaging"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "plugins": {
+   "kind": "page",
+   "mark": [
+    "window Plugins",
+    "text Scripting"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "render_queue": {
+   "kind": "page",
+   "mark": [
+    "window Movie Render Queue",
+    "button Render (Local)"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "blueprint": {
+   "kind": "page",
+   "mark": [
+    "tab Event Graph",
+    "tab Construction Script",
+    "tab Viewport"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "output_log": {
+   "kind": "page",
+   "mark": [
+    "tab Output Log",
+    "field Cmd"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item New Level"
+   ],
+   "key": "ctrl+n",
+   "to": "new_level",
+   "names": {
+    "en": [
+     "File",
+     "New Level"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Window",
+    "item Place Actors"
+   ],
+   "to": "place_actors",
+   "names": {
+    "en": [
+     "Window",
+     "Place Actors"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Project Settings"
+   ],
+   "to": "project_settings",
+   "names": {
+    "en": [
+     "Edit",
+     "Project Settings"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Plugins"
+   ],
+   "to": "plugins",
+   "names": {
+    "en": [
+     "Edit",
+     "Plugins"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Window",
+    "item Cinematics",
+    "item Movie Render Queue"
+   ],
+   "to": "render_queue",
+   "names": {
+    "en": [
+     "Window",
+     "Cinematics",
+     "Movie Render Queue"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Window",
+    "item Output Log"
+   ],
+   "to": "output_log",
+   "names": {
+    "en": [
+     "Window",
+     "Output Log"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Content Drawer"
+   ],
+   "key": "ctrl+space",
+   "to": "content_browser",
+   "names": {
+    "en": [
+     "Content Drawer"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "A project is a folder with a .uproject file; the levels, meshes and materials in it are .uasset or .umap files under Content.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Everything placed in a level is an actor; it is listed in the Outliner, and its settings are in the Details panel once it is selected.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Details panel shows only what is selected: click the actor in the viewport or its name in the Outliner first.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file in the Content Browser is an asset, the thing in the level is a copy that uses it: changing the asset changes all of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+space opens the Content Drawer. It closes again as soon as you click elsewhere; Dock in Layout keeps it open.",
+   "screen": "content_browser",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+s saves the current level only. New or changed assets have an asterisk on their icon until Save All in the Content Browser.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Never move, copy or delete .uasset files in File Explorer: references break. Do it in the Content Browser.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Import needs a real folder selected in the Content Browser; at the top level (All) the Add and Import buttons do nothing.",
+   "screen": "content_browser",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files can also be dragged from File Explorer into an open Content Browser folder; the import options window opens then.",
+   "screen": "content_browser",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After import the original file is not used any more; Unreal has made its own .uasset copy in the project.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools in the level viewport: q select, w move, e rotate, r scale; space switches between the last three.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The number fields for Location, Rotation and Scale in the Details panel are more exact than dragging the arrows.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Units are centimetres: a value of 100 is one metre. Z is up.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With several actors selected, a number typed in Details is set for all of them, so they can end up on top of each other.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f moves the view to the selected actor: the quickest way to find something that was placed out of sight.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The end key drops the selected actor onto the surface below it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Holding the right mouse button in the viewport and pressing w, a, s, d, e or q flies around; without the button those keys pick tools.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt while dragging a move arrow makes a copy; ctrl+w copies the selected actor in place, exactly on top of the original.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "h hides the selected actor, ctrl+h shows all hidden ones again.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "g switches Game Mode: icons and helper lines disappear from the viewport. If all icons are gone, press g again.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f11 makes the viewport full screen and back; if the panels have vanished, press f11.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A viewport that no longer updates effects may have realtime switched off: ctrl+r turns it on.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Moves that jump in steps come from grid snapping; the grid icons in the viewport toolbar turn it off or change the step.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+g groups the selected actors; a group is then selected and moved as one.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Outliner search, a minus excludes (-Sky) and a plus demands the exact word (+Sky).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging one actor onto another in the Outliner attaches it: it moves along with the other from then on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+e with a mesh actor selected selects all actors that use the same mesh.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Play starts the game at the Player Start in the viewport; click in it to control the game, shift+f1 frees the mouse, escape stops.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While the game runs, changes to actors are thrown away when it stops, unless Keep Simulation Changes (k) was used on the actor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+s simulates: physics runs without a player, and the camera stays free.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An actor with Mobility Static cannot move in the game; set it to Movable in Details for moving or physics.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Simulate Physics in Details cannot be switched on when the mesh has no collision; add one in the Static Mesh Editor first.",
+   "screen": "details",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A mesh without collision can be walked through. Double-click the asset and use the Collision menu to add a simple shape.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Adding another simple collision does not replace the old one; use Remove Collision first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Materials are built from nodes; a change is not visible in the level until Apply, and not kept until Save.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Use a Material Instance for colour variants: it has only the values that are parameters in its parent, and needs no compile wait.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a Material Instance a value stays grey until the box in front of it is ticked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Material graph hold s and click for a number parameter, hold v and click for a colour parameter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Blueprints: f7 compiles, ctrl+s saves. A change has no effect in the game before it is compiled.",
+   "screen": "blueprint",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click on an empty place of a graph and enter a name to add a node; with a component selected, its events are offered as well.",
+   "screen": "blueprint",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging from a pin to an empty place lists only the nodes that fit that pin: safer than the full list.",
+   "screen": "blueprint",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a graph, home shows the selected nodes or all, c puts a comment box around the selection, f9 sets a breakpoint.",
+   "screen": "blueprint",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing one actor in the level affects only that one; changing its Blueprint class affects every copy.",
+   "screen": "blueprint",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Renaming or moving an asset leaves a redirector at the old place; right-click it > Fixup to clean up.",
+   "screen": "content_browser",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting an asset that is in use shows what uses it. Replace References is safe, Force Delete can break the project.",
+   "screen": "content_browser",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To take assets to another project: right-click > Asset Actions > Migrate, and choose the Content folder of the other project.",
+   "screen": "content_browser",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Asset Actions > Export writes an asset in a normal format for other programs; copying the .uasset does not.",
+   "screen": "content_browser",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An asset path starts with /Game/, which is the Content folder: Content/Props/Door is /Game/Props/Door.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A packaged game starts with Game Default Map (Project Settings > Maps & Modes); without it the screen stays black.",
+   "screen": "project_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Assets that no level or code uses are left out of a packaged game.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Package with Development for tests and Shipping for players; Shipping has no console, so the game needs its own way to quit.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When packaging or a script fails, the reason is in Window > Output Log and Window > Message Log.",
+   "screen": "output_log",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Film rendering uses Movie Render Queue; it needs the Movie Render Pipeline plugin and a Level Sequence with a camera.",
+   "screen": "render_queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Open a Level Sequence only when its level is open, or its tracks have nothing to act on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Screenshots of the game are saved in the project folder under Saved/Screenshots; the console command HighResShot 2 doubles the size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The backtick key opens the console line; its position differs on non-US keyboards. The same line is in the Output Log.",
+   "screen": "output_log",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python needs the Python Editor Script Plugin (Edit > Plugins, then restart), and it works only in the editor, not in the game.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Execute Python Script runs a .py file in the open editor; print goes to the Output Log.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without the window: UnrealEditor-Cmd.exe \"X.uproject\" -run=pythonscript -script=\"C:/new.py\". It loads no level by itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With the editor loaded first: UnrealEditor-Cmd.exe \"X.uproject\" -ExecutePythonScript=\"C:/new.py\"; it closes when the script ends.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python import: unreal.AssetImportTask with filename, destination_path and automated=True, given to import_asset_tasks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python, place an actor: unreal.get_editor_subsystem(unreal.EditorActorSubsystem).spawn_actor_from_object(asset, location).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python does not save by itself: unreal.EditorAssetLibrary.save_asset('/Game/...') writes the asset.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Packaging without clicks: Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -project=X.uproject -clientconfig=Development.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Render from the command line: UnrealEditor-Cmd.exe X.uproject Map -game -LevelSequence=... -MoviePipelineConfig=...",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the launcher's or Project Browser's menu, Delete removes a project for good, not into the Recycle Bin.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_new_level_window": {
+   "args": [],
+   "needs": {
+    "app": "unrealeditor"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait for \"New Level\" 5"
+   ],
+   "after": {
+    "screen": "new_level"
+   },
+   "changes": "none",
+   "note": "If the current level has changes, a question about saving can come first; the user answers it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_open_level_window": {
+   "args": [],
+   "needs": {
+    "app": "unrealeditor"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait for \"Open Level\" 5"
+   ],
+   "after": {
+    "window": "Open Level"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_project_settings": {
+   "args": [],
+   "needs": {
+    "app": "unrealeditor"
+   },
+   "lines": [
+    "click @\"Edit\"",
+    "click @\"Project Settings\"",
+    "wait for \"Project Settings\" 10"
+   ],
+   "after": {
+    "see": [
+     "Maps & Modes",
+     "Packaging"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_plugins": {
+   "args": [],
+   "needs": {
+    "app": "unrealeditor"
+   },
+   "lines": [
+    "click @\"Edit\"",
+    "click @\"Plugins\"",
+    "wait for \"Plugins\" 10"
+   ],
+   "after": {
+    "window": "Plugins"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_output_log": {
+   "args": [],
+   "needs": {
+    "app": "unrealeditor"
+   },
+   "lines": [
+    "click @\"Window\"",
+    "click @\"Output Log\"",
+    "wait for \"Output Log\" 5"
+   ],
+   "after": {
+    "see": "Output Log"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_place_actors": {
+   "args": [],
+   "needs": {
+    "app": "unrealeditor"
+   },
+   "lines": [
+    "click @\"Window\"",
+    "click @\"Place Actors\"",
+    "wait for \"Shapes\" 5"
+   ],
+   "after": {
+    "see": [
+     "Shapes",
+     "Lights"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_render_queue": {
+   "args": [],
+   "needs": {
+    "app": "unrealeditor"
+   },
+   "lines": [
+    "click @\"Window\"",
+    "click @\"Cinematics\"",
+    "click @\"Movie Render Queue\"",
+    "wait for \"Movie Render Queue\" 10"
+   ],
+   "after": {
+    "window": "Movie Render Queue"
+   },
+   "changes": "none",
+   "note": "Missing in the menu: the Movie Render Pipeline plugin is off.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Bring models or pictures into a project",
+   "needs": "an open project and the files",
+   "steps": [
+    {
+     "do": "Open the Content Drawer and select or create a folder under Content",
+     "check": "the folder is highlighted, not All"
+    },
+    {
+     "do": "Press Import, or right-click in the folder > Import",
+     "check": "a file window opens"
+    },
+    {
+     "do": "Enter the full path of the file and open it",
+     "check": "an import options window for that file type"
+    },
+    {
+     "do": "Keep the defaults if nothing special is wanted, press Import or Import All",
+     "check": "new icons in the folder"
+    },
+    {
+     "do": "Double-click the mesh to look at it",
+     "check": "shape, size and material are right"
+    },
+    {
+     "do": "Press Save All in the Content Browser",
+     "check": "the asterisks on the icons are gone"
+    }
+   ],
+   "usual_mistake": "Copying the files into the Content folder with File Explorer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Build a small level from nothing",
+   "needs": "an open project",
+   "steps": [
+    {
+     "do": "File > New Level > Basic, Create",
+     "check": "a floor and a sky are there"
+    },
+    {
+     "do": "Window > Place Actors, tab Shapes: drag a shape into the viewport",
+     "check": "it is listed in the Outliner"
+    },
+    {
+     "do": "Set Location and Scale in Details; end drops it on the floor",
+     "check": "it stands on the floor"
+    },
+    {
+     "do": "Copy it with ctrl+w and change Location of the copy",
+     "check": "two actors side by side"
+    },
+    {
+     "do": "Tab Basic: place a Player Start above the floor",
+     "check": "it is in the Outliner"
+    },
+    {
+     "do": "ctrl+s, give a new name in a folder under Content",
+     "check": "the level's name is on the tab"
+    },
+    {
+     "do": "Play, look around, escape",
+     "check": "the game starts at the Player Start"
+    }
+   ],
+   "usual_mistake": "Copying in place and thinking nothing happened: the copy lies exactly on the original.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give an object another material",
+   "needs": "a mesh actor in the level",
+   "steps": [
+    {
+     "do": "Click the actor in the Outliner",
+     "check": "its name stands at the top of Details"
+    },
+    {
+     "do": "Details > Materials: open the list beside Element 0",
+     "check": "a list with a search field"
+    },
+    {
+     "do": "Enter part of the material's name and pick it",
+     "check": "the object looks different"
+    },
+    {
+     "do": "If it has more elements, repeat for each",
+     "check": "all parts are right"
+    },
+    {
+     "do": "ctrl+s",
+     "check": "the level has no asterisk"
+    }
+   ],
+   "usual_mistake": "Changing the material asset itself, which changes every object that uses it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a material with a colour that can be changed later",
+   "needs": "an open project",
+   "steps": [
+    {
+     "do": "Content Browser: Add > Material, name it, double-click",
+     "check": "the Material Editor opens"
+    },
+    {
+     "do": "Hold v and click in the graph; name the node BaseColor",
+     "check": "a colour node"
+    },
+    {
+     "do": "Drag from its output to Base Color of the main node",
+     "check": "a line connects them"
+    },
+    {
+     "do": "Hold s and click for Roughness, connect it in the same way",
+     "check": "two lines"
+    },
+    {
+     "do": "Apply, then Save",
+     "check": "the preview ball shows the colour"
+    },
+    {
+     "do": "Right-click the material > Create Material Instance, open it",
+     "check": "the Material Instance Editor"
+    },
+    {
+     "do": "Tick the box beside BaseColor and set the colour; save",
+     "check": "the preview changes"
+    },
+    {
+     "do": "Put the instance on the object (Details > Materials)",
+     "check": "the object has the colour"
+    }
+   ],
+   "usual_mistake": "Forgetting the tick in the instance: the field stays grey.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Let an object fall and roll",
+   "needs": "a mesh actor",
+   "steps": [
+    {
+     "do": "Double-click the mesh asset, open the Collision menu",
+     "check": "the menu lists simple shapes"
+    },
+    {
+     "do": "Without collision: add Box or Sphere Simplified Collision, save",
+     "check": "an outline is around the mesh"
+    },
+    {
+     "do": "Select the actor in the level, Mobility: Movable",
+     "check": "Movable is highlighted"
+    },
+    {
+     "do": "Details > Physics: Simulate Physics on",
+     "check": "the box is ticked"
+    },
+    {
+     "do": "Move the actor up, then alt+s",
+     "check": "it falls; escape stops"
+    }
+   ],
+   "usual_mistake": "Simulate Physics is greyed out because the mesh has no collision.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Let something happen when the player walks into an area",
+   "needs": "an actor in the level",
+   "steps": [
+    {
+     "do": "Select it; Details > Add Component > Box Collision, scale it to the area",
+     "check": "an outline shows the area"
+    },
+    {
+     "do": "Details: Blueprint/Add Script, choose a folder, create",
+     "check": "the Blueprint Editor opens"
+    },
+    {
+     "do": "Tab Event Graph; select the Box component",
+     "check": "it is highlighted in Components"
+    },
+    {
+     "do": "Right-click in the graph > Add Event for Box > Collision > On Component Begin Overlap",
+     "check": "a red event node"
+    },
+    {
+     "do": "Drag from its white arrow to an empty place and add the action",
+     "check": "a line connects both nodes"
+    },
+    {
+     "do": "Compile (f7), then ctrl+s",
+     "check": "no error mark at Compile"
+    },
+    {
+     "do": "Play and walk into the area",
+     "check": "the action happens"
+    }
+   ],
+   "usual_mistake": "Not checking who touched the box: the event also fires for other objects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a Windows build that others can start",
+   "needs": "a project that runs with Play",
+   "steps": [
+    {
+     "do": "Project Settings > Maps & Modes: set Game Default Map",
+     "check": "the level's name is in the field"
+    },
+    {
+     "do": "Save everything (Save All)",
+     "check": "no asterisks"
+    },
+    {
+     "do": "Main toolbar: Platforms > Windows; choose Shipping, or Development for a test",
+     "check": "the configuration is marked"
+    },
+    {
+     "do": "Platforms > Windows > Package Project, choose a new empty folder",
+     "check": "a message at the bottom right says it is packaging"
+    },
+    {
+     "do": "Wait; open the Output Log from that message if it fails",
+     "check": "a message that packaging is complete"
+    },
+    {
+     "do": "Start the .exe in the folder",
+     "check": "the game opens with the right level"
+    }
+   ],
+   "usual_mistake": "No Game Default Map: the finished game shows only black.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Render a cutscene as pictures",
+   "needs": "a level with a Level Sequence",
+   "steps": [
+    {
+     "do": "Edit > Plugins: Movie Render Pipeline on; restart if asked",
+     "check": "Window > Cinematics has Movie Render Queue"
+    },
+    {
+     "do": "Save the level and the sequence",
+     "check": "no asterisks"
+    },
+    {
+     "do": "Window > Cinematics > Movie Render Queue, + Render, choose the sequence",
+     "check": "one line in the list"
+    },
+    {
+     "do": "Click its config name; keep one picture format such as .png or .exr",
+     "check": "the format is in the list on the left"
+    },
+    {
+     "do": "Output: directory (a new folder) and resolution",
+     "check": "the fields are right; accept"
+    },
+    {
+     "do": "Render (Local)",
+     "check": "a preview window counts frames"
+    },
+    {
+     "do": "Look in the folder",
+     "check": "numbered pictures up to the last frame"
+    }
+   ],
+   "usual_mistake": "Expecting a finished film: the result is a picture series that a video program puts together.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a short camera flight",
+   "needs": "an open level",
+   "steps": [
+    {
+     "do": "Cinematics button > Add Level Sequence, give it a name",
+     "check": "the Sequencer tab opens"
+    },
+    {
+     "do": "Press Create Camera in the toolbar of Sequencer",
+     "check": "a camera track and camera cuts"
+    },
+    {
+     "do": "Go to the first frame, place the camera, set a key for its Transform",
+     "check": "a key mark in the track"
+    },
+    {
+     "do": "Go to the last frame, place the camera elsewhere, set another key",
+     "check": "a second mark"
+    },
+    {
+     "do": "Play in Sequencer",
+     "check": "the picture moves from one place to the other"
+    },
+    {
+     "do": "Save the sequence and the level",
+     "check": "no asterisks"
+    }
+   ],
+   "usual_mistake": "Moving the camera without setting a key: it jumps back as soon as the time changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take assets into another project",
+   "needs": "both projects are on this PC",
+   "steps": [
+    {
+     "do": "Save everything in the source project",
+     "check": "no asterisks"
+    },
+    {
+     "do": "Select the assets, right-click > Asset Actions > Migrate",
+     "check": "a list of all files that belong to them"
+    },
+    {
+     "do": "Leave the list as it is, OK",
+     "check": "a folder window opens"
+    },
+    {
+     "do": "Choose the Content folder of the other project",
+     "check": "a message that they were migrated"
+    },
+    {
+     "do": "If a file with that name exists, let the user decide",
+     "check": "nothing was replaced by surprise"
+    },
+    {
+     "do": "Open the other project and look at the assets",
+     "check": "they show their textures"
+    }
+   ],
+   "usual_mistake": "Choosing the project folder instead of its Content folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Do the same thing to many assets with a script",
+   "needs": "Python plugin on, a saved project",
+   "steps": [
+    {
+     "do": "Write the .py file with file.write in a normal folder",
+     "check": "the file exists"
+    },
+    {
+     "do": "First version: only print what would be changed",
+     "check": "no change yet"
+    },
+    {
+     "do": "File > Execute Python Script, choose it",
+     "check": "the list is in the Output Log"
+    },
+    {
+     "do": "Check the list, then write the version that changes and saves",
+     "check": "the script names each asset it saves"
+    },
+    {
+     "do": "Run it and read the Output Log",
+     "check": "no red lines"
+    },
+    {
+     "do": "Open one or two of the assets",
+     "check": "the change is there"
+    }
+   ],
+   "usual_mistake": "Trusting that Python saved the assets: without a save call they only have an asterisk.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why the game behaves wrongly",
+   "needs": "a Blueprint with the fault",
+   "steps": [
+    {
+     "do": "Compile the Blueprint (f7) and read the messages below",
+     "check": "errors name the node"
+    },
+    {
+     "do": "Select the first node of the action and press f9",
+     "check": "a red dot is on it"
+    },
+    {
+     "do": "Play and do what goes wrong",
+     "check": "the game stops at that node, or never gets there"
+    },
+    {
+     "do": "Never there: the event before it does not fire",
+     "check": "the missing link is found"
+    },
+    {
+     "do": "Fix, compile, play again",
+     "check": "it works"
+    },
+    {
+     "do": "Remove the breakpoints (ctrl+shift+f9)",
+     "check": "no red dots"
+    }
+   ],
+   "usual_mistake": "Changing values in the level copy and not in the Blueprint class.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

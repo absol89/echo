@@ -1,0 +1,562 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "clipchamp",
+ "name": "Microsoft Clipchamp",
+ "seen_version": null,
+ "docs_version": "Microsoft support pages for Clipchamp for personal accounts (read December 2026)",
+ "note": "Written for the version for personal accounts; the one for work and school has fewer functions and other plans. Clipchamp changes without version numbers. Keys that start with alt work only after Tab was pressed once.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button Export",
+    "item My media",
+    "item Content library",
+    "item Record & create"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "home": {
+   "kind": "page",
+   "mark": [
+    "button Create a new video",
+    "button Create a video with AI"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "page",
+   "mark": [
+    "item 1080p",
+    "item 720p",
+    "item 480p"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "home",
+   "how": [
+    "button Create a new video"
+   ],
+   "to": "main",
+   "names": {
+    "en": [
+     "Create a new video"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Export"
+   ],
+   "to": "export",
+   "names": {
+    "en": [
+     "Export"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Clipchamp keeps the work by itself while editing: there is no saving, and a video is opened again from the home page.",
+   "screen": "home",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The finished file is made only with Export at the top right; choosing the quality starts it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export makes an MP4 with 30 frames per second; other frame rates cannot be chosen.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "480p, 720p and 1080p are free; 4K and premium stock material need a paid plan. Ask before choosing them, never subscribe.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only the sound can be exported as .m4a, and videos up to 15 seconds as a GIF.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keep the original files in their place: Clipchamp works with them on this PC and asks for them again when they are missing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Content backup stores the media online so that a video opens on another PC; it uploads the user's files, so ask first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Import media brings files to My media; they are in the video only after they were put on the timeline with + or by dragging.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Click the clip on the timeline first: the panel at the right shows tools only for the selected clip.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The property panel at the right has fades, filters, effects, colours, speed and audio for the selected clip.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "s splits the selected clip at the seeker, the white line on the timeline.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "delete or backspace removes the selected clip.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To trim, drag the green bars at the ends of a clip; with keys hold z or c with left and right for the start or the end.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+z undoes and ctrl+y redoes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Space plays and stops; escape takes the selection away.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "left and right move the seeker, with shift in larger steps; ctrl+left and ctrl+right go to the start and end.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+equal and ctrl+minus zoom the timeline, ctrl+0 fits everything in view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+g groups the selected items, ctrl+shift+g takes the group apart; ctrl+d makes a copy of an item.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+slash shows the list of all shortcuts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After Tab: alt+1 side bar menu, alt+3 timeline, alt+4 picture; alt+2 and alt+5 differ between Microsoft's pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After Tab: alt+i goes to Import media, alt+e to Export, alt+r to the picture shape, alt+n to the name of the video.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a panel is gone, ctrl+alt+2 brings the side bar back and ctrl+alt+3 the timeline.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The size button above the picture sets the shape: 16:9, 9:16, 1:1, 4:3, 4:5, 2:3 or 21:9.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The first clip can change the shape by itself: look at the size button after adding it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For the same video in another shape make a copy on the home page and change the copy.",
+   "screen": "home",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Black bars mean that clip and video have different shapes: crop or fill the clip, or choose another shape.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Titles are in the Text tab at the left; drag one to the timeline above the video, then change the words.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Volume is in the Audio tab of the property panel, from 0 to 200 %; new clips have 100 %.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The speaker symbol on the clip mutes it; a cross beside it means that the clip is silent in the export too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Detach audio (Audio tab) makes the sound a clip of its own; a copy of the sound is also put in the downloads folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Speed is in the Speed tab, from 0.1x to 16x; built-in sound changes with it, detached sound does not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Noise suppression is in the Audio tab for sound clips only: detach the audio of a video first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Auto captions: Captions tab, turn on, choose the language, Transcribe media. One language for each video.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For auto captions the sound is sent to a Microsoft cloud service: ask the user first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing words in the transcript changes the captions; Download captions saves an .srt file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Screen recording is under Record & create; Windows asks for the camera and microphone the first time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For the computer's sound in a screen recording switch on Also share system audio in the choice of screen or tab; it is not always offered.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click a video in File Explorer and choose edit with Clipchamp: it opens with the clip already on the timeline.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_clipchamp": {
+   "does": "Starts Clipchamp and waits for the home page",
+   "args": [],
+   "lines": [
+    "open \"Clipchamp\"",
+    "wait for \"Create a new video\" 30"
+   ],
+   "after": {
+    "screen": "home"
+   },
+   "changes": "none",
+   "note": "Fails when the user is not signed in: the user signs in, never Echo.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_new_video": {
+   "does": "Starts an empty video from the home page",
+   "args": [],
+   "needs": {
+    "screen": "home"
+   },
+   "lines": [
+    "click @\"Create a new video\"",
+    "wait for \"Export\" 30"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "import_media": {
+   "does": "Brings one file into My media. path is the full path, name the file name",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Import media\"",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"{name}\" 30"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_export_choice": {
+   "does": "Shows the export qualities without choosing one",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Export\"",
+    "wait for \"1080p\" 10"
+   ],
+   "after": {
+    "screen": "export"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_1080p": {
+   "does": "Exports the video in 1080p; the file goes to the downloads folder or the one asked for",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Export\"",
+    "wait for \"1080p\" 10",
+    "click @\"1080p\"",
+    "wait 5"
+   ],
+   "after": {
+    "gone": "480p"
+   },
+   "changes": "file",
+   "note": "The check only sees that the export has begun: wait until it says it is finished and look for the file. The place of the file is not in the source.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_shortcuts": {
+   "does": "Shows the list of all shortcuts",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+slash",
+    "wait 1"
+   ],
+   "after": {
+    "see_any": [
+     "Keyboard shortcuts",
+     "Shortcuts"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a simple video from clips",
+   "needs": "The files and their order",
+   "steps": [
+    {
+     "do": "Start a new video",
+     "check": "An empty timeline shows"
+    },
+    {
+     "do": "Bring the files in with Import media",
+     "check": "They show in My media"
+    },
+    {
+     "do": "Put them on the timeline in order with +",
+     "check": "They stand one after the other"
+    },
+    {
+     "do": "Choose the shape at the size button",
+     "check": "The picture has the right shape"
+    },
+    {
+     "do": "Split with s where a part should go and delete it",
+     "check": "The part is gone"
+    },
+    {
+     "do": "Close gaps by moving the later clip up",
+     "check": "No empty space is left"
+    },
+    {
+     "do": "Play it once",
+     "check": "Order and cuts are right"
+    },
+    {
+     "do": "Export in 1080p",
+     "check": "The file is finished and can be opened"
+    }
+   ],
+   "usual_mistake": "Closing the window during the export.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add captions",
+   "needs": "A video with speech and the user's yes to the cloud service",
+   "steps": [
+    {
+     "do": "Open the Captions tab in the panel at the right",
+     "check": "The switch for auto captions shows"
+    },
+    {
+     "do": "Turn it on and choose the spoken language",
+     "check": "The choice shows"
+    },
+    {
+     "do": "Press Transcribe media and wait",
+     "check": "A transcript with times shows"
+    },
+    {
+     "do": "Read it and correct wrong words",
+     "check": "The words match the speech"
+    },
+    {
+     "do": "Click the captions in the picture and set font and size",
+     "check": "They can be read"
+    },
+    {
+     "do": "Export, and save the .srt too if it is wanted",
+     "check": "The captions are in the picture"
+    }
+   ],
+   "usual_mistake": "Choosing the wrong language, which gives nonsense.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take noise out of a video's sound",
+   "needs": "A video with steady noise",
+   "steps": [
+    {
+     "do": "Click the video on the timeline",
+     "check": "The panel at the right belongs to it"
+    },
+    {
+     "do": "In the Audio tab press Detach audio",
+     "check": "A sound clip shows below"
+    },
+    {
+     "do": "Click the sound clip",
+     "check": "It is highlighted"
+    },
+    {
+     "do": "In the Audio tab turn on Noise suppression and wait",
+     "check": "The switch is on"
+    },
+    {
+     "do": "Listen",
+     "check": "The noise is lower and the voice clear"
+    }
+   ],
+   "usual_mistake": "Looking for the switch while the video is selected.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a vertical version",
+   "needs": "A finished horizontal video",
+   "steps": [
+    {
+     "do": "On the home page make a copy of the video",
+     "check": "The copy is listed"
+    },
+    {
+     "do": "Open the copy and choose 9:16 at the size button",
+     "check": "The picture is tall"
+    },
+    {
+     "do": "Click each clip and use crop or fill",
+     "check": "No black bars are left"
+    },
+    {
+     "do": "Move the picture so that the subject is inside",
+     "check": "The subject can be seen"
+    },
+    {
+     "do": "Put titles back inside the picture",
+     "check": "All words can be read"
+    },
+    {
+     "do": "Export",
+     "check": "The new file is vertical"
+    }
+   ],
+   "usual_mistake": "Changing the shape of the original.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put music under speech",
+   "needs": "A music file the user may use",
+   "steps": [
+    {
+     "do": "Import the music and put it on the timeline",
+     "check": "It is on a track of its own"
+    },
+    {
+     "do": "Shorten its end to the end of the video",
+     "check": "Both end together"
+    },
+    {
+     "do": "With the music selected set the volume to about 20 %",
+     "check": "The number shows"
+    },
+    {
+     "do": "Add a fade out",
+     "check": "The setting shows"
+    },
+    {
+     "do": "Play a part with speech",
+     "check": "The words can be understood"
+    }
+   ],
+   "usual_mistake": "Changing the volume while the video is selected.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

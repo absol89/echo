@@ -7,7 +7,7 @@ use freefall_client_core::backend::{AxAction, Input};
 use freefall_client_core::fakes::{self, FakeHandles};
 use freefall_client_core::media;
 use freefall_client_core::plan::PlannedEvent;
-use freefall_client_core::privacy::{AxNode, CaptureScope, TargetBinding};
+use freefall_client_core::privacy::{self, AxNode, CaptureScope, TargetBinding, WindowInfo};
 use freefall_client_core::protocol::*;
 use freefall_client_core::safety::{ConfirmPolicy, Decision, UserEvent, UserEventKind};
 use freefall_client_core::transport::{Incoming, MemTransport, Transport, mem_pair};
@@ -122,6 +122,81 @@ fn crop_refusal_and_stale_live_window_do_not_send_input() {
     assert_eq!(result[0]["error"], "stale_target");
 }
 
+/// Echo: the words in the picture (capture.crop with text), asked for the newest frame.
+fn words_read(c: &mut Client<MemTransport>, brain: &mut Brain) -> Value {
+    assert!(c.capture_once().unwrap());
+    brain.expect("media");
+    let seq = brain.expect("media.frame.meta")["seq"].clone();
+    brain.expect("ax.elements"); // one look before
+    brain.say("capture.crop", json!({"query_id": "w", "seq": seq, "rect": [0, 0, 1280, 800], "text": true}));
+    c.pump(T).unwrap();
+    c.pump(Duration::ZERO).unwrap();
+    let answer = brain.expect("capture.crop.result");
+    assert_eq!(answer["query_id"], "w");
+    answer["lines"].clone()
+}
+
+fn seen(word: &str, x: f64, y: f64) -> SeenWord {
+    SeenWord(word.into(), x, y, 60.0, 14.0)
+}
+
+#[test]
+fn words_in_the_picture_are_told_without_password_fields() {
+    let (mut c, mut brain, h) = session(Mode::DryRun, true);
+    *h.words.borrow_mut() = Some(vec![
+        vec![seen("Render", 120.0, 120.0), seen("hunter2", 210.0, 302.0)],
+    ]);
+    let password = AxNode { secure: true, ..button("Password", [200, 300, 200, 20], true) };
+    *h.tree.borrow_mut() = vec![AxNode { children: vec![password], ..button("page", [100, 100, 800, 500], true) }];
+    let lines = words_read(&mut c, &mut brain);
+    assert_eq!(lines, json!([[["Render", 120.0, 120.0, 60.0, 14.0]]]));
+}
+
+#[test]
+fn a_password_field_that_went_away_or_came_meanwhile_still_hides_its_words() {
+    let (mut c, mut brain, h) = session(Mode::DryRun, true);
+    *h.words.borrow_mut() = Some(vec![vec![seen("hunter2", 210.0, 302.0)]]);
+    *h.tree.borrow_mut() = vec![AxNode { secure: true, ..button("", [200, 300, 200, 20], true) }];
+    assert!(c.capture_once().unwrap());
+    brain.expect("media");
+    let seq = brain.expect("media.frame.meta")["seq"].clone();
+    brain.expect("ax.elements"); // one look before
+    h.tree.borrow_mut().clear(); // gone from the tree, still in the picture
+    brain.say("capture.crop", json!({"query_id": "w", "seq": seq, "rect": [0, 0, 1280, 800], "text": true}));
+    c.pump(T).unwrap();
+    c.pump(Duration::ZERO).unwrap();
+    assert_eq!(brain.expect("capture.crop.result")["lines"], json!([]));
+}
+
+#[test]
+fn no_words_when_nobody_knows_where_the_password_fields_are() {
+    let (mut c, mut brain, h) = session(Mode::DryRun, true);
+    *h.words.borrow_mut() = Some(vec![vec![seen("Render", 120.0, 120.0)]]);
+    // a tree that is cut off
+    *h.tree.borrow_mut() = vec![button("row", [0, 0, 5, 5], true); 3000];
+    assert_eq!(words_read(&mut c, &mut brain), Value::Null);
+    // known again: the next look tells them
+    h.tree.borrow_mut().truncate(10);
+    assert_eq!(words_read(&mut c, &mut brain)[0][0][0], "Render");
+    // an older picture is not read
+    brain.say("capture.crop", json!({"query_id": "w", "seq": 0, "rect": [0, 0, 1280, 800], "text": true}));
+    c.pump(T).unwrap();
+    assert_eq!(brain.expect("capture.crop.result").get("lines"), None);
+}
+
+#[test]
+fn a_window_of_another_program_on_top_keeps_its_words() {
+    let other = TargetBinding { pid: 7, start_time: 7 };
+    let win = |owner, rect| WindowInfo { owner, rect, on_screen: true };
+    let windows = [win(other, [100.0, 100.0, 200.0, 200.0]), win(APP, [0.0, 0.0, 1000.0, 1000.0])];
+    let lines = vec![vec![seen("chat", 120.0, 120.0), seen("mine", 500.0, 120.0)]];
+    let told = privacy::words_told(lines.clone(), &[], &windows, APP, [0.0, 0.0, 1000.0, 1000.0], [1000, 1000]);
+    assert_eq!(told, vec![vec![seen("mine", 500.0, 120.0)]]);
+    // the frame is half the size of the screen: windows are in screen points
+    let told = privacy::words_told(lines, &[], &windows, APP, [0.0, 0.0, 2000.0, 2000.0], [1000, 1000]);
+    assert_eq!(told, vec![vec![seen("chat", 120.0, 120.0)]]);
+}
+
 #[test]
 fn frames_say_they_were_captured_after_the_inputs_before_them() {
     // The brain's settle counts a frame captured after a command's `at` as
@@ -205,7 +280,7 @@ fn full_screen_dry_run_plans_and_posts_nothing() {
     assert_eq!(r[0]["observed"]["via"], json!("dry-run"));
     assert_eq!(
         r[0]["observed"]["planned"],
-        json!(["mouse_move 640.5 360.5", "mouse_down left", "mouse_up left"])
+        json!(["mouse_move 640.5 360.5", "sleep 40", "mouse_down left", "sleep 80", "mouse_up left"])
     );
     assert_eq!(r[1]["observed"]["planned"], json!(["unicode 5 chars"]));
     assert_eq!(r[2]["observed"]["via"], json!("noop"));
@@ -418,6 +493,71 @@ fn guide_mode_refuses_every_acting_command_and_posts_nothing() {
     assert_eq!(r[6]["observed"]["via"], json!("noop"), "say is not input");
     assert!(h.posted.borrow().is_empty(), "nothing posted in guide");
     assert!(h.acted.borrow().is_empty(), "no accessibility action in guide");
+}
+
+/// Issue #4: Calculator opened on the second monitor, and the frames went on showing the first.
+#[test]
+fn the_frames_show_the_monitor_the_window_in_front_is_on() {
+    use freefall_client_core::backend::{Capture, Frame};
+    use freefall_client_core::privacy::{CapturePlan, WindowInfo};
+    use std::{cell::{Cell, RefCell}, rc::Rc};
+
+    struct Screens {
+        inner: fakes::FakeCapture,
+        front: Rc<Cell<Option<[f64; 4]>>>,
+        ids: Rc<RefCell<Vec<u32>>>,
+    }
+
+    impl Capture for Screens {
+        fn displays(&self) -> Vec<DisplayInfo> {
+            let origins = [[0.0, 0.0], [1280.0, 0.0], [-1280.0, -200.0]];
+            let screen = |id: &u32| DisplayInfo { id: *id, origin: origins[*id as usize - 1], ..self.inner.display.clone() };
+            self.ids.borrow().iter().map(screen).collect()
+        }
+        fn display_bounds(&self, display: u32) -> Option<[f64; 4]> {
+            let d = self.displays().into_iter().find(|d| d.id == display)?;
+            Some([d.origin[0], d.origin[1], d.width_pt, d.height_pt])
+        }
+        fn front_rect(&self) -> Option<[f64; 4]> {
+            self.front.get()
+        }
+        fn windows(&self) -> Vec<WindowInfo> {
+            Vec::new()
+        }
+        fn grab(&mut self, display: u32, plan: &CapturePlan) -> Result<Frame, String> {
+            self.inner.grab(display, plan)
+        }
+    }
+
+    let (client_end, brain_end) = mem_pair();
+    let mut brain = Brain(brain_end);
+    brain.say("session.created", json!({"session": "s_1", "brain": "test"}));
+    let (mut backends, _h) = fakes::backends(None);
+    let (front, ids) = (Rc::new(Cell::new(None)), Rc::new(RefCell::new(vec![1, 2, 3])));
+    backends.capture = Box::new(Screens { inner: Default::default(), front: front.clone(), ids: ids.clone() });
+    let mut c = Client::new(ClientConfig::new("freefall-windows/0.1"), client_end, backends);
+    c.start(T).unwrap();
+    brain.expect("session.create");
+    let mut shown = |rect: Option<[f64; 4]>, there: &[u32]| {
+        front.set(rect);
+        *ids.borrow_mut() = there.to_vec();
+        assert!(c.capture_once().unwrap());
+        brain.expect("media");
+        brain.expect("media.frame.meta")["display"].clone()
+    };
+    let all = [1, 2, 3];
+    assert_eq!(shown(None, &all), 1);
+    assert_eq!(shown(Some([1500.0, 100.0, 320.0, 500.0]), &all), 2);
+    assert_eq!(shown(None, &all), 2, "the desktop or the taskbar in front: it stays");
+    assert_eq!(shown(Some([-600.0, 0.0, 800.0, 500.0]), &all), 3, "where most of the window is");
+    assert_eq!(shown(Some([9000.0, 9000.0, 10.0, 10.0]), &all), 3, "on no monitor: it stays");
+    assert_eq!(shown(None, &[1]), 1, "unplugged: back to the first");
+    assert_eq!(shown(Some([100.0, 100.0, 500.0, 500.0]), &all), 1);
+
+    // A click lands on that monitor.
+    assert_eq!(shown(Some([1500.0, 100.0, 320.0, 500.0]), &all), 2);
+    let r = command(&mut brain, &mut c, json!([{"cmd_id": "c1", "line": "click 10 10", "frame_seq": 8, "mode": "dry-run"}]));
+    assert_eq!(r[0]["observed"]["planned"][0], "mouse_move 1290.5 10.5");
 }
 
 #[test]
@@ -771,11 +911,11 @@ fn escape_twice_mid_batch_stops_before_the_next_command_in_any_mode() {
         [true, false, false]
     );
     assert!(c.stopped());
-    assert_eq!(h.posted.borrow().len(), 3, "only c1's move, down and up");
+    assert_eq!(h.posted.borrow().len(), 5, "only c1's move, rest, down, hold and up");
     // Every later batch is refused.
     let r = command(&mut brain, &mut c, json!([bg("c4", 40)]));
     assert_eq!(r[0]["error"], json!("bad_command: stopped by the user"));
-    assert_eq!(h.posted.borrow().len(), 3);
+    assert_eq!(h.posted.borrow().len(), 5);
 }
 
 #[test]
@@ -808,7 +948,7 @@ fn background_mode_never_takes_over_but_esc_twice_still_stops() {
         r.iter().all(|r| r["ok"] == json!(true)),
         "the user keeps working elsewhere: {r:?}"
     );
-    assert_eq!(h.posted.borrow().len(), 6);
+    assert_eq!(h.posted.borrow().len(), 10);
     c.set_user_monitor(monitor(vec![vec![esc(2.0), esc(2.2)]]));
     assert_eq!(c.poll_user().unwrap(), Decision::KillAll);
     assert!(c.stopped());
@@ -864,6 +1004,7 @@ fn a_private_batch_reports_focus_after_its_last_command_but_dry_run_does_not() {
         role: "field".into(),
         title: "Text editor".into(),
         context: None,
+        page: false,
     });
     let line = |id: &str, l: &str| json!({"cmd_id": id, "line": l, "frame_seq": 1, "mode": "background"});
     brain.say(
@@ -911,6 +1052,7 @@ fn frames_report_the_focus_when_it_changes_and_only_then() {
             role: "field".into(),
             title: title.into(),
             context: None,
+        page: false,
         })
     };
     // Everything one capture sends: (type, data) until the client is quiet.
@@ -1193,6 +1335,7 @@ fn full_screen_reports_the_front_apps_focus() {
         role: "field".into(),
         title: "Search".into(),
         context: None,
+        page: false,
     });
     // No front app known: no state.
     let r = command(&mut brain, &mut c, json!([cmd("c1", "move 5 5")]));
@@ -1252,7 +1395,7 @@ fn the_first_answer_wins_and_the_dialog_closes() {
     c.pump(Duration::from_millis(10)).unwrap();
     assert!(brain.idle(), "no reply while the question is open");
     assert_eq!(c.pending_confirms(), ["k1"]);
-    // The phone answers first: the reply goes out and the dialog closes.
+    // Another client answers first: the reply goes out and the dialog closes.
     assert!(c.answer_confirm("k1", true, "phone").unwrap());
     assert_eq!(
         brain.expect("confirm.reply"),
@@ -1483,9 +1626,116 @@ fn phone_points_only_for_successful_pointer_posts() {
     );
 }
 
+fn mouse_moves(c: &mut Client<MemTransport>, from: f64, seconds: f64) -> Vec<Decision> {
+    let n = (seconds / 0.05).round() as i32;
+    let at = |i: i32| UserEvent { kind: UserEventKind::MouseMove, tag: 0, t: from + f64::from(i) * 0.05 };
+    (0..=n).map(|i| c.on_user_event(at(i)).unwrap()).collect()
+}
+
+/// What the brain sends when the user speaks a request.
+fn spoken(c: &mut Client<MemTransport>, b: &mut Brain) {
+    b.say("live.activity", json!({"who":"user","active":true}));
+    b.say("live.activity", json!({"who":"agent","active":true}));
+    b.say("live.transcript", json!({"role":"user","text":"open whatsapp","final":true}));
+    b.say("live.activity", json!({"who":"user","active":false}));
+    b.say("computer.label.updated", json!({"label":"Thinking"}));
+    for _ in 0..5 {
+        c.pump(T).unwrap();
+    }
+}
+
+/// 2026-12-22: "open WhatsApp", a small move of the mouse while Echo thought, "Paused", request lost.
+#[test]
+fn a_move_never_pauses_a_spoken_request_before_its_first_input() {
+    let (mut c, mut b, h) = drive_session();
+    *h.open_works.borrow_mut() = true;
+    let late = freefall_client_core::safety::clock() + 60.0; // long after the grace for the hand
+    spoken(&mut c, &mut b);
+    assert!(mouse_moves(&mut c, late, 3.0).iter().all(|d| *d == Decision::Ignore));
+    // Opening something sends no input either.
+    assert_eq!(command(&mut b, &mut c, json!([cmd("o", "open \"Notepad\"")]))[0]["ok"], true);
+    assert!(mouse_moves(&mut c, late + 10.0, 3.0).iter().all(|d| *d == Decision::Ignore));
+    // The first input: from now on a move that goes on is the user taking over.
+    command(&mut b, &mut c, json!([cmd("a", "press a")]));
+    assert!(mouse_moves(&mut c, late + 20.0, 3.0).contains(&Decision::Interrupt));
+    b.expect("computer.input.nack");
+    // The next spoken request starts afresh.
+    b.say("computer.label.updated", json!({"label":"Paused"}));
+    c.pump(T).unwrap();
+    spoken(&mut c, &mut b);
+    assert!(mouse_moves(&mut c, late + 30.0, 3.0).iter().all(|d| *d == Decision::Ignore));
+}
+
+#[test]
+fn clicks_keys_and_esc_pause_a_spoken_request_at_once() {
+    use UserEventKind::*;
+    for kind in [MouseDown, Scroll, KeyDown { escape: false }, KeyDown { escape: true }] {
+        let (mut c, mut b, _) = drive_session();
+        spoken(&mut c, &mut b);
+        let t = freefall_client_core::safety::clock();
+        assert_eq!(c.on_user_event(UserEvent { kind, tag: 0, t }).unwrap(), Decision::Interrupt, "{kind:?}");
+        b.expect("computer.input.nack");
+    }
+}
+
+#[test]
+fn the_hand_gets_its_moment_after_speech_too() {
+    let (mut c, mut b, _) = drive_session();
+    spoken(&mut c, &mut b);
+    command(&mut b, &mut c, json!([cmd("a", "press a")]));
+    // Still the movement from the moment of speaking, though Echo pressed a key already.
+    let now = freefall_client_core::safety::clock();
+    assert!(mouse_moves(&mut c, now, 1.2).iter().all(|d| *d == Decision::Ignore));
+    assert!(mouse_moves(&mut c, now + 10.0, 1.2).contains(&Decision::Interrupt));
+}
+
+#[test]
+fn work_nobody_asked_for_keeps_the_moves_counting() {
+    let (mut c, mut b, _) = drive_session();
+    command(&mut b, &mut c, json!([cmd("a", "press a")]));
+    b.say("live.activity", json!({"who":"agent","active":true})); // no words of the user before it
+    c.pump(T).unwrap();
+    assert!(mouse_moves(&mut c, 100.0, 1.2).contains(&Decision::Interrupt));
+}
+
+#[test]
+fn a_short_move_between_two_steps_does_not_pause() {
+    let (mut c, mut b, _) = drive_session();
+    command(&mut b, &mut c, json!([cmd("a", "press a")]));
+    b.say("computer.label.updated", json!({"label":"Thinking"}));
+    c.pump(T).unwrap();
+    assert!(mouse_moves(&mut c, 100.0, 0.5).iter().all(|d| *d == Decision::Ignore));
+    assert!(mouse_moves(&mut c, 101.0, 0.5).iter().all(|d| *d == Decision::Ignore), "it rested in between");
+    assert!(mouse_moves(&mut c, 102.0, 1.0).contains(&Decision::Interrupt), "this one goes on");
+}
+
+#[test]
+fn a_move_while_a_line_waits_to_run_pauses_at_once() {
+    let (mut c, mut b, h) = drive_session();
+    b.say("computer.commands", json!({"cmds": [cmd("a", "press a"), cmd("b", "wait 5000"), cmd("c", "press c")]}));
+    c.pump(T).unwrap();
+    let sent = h.posted.borrow().len();
+    assert_eq!(mouse_moves(&mut c, 100.0, 0.1), [Decision::Ignore, Decision::Ignore, Decision::Interrupt]);
+    c.pump(Duration::ZERO).unwrap();
+    assert_eq!(h.posted.borrow().len(), sent, "c never runs");
+}
+
+#[test]
+fn a_note_about_what_was_opened_reaches_the_brain() {
+    let (mut c, mut b, h) = drive_session();
+    *h.open_works.borrow_mut() = true;
+    let line = cmd("o", "open \"https://example.com\"");
+    assert_eq!(command(&mut b, &mut c, json!([line]))[0]["observed"], json!({"via": "shell", "open": "url"}));
+    *h.open_note.borrow_mut() = Some(freefall_client_core::open::ALREADY_OPEN);
+    let said = command(&mut b, &mut c, json!([line]))[0].clone();
+    assert_eq!(said["ok"], true);
+    assert_eq!(said["observed"]["note"], freefall_client_core::open::ALREADY_OPEN);
+}
+
 #[test]
 fn takeover_between_steps() {
-    let (mut c, mut b, _) = session(Mode::Drive, false);
+    let (mut c, mut b, _) = drive_session();
+    command(&mut b, &mut c, json!([cmd("a", "press a")]));
     b.say("computer.label.updated", json!({"label":"Thinking"}));
     c.pump(T).unwrap();
     let mut event = UserEvent {
@@ -1499,15 +1749,10 @@ fn takeover_between_steps() {
     b.say("computer.label.updated", json!({"label":"Listening"}));
     c.pump(T).unwrap();
     c.pump(T).unwrap();
+    let moves = mouse_moves(&mut c, 10.0, 1.5);
+    assert_eq!(moves.iter().filter(|d| **d == Decision::Interrupt).count(), 1);
     event.kind = UserEventKind::MouseMove;
-    for expected in [
-        Decision::Ignore,
-        Decision::Ignore,
-        Decision::Interrupt,
-        Decision::Ignore,
-    ] {
-        assert_eq!(c.on_user_event(event).unwrap(), expected);
-    }
+    assert_eq!(c.on_user_event(event).unwrap(), Decision::Ignore);
     b.expect("computer.input.nack");
 }
 
@@ -1619,6 +1864,79 @@ fn live_takeover_blocks_a_crossing_command_until_paused() {
     c.pump(T).unwrap();
     let fresh = command(&mut b, &mut c, json!([cmd("fresh", "press b")]));
     assert_eq!(fresh[0]["ok"], true);
+}
+
+/// A form as the client's own backend shows it: which field took what.
+struct Form {
+    nodes: Vec<AxNode>,
+    filled: std::rc::Rc<std::cell::RefCell<Vec<(String, String)>>>,
+}
+
+impl freefall_client_core::backend::Accessibility for Form {
+    fn tree(&mut self, _: TargetBinding, _: [f64; 4], _: [u32; 2]) -> Result<Vec<AxNode>, String> {
+        Ok(self.nodes.clone())
+    }
+    fn act(&mut self, _: TargetBinding, _: &AxElement, _: &AxAction) -> Result<&'static str, String> {
+        unreachable!()
+    }
+    fn fill(&mut self, _: TargetBinding, e: &AxElement, text: &str) -> Result<&'static str, String> {
+        self.filled.borrow_mut().push((e.title.clone().unwrap(), text.into()));
+        Ok("value")
+    }
+    fn fill_parts(&mut self, _: TargetBinding, boxes: &[&AxElement], text: &str) -> Option<Result<&'static str, String>> {
+        let name = |e: &&AxElement| e.title.clone().unwrap();
+        self.filled.borrow_mut().push((boxes.iter().map(name).collect::<Vec<_>>().join("+"), text.into()));
+        name(&boxes[0]).starts_with("Hours").then(|| Err("parts: Hours Time=08 | Minutes Time=00".into()))
+    }
+}
+
+/// `fill` with `fields` on a form of `sliders`: what the brain hears of each, and what was filled.
+fn fill_form(sliders: &[(&str, bool)], fields: &[(&str, &str)]) -> (Vec<(String, String)>, Vec<(String, String)>) {
+    let (client_end, brain_end) = mem_pair();
+    let (mut backends, _h) = fakes::backends(Some(APP));
+    let filled = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+    let node = |(i, (title, enabled)): (usize, &(&str, bool))| AxNode {
+        role: "slider".into(),
+        ..button(title, [10, 10 + 30 * i as i64, 50, 20], *enabled)
+    };
+    backends.ax = Box::new(Form { nodes: sliders.iter().enumerate().map(node).collect(), filled: filled.clone() });
+    let mut cfg = ClientConfig::new("freefall-test/0.1");
+    cfg.mode = Mode::Drive;
+    cfg.drive_consent = true;
+    cfg.scope = CaptureScope::Private { display: 1, binding: APP, name: "FixtureApp".into() };
+    let mut b = Brain(brain_end);
+    b.say("session.created", json!({"session": "s_1", "brain": "freefall/0.2"}));
+    let mut c = Client::new(cfg, client_end, backends);
+    c.start(Duration::from_secs(1)).unwrap();
+    b.expect("session.create");
+    assert!(c.capture_once().unwrap());
+    while !b.idle() {}
+    let fill: Vec<Value> = fields.iter().map(|(n, t)| json!({"name": n, "text": t})).collect();
+    b.say("ax.query", json!({"query_id": "q", "fill": fill}));
+    c.pump(T).unwrap();
+    let said = b.expect("ax.result")["filled"].as_array().unwrap().clone();
+    let word = |v: &Value, k: &str| v[k].as_str().unwrap().to_string();
+    let said = said.iter().map(|f| (word(f, "how"), word(f, "role"))).collect();
+    (said, filled.take())
+}
+
+#[test]
+fn a_time_field_is_filled_by_its_boxes_and_a_role_before_the_name_does_no_harm() {
+    let s = |a: &str, b: &str| (a.to_string(), b.to_string());
+    let time = [("Hours Time", true), ("Minutes Time", true), ("Guests", true)];
+    // 2026-12-23: a table for four at 8 pm, and "Time" was "NOT found".
+    let (said, filled) = fill_form(&time, &[("Time", "20:00"), ("slider Guests", "4"), ("Hours Time", "08"), ("Date", "x")]);
+    let keys = s("parts", "Hours Time=08 | Minutes Time=00");
+    assert_eq!(said, [keys, s("value", "slider"), s("value", "slider"), s("missing", "")]);
+    assert_eq!(filled, [s("Hours Time+Minutes Time", "20:00"), s("Guests", "4"), s("Hours Time", "08")]);
+    // Two sliders that only share a word, and two time fields: nothing is filled.
+    let (said, filled) = fill_form(&[("Music volume", true), ("Voice volume", true)], &[("Volume", "20")]);
+    assert_eq!((said, filled), (vec![s("missing", "")], vec![s("Music volume+Voice volume", "20")]));
+    let two = [("Hours Start time", true), ("Minutes Start time", true), ("Hours End time", true), ("Minutes End time", true)];
+    assert_eq!(fill_form(&two, &[("Time", "20:00")]), (vec![s("missing", "")], vec![]));
+    // One that is greyed out is refused.
+    let (said, _) = fill_form(&[("Hours Time", false), ("Minutes Time", false)], &[("Time", "20:00")]);
+    assert_eq!(said, [s("refused", "slider")]);
 }
 
 /// Accept a move between refusals. Leave input classification to the session.
@@ -1811,7 +2129,12 @@ fn a_click_gives_the_pointer_back_where_the_user_had_it() {
     let click = on_new_frame(&mut c, &mut brain, "c1", "click 100 100");
     let r = command(&mut brain, &mut c, json!([click]));
     assert_eq!(r[0]["ok"], json!(true));
-    assert_eq!(h.posted.borrow().len(), 3, "move, down, up");
+    let at = h.posted.borrow()[0].1.to_string();
+    assert_eq!(
+        h.posted.borrow().iter().map(|(_, e)| e.to_string()).collect::<Vec<_>>(),
+        [&at[..], "sleep 40", &at[..], "mouse_down left", "sleep 80", &at[..], "mouse_up left"],
+        "every press goes out together with a move to its place"
+    );
     assert_eq!(*h.pointer.borrow(), Some((900.0, 700.0)));
     // The user's hand moved on meanwhile: so does the place it goes back to.
     *h.nudge.borrow_mut() = (30.0, -10.0);
@@ -1916,7 +2239,12 @@ fn a_moving_mouse_does_not_hold_a_click_up() {
     c.set_user_monitor(Box::new(|| vec![user(UserEventKind::MouseMove)]));
     let click = on_new_frame(&mut c, &mut brain, "c1", "click 100 100");
     command(&mut brain, &mut c, json!([click]));
-    assert_eq!(h.posted.borrow().len(), 3);
+    let at = h.posted.borrow()[0].1.to_string();
+    assert_eq!(
+        h.posted.borrow().iter().map(|(_, e)| e.to_string()).collect::<Vec<_>>(),
+        [&at[..], "sleep 40", &at[..], "mouse_down left", "mouse_up left"],
+        "no pause with the button down: the user's moves would make it a drag"
+    );
 }
 
 #[test]
@@ -1932,7 +2260,7 @@ fn a_click_waits_for_the_users_drag_to_end() {
     *h.user_busy.borrow_mut() = false;
     finish(&mut c, 1);
     assert!(c.results[0].ok);
-    assert_eq!(h.posted.borrow().len(), 3);
+    assert_eq!(h.posted.borrow().len(), 7);
 }
 
 #[test]
@@ -1956,7 +2284,7 @@ fn a_click_waits_until_two_seconds_after_the_users_typing_and_esc_twice_ends_the
     brain.say("computer.commands", json!({"cmds": [click]}));
     finish(&mut c, 1);
     assert!(typed.elapsed() >= Duration::from_millis(1950), "{:?}", typed.elapsed());
-    assert_eq!(h.posted.borrow().len(), 3);
+    assert_eq!(h.posted.borrow().len(), 7);
 
     *h.user_busy.borrow_mut() = true;
     let click = on_new_frame(&mut c, &mut brain, "c2", "click 100 100");
@@ -1967,7 +2295,7 @@ fn a_click_waits_until_two_seconds_after_the_users_typing_and_esc_twice_ends_the
     }
     assert!(c.stopped());
     assert!(!c.results[1].ok);
-    assert_eq!(h.posted.borrow().len(), 3, "the waiting click never went out");
+    assert_eq!(h.posted.borrow().len(), 7, "the waiting click never went out");
 }
 
 #[test]

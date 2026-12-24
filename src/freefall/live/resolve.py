@@ -19,17 +19,24 @@ from collections import OrderedDict
 from difflib import SequenceMatcher
 import hashlib
 import logging
+import math
+import os
 import re
+import sys
 import time
 import unicodedata
 from dataclasses import dataclass
 from typing import Any, Awaitable, Callable
+from urllib.parse import urlsplit
 
 from ..capture.ring import FrameRing
 from ..commands import POINTER, Command, parse_line
 from ..elements import ElementStore, ElementTable
 from ..providers.base import Message
 from ..types import Frame
+from . import bar, beside, nextup, stay
+from .crop import covered, covering
+from .mentions import mend, only_mentions, only_said, repeated
 from .pending import same_patch
 from .screen_stream import ClickPrewarm
 
@@ -249,6 +256,7 @@ class Found:
     job_id: int = 0
     foreground: tuple = ()
     element: dict | None = None
+    shows: str = ""  # an icon that Windows has no name for: what it shows, for the safety gate
 
     @property
     def frame_seq(self):
@@ -268,16 +276,46 @@ STATES = frozenset({"on", "off", "partly on", "selected", "not selected"})
 
 def candidate_text(c: dict) -> str:
     # A state is no name: "Office" matched every switch that was "off", "Notes" every tab "not selected".
-    keys = ("title", "label", "placeholder", "id", *(() if c.get("value") in STATES else ("value",)))
-    return " ".join(str(c.get(k) or "") for k in keys)
+    # Nor is a number in the id of a thing that has a name: "1" on a page pressed the window's own Minimize, "view_1" (2026-12-22).
+    named = any(c.get(k) for k in ("title", "label", "placeholder"))
+    own = str(c.get("id") or "")
+    keys = ("title", "label", "placeholder", *(() if c.get("value") in STATES else ("value",)))
+    return " ".join([*(str(c.get(k) or "") for k in keys), re.sub(r"\d+", " ", own) if named else own])
+
+
+_BAR_WORDS = re.compile(r"\b(?:tabs?|address|toolbar|bookmarks?|extensions?|browser|chrome|edge|firefox|reload|refresh|window|profile|downloads?|back|forward|home)\b", re.I)
+_NUMBERED = re.compile(r"([a-z_][\w-]*?)\d+", re.I)
+
+
+def hidden_name(target: str, cands: list[dict]) -> bool:
+    """A name from the page's code that is not there: "item-2" after a list with item-0 and item-1, which nobody wrote on the
+    screen. The click model cannot see such a name and clicked anywhere (2026-12-22, twice)."""
+    words = [w.strip("'\"") for w in target.split()[:2]]  # "item-2", "image 'item-2'"
+    first = next((w for w in words if _NUMBERED.fullmatch(w)), "")
+    m = _NUMBERED.fullmatch(first)
+    if not m:
+        return False
+    ids = {str(c.get("id") or "").lower() for c in cands if not any(c.get(k) for k in ("title", "label", "placeholder"))}
+    return first.lower() not in ids and any(n and n[1].lower() == m[1].lower() for n in map(_NUMBERED.fullmatch, ids))
+
+
+_CODE_PATH = re.compile(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*){2,}")
+
+
+def own_part(ident: str) -> str:
+    """Programs made with Qt give a thing without a name its whole place in the code, "App.Main.dock.AudioMixer.muteButton".
+    The list cut that off after the part they all share: three switches had one and the same name (OBS, 2026-12-23)."""
+    return ident.rsplit(".", 1)[1] if _CODE_PATH.fullmatch(ident) else ident
 
 
 def describe(c: dict) -> str:
-    name = next((c[k] for k in ("title", "label", "placeholder", "id") if c.get(k)), "")
+    name = next((c[k] for k in ("title", "label", "placeholder") if c.get(k)), "") or own_part(str(c.get("id") or ""))
     return f"{c.get('role', '')} '{name}'".strip()
 
 
 def _token_credit(w: str, cw: set[str]) -> float:
+    if w.isdigit():  # "$50" is not "$502"
+        return float(w in cw)
     if w in cw or any(x.startswith(w) or w.startswith(x) for x in cw if len(x) > 2):
         return 1.0
     if len(w) >= 4:
@@ -327,8 +365,33 @@ def score_candidate(target_words: list[str], roles: set[str] | None, c: dict) ->
     return min(s, 1.0)
 
 
+_AS_LISTED = re.compile(r"""^([a-z]+)\s+(['"\u201c\u2018]?)(.+?)['"\u201d\u2019]?$""")
+
+
+def as_listed(target: str, candidates: list[dict]) -> dict | None:
+    """The one thing the list shows just so: "image 'send-forward'", "image send-forward". Looked for by sight instead, the
+    arrow beside it was clicked (2026-12-22)."""
+    m = _AS_LISTED.match(target.strip())
+    if not m:
+        return None
+    name = " ".join(m[3].split()).lower()
+    hits = [c for c in candidates if m[1] == (c.get("win_role") or c.get("role")) and c.get("w", 0) > 0
+            and name == " ".join(str(next((c[k] for k in ("title", "label", "placeholder") if c.get(k)), "") or own_part(str(c.get("id") or ""))).split()).lower()]
+    return hits[0] if len(hits) == 1 else None
+
+
 def match_ax(target: str, candidates: list[dict], threshold: float = 0.5) -> tuple[dict, float] | None:
     """Best AX candidate for a description, with ordinals ("second result")."""
+    from .shapes import not_its_words
+
+    candidates = [c for c in mend(candidates) if not only_mentions(c, target)]
+    if (c := beside.pick(target, candidates)) is not None:
+        return c, 1.0
+    if (c := as_listed(target, candidates)) is not None:
+        return c, 1.0
+    if (c := nextup.only_control(target, candidates)) is not None:
+        return c, 1.0
+    candidates = [c for c in candidates if not not_its_words(target, c)]
     toks = words(target)
     ordinal = next((ORDINALS[t] for t in toks if t in ORDINALS), None)
     roles: set[str] | None = None
@@ -361,9 +424,17 @@ def match_ax(target: str, candidates: list[dict], threshold: float = 0.5) -> tup
         full_want = " ".join(t for t in toks if t not in ORDINALS and t not in ROLE_WORDS)
         stripped_want = " ".join(content)
 
+        letters = " ".join(target.split()).lower()
+
         def exact(c: dict) -> int:
             # "Send to" (full_want) strictly beats "Send" (stripped_want), and
             # "Password" beats "Manage your passwords".
+            # The very same letters beat all: `words` drops a plural s, and a switch "Sounds"
+            # beside a tab "Sound" was a tie the vision model lost (2026-12-22).
+            # A thing known only by its id is listed by that id: a dot "(1,1)" lost to the same words in a sentence (2026-12-22).
+            names = [c.get(k) for k in ("title", "label", "placeholder")]
+            if any(" ".join(str(n or "").split()).lower() == letters for n in (names if any(names) else [c.get("id")])):
+                return 3
             best_eq = 0
             for k in ("title", "label", "placeholder"):
                 norm = " ".join(words(str(c.get(k) or "")))
@@ -387,7 +458,8 @@ def match_ax(target: str, candidates: list[dict], threshold: float = 0.5) -> tup
             s, c = sc
             in_overlay = bool(c.get("layer")) or bool(c.get("dialog")) or c.get("role") == "AXMenuItem"
             eq = exact(c)
-            return eq == 2, all_significant(c), s, in_overlay, eq, in_page(c)
+            # A label's text and the control it names: the control.
+            return max(0, eq - 1), all_significant(c), s, in_overlay, eq, in_page(c), c.get("role") in INTERACTIVE and c.get("role") != "AXStaticText"
 
         winner = max(scored, key=lambda sc: (*rank(sc), -sc[1].get("y", 0)))
         s, c = winner
@@ -512,6 +584,7 @@ class OwlGrounder:
 
 
 MINICPM_DEFAULT_CONFIDENCE = 0.145
+VISION_WANTED = "echo: the vision model is wanted"  # bridge/freefall_service.py waits for this very line
 
 
 def _early_patch_stable(source, latest, x: int, y: int, *, max_delta: int = 24, max_drift: float = 0.008) -> bool:
@@ -562,14 +635,14 @@ def _early_patch_stable(source, latest, x: int, y: int, *, max_delta: int = 24, 
 class SwoopGrounder:
     """Echo: our own trained click models on a local llama.cpp server:
     "swoop:http://host:port" (Swooplet-Omni-2B) or "minicpm:http://host:port/v1"
-    (MiniCPM-o with the click LoRA on for these requests only)."""
+    (MiniCPM-o with the click LoRA on for these requests only). "planner:http://127.0.0.1:port/v1":
+    the planner on this PC finds the spot itself. With ECHO_VISION_URL it does so only until Echo's
+    vision model is loaded, which the first such click asks for (see `sight`)."""
 
     def __init__(self, spec: str, *, transport=None, zoom=True, confidence: float | None = None):
         self.kind, _, self.url = spec.partition(":")
         if confidence is None:
             if self.kind == "minicpm":
-                import os
-
                 self.confidence = float(os.environ.get("ECHO_MINICPM_CONFIDENCE", str(MINICPM_DEFAULT_CONFIDENCE)))
             else:
                 self.confidence = 0.85
@@ -582,29 +655,83 @@ class SwoopGrounder:
         self.zoom = zoom
         self.transport = transport
         self.down = False  # the last lookup got no answer from the server (not "it is not there")
+        self.place = None  # frame -> sight.place: real pixels, for a sharp second look
+        self.looks: dict = {}  # what the last lookup's looks said, for the trace
+        if self.warmer:
+            self.warmer.eyes = self
+        self._asked: list[str] = []  # the last lookups: the same thing again did not work the first time
+        self.way: dict = {}  # planner: how it is asked for a spot
+        self.eyes: SwoopGrounder | None = None  # planner: Echo's vision model, loaded only when it is needed
+        self._eyes_seen = -math.inf  # when it last answered
+        if self.kind == "planner":
+            from ..config import _is_loopback
+            from ..providers.local_planner import told
 
-    async def locate(self, target: str, frame: Frame) -> tuple[int, int] | None:
+            self.way = told().get("spot") or {}
+            if not self.way or not _is_loopback(urlsplit(self.url).hostname):
+                raise ValueError("no planner on this PC that can find things on the screen")
+            if vision := os.environ.get("ECHO_VISION_URL"):
+                self.eyes = SwoopGrounder(f"minicpm:{vision}", transport=transport, zoom=zoom, confidence=confidence)
+
+    @property
+    def eyes_up(self) -> bool:
+        return time.monotonic() - self._eyes_seen < 60
+
+    async def sight(self) -> SwoopGrounder:
+        """Who finds the spot now: Echo's vision model when it is loaded, else the planner. Echo's bridge reads the line that
+        asks for it, loads it, and unloads it when nobody has asked for some time."""
+        if self.eyes is None:
+            return self
+        print(VISION_WANTED, file=sys.stderr, flush=True)
+        try:
+            # 503 while it loads. A closed port takes Windows two seconds to say so, hence the short limit.
+            async with httpx.AsyncClient(timeout=0.3, transport=self.transport, trust_env=False) as client:
+                up = (await client.get(self.eyes.url.removesuffix("/v1") + "/health")).status_code == 200
+        except httpx.HTTPError:
+            up = False
+        self._eyes_seen = time.monotonic() if up else -math.inf
+        self.eyes.capture_crop, self.eyes.place = self.capture_crop, self.place
+        return self.eyes if up else self
+
+    async def locate(self, target: str, frame: Frame, within=None, hide=None) -> tuple[int, int] | None:
+        """`hide`: a part of the frame that is painted over in every picture; in `frame` it is already."""
         from . import swoop
 
         self.down = False
+        if self.kind == "planner" and (eyes := await self.sight()) is not self:
+            pt = await eyes.locate(target, frame, within, hide)
+            if not eyes.down:
+                self.calls, self.looks = self.calls + 1, eyes.looks
+                return pt
 
-        if self.warmer:
+        part = None
+        capture_crop = covering(self.capture_crop, hide) if hide else self.capture_crop
+        if self.warmer and within is None and hide is None:
             # Reuse the exact KV-cached frame (or briefly await a >65%-done matching
             # prewarm) so llama-server hits 100% prompt cache (~17 ms vs 1,100 ms cold).
             warm = await self.warmer.await_matching_warm_frame(frame)
             if warm is not None:
+                part = self.warmer.read_part(warm)
                 frame = warm
             self.warmer.stop()
         self.calls += 1
+        self.looks = {}
+        want = " ".join(target.lower().split())
+        whole = within is None and hide is None and want in self._asked  # another way of looking, not the same answer once more
+        if hide is None:
+            self._asked = [] if whole else [*self._asked[-3:], want]
         try:
             async with httpx.AsyncClient(base_url=self.url, timeout=httpx.Timeout(30, connect=5),
                                          transport=self.transport, trust_env=False) as client:
+                if self.kind == "planner":
+                    return await swoop.planner_locate(client, frame, target, self.way, zoom=self.zoom, capture_crop=capture_crop,
+                                                      place=self.place, looks=self.looks, within=within, whole=whole)
                 if self.kind == "minicpm":
                     return await swoop.minicpm_locate(
                         client, frame, target, zoom=self.zoom, confidence=self.confidence,
-                        capture_crop=self.capture_crop, observe=self.warmer.observe,
+                        capture_crop=capture_crop, observe=self.warmer.observe, place=self.place, looks=self.looks, read=part, within=within, whole=whole,
                     )
-                return await swoop.swoop_locate(client, frame, target, zoom=self.zoom, capture_crop=self.capture_crop)
+                return await swoop.swoop_locate(client, frame, target, zoom=self.zoom, capture_crop=capture_crop)
         except httpx.HTTPError as exc:
             self.down = True
             log.warning("click finder: no answer for %r: %s", target[:60], type(exc).__name__)
@@ -696,6 +823,12 @@ class Resolver:
         self.max_choices = max_choices
         self.stats = {"ax": 0, "ax_choice": 0, "grounder": 0, "miss": 0}
         self.last_cands: list[dict] = []
+        self.greyed: set[str] = set()  # the names of what was switched off then
+        self.request = ""  # what the user asked, while a plain click is looked for: then words in a sentence are no target (mentions.only_said)
+        self.spoken = ""  # the sentence that was ruled out
+        self.sure = ""  # "copied": ask which one when "x3" was copied from the list with the name; "all": also for a plain name that several have
+        self.several = ""  # that question
+        self._was_asked: tuple = ()
         # Content-hashed per-frame visual grounding LRU (adapted from DeskDive's GroundingCache):
         # avoids re-invoking the 2-3 s vision grounder for the same target on an identical frame.
         self._ground_cache: OrderedDict[tuple[bytes, str], tuple[int, int]] = OrderedDict()
@@ -775,9 +908,14 @@ class Resolver:
         return out
 
     def _found(self, c: dict, via: str, t0: float, score: float) -> Found:
+        at = None
+        if str(c.get("win_role") or c.get("role")) in ("cell", "AXCell") and self.ring is not None:
+            from .shapes import ink
+            at = ink(self.ring.newest(), c)
+        x, y = at or (int(c["x"] + c["w"] / 2), int(c["y"] + c["h"] / 2))
         return Found(
-            int(c["x"] + c["w"] / 2),
-            int(c["y"] + c["h"] / 2),
+            x,
+            y,
             describe(c),
             via,
             (time.perf_counter() - t0) * 1000,
@@ -936,13 +1074,27 @@ class Resolver:
                 if cands is None:  # client cannot answer AX queries
                     break
                 # Echo (BRIEF-13): the Windows table marks disabled controls enabled=false; never click one.
-                cands = [c for c in mac_roles(cands) if c.get("enabled") is not False]
+                cands = mac_roles(cands)
+                self.greyed = {str(c.get(k) or "").strip().lower() for c in cands if c.get("enabled") is False for k in ("title", "label", "placeholder")} - {""}
+                cands = [c for c in cands if c.get("enabled") is not False]
                 self.last_cands = cands
+                cands = bar.without(target, cands)
+                if self.request:
+                    cands = self._not_the_request(target, cands)
+                name = beside.copied(target, cands) if self.sure else ""
+                target = beside.alike(name, cands)[0] if name else target
                 m = match_ax(target, cands)
+                if not m and self.sure and (asked := self.which(target, cands, bool(name))):
+                    self.several = asked
+                    self.stats["miss"] += 1
+                    return None
                 if m:
                     c, s = m
                     self.stats["ax"] += 1
                     return found_ax(c, "ax", s)
+                if hidden_name(target, cands):
+                    self.stats["miss"] += 1
+                    return None
                 sig = tuple((c.get("role"), c.get("title"), c.get("label"), c.get("x"), c.get("y")) for c in cands)
                 if not uia_only and early is None and self.grounder is not None and (frame := self.frame()) is not None:
                     early, early_sig, early_changes, early_frame = (
@@ -965,6 +1117,10 @@ class Resolver:
                         return found_ax(c, "ax+choice", 0.8)
                 remaining = deadline - time.perf_counter()
                 if remaining <= 0:
+                    break
+                if early is not None and early.done() and not uia_only and self.ring is not None and self._same_there(early, early_frame):
+                    # The screen moves somewhere else (a clock, a video, a counter): it never stands still, and every such
+                    # click waited the whole 1.5 s for that (108 clicks, median 1.78 s, 2026-12-22).
                     break
                 if self.ring is not None and early is not None:
                     if self.ring.changes != changes:
@@ -1044,6 +1200,109 @@ class Resolver:
             if early is not None and not early.done():
                 early.cancel()
 
+    def _stay_in_page(self, target: str, frame, pt):
+        """The second look may not leave a web page for the browser's own bar: asked for the "+" in a page, the first look
+        was on it and the second took the browser's new tab button, twice (2026-12-22)."""
+        looks = getattr(self.grounder, "looks", None) or {}
+        first = looks.get("first")
+        if pt is None or not first or not looks.get("second") or _BAR_WORDS.search(target):
+            return pt
+        pages = [c for c in getattr(self, "last_cands", None) or []
+                 if (c.get("role") in ("document", "AXWebArea") or c.get("win_role") == "document") and c.get("w", 0) > 0 and c.get("h", 0) > 0]
+        was = (round(first[0] * frame.width), round(first[1] * frame.height))
+
+        def inside(p):
+            return any(d["x"] <= p[0] < d["x"] + d["w"] and d["y"] <= p[1] < d["y"] + d["h"] for d in pages)
+
+        above = any(d["x"] <= pt[0] < d["x"] + d["w"] and pt[1] < d["y"] for d in pages)
+        if inside(was) and not inside(pt) and above:
+            looks["kept"] = "first"
+            return was
+        return pt
+
+    def _left_page(self, target: str, frame, pt):
+        """One look at a small browser window took the browser's own bar for something in the page: the page, to look only there.
+        So does any look when the user said to stay on the page, or when a bare sign is meant: the second "+" of a file tree was
+        the browser's new tab (2026-12-23)."""
+        if _BAR_WORDS.search(target) or (getattr(self.grounder, "looks", None) or {}).get("mode") != "window" and not self._page_only(target):
+            return None
+        for c in getattr(self, "last_cands", None) or []:
+            if (c.get("role") in ("document", "AXWebArea") or c.get("win_role") == "document") and c.get("w", 0) > 200 and c.get("h", 0) > 100:
+                x, y, r, b = c["x"], c["y"], min(frame.width, c["x"] + c["w"]), min(frame.height, c["y"] + c["h"])
+                if x <= pt[0] < r and pt[1] < y:
+                    return x, y, r, b
+        return None
+
+    def _page_only(self, target: str) -> bool:
+        return bool(self.request) and (stay.asked(self.request) or not re.search(r"\w", target))
+
+    def which(self, target: str, cands: list[dict], copied: bool = False) -> str:
+        """Several things have this name and nothing settles which is meant: the question for the planner. The click model took
+        any of them (2026-12-22: the wrong mail was deleted). A plain name is asked about once, then done as ever."""
+        name, same = beside.alike(target, cands)
+        if len(same) < 2:
+            return ""
+        if not copied:
+            here = (name, *((c["x"], c["y"]) for c in same))
+            grid = len(same) > 3 and min(len({c[k] for c in same}) for k in "xy") > 1  # shapes.py tells rows and columns
+            if self.sure != "all" or grid or here == self._was_asked or (same[0].get("win_role") or same[0].get("role")) in ("text", "AXStaticText", "field", "AXTextField"):
+                return ""
+        asked = beside.question(name, same, cands, match_ax)
+        if asked and not copied:
+            self._was_asked = here
+        return asked or (f"{len(same)} things here are called {name!r} and nothing was clicked. Say which: the name, then the words beside it" if copied else "")
+
+    def _not_the_request(self, target: str, cands: list[dict]) -> list[dict]:
+        """Without the texts that only say the request again."""
+        gone = set()
+        for sentence, pieces in repeated(cands, self.request):
+            if len(words(sentence)) >= len(words(target)) + 3:
+                gone |= {id(c) for c in pieces}
+                if " ".join(words(target)) in " ".join(words(sentence)):
+                    self.spoken = sentence
+        return [c for c in cands if id(c) not in gone] if gone else cands
+
+    async def _elsewhere(self, target: str, frame, pt, said: str, pieces: list[dict]) -> tuple[int, int] | None:
+        """The click model took words in a sentence for the thing they name ("Report" in "click on Report", 6 times,
+        2026-12-22): one more look with that text painted over. It points at something in any case, so the second place
+        counts only when nothing there speaks against it."""
+        self.spoken = said
+        box = (min(c["x"] for c in pieces), min(c["y"] for c in pieces), max(c["x"] + c["w"] for c in pieces), max(c["y"] + c["h"] for c in pieces))
+        bare = await asyncio.to_thread(covered, frame, box)
+        again = await (self.grounder.locate(target, bare, hide=box) if isinstance(self.grounder, SwoopGrounder) else self.grounder.locate(target, bare))
+        if again is None or box[0] <= again[0] < box[2] and box[1] <= again[1] < box[3] or self._left_page(target, frame, again) \
+                or only_said(self.last_cands, *again, target, self.request) or not self._may_be(target, bare, again):
+            return None
+        self.spoken = ""
+        if looks := getattr(self.grounder, "looks", None):
+            looks["not"] = [round(pt[0] / frame.width, 3), round(pt[1] / frame.height, 3)]
+        return again
+
+    def _may_be(self, target: str, frame, pt) -> bool:
+        """What Windows lists at this place has a word of the target in its name, or no name; where it lists nothing, something is drawn."""
+        there = [c for c in self.last_cands if (c.get("win_role") or c.get("role")) not in ("document", "AXWebArea", "window", "AXWindow", "group", "AXGroup")
+                 and c.get("w", 0) > 0 and c["x"] <= pt[0] < c["x"] + c["w"] and c["y"] <= pt[1] < c["y"] + c["h"]]
+        if there:
+            named = set(words(candidate_text(min(there, key=lambda c: c["w"] * c["h"]))))
+            want = [w for w in words(target) if w not in STOP and w not in ROLE_WORDS]
+            return not named or not want or any(_token_credit(w, named) for w in want)
+        from io import BytesIO
+
+        from PIL import Image
+
+        with Image.open(BytesIO(frame.jpeg)) as im:
+            low, high = im.convert("L").crop((pt[0] - 12, pt[1] - 12, pt[0] + 12, pt[1] + 12)).getextrema()
+        return high - low > 24
+
+    def _same_there(self, early, frame) -> bool:
+        """The click model has its answer, and that spot still looks as it did."""
+        try:
+            pt = early.result()
+        except (asyncio.CancelledError, Exception):  # noqa: BLE001
+            return False
+        now = self.frame()
+        return bool(pt) and frame is not None and now is not None and _early_patch_stable(frame, now, *pt)
+
     async def _ground(self, target: str, frame, *, use_cache: bool = True) -> tuple[int, int] | None:
         jpeg = getattr(frame, "jpeg", None)
         norm = " ".join((target or "").lower().split())
@@ -1052,12 +1311,20 @@ class Resolver:
             if isinstance(jpeg, (bytes, bytearray)) and jpeg and norm
             else None
         )
+        if key and self.request:
+            key = (*key, "click")  # what a scroll found there was not looked at that way
         if use_cache and key is not None and key in self._ground_cache:
             self._ground_cache.move_to_end(key)
             return self._ground_cache[key]
         try:
             async with asyncio.timeout(40):
                 pt = await self.grounder.locate(target, frame)
+                pt = self._stay_in_page(target, frame, pt)
+                if pt is not None and (page := self._left_page(target, frame, pt)):
+                    again = await self.grounder.locate(target, frame, within=page) if isinstance(self.grounder, SwoopGrounder) else None
+                    pt = again or (None if self._page_only(target) else pt)
+                if pt is not None and self.request and (said := only_said(self.last_cands, *pt, target, self.request)):
+                    pt = await self._elsewhere(target, frame, pt, *said)
         except asyncio.CancelledError:
             raise
         except Exception:

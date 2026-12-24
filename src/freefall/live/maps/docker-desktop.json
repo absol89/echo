@@ -1,0 +1,517 @@
+{
+ "format": 1,
+ "app": "docker desktop",
+ "name": "Docker Desktop",
+ "seen_version": "Docker Desktop documentation read December 2026, new and classic look",
+ "ui_languages": "en",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Docker Desktop",
+    "item Containers",
+    "item Images",
+    "item Volumes",
+    "item Builds"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "An image is a ready template, a container is a running or stopped copy of it, a volume keeps data outside the container.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The views Containers, Images, Volumes and Builds are in the bar at the left.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Docker Desktop has a new and a classic look; some names differ (the new Shell and Info tabs are Exec and Inspect in the classic one).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Containers lists running and stopped ones; the bar above can show all, only running or only stopped.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A Compose project is one row that can be opened; its buttons work on all its containers together.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The link with a port number in a container's row opens the web page of that container in the browser.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Click a container's name for its tabs: Logs, Info, Shell, Files and Stats.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Logs is the first place to look when a container stops by itself; ctrl+f searches in it, enter goes to the next match.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Stats shows processor, memory, network and disk use of the container over time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files shows the folders inside a running container; files can be saved to the PC, and also deleted, so take care.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Shell tab is a command line inside the container; what is entered there runs at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Data written only inside a container is lost when the container is deleted. Data in a volume stays.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Stopping a container keeps it and its data; deleting it does not. When in doubt, stop.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Images shows In use or Unused beside each image; Run in its row makes a new container from it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Run opens a window with optional settings: name, port, volumes and environment variables.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A mark such as amd64 at an image means it runs in emulation and may be slow.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Volumes the Stored data tab shows the files, Container in-use the containers that use the volume.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting or emptying a volume destroys its data, for example a database. Never without the user's clear word.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Exports tab of a volume saves it to a file, good before a risky step; it may ask for a Docker sign-in (the user's step).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Builds shows finished builds, the newest first, and running ones on Active builds; a failed one has an Error tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Resource Saver stops the Linux part when no container runs; a moon on the icon shows it. This is normal and not an error.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After Resource Saver the first command takes a few seconds longer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Start at sign-in is a setting under General in Settings; changing settings needs the user's word.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With WSL 2 Docker takes only the memory it needs, but Resource Saver does not lower memory use there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Troubleshoot has Restart Docker Desktop, the first thing to try when nothing reacts; running containers are interrupted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clean up data in Troubleshoot destroys all containers and images; count volumes, such as databases, as lost too. Never a simple repair.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Reset to factory defaults is as if newly installed: count containers, images and volumes as lost, not only options. Only on the user's clear word.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Port is already allocated means another program or container uses that port: stop that one or choose another port.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Kubernetes is off at first and is switched on in Settings > Kubernetes; that downloads images.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "docker desktop status tells whether Docker runs; docker desktop start and docker desktop restart do it without the window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "docker ps lists running containers, docker ps -a also the stopped ones, with name and exit state.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "docker logs NAME prints the output of a container; --tail 100 only the last lines.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "docker stats shows live use of all running containers until ctrl+c.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "docker compose up -d in the folder with the compose file starts the project in the background.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "docker compose down stops AND removes the project's containers and networks; named volumes stay unless -v is given.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "docker system df shows how much space images, containers and volumes take; it deletes nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "docker system prune removes all stopped containers, unused networks, dangling images and build cache, with no list to pick from. Ask first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Containers are saved as images with docker commit, images as files with docker image save; volumes need their own export.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Commands do most jobs here faster than clicks: ps, logs, compose, stats. Show the command and let the user allow it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Docker needs some time after starting; commands fail until docker desktop status says running.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Gather diagnostics can take minutes; Submit to Docker sends data away, so ask the user before.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "show_containers": {
+   "does": "Shows running and stopped containers",
+   "args": [],
+   "needs": {
+    "app": "docker desktop"
+   },
+   "lines": [
+    "click @\"Containers\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_images": {
+   "does": "Shows the images on this PC",
+   "args": [],
+   "needs": {
+    "app": "docker desktop"
+   },
+   "lines": [
+    "click @\"Images\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_volumes": {
+   "does": "Shows the volumes",
+   "args": [],
+   "needs": {
+    "app": "docker desktop"
+   },
+   "lines": [
+    "click @\"Volumes\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_builds": {
+   "does": "Shows finished and running builds",
+   "args": [],
+   "needs": {
+    "app": "docker desktop"
+   },
+   "lines": [
+    "click @\"Builds\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_container": {
+   "does": "Filters the list of containers by name",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "docker desktop"
+   },
+   "lines": [
+    "click @\"Containers\"",
+    "wait 2",
+    "click @\"Search\"",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_container": {
+   "does": "Opens the details of a container that is visible in the list",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "docker desktop"
+   },
+   "lines": [
+    "click @\"Containers\"",
+    "wait 2",
+    "click @\"{name}\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Logs",
+     "Stats",
+     "Files"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Find out why a container stops",
+   "needs": "Name of the container",
+   "steps": [
+    {
+     "do": "Open Containers and show all, not only running",
+     "check": "The container is in the list"
+    },
+    {
+     "do": "Click its name and open Logs",
+     "check": "Text of the container"
+    },
+    {
+     "do": "Go to the end and look for error, denied, missing or address already in use",
+     "check": "The last lines before the stop"
+    },
+    {
+     "do": "Open Info for ports, folders and variables",
+     "check": "They fit what the log complains about"
+    },
+    {
+     "do": "Tell the user the cause and one proposal",
+     "check": "The user decides about changes"
+    }
+   ],
+   "usual_mistake": "Deleting and making the container again at once: the log and its data are gone",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Start a project that has a compose file",
+   "needs": "Folder with compose.yaml or docker-compose.yml",
+   "steps": [
+    {
+     "do": "Check that Docker Desktop is running",
+     "check": "The window shows the engine is running"
+    },
+    {
+     "do": "Open a terminal in that folder",
+     "check": "The prompt ends with the folder name"
+    },
+    {
+     "do": "Write docker compose up -d there, then stop and ask before enter",
+     "check": "The user agreed; new images may be downloaded"
+    },
+    {
+     "do": "Look at Containers",
+     "check": "The project has a row and its containers are running"
+    },
+    {
+     "do": "Open the port link of the web part",
+     "check": "The page opens in the browser"
+    }
+   ],
+   "usual_mistake": "Running it in the wrong folder",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "See what uses disk space",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Open Images and note the big ones and those marked Unused",
+     "check": "A list with sizes"
+    },
+    {
+     "do": "Open Volumes and note the sizes",
+     "check": "A list with sizes"
+    },
+    {
+     "do": "Or let the user run docker system df",
+     "check": "A table with the reclaimable amount"
+    },
+    {
+     "do": "Give the user the list and stop",
+     "check": "Nothing was deleted without a yes for each kind"
+    }
+   ],
+   "usual_mistake": "Counting volumes as rubbish because no container uses them now",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Repair Docker when it does not react",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Wait one or two minutes after the start of Windows",
+     "check": "The icon in the system tray is steady"
+    },
+    {
+     "do": "Ask the user, then choose Restart Docker Desktop in Troubleshoot",
+     "check": "The window comes back"
+    },
+    {
+     "do": "Look at Containers",
+     "check": "The list is as before"
+    },
+    {
+     "do": "Still wrong: gather the text of the message and tell the user",
+     "check": "The exact words are known"
+    }
+   ],
+   "usual_mistake": "Choosing Clean up data or a reset as a repair: containers, images and most likely volumes are lost",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Run an image as a container with a web page",
+   "needs": "Image on this PC, port of the program inside",
+   "steps": [
+    {
+     "do": "Open Images and choose Run in the row",
+     "check": "The window for a new container"
+    },
+    {
+     "do": "Open the optional settings, set a name and a host port",
+     "check": "The port is a free one, for example 8080"
+    },
+    {
+     "do": "Set a volume or folder if data must stay",
+     "check": "The path is right"
+    },
+    {
+     "do": "Click Run",
+     "check": "The container is running"
+    },
+    {
+     "do": "Click its port link",
+     "check": "The page opens"
+    }
+   ],
+   "usual_mistake": "Leaving the port empty and then not reaching the page",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save the data of a volume before a change",
+   "needs": "Volume name, target folder",
+   "steps": [
+    {
+     "do": "Stop the containers that use it, after asking",
+     "check": "They are listed as stopped"
+    },
+    {
+     "do": "Open the volume and its Exports tab",
+     "check": "The export button is there"
+    },
+    {
+     "do": "Export to a new file in the chosen folder",
+     "check": "The export is listed as finished"
+    },
+    {
+     "do": "Look at the file",
+     "check": "It is there and not empty"
+    }
+   ],
+   "usual_mistake": "Saving only the image: data of volumes is not in it",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

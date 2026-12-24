@@ -1,0 +1,864 @@
+{
+ "format": 1,
+ "app": "freecad",
+ "name": "FreeCAD",
+ "seen_version": null,
+ "docs_version": "FreeCAD wiki (official GitHub copy, text for 1.0 and 1.1), read 2026-12-22",
+ "note": "The process is FreeCAD.exe; FreeCADCmd.exe is the same program without a window. Menus change with the workbench. Shortcuts of two keys are pressed one after the other. Names are for FreeCAD in English.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Tools",
+    "menu Macro"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "part_design": {
+   "kind": "page",
+   "mark": [
+    "menu Part Design",
+    "menu Sketch"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "sketch_edit": {
+   "kind": "page",
+   "mark": [
+    "button Close",
+    "button Leave sketch"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "pad": {
+   "kind": "page",
+   "mark": [
+    "text Pad parameters",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "orientation": {
+   "kind": "dialog",
+   "mark": [
+    "window Choose orientation",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "macros": {
+   "kind": "dialog",
+   "mark": [
+    "window Execute macro",
+    "tab User macros"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "techdraw": {
+   "kind": "page",
+   "mark": [
+    "menu TechDraw",
+    "menu File"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "preferences": {
+   "kind": "dialog",
+   "mark": [
+    "window Preferences",
+    "item Import-Export",
+    "item Display"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Macro",
+    "item Macros..."
+   ],
+   "to": "macros",
+   "names": {
+    "en": [
+     "Macro",
+     "Macros..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Preferences..."
+   ],
+   "to": "preferences",
+   "names": {
+    "en": [
+     "Edit",
+     "Preferences..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Tools are grouped in workbenches; the list in the toolbar changes them, and the menus change too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Workbench by job: Part Design for one solid part, Sketcher for outlines, Part for simple bodies, TechDraw for drawings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a tool cannot be found or is grey, look at the workbench and at what is selected in the tree first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The tree on the left shows all steps; double-click a step to change its numbers.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Properties of the selected object are below the tree; many sizes can be changed there directly.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Usual way: Body, sketch on a base plane, Pad, then more sketches with Pocket or Pad, at the end fillets.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New features go into the active body only (highlighted in the tree); double-click a body to make it active.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One body is one connected solid; a second loose piece in it gives an error. Make another body for it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The body shows its Tip, the last step. Earlier steps are hidden on purpose; do not delete them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "space shows or hides the selected object in the tree.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "v then f fits all into the view; 0 is the slanted standard view.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f5 recomputes the model when something looks out of date.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The mouse for turning the view depends on the navigation style at the bottom right; the default is CAD.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl and click selects several objects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a sketch: g then l line, g then r rectangle, g then m polyline, g then n construction line, d dimension, c coincident.",
+   "screen": "sketch_edit",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A sketch for a solid must be closed: the smallest gap, a crossing or a double line stops Pad and Pocket.",
+   "screen": "sketch_edit",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Give position and size with constraints until the sketch is fully constrained, with no freedom left.",
+   "screen": "sketch_edit",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tie one point of the sketch to the origin, or it can still slide although all lengths are set.",
+   "screen": "sketch_edit",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A size is entered in the window that opens after d; later double-click the number.",
+   "screen": "sketch_edit",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape ends a tool; one escape more leaves the sketch. Press it once and look.",
+   "screen": "sketch_edit",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drawing tools start again after each shape until escape or right click.",
+   "screen": "sketch_edit",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a sketch gives trouble: leave it and use Validate sketch, which finds and closes small gaps.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Construction lines help to draw but make no body.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Part Design use its own Create sketch, not that of the Sketcher menu, so the sketch is in the body.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Select a plane or face before Create sketch, and the sketch lies on it at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pad adds material from a sketch, Pocket removes it; Type Through all cuts through everything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pad goes the wrong way: tick Reversed. A minus sign is not possible there.",
+   "screen": "pad",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Symmetric to plane gives half the length on each side.",
+   "screen": "pad",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hole uses only the centres of the circles in the sketch; the diameter is set in the hole window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Thickness hollows a body: select the faces that should be open first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fillets last. A fillet larger than the neighbouring face fails.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a body use the fillet of Part Design, not the one of the Part workbench.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Put sketches on the base planes with an offset, not on faces of the solid; then later changes break less.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After a change of an early step a later one can jump to another face or show an error: open it and set it again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a drawing make the dimensions when the model is finished; they can lose their edge after changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Any number field takes a formula after the equal sign key, also with units: 2 * 10 mm + 5 mm.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In formulas give both numbers a unit: 2 mm + 4 mm works, 2 mm + 4 does not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Main sizes in a Spreadsheet: give the cell an alias, then use Spreadsheet.Width in the sketch or pad.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting cells of a spreadsheet can break the model without a warning.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > Measure shows distances, lengths and radii of what is clicked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The own format is .FCStd and keeps all steps; STEP is for other CAD programs, STL and 3MF for printing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export takes only what is selected: click the body itself in the tree, then ctrl+e.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+a before an export also takes hidden helpers and gives doubled bodies.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The file type in the export window decides the format; choose it before the name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "STL has no unit; FreeCAD writes millimetres.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Round parts look edged in STL: make the maximum mesh deviation smaller in Preferences > Import-Export > Mesh Formats.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An STL that was opened is a mesh: Part Design cannot work on it until it is changed into a solid.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Large meshes make very slow solids; reduce the mesh first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Save a Copy keeps the open file as it is; Save As goes on in the new file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drawing to PDF: open the TechDraw page, then File > Export PDF.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "TechDraw takes the view from the present direction of the 3D view or from the face that is selected.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Assemblies: Create Assembly, insert components, fix one with Toggle Grounded, then set joints (from version 1.0).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Every click writes its Python line into the Python console (View > Panels), so it shows how to script a job.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python is the surest way for exact or repeated parts: write a .FCMacro or .py file and run it with Macro > Macros.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Body by code: b=Part.makeBox(40,30,5); c=Part.makeCylinder(3,5,App.Vector(10,10,0)); Part.show(b.cut(c)).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Lengths in Python are millimetres and angles degrees.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Python call doc.recompute() after changes, else the picture and exports are old.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python export: import Mesh; Mesh.export([doc.Body], 'C:/new/part.stl'); shape.exportStep('C:/new/part.step').",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without a window: FreeCADCmd.exe \"C:\\path\\job.py\"; best for many files or sizes. Nothing of the view works there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "FreeCAD.exe \"C:\\path\\job.FCMacro\" starts the program and runs the macro.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A line in the Python console runs as soon as enter is pressed; try new code on a copy of the file.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "fit_view": {
+   "args": [],
+   "needs": {
+    "app": "freecad"
+   },
+   "lines": [
+    "press v",
+    "press f"
+   ],
+   "after": {
+    "app": "freecad"
+   },
+   "changes": "none",
+   "note": "Only outside text fields. The check only sees that FreeCAD is in front.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_file": {
+   "args": [
+    "file",
+    "name"
+   ],
+   "needs": {
+    "app": "freecad",
+    "file": "{file}"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "type \"{file}\"",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "file is a full path, name the file name without the folder. If the title does not show the name, look at the tab above the 3D view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_selection": {
+   "args": [
+    "new_file"
+   ],
+   "needs": {
+    "app": "freecad"
+   },
+   "lines": [
+    "press ctrl+e",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "type \"{new_file}\"",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "file": "{new_file}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "Select the body in the tree first. new_file is a full path that does not exist yet; the file type in the window must fit its ending.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as_new_file": {
+   "args": [
+    "new_file"
+   ],
+   "needs": {
+    "app": "freecad"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Save As...\"",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "type \"{new_file}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{new_file}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "new_file is a full path ending in .FCStd that does not exist yet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_copy": {
+   "args": [
+    "new_file"
+   ],
+   "needs": {
+    "app": "freecad"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Save a Copy...\"",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "type \"{new_file}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{new_file}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "The open document keeps its name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_macros": {
+   "args": [],
+   "needs": {
+    "app": "freecad"
+   },
+   "lines": [
+    "click @\"Macro\"",
+    "click @\"Macros...\"",
+    "wait for \"Execute macro\" 5"
+   ],
+   "after": {
+    "screen": "macros"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_measure": {
+   "args": [],
+   "needs": {
+    "app": "freecad"
+   },
+   "lines": [
+    "click @\"Tools\"",
+    "click @\"Measure\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": "Mode"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_preferences": {
+   "args": [],
+   "needs": {
+    "app": "freecad"
+   },
+   "lines": [
+    "click @\"Edit\"",
+    "click @\"Preferences...\"",
+    "wait for \"Preferences\" 10"
+   ],
+   "after": {
+    "screen": "preferences"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a plate with holes",
+   "needs": "length, width, thickness, hole positions",
+   "steps": [
+    {
+     "do": "New document, workbench Part Design",
+     "check": "menu Part Design is there"
+    },
+    {
+     "do": "Create body, Create sketch, plane XY",
+     "check": "the sketch tools are shown"
+    },
+    {
+     "do": "g r, draw a rectangle; set length and width with d; tie it to the origin",
+     "check": "the sketch is fully constrained"
+    },
+    {
+     "do": "Close, then Pad with the thickness",
+     "check": "a plate"
+    },
+    {
+     "do": "Create sketch on XY again, circles at the hole positions with d",
+     "check": "the sketch is fully constrained"
+    },
+    {
+     "do": "Close, then Hole: diameter, Through all",
+     "check": "holes in the plate"
+    },
+    {
+     "do": "Holes missing: tick Reversed",
+     "check": "the holes are there"
+    },
+    {
+     "do": "Save as .FCStd",
+     "check": "the file exists"
+    }
+   ],
+   "usual_mistake": "Drawing the holes on the top face: a later change can break them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change a size in a finished part",
+   "needs": "the file",
+   "steps": [
+    {
+     "do": "Save a copy",
+     "check": "the copy exists"
+    },
+    {
+     "do": "Double-click the sketch or the pad in the tree",
+     "check": "its numbers can be edited"
+    },
+    {
+     "do": "Change the number, OK or Close",
+     "check": "the part changes"
+    },
+    {
+     "do": "Look at the tree",
+     "check": "no error marks"
+    },
+    {
+     "do": "Error: open the marked step and set its face or sketch again",
+     "check": "the mark is gone"
+    },
+    {
+     "do": "Measure",
+     "check": "the new size"
+    }
+   ],
+   "usual_mistake": "Changing a sketch until a loop opens: all later steps fail.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Steer a part with a table",
+   "needs": "the main sizes",
+   "steps": [
+    {
+     "do": "Workbench Spreadsheet, Create sheet",
+     "check": "a table opens"
+    },
+    {
+     "do": "Write names in column A, values with unit in B, set an alias for each B cell",
+     "check": "the aliases are shown in the cells"
+    },
+    {
+     "do": "Double-click a dimension, press the equal sign, enter Spreadsheet.Width",
+     "check": "OK can be pressed"
+    },
+    {
+     "do": "Repeat for the other sizes",
+     "check": "the part looks as before"
+    },
+    {
+     "do": "Change one value in the table, f5",
+     "check": "the part follows"
+    }
+   ],
+   "usual_mistake": "Values without mm: the formula is refused.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export a part for 3D printing",
+   "needs": "a finished body",
+   "steps": [
+    {
+     "do": "Preferences > Import-Export > Mesh Formats: smaller deviation for round parts",
+     "check": "the value is set"
+    },
+    {
+     "do": "Click the body in the tree",
+     "check": "only the body is selected"
+    },
+    {
+     "do": "ctrl+e, type STL or 3MF, new name",
+     "check": "the file exists"
+    },
+    {
+     "do": "Open it in the slicer",
+     "check": "size and shape are right"
+    }
+   ],
+   "usual_mistake": "Selecting everything: helpers are exported too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a drawing with dimensions as PDF",
+   "needs": "a finished body",
+   "steps": [
+    {
+     "do": "Workbench TechDraw, Insert Default Page",
+     "check": "an empty sheet as a tab"
+    },
+    {
+     "do": "Turn the 3D view to the front, select the body in the tree, Insert View",
+     "check": "a view on the sheet"
+    },
+    {
+     "do": "Set the scale",
+     "check": "the view fits the sheet"
+    },
+    {
+     "do": "Select an edge in the view, add a length dimension",
+     "check": "the number is right"
+    },
+    {
+     "do": "Change the editable texts of the sheet",
+     "check": "the fields have text"
+    },
+    {
+     "do": "File > Export PDF, new name",
+     "check": "the PDF exists"
+    }
+   ],
+   "usual_mistake": "Changing the model afterwards: check all dimensions again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make many sizes of a simple part with Python",
+   "needs": "a list of sizes",
+   "steps": [
+    {
+     "do": "Write a .py file: loop over the sizes, build with Part, export each with its own file name",
+     "check": "the file exists"
+    },
+    {
+     "do": "Run it for one size with FreeCADCmd or as a macro",
+     "check": "one new file"
+    },
+    {
+     "do": "Open this file and measure",
+     "check": "the size is right"
+    },
+    {
+     "do": "Run all sizes",
+     "check": "as many files as sizes"
+    }
+   ],
+   "usual_mistake": "The same file name in the loop: only the last one is left.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn an STL into a solid that can be changed",
+   "needs": "an STL file, not too large",
+   "steps": [
+    {
+     "do": "Import the STL, look at the number of points in its properties",
+     "check": "a mesh in the tree"
+    },
+    {
+     "do": "Workbench Part: create a shape from the mesh",
+     "check": "a shape in the tree"
+    },
+    {
+     "do": "Convert the shape to a solid",
+     "check": "a solid in the tree"
+    },
+    {
+     "do": "Hide the mesh with space",
+     "check": "only the solid is seen"
+    },
+    {
+     "do": "Workbench Part Design, select the solid, Create body",
+     "check": "a body with a base feature"
+    },
+    {
+     "do": "Cut or add with a sketch",
+     "check": "the change is there"
+    }
+   ],
+   "usual_mistake": "Doing it with a scan of many thousand triangles: the program stops answering.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put two parts together with a hinge",
+   "needs": "two parts in FreeCAD files or bodies",
+   "steps": [
+    {
+     "do": "Save both files",
+     "check": "the files exist"
+    },
+    {
+     "do": "Workbench Assembly, Create Assembly",
+     "check": "an assembly in the tree"
+    },
+    {
+     "do": "Insert Component for both",
+     "check": "both are in the assembly"
+    },
+    {
+     "do": "Toggle Grounded on the fixed one",
+     "check": "it has the fixed mark"
+    },
+    {
+     "do": "Create Revolute Joint, choose the two round edges",
+     "check": "the parts meet"
+    },
+    {
+     "do": "Drag the loose part",
+     "check": "it turns only about the hinge"
+    }
+   ],
+   "usual_mistake": "No grounded part: the whole assembly slides.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

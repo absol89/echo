@@ -62,6 +62,11 @@ dependencies = [
   # Dexter pointer lane: the dexter-server wire format is msgpack.
   "msgpack==1.2.4",
   "pillow==13.0.0",
+  # Echo: python.run and file.read (live/office.py): Excel, Word, PowerPoint and PDF files without the
+  # Office apps. Imported only in their own child process. About 17 MB installed.
+  "openpyxl==3.1.5", "et-xmlfile==2.0.0",
+  "python-docx==1.2.0", "python-pptx==1.0.2", "lxml==6.2.1", "xlsxwriter==3.3.7",
+  "pypdf==7.4.2",
   "mss==10.2.0",
   "pyobjc-core==13.1; sys_platform == 'darwin'",
   "pyobjc-framework-Cocoa==13.1; sys_platform == 'darwin'",
@@ -108,7 +113,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 # tested_models.json: the providers catalog. update_keys.json: public keys that
 # sign the update manifest (design: src/freefall/update.py).
-freefall = ["tested_models.json", "update_keys.json", "model_picks.json", "live/workflow_library.json", "live/app_maps_library.json"]
+freefall = ["tested_models.json", "update_keys.json", "model_picks.json", "live/workflow_library.json", "live/app_maps_library.json", "live/maps/*.json", "live/uimap_worker.ps1", "live/media.ps1", "live/pagetext.ps1", "live/pageact.ps1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

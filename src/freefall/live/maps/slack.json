@@ -1,0 +1,831 @@
+{
+ "format": 1,
+ "app": "slack",
+ "sends_with_enter": true,
+ "name": "Slack",
+ "seen_version": null,
+ "docs_version": "Slack desktop app for Windows, help pages read 2026-12-22 (no version number given; they announce a simpler message field from December 2026)",
+ "note": "Slack's shortcuts cannot be changed by the user, but some symbols move with the keyboard language. Nothing here sends, posts, calls or invites.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "item Home",
+    "item DMs",
+    "item Activity"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "conversation": {
+   "kind": "page",
+   "mark": [
+    "tab Messages",
+    "tab Files & links"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "drafts": {
+   "kind": "page",
+   "mark": [
+    "tab Drafts",
+    "tab Scheduled",
+    "tab Sent"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "results": {
+   "kind": "page",
+   "mark": [
+    "tab Messages",
+    "tab Files",
+    "tab Channels",
+    "button Filters"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "todos": {
+   "kind": "page",
+   "mark": [
+    "button Add To-do",
+    "text To-dos"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "item Drafts & sent"
+   ],
+   "to": "drafts",
+   "names": {
+    "en": [
+     "Drafts & sent"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "item To-dos"
+   ],
+   "to": "todos",
+   "names": {
+    "en": [
+     "To-dos"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "ctrl+k jumps to a channel or person by name; the same box also starts a search over everything.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+f searches only the conversation that is open; ctrl+g starts a search in the whole workspace.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Enter sends a message and shift+enter starts a new line, unless the user swapped them in the preferences.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slack keeps unsent text as a draft by itself when another conversation is opened.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drafts & sent in the sidebar has three tabs, Drafts, Scheduled and Sent: look there for a text that seems lost.",
+   "screen": "drafts",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+z right after sending takes the message back only within 15 seconds, with an empty box and the chat still open.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/202395258",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The up arrow in an empty message box opens the user's last message for editing.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With a message in focus, single letters act on it: e edits, t opens its thread, f forwards, p pins, u marks unread.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Click the message box before typing: letters typed onto a focused message are taken as commands, and delete deletes it.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting a message is for good in Slack; there is no trash for messages.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Admins can switch off editing and deleting; then the choices are missing from the message's menu.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape marks the open conversation as read and shift+escape marks ALL conversations as read.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+h starts or joins a huddle, a live call with the open conversation: never press it to look around.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+a shows all unread messages together, ctrl+shift+t the threads and ctrl+shift+m the activity.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+2 lists the direct messages and ctrl+shift+1 goes back to the home view.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+1, ctrl+2 and so on switch between workspaces, not between views; the number is under the workspace's icon.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The same channel name can exist in two workspaces, so check which workspace is open before writing.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+left goes back to the conversation opened before and alt+right forward again.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+shift+down goes to the next conversation with unread messages, and opening it can mark it as read.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+i opens the details of the conversation: use them to check which channel or person it is.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+o adds a file from the PC in the desktop app; it waits on the message until the message is sent.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Up to 10 files can be dropped on the message box at once, and one file may be up to 1 GB.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Files & links tab at the top of a conversation lists everything shared there.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201330736",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In a search, in:#channel and from:@name limit the hits; a minus before them leaves those out.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Quotation marks around words find that exact phrase; a minus before a word leaves out messages with it.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "before:, after: and on: take a date in a search, during: a month or a year.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/202528808",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "is:thread searches in threads, has:pin finds pinned messages and is:saved the user's saved ones.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "with:@name finds threads and direct messages with that person.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/202528808",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A search result page has tabs for messages, files, people and channels, and a Filters button.",
+   "screen": "results",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/202528808",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The formatting buttons can be hidden; the formatting icon in the message field shows them.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/202288908",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "On selected text: ctrl+b bold, ctrl+i italic, ctrl+shift+x strikethrough, ctrl+shift+c code.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A star or a 1. with a space at the start of a line makes a bullet or numbered list.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "/remind with a #channel posts the reminder in that channel for everyone; a private one belongs in To-dos.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A line that begins with / in the message field is a command, not a message.",
+   "screen": "conversation",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/360057554553",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The status is visible to everyone in the workspace, sometimes also to other companies in shared channels.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201864558",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+j lists downloaded files.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A link slack.com/app_redirect?channel= with a channel's name or id opens that channel, if the user is a member.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mute a channel or group chat: open it, click the notifications icon at its top, then Mute and hide. In a chat with one person the click alone mutes.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/204411433-Mute-channels-and-direct-messages",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Pause notifications: own picture in the sidebar, point to Notifications, pick a time; Resume notifications ends it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://slack.com/help/articles/214908388-Pause-notifications-with-Do-Not-Disturb"
+  }
+ ],
+ "programs": {
+  "find_conversation": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "slack"
+   },
+   "lines": [
+    "press ctrl+k",
+    "wait 1",
+    "type \"{name}\"",
+    "wait for \"{name}\" 5"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "note": "Stops at the list on purpose: read the rows and choose the exact channel or person.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_messages": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "slack"
+   },
+   "lines": [
+    "press ctrl+g",
+    "wait 1",
+    "type \"{text}\"",
+    "press enter",
+    "wait for \"Filters\" 8"
+   ],
+   "after": {
+    "see": [
+     "{text}",
+     "Filters"
+    ]
+   },
+   "changes": "none",
+   "note": "text may hold in:#channel or from:@name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_in_conversation": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "slack"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_channel_by_link": {
+   "args": [
+    "channel"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://slack.com/app_redirect?channel={channel}\"",
+    "wait for \"Slack\" 10"
+   ],
+   "after": {
+    "window": "Slack"
+   },
+   "changes": "none",
+   "note": "channel is the name without # or the id. A page may first ask to open the app.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_unreads": {
+   "args": [],
+   "needs": {
+    "app": "slack"
+   },
+   "lines": [
+    "press ctrl+shift+a",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "app": "slack"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_threads": {
+   "args": [],
+   "needs": {
+    "app": "slack"
+   },
+   "lines": [
+    "press ctrl+shift+t",
+    "wait for \"Threads\" 5"
+   ],
+   "after": {
+    "see": "Threads"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_activity": {
+   "args": [],
+   "needs": {
+    "app": "slack"
+   },
+   "lines": [
+    "press ctrl+shift+m",
+    "wait for \"Activity\" 5"
+   ],
+   "after": {
+    "see": "Activity"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_direct_messages": {
+   "args": [],
+   "needs": {
+    "app": "slack"
+   },
+   "lines": [
+    "press ctrl+shift+2",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "app": "slack"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_home": {
+   "args": [],
+   "needs": {
+    "app": "slack"
+   },
+   "lines": [
+    "press ctrl+shift+1",
+    "wait 2"
+   ],
+   "after": {
+    "see": "Drafts & sent"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_drafts": {
+   "args": [],
+   "needs": {
+    "app": "slack"
+   },
+   "lines": [
+    "click @\"Drafts & sent\"",
+    "wait for \"Scheduled\" 5"
+   ],
+   "after": {
+    "screen": "drafts"
+   },
+   "changes": "none",
+   "note": "Needs the home view with the sidebar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "conversation_details": {
+   "args": [],
+   "needs": {
+    "app": "slack"
+   },
+   "lines": [
+    "press ctrl+shift+i",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "app": "slack"
+   },
+   "changes": "none",
+   "note": "Good for checking which conversation is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_back": {
+   "args": [],
+   "needs": {
+    "app": "slack"
+   },
+   "lines": [
+    "press alt+left",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "slack"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Write a direct message to one person and leave it for the user to send",
+   "needs": "the person's full name and the text",
+   "steps": [
+    {
+     "do": "Check the workspace that is open",
+     "check": "it is the one the user means"
+    },
+    {
+     "do": "Press ctrl+k and write the name",
+     "check": "a list of people and channels shows"
+    },
+    {
+     "do": "Read every row with its full name; if two people fit, ask the user",
+     "check": "exactly one row is the right one, and it is not a group"
+    },
+    {
+     "do": "Open it",
+     "check": "the name is at the top and the message field carries the same name"
+    },
+    {
+     "do": "Press ctrl+shift+i when in doubt and compare the details",
+     "check": "it is the same person"
+    },
+    {
+     "do": "Click the message field and write, with shift+enter for new lines",
+     "check": "the text is complete in the field"
+    },
+    {
+     "do": "Stop and ask the user: name the person and read the text back",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Writing into the conversation that happened to be open. Several people can use the same display name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare a post for a channel",
+   "needs": "workspace, channel name and text",
+   "steps": [
+    {
+     "do": "Press ctrl+k and write the channel's name",
+     "check": "the channel shows with its #"
+    },
+    {
+     "do": "Open it and read the name at the top",
+     "check": "it is exactly that channel, not one with a similar ending"
+    },
+    {
+     "do": "Click the message field, not a thread at the side",
+     "check": "the field at the bottom of the channel is active"
+    },
+    {
+     "do": "Write the text",
+     "check": "the text is complete"
+    },
+    {
+     "do": "Stop and ask the user: say the channel's name and that all its members can read it",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Leaving @channel or @here in a text: it calls everyone in the channel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Attach files to a message",
+   "needs": "the right conversation open, and the full paths",
+   "steps": [
+    {
+     "do": "Read the name at the top",
+     "check": "it is the right conversation"
+    },
+    {
+     "do": "Press ctrl+o",
+     "check": "a Windows file window opens"
+    },
+    {
+     "do": "Press alt+n, write the full path and click Open",
+     "check": "the file shows in the message field"
+    },
+    {
+     "do": "Wait for the upload",
+     "check": "no progress mark is left on the file"
+    },
+    {
+     "do": "Stop and ask the user before sending",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Sending before the file is up, or adding a file in a shared channel where the company does not allow it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find a decision someone wrote weeks ago",
+   "needs": "a word, and the person, channel or month",
+   "steps": [
+    {
+     "do": "Press ctrl+g and write the word together with from:@name, in:#channel or during:month",
+     "check": "the text shows in the search field"
+    },
+    {
+     "do": "Press enter",
+     "check": "a page with results shows"
+    },
+    {
+     "do": "Choose the messages tab",
+     "check": "only messages are listed"
+    },
+    {
+     "do": "Change the order to newest if there are many",
+     "check": "the dates run downwards"
+    },
+    {
+     "do": "Open the hit",
+     "check": "the conversation is open at that message"
+    }
+   ],
+   "usual_mistake": "Leaving out the modifiers and reading pages of hits, or using ctrl+f in the wrong channel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give the user a private reminder",
+   "needs": "what and when",
+   "steps": [
+    {
+     "do": "Open To-dos in the sidebar",
+     "check": "the list with Add To-do shows"
+    },
+    {
+     "do": "Click Add To-do and write the text",
+     "check": "the text is in the field"
+    },
+    {
+     "do": "Click Add reminder and choose the time, or Custom",
+     "check": "the date and time show"
+    },
+    {
+     "do": "Click Add",
+     "check": "the entry is in the list with its time"
+    }
+   ],
+   "usual_mistake": "Using /remind with a channel: that posts to everyone in it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find a draft again",
+   "needs": "part of the text or the conversation",
+   "steps": [
+    {
+     "do": "Open Drafts & sent in the sidebar",
+     "check": "three tabs show"
+    },
+    {
+     "do": "Choose Drafts",
+     "check": "the drafts are listed with their conversation"
+    },
+    {
+     "do": "Open the draft",
+     "check": "the text is in the message field of the right conversation"
+    },
+    {
+     "do": "Stop and ask the user what to do with it",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Looking only in the last conversation: each conversation keeps its own draft.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Correct a sent message",
+   "needs": "the conversation, the wrong and the right text",
+   "steps": [
+    {
+     "do": "Point at the user's own message and open the three dots",
+     "check": "a menu for the message shows"
+    },
+    {
+     "do": "Choose Edit message",
+     "check": "the text can be changed"
+    },
+    {
+     "do": "Change only the wrong part",
+     "check": "the new text is right"
+    },
+    {
+     "do": "Stop and ask the user: Save Changes shows the new text to everyone",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Choosing Delete message, which is next to it and cannot be undone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare a status",
+   "needs": "text, symbol and until when",
+   "steps": [
+    {
+     "do": "Click the user's picture in the sidebar and then Update your status",
+     "check": "a window for the status opens"
+    },
+    {
+     "do": "Write the text and choose a symbol",
+     "check": "both show"
+    },
+    {
+     "do": "Set when it should be removed",
+     "check": "the time shows"
+    },
+    {
+     "do": "Stop and ask the user: after Save everybody can see it",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Forgetting the end time, so an old status stays for days.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "names": {
+  "Drafts & sent": {
+   "es": "Borradores y enviados",
+   "from": "docs"
+  },
+  "Scheduled": {
+   "es": "Programados",
+   "from": "docs"
+  }
+ }
+}

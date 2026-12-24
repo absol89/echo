@@ -1,0 +1,728 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "resolve",
+ "name": "DaVinci Resolve",
+ "seen_version": null,
+ "docs_version": "New Features Guides of DaVinci Resolve 20 and 21; older official training books (versions 15 to 18) for the basics",
+ "note": "The full manual for version 20 was too large to read. Basics and keys come from official books for older versions and may have changed; entries marked source_strength older version need a try, those marked weak rest on a user forum, an unofficial copy or Echo's own older notes. DaVinci Resolve > Keyboard Customization shows the keys that are active. Every page (Media, Cut, Edit, Fusion, Color, Fairlight, Deliver) has its own keys.",
+ "screens": {
+  "project_manager": {
+   "kind": "dialog",
+   "mark": [
+    "window Project Manager",
+    "button New Project"
+   ],
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu Timeline",
+    "menu Fusion",
+    "menu Color",
+    "menu Playback"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "deliver": {
+   "kind": "page",
+   "mark": [
+    "text Render Settings",
+    "item Custom Export",
+    "button Add to Render Queue"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "quick_export": {
+   "kind": "dialog",
+   "mark": [
+    "window Quick Export",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Quick Export..."
+   ],
+   "to": "quick_export",
+   "names": {
+    "en": [
+     "File",
+     "Quick Export..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs",
+   "source_strength": "weak"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Resolve starts with the Project Manager: open or make a project there before anything else can be done.",
+   "screen": "project_manager",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Work is spread over pages at the bottom: Media, Photo (new in 21), Cut, Edit, Fusion, Color, Fairlight, Deliver. Look which one is open first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The same key can do different things on different pages: go to the Edit page before using editing keys.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Live Save is on by default: every change is written into the project at once, so work on a copy to try something out.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Because of Live Save there is no unsaved state to go back to; use undo, or turn on Project Backups before big changes.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Project Backups are off at first: DaVinci Resolve > Preferences > User > Project Save and Load turns them on.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Bring back an older state: Project Manager, right-click the project, Project Backups.",
+   "screen": "project_manager",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Projects are kept in Resolve's own library, not as a file beside the videos; File > Export Project makes a file to pass on.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Set the timeline frame rate before the first import: it cannot be changed once clips are in the Media Pool.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Importing clips with another frame rate shows a question; Change makes the project follow the clips and is right for a new project.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "One timeline can have its own size and other settings: right-click it in the Media Pool, Timelines, Timeline Settings.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "A vertical project or timeline makes the whole layout change in version 20: panels are then in other places than usual.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clips are first in the Media Pool; they are in the video only when they are on a timeline.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "On the Cut page Append always adds at the end of the timeline, wherever the playhead is.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Smart Insert puts the clip at the cut nearest to the playhead and moves later clips on.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "i and o set the start and end of the part of a source clip that will be used.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "ctrl+b splits the clips at the playhead.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Edit keys in the official books: f9 insert, f10 overwrite, f11 replace, f12 place on top, shift+f12 append at end.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "backspace leaves a gap, shift+backspace closes it (Edit > Ripple Delete); the delete key may do either, so look at the later clips after it.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "ctrl+shift+v pastes as an insert, so later clips move on instead of being covered.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "ctrl+t adds the standard transition at the selected edit point; it lasts one second unless the preferences say otherwise.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Transitions use spare frames beyond the cut; if a clip has none, the transition gets shorter or cannot be added.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Dragging another transition onto one that is there replaces it; its length and style are changed in the Inspector.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "The Inspector shows settings only for what is selected: select the clip, title or transition first.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Text+ is the main title tool; titles are in the Effects Library and are dragged onto a track above the video.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "n turns snapping on or off on the Edit page; ctrl+\\ splits every clip under the playhead on tracks with auto select on.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "q switches between the source and the timeline viewer on the Edit page in version 20.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+space opens the effects search on the Cut, Edit, Color and Fairlight pages from version 20.1.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Version 20 has a keyframe editor and curves in the Timeline of the Edit page, with ease in and ease out in its tool bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An orange relink icon in the Media Pool means missing files: press it, or right-click the Master bin and relink its clips.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Colour is done with nodes on the Color page: each node holds one step, so put separate corrections in separate nodes.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "alt+s adds a serial node after the selected one on the Color page.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Primary wheels: Lift changes shadows, Gamma mid-tones, Gain highlights, Offset the whole picture.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "The horizontal wheel under each colour wheel changes only brightness of its range.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Export goes two ways: Quick Export for a ready preset, or the Deliver page for all settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On the Deliver page nothing is written by choosing settings: the job must be put in the render queue and the queue started.",
+   "screen": "deliver",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Own export settings can be saved: Custom Export, three-dot menu of Render Settings, Save as New Preset, Add to quick export.",
+   "screen": "deliver",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The file from Quick Export has the name of the timeline unless another name is given: use a new name.",
+   "screen": "quick_export",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Tools marked with Studio belong to the paid version: tell the user when one is needed, and never buy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Studio only in version 20: IntelliScript, Voice Convert, Magic Mask 2, Animated Subtitles, Remove Silence, Super Scale 3x and 4x Enhanced.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Subtitles from speech: timeline actions menu, Create Subtitles from Audio; mute tracks that should not be heard for it.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Create Subtitles from Audio needs the Studio version.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "weak"
+  },
+  {
+   "text": "New captions always go to the highest subtitle track.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "text": "Remove Silence is on the Fairlight page: mark clips with the Range tool, right-click, Remove Silence, then set the threshold.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Extra AI models are downloaded in DaVinci Resolve > Extras Download Manager; ask first, they are large.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Space is freed under Playback > Manage Render Cache; preferences can delete cache files older than some days by themselves.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Photoshop files with layers can be split so that each layer is on a track of its own.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "import_media": {
+   "does": "Brings one file into the Media Pool. path is the full path, name the file name",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "resolve"
+   },
+   "lines": [
+    "press ctrl+i",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"{name}\" 20"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "document",
+   "note": "ctrl+i is not in the official list that was read; use the File menu, Import, if it fails.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "weak"
+  },
+  "open_quick_export": {
+   "does": "Opens Quick Export without exporting",
+   "args": [],
+   "needs": {
+    "app": "resolve"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Quick Export...\"",
+    "wait for \"Quick Export\" 10"
+   ],
+   "after": {
+    "screen": "quick_export"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "create_project": {
+   "does": "Makes a new project from the Project Manager",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "project_manager"
+   },
+   "lines": [
+    "click @\"New Project\"",
+    "wait 2",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "press enter",
+    "wait gone \"Project Manager\" 20"
+   ],
+   "after": {
+    "gone": "Project Manager",
+    "window": "{name}"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  "open_project_from_manager": {
+   "does": "Opens a project shown in the Project Manager",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "screen": "project_manager"
+   },
+   "lines": [
+    "double @\"{name}\"",
+    "wait gone \"Project Manager\" 30"
+   ],
+   "after": {
+    "gone": "Project Manager",
+    "window": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  "make_timeline_file": {
+   "does": "Writes a timeline file of two clips for File > Import > Timeline. xml: new file such as Videos\\\\Trip.xml",
+   "args": [
+    "xml",
+    "clip1",
+    "clip2"
+   ],
+   "needs": {
+    "app": "resolve"
+   },
+   "lines": [
+    "premiere.timeline \"{xml}\" \"{clip1}\" \"{clip2}\"",
+    "click @\"File\"",
+    "click @\"Import\""
+   ],
+   "after": {
+    "file": "{xml}"
+   },
+   "changes": "file",
+   "note": "It ends with the Import menu open: choose the timeline entry there, whose name differs between versions.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a video from several clips",
+   "needs": "The files, their order, the size and frame rate",
+   "steps": [
+    {
+     "do": "Make or open a project in the Project Manager",
+     "check": "The editing pages show with the project name"
+    },
+    {
+     "do": "Import the first clip and answer the frame rate question with Change",
+     "check": "The project follows the clips"
+    },
+    {
+     "do": "Import the other clips",
+     "check": "All are in the Media Pool"
+    },
+    {
+     "do": "Go to the Edit page and drag the clips in order to the timeline",
+     "check": "They stand one after the other"
+    },
+    {
+     "do": "Split with ctrl+b where parts should go and remove these with shift+backspace",
+     "check": "No gaps are left"
+    },
+    {
+     "do": "Play the joins",
+     "check": "Picture and sound go on without black"
+    },
+    {
+     "do": "Export with Quick Export under a new name",
+     "check": "The file is in the chosen folder"
+    }
+   ],
+   "usual_mistake": "Importing first and setting the frame rate later, which is no longer possible.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "goal": "Export with settings of your own",
+   "needs": "A finished timeline, the format and the folder",
+   "steps": [
+    {
+     "do": "Open the timeline and go to the Deliver page",
+     "check": "Render Settings show at the left"
+    },
+    {
+     "do": "Choose Custom Export, or a ready preset",
+     "check": "Video, Audio and File settings show"
+    },
+    {
+     "do": "Set a new file name and the folder",
+     "check": "Both are shown"
+    },
+    {
+     "do": "Set format, codec and size under Video",
+     "check": "They show what was asked for"
+    },
+    {
+     "do": "Add the job to the render queue",
+     "check": "A job shows in the queue at the right"
+    },
+    {
+     "do": "Start the render",
+     "check": "The job shows its progress and then that it is done"
+    },
+    {
+     "do": "Look in the folder",
+     "check": "The new file is there and has the right length"
+    }
+   ],
+   "usual_mistake": "Stopping after the job was added: it does not start by itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Correct the colour of a clip",
+   "needs": "The clip and what is wrong",
+   "steps": [
+    {
+     "do": "Put the playhead on the clip and go to the Color page",
+     "check": "The clip is marked in the row of clips"
+    },
+    {
+     "do": "Look at the node graph and select its first node",
+     "check": "The node has a border"
+    },
+    {
+     "do": "Even out dark and bright parts with Lift, Gamma and Gain",
+     "check": "The picture has detail in both"
+    },
+    {
+     "do": "Add a serial node with alt+s for the colour cast or look",
+     "check": "A second node is joined to the first"
+    },
+    {
+     "do": "Correct the cast there in small steps",
+     "check": "White things look white"
+    },
+    {
+     "do": "Turn the nodes off and on",
+     "check": "The difference shows and is an improvement"
+    }
+   ],
+   "usual_mistake": "Putting all changes in one node, which is hard to correct later.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "goal": "Add a title",
+   "needs": "The words and when they should show",
+   "steps": [
+    {
+     "do": "Go to the Edit page and put the playhead at the start",
+     "check": "The right picture shows"
+    },
+    {
+     "do": "Open the titles in the Effects Library",
+     "check": "Text+ is listed"
+    },
+    {
+     "do": "Drag Text+ to a track above the video",
+     "check": "A title clip is there"
+    },
+    {
+     "do": "Select it and write the words in the Inspector",
+     "check": "The words show in the viewer"
+    },
+    {
+     "do": "Set font, size and place",
+     "check": "All can be read"
+    },
+    {
+     "do": "Drag its end to the right length",
+     "check": "It ends at the right time"
+    }
+   ],
+   "usual_mistake": "Dropping the title on the video track, where it covers or splits the clip.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "goal": "Add subtitles from speech",
+   "needs": "A timeline with clear speech; the function may need the Studio version",
+   "steps": [
+    {
+     "do": "Mute the tracks without speech",
+     "check": "Their mute buttons are on"
+    },
+    {
+     "do": "Open the timeline actions and choose Create Subtitles from Audio",
+     "check": "A box with language choices opens"
+    },
+    {
+     "do": "If a notice about Studio comes, stop and tell the user",
+     "check": "Nothing was bought"
+    },
+    {
+     "do": "Choose the language and start",
+     "check": "Subtitle clips show on the subtitle track"
+    },
+    {
+     "do": "Correct wrong words",
+     "check": "They match what is said"
+    },
+    {
+     "do": "Turn the muted tracks on again",
+     "check": "All sound is heard"
+    }
+   ],
+   "usual_mistake": "Leaving tracks muted for the export.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "goal": "Link missing files again",
+   "needs": "The folder where the files are now",
+   "steps": [
+    {
+     "do": "Look at the Media Pool for the orange relink icon",
+     "check": "It shows that files are missing"
+    },
+    {
+     "do": "Press it, or right-click the Master bin and choose to relink its clips",
+     "check": "A folder choice opens"
+    },
+    {
+     "do": "Choose the folder with the files",
+     "check": "The search runs"
+    },
+    {
+     "do": "Look at the timeline",
+     "check": "No clip is offline"
+    }
+   ],
+   "usual_mistake": "Choosing a folder with files of the same name but other content.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  },
+  {
+   "goal": "Remove silence from a recording",
+   "needs": "The Studio version and a clip with pauses",
+   "steps": [
+    {
+     "do": "Go to the Fairlight page and choose the Range tool",
+     "check": "The pointer changes"
+    },
+    {
+     "do": "Mark the clip",
+     "check": "It is highlighted"
+    },
+    {
+     "do": "Right-click and choose Remove Silence",
+     "check": "A box opens and red stripes show the silent parts"
+    },
+    {
+     "do": "Change the threshold until only real pauses are striped",
+     "check": "Words are not striped"
+    },
+    {
+     "do": "Confirm",
+     "check": "The pauses are gone from the clip"
+    },
+    {
+     "do": "Listen to some joins",
+     "check": "No word is cut"
+    }
+   ],
+   "usual_mistake": "A threshold that is too high, which cuts soft endings of words.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Work safely on a project",
+   "needs": "The project",
+   "steps": [
+    {
+     "do": "Open Preferences, User, Project Save and Load",
+     "check": "Live Save and Project Backups show"
+    },
+    {
+     "do": "Turn on Project Backups with the user's yes",
+     "check": "The box is ticked"
+    },
+    {
+     "do": "Make a copy of the project in the Project Manager before big changes",
+     "check": "The copy is listed"
+    },
+    {
+     "do": "Do the work in the copy",
+     "check": "Its name is in the title"
+    }
+   ],
+   "usual_mistake": "Trusting on closing without saving: Live Save has already saved.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "older version"
+  }
+ ]
+}

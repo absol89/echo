@@ -1,0 +1,895 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "google docs",
+ "site": ["docs.google.com/document"],
+ "name": "Google Docs (in the browser)",
+ "seen_version": null,
+ "docs_version": "Google Docs on the web, help pages read 2026-12-22 (the site has no version number)",
+ "note": "Runs in a browser tab: the browser's window must be in front with this document's tab open. Shortcuts are for Windows and a US keyboard. Other people may see each change at once. Sharing and mailing are never done here.",
+ "screens": {
+  "editor": {
+   "kind": "main",
+   "mark": [
+    "item File",
+    "item Insert",
+    "item Format",
+    "item Tools"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_replace": {
+   "kind": "dialog",
+   "mark": [
+    "text Find and replace",
+    "field Replace with",
+    "button Replace all"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "page_setup": {
+   "kind": "dialog",
+   "mark": [
+    "text Page setup",
+    "button Set as default",
+    "button OK"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "versions": {
+   "kind": "page",
+   "mark": [
+    "button Restore this version",
+    "button Back"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "editor",
+   "key": "ctrl+h",
+   "to": "find_replace",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "editor",
+   "how": [
+    "item File",
+    "item Page setup"
+   ],
+   "to": "page_setup",
+   "names": {
+    "en": [
+     "File",
+     "Page setup"
+    ],
+    "es": [
+     "Archivo",
+     "Configuración de página"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "editor",
+   "key": "ctrl+alt+shift+h",
+   "to": "versions",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Every change is saved in Drive by itself while online; there is no save button.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without internet, changes are kept only if offline access was switched on before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+/ opens a finder for all commands: type the name of a command there instead of searching the menus.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Chrome alt and a letter open the menus: f File, e Edit, v View, i Insert, o Format, t Tools.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In browsers other than Chrome the menus open with alt+shift and the letter.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f finds, ctrl+g goes to the next place, ctrl+h opens find and replace.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Replace all changes every place at once; look at the number of hits before, and ctrl+z after a mistake.",
+   "screen": "find_replace",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Match case limits replacing to words with the same capital letters.",
+   "screen": "find_replace",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+1 to ctrl+alt+6 make headings and ctrl+alt+0 makes normal text again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Real headings feed the outline and the table of contents; large bold text does not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+7 makes a numbered list, ctrl+shift+8 bullets and ctrl+shift+9 a checklist.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+v pastes without the look of the source; use it for text from web pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+\\ removes the formatting of the marked text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+c copies a look and ctrl+alt+v puts it on other text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+l, e, r and j align left, centre, right and to both sides.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+enter starts a new page; never press enter many times to get there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+k makes a link from the marked text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+f adds a footnote and moves the cursor to it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+c shows the number of words.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift and the up or down arrow move the whole paragraph.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+pagedown goes to the next tab inside the document, not of the browser.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+shift+x switches to suggesting, z to editing and c to viewing.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In suggesting mode text is not replaced: new words are coloured and removed ones crossed out.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The owner gets a mail about suggestions, so ask the user before suggesting in somebody's document.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools, Review suggested edits has Accept all and Reject all; both change the text for everyone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If typing changes nothing, the document may be open for viewing only: look at the mode at the top right.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Comments are seen by the others; ctrl+alt+m opens a box for one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The name of the file is changed by clicking it at the top, typing and pressing enter.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File, Make a copy gives a private place to try things without changing the first document.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File, Download saves a copy as Word, PDF, Markdown and others; the document in Drive stays.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Version history shows who changed what; Restore this version brings an old state back.",
+   "screen": "versions",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An old version can be copied from its More menu, which is safer than restoring it for everyone.",
+   "screen": "versions",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Leave the version history with Back at the top left.",
+   "screen": "versions",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Version history needs the right to edit the file.",
+   "screen": "versions",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Page setup sets paper size, direction, margins and colour; choose Pages at its top, not Pageless.",
+   "screen": "page_setup",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To turn only some pages, put section breaks around them and choose This section in Page setup.",
+   "screen": "page_setup",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert, Page elements, Table of contents makes a list from the headings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A table of contents does not grow by itself: click it and then its refresh sign after new headings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert, Table offers at most 20 by 20 cells.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rows and columns are added by a right click in a cell, for example Insert row below.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text written in Markdown can be put in with looks: right click, Paste from Markdown.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The address docs.google.com/create opens a new empty document in the signed-in account.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "new_document": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://docs.google.com/create\"",
+    "wait 8",
+    "read"
+   ],
+   "after": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "changes": "document",
+   "note": "Makes an empty document in the account that is signed in. If a sign-in page shows, only the user signs in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_text": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "press enter",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_find_replace": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+h",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "find_replace"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "write_heading": {
+   "args": [
+    "text",
+    "level"
+   ],
+   "needs": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+alt+{level}",
+    "type \"{text}\"",
+    "press enter",
+    "press ctrl+alt+0",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "document",
+   "note": "The cursor must be on an empty line; level is 1 to 6.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "paste_plain_text": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "lines": [
+    "paste \"{text}\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "document",
+   "note": "Puts the text where the cursor is.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "word_count": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+shift+c",
+    "wait 2",
+    "read",
+    "press escape"
+   ],
+   "after": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "page_break": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+enter",
+    "wait 1"
+   ],
+   "after": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "changes": "document",
+   "note": "Works at the cursor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_page_setup": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "lines": [
+    "click @\"File\"",
+    "wait 1",
+    "click @\"Page setup\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "page_setup"
+   },
+   "changes": "none",
+   "note": "English names; in Spanish Archivo and Configuración de página.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_version_history": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+alt+shift+h",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "changes": "none",
+   "note": "Only shows; restoring is a decision of the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_checklist_item": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+shift+9",
+    "type \"{text}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "document",
+   "note": "The cursor must be on an empty line that is not yet in a list; the key also takes a list away.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "switch_to_editing": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+alt+shift+z",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "switch_to_viewing": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+alt+shift+c",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "changes": "none",
+   "note": "Good before only reading, so nothing is changed by mistake.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "command_finder": {
+   "args": [
+    "command"
+   ],
+   "needs": {
+    "window_any": [
+     "Google Docs",
+     "Documentos de Google"
+    ]
+   },
+   "lines": [
+    "press alt+/",
+    "wait 1",
+    "type \"{command}\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see": "{command}"
+   },
+   "changes": "none",
+   "note": "Stops at the list so that the right command can be read; never choose Share or Email there.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Write a report with a real structure",
+   "needs": "title, headings and text",
+   "steps": [
+    {
+     "do": "Open docs.google.com/create and wait",
+     "check": "an empty document shows"
+    },
+    {
+     "do": "Click the name at the top, write the title and press enter",
+     "check": "the browser's tab has the new name"
+    },
+    {
+     "do": "Click into the page, write a heading and press ctrl+alt+1",
+     "check": "the line looks like a heading"
+    },
+    {
+     "do": "Press enter, then ctrl+alt+0, and write or paste the text",
+     "check": "normal text stands below it"
+    },
+    {
+     "do": "Do the same for each part",
+     "check": "every heading has its text"
+    },
+    {
+     "do": "Put the cursor below the title and choose Insert, Page elements, Table of contents",
+     "check": "all headings are in the list"
+    },
+    {
+     "do": "Read the document from the top",
+     "check": "no part is missing"
+    }
+   ],
+   "usual_mistake": "Making headings only bold and large: the table of contents then stays empty.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Replace a word in the whole document",
+   "needs": "the old word, the new word, and whether capitals count",
+   "steps": [
+    {
+     "do": "Press ctrl+h",
+     "check": "the window Find and replace opens"
+    },
+    {
+     "do": "Write the old word in Find",
+     "check": "a number of hits shows"
+    },
+    {
+     "do": "Write the new word in Replace with",
+     "check": "both boxes are right"
+    },
+    {
+     "do": "Look at some hits with Next",
+     "check": "none is part of another word"
+    },
+    {
+     "do": "Click Replace all and close the window",
+     "check": "the old word has no hits any more"
+    }
+   ],
+   "usual_mistake": "Replacing a short word that is also inside longer words.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a copy as PDF or Word",
+   "needs": "the format",
+   "steps": [
+    {
+     "do": "Open the document and look at its name",
+     "check": "it is the right one"
+    },
+    {
+     "do": "Click File, then Download",
+     "check": "a list of formats shows"
+    },
+    {
+     "do": "Choose the format",
+     "check": "the browser shows a finished download"
+    },
+    {
+     "do": "Look in the Downloads folder",
+     "check": "a new file with the document's name is there"
+    },
+    {
+     "do": "Open it",
+     "check": "all pages are there"
+    }
+   ],
+   "usual_mistake": "Making the changes in the downloaded file and expecting them in Drive.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Look at an old version without harm",
+   "needs": "about when the text was still right",
+   "steps": [
+    {
+     "do": "Press ctrl+alt+shift+h",
+     "check": "a list of versions opens at the right"
+    },
+    {
+     "do": "Choose a version by date and person",
+     "check": "the old text shows"
+    },
+    {
+     "do": "Open the version's More menu and choose Make a copy",
+     "check": "a window asks for a name"
+    },
+    {
+     "do": "Write a new name and leave sharing with the same people off",
+     "check": "the box is not ticked"
+    },
+    {
+     "do": "Confirm and open the copy",
+     "check": "the old text is there and the first document is unchanged"
+    }
+   ],
+   "usual_mistake": "Clicking Restore this version when only one paragraph is needed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change somebody's text with suggestions",
+   "needs": "the document and the changes",
+   "steps": [
+    {
+     "do": "Ask the user, since the owner gets a mail about it",
+     "check": "the user says yes"
+    },
+    {
+     "do": "Press ctrl+alt+shift+x",
+     "check": "the mode at the top right says Suggesting"
+    },
+    {
+     "do": "Make the changes",
+     "check": "new words are coloured, old ones crossed out"
+    },
+    {
+     "do": "Read all suggestions again",
+     "check": "only the wanted places changed"
+    },
+    {
+     "do": "Press ctrl+alt+shift+z",
+     "check": "the mode says Editing again"
+    }
+   ],
+   "usual_mistake": "Writing before the mode has changed: the text is then replaced at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn one wide page",
+   "needs": "the part that needs a wide page",
+   "steps": [
+    {
+     "do": "Put the cursor before the part and choose Insert, Break, Section break",
+     "check": "a new section begins"
+    },
+    {
+     "do": "Do the same after the part",
+     "check": "the part is alone in its section"
+    },
+    {
+     "do": "Click into the part and choose File, Page setup",
+     "check": "the window opens"
+    },
+    {
+     "do": "Choose This section and Landscape, then OK",
+     "check": "only this page lies wide"
+    },
+    {
+     "do": "Look at the pages before and after",
+     "check": "they still stand upright"
+    }
+   ],
+   "usual_mistake": "Leaving the choice at Whole document, which turns all pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add a table",
+   "needs": "the headings and rows",
+   "steps": [
+    {
+     "do": "Click an empty line",
+     "check": "the cursor is there"
+    },
+    {
+     "do": "Choose Insert, Table and the size",
+     "check": "an empty table shows"
+    },
+    {
+     "do": "Click the first cell and write, then go on with tab",
+     "check": "each value is in its own cell"
+    },
+    {
+     "do": "For another row, right click a cell and choose Insert row below",
+     "check": "there is one more row"
+    },
+    {
+     "do": "Read the table",
+     "check": "it has the same values as the data"
+    }
+   ],
+   "usual_mistake": "Using a table for more than 20 rows: a spreadsheet is the better place.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring in text written in Markdown",
+   "needs": "a file with the text",
+   "steps": [
+    {
+     "do": "Read the file and copy its text",
+     "check": "the text is in the clipboard"
+    },
+    {
+     "do": "Click the place in the document",
+     "check": "the cursor is there"
+    },
+    {
+     "do": "Right click and choose Paste from Markdown",
+     "check": "the text shows with headings and lists"
+    },
+    {
+     "do": "If the choice is missing, look at Tools, Preferences, Enable Markdown",
+     "check": "the box is ticked"
+    },
+    {
+     "do": "Read the result",
+     "check": "no number signs or stars are left"
+    }
+   ],
+   "usual_mistake": "Pasting with ctrl+v: the signs then stay as plain letters.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare a comment for the others",
+   "needs": "the place and the words",
+   "steps": [
+    {
+     "do": "Look at the name of the document and who can see it",
+     "check": "it is the right one"
+    },
+    {
+     "do": "Mark the place",
+     "check": "the words are marked"
+    },
+    {
+     "do": "Press ctrl+alt+m and write the comment",
+     "check": "the words are in the box, not yet sent"
+    },
+    {
+     "do": "Read the text to the user",
+     "check": "the user has heard place and words"
+    },
+    {
+     "do": "Stop and ask the user before it is posted",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Commenting in the wrong copy of a document with the same name.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

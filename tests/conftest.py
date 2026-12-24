@@ -8,9 +8,15 @@ and Linux: help wanted) on the public repo. Fix the cause, then delete the line.
 
 from __future__ import annotations
 
+import os
 import sys
 
 import pytest
+
+os.environ.setdefault("FREEFALL_ASK_FIRST", "risky")  # not what this PC's user chose in the menu
+os.environ.setdefault("ECHO_PAGE_ACT", "0")  # no test looks into, or scrolls, the window that happens to be in front
+
+import freefall.live.forms  # noqa: E402,F401  its gate for typed text is built once, on import: not inside a test that watches gates
 
 ISSUE = "issue #63"
 
@@ -180,3 +186,10 @@ def _tests_do_not_depend_on_the_host(request: pytest.FixtureRequest, monkeypatch
 def _risk_model_on(monkeypatch):
     """Echo ships with the per-line risk call off; the gate's tests exercise it."""
     monkeypatch.setenv("ECHO_RISK_MODEL", "on")
+
+
+@pytest.fixture(autouse=True)
+def _media_off(monkeypatch):
+    """Echo's player and volume commands reach Windows itself: no test may change this PC's volume or
+    playback. test_media.py turns them on with a fake in their place."""
+    monkeypatch.setenv("ECHO_MEDIA", "0")

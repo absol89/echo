@@ -73,5 +73,31 @@ def test_shrink_cloud_frame_and_next_cloud_meta():
 def test_config_exposes_planner_switches():
     c = Config()
     assert c.plan_model == ""
-    assert c.plan_thinking == "adaptive_fast"
+    assert c.plan_thinking == "low"
+    assert _choose_plan_thinking(None, step=1) == _choose_plan_thinking("", step=1) == "low"
     assert c.plan_cloud_width == 960
+
+
+def test_deeper_thinking_gets_the_room_it_needs(monkeypatch):
+    """Its thoughts count as tokens of the answer and come before the first word: at 3000 tokens and 8 s a long one was cut off."""
+    import asyncio as aio
+
+    monkeypatch.setenv("ECHO_PLAN_TIMEOUT_S", "0.05")
+    buf = io.BytesIO()
+    Image.new("RGB", (640, 360), "white").save(buf, "JPEG")
+    seen = {}
+
+    class Slow:
+        async def stream(self, messages, images=None, max_tokens=0, thinking=None):
+            seen[thinking] = max_tokens
+            await aio.sleep(0.3)
+            yield 'click @"OK"\n'
+
+    def ask(thinking):
+        return aio.run(owl_plan.next_cloud(owl_plan.Planner("Press OK", []), Slow(), Frame(buf.getvalue(), 640, 360, 1.0, seq=1, meta={}), [], thinking=thinking, image_width=640))
+    assert ask("high")[0] == ['click @"OK"'] and seen["high"] == 8000
+    try:
+        cut = not ask("low")[0]
+    except Exception:  # noqa: BLE001 - told as an error
+        cut = True
+    assert cut and seen["low"] == 3000

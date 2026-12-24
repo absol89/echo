@@ -1,0 +1,638 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "notepad++",
+ "name": "Notepad++",
+ "seen_version": "Notepad++ 8.9.8 (manual up to 8.9.9.2)",
+ "ui_languages": [
+  "en",
+  "es"
+ ],
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu Search|menu Buscar",
+    "menu Encoding|menu Codificación",
+    "menu Language|menu Lenguaje"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find": {
+   "kind": "dialog",
+   "mark": [
+    "tab Find in Files|tab Buscar en archivos",
+    "tab Mark|tab Marcar",
+    "field Find what:|field Qué buscar:"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "goto": {
+   "kind": "dialog",
+   "mark": [
+    "window Go to...|window Ir a una línea...",
+    "button Go|button Ir",
+    "text You want to go to:|text Ir a la línea:"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "column_editor": {
+   "kind": "dialog",
+   "mark": [
+    "window Column Editor|window Editor de columnas",
+    "radio Text to Insert|radio Texto a insertar",
+    "radio Number to Insert|radio Número a insertar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Search",
+    "item Find..."
+   ],
+   "key": "ctrl+f",
+   "to": "find",
+   "names": {
+    "en": [
+     "Search",
+     "Find..."
+    ],
+    "es": [
+     "Buscar",
+     "Buscar..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Search",
+    "item Go to..."
+   ],
+   "key": "ctrl+g",
+   "to": "goto",
+   "names": {
+    "en": [
+     "Search",
+     "Go to..."
+    ],
+    "es": [
+     "Buscar",
+     "Ir a la línea..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "The menus have the program's own language; shortcuts stay the same in every language.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+n new, ctrl+o open, ctrl+s save, ctrl+alt+s Save As, ctrl+shift+s save all, ctrl+w close the tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Save a Copy As writes a copy under another name and keeps working in the original; Save As switches to the new file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+t opens the tab closed last again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Unsaved new tabs are normally kept and come back at the next start, so an old unsaved text there is no error.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The kept copies of unsaved tabs are no backup: they are deleted when the file is saved or its tab closed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Find, Replace, Find in Files and Mark are tabs of one window: ctrl+f, ctrl+h, ctrl+shift+f, ctrl+m.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Replace All starts at the cursor and goes to the end only, unless Wrap around is ticked; then it covers the whole file.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With text selected and In selection ticked, Replace All, Count and Mark All touch only the selection.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Count tells how many matches there are without changing anything; the number appears at the bottom of the window.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Search mode Normal takes the text as it is; Extended knows \\n for a new line and \\t for a tab; Regular expression is for patterns.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The search mode stays as it was last time: a . or * in a plain text goes wrong if Regular expression is still chosen.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Find in Files needs Directory and Filters, such as *.txt *.csv; an empty or wrong filter leaves files out.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Results of Find All and Find in Files open in a panel at the bottom; f4 goes to the next result, shift+f4 back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f3 repeats the last search, shift+f3 backwards; ctrl+f3 searches the word at the cursor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+g goes to a line number.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mark with Bookmark line ticked puts a bookmark on every line that holds the text.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Search > Bookmark can then remove, copy or cut all bookmarked lines, or remove all lines without a bookmark.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f2 sets a bookmark on the line, f2 goes to the next one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sorting is in Edit > Line Operations: as text (lexicographic), as whole numbers or as decimals, up and down.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sorting as text puts 10 before 2 and all capital letters before small ones; use the Integers or Ignoring Case entries instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sort As Decimals exists for comma and for dot; choose the one the file uses.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit > Line Operations also removes duplicate lines, empty lines and joins or splits lines.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Remove Duplicate Lines removes repeats anywhere; Remove Consecutive Duplicate Lines only those directly one after another.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sorting and Remove Duplicate Lines work on the selected lines, or on all without a selection; Remove Empty Lines always on all.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit > Blank Operations trims spaces and changes tabs to spaces, in the whole file unless text is selected.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+u makes the selection upper case, ctrl+u lower case.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+up and ctrl+shift+down move the line; ctrl+j joins the selected lines.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Column selection: alt while dragging, or alt+shift+arrows; typing then writes on every selected line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+c opens the Column Editor: it puts the same text, or rising numbers, on every line of a column selection.",
+   "screen": "column_editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+q comments the lines out or in; it needs the right language in the Language menu.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Encoding: the entries that start with Convert to change how the file is stored; the ones above only read the same bytes in another way.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Wrong characters like â‚¬ mean it was read in the wrong encoding: choose another one in the upper part, do not convert.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit > EOL Conversion changes line ends between Windows (CR LF), Unix (LF) and old Macintosh (CR).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "View > Word wrap breaks long lines on the screen only; the file stays the same.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+0 folds all code blocks, alt+shift+0 opens them again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "View > Move/Clone Current Document puts a tab in a second view beside the first, for comparing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Open Folder as Workspace shows a folder as a tree at the side.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Monitoring follows a growing log file and keeps it read-only while it is on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A macro records keys and commands: Macro > Start Recording, do it once, Stop Recording, then ctrl+shift+p repeats it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Run a Macro Multiple Times can repeat to the end of the file; macros start at the cursor, so put it at the right place first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools > MD5 and SHA-256 compute checksums of a text, or of chosen files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Launch options of Notepad++: -n120 opens a file at line 120, -ro opens it read-only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Launch options: -multiInst opens a second window, -nosession starts without the old tabs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A folder as argument on the command line opens every file in it; with -openFoldersAsWorkspace it opens as Folder as Workspace.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings and the kept unsaved tabs are in %AppData%\\Notepad++.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dark mode: Settings > Preferences, page Dark Mode; it can also follow the Windows setting.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://npp-user-manual.org/docs/preferences/"
+  }
+ ],
+ "programs": {
+  "find_text": {
+   "does": "Finds the next place with this text",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "notepad++"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "press enter"
+   ],
+   "after": {
+    "screen": "find",
+    "equals": {
+     "field Find what:|Qué buscar:": "{text}"
+    }
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_replace": {
+   "does": "Fills in the Replace tab; replaces nothing yet",
+   "args": [
+    "old",
+    "new"
+   ],
+   "needs": {
+    "app": "notepad++"
+   },
+   "lines": [
+    "press ctrl+h",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{old}\"",
+    "press tab",
+    "press ctrl+a",
+    "type \"{new}\""
+   ],
+   "after": {
+    "see": [
+     "{old}",
+     "{new}"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_line": {
+   "does": "Puts the cursor on this line",
+   "args": [
+    "line"
+   ],
+   "needs": {
+    "app": "notepad++"
+   },
+   "lines": [
+    "press ctrl+g",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{line}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "gone": [
+     "You want to go to:",
+     "Ir a la línea:"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_file": {
+   "does": "Opens a file; path is the full path",
+   "args": [
+    "path",
+    "file_name"
+   ],
+   "needs": {
+    "app": "notepad++"
+   },
+   "lines": [
+    "press ctrl+o",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 2"
+   ],
+   "after": {
+    "window": "{file_name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as_new_file": {
+   "does": "Saves the text under a new name. Use a name that does not exist; if Windows asks about replacing, answer No",
+   "args": [
+    "path",
+    "file_name"
+   ],
+   "needs": {
+    "app": "notepad++"
+   },
+   "lines": [
+    "press ctrl+alt+s",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 2"
+   ],
+   "after": {
+    "file": "{path}",
+    "window": "{file_name}"
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "remove_duplicate_lines": {
+   "does": "Removes repeated lines, in the selection or the whole file. Compare the number of lines before and after",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Edit\"",
+    "click @\"Line Operations\"",
+    "click @\"Remove Duplicate Lines\"",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Replace a text everywhere in the open file",
+   "needs": "Old and new text",
+   "steps": [
+    {
+     "do": "Press ctrl+h and enter both texts",
+     "check": "Both boxes hold the right text"
+    },
+    {
+     "do": "Set Search mode to Normal, tick Wrap around, untick In selection",
+     "check": "The three settings are right"
+    },
+    {
+     "do": "Click Count",
+     "check": "The number of matches is at the bottom of the window"
+    },
+    {
+     "do": "Tell the user if the number is surprising; else click Replace All",
+     "check": "The same number was replaced"
+    },
+    {
+     "do": "Close the window, look at a few places, then ctrl+s",
+     "check": "The text is right"
+    }
+   ],
+   "usual_mistake": "Leaving Wrap around off: everything above the cursor stays unchanged",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Keep only the lines that contain a word",
+   "needs": "The word; work on a copy",
+   "steps": [
+    {
+     "do": "Save a copy under a new name first",
+     "check": "The title shows the new name"
+    },
+    {
+     "do": "Press ctrl+m, enter the word, tick Bookmark line",
+     "check": "Both are set"
+    },
+    {
+     "do": "Click Mark All and close the window",
+     "check": "Marks at the left of the matching lines"
+    },
+    {
+     "do": "Choose Search > Bookmark > Remove Non-Bookmarked Lines",
+     "check": "Only the matching lines are left"
+    },
+    {
+     "do": "Save",
+     "check": "The number of lines equals the number of matches"
+    }
+   ],
+   "usual_mistake": "Choosing Remove Bookmarked Lines, which does the opposite",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Sort a list and remove repeats",
+   "needs": "The list is open",
+   "steps": [
+    {
+     "do": "Select the lines, without a heading",
+     "check": "Only the list is highlighted"
+    },
+    {
+     "do": "Edit > Line Operations > Remove Duplicate Lines",
+     "check": "Fewer or equally many lines"
+    },
+    {
+     "do": "Select again and choose the fitting sort: text, integers or decimals",
+     "check": "The first and last lines are right"
+    },
+    {
+     "do": "Save under a new name unless the user wants the same file",
+     "check": "The title shows the right name"
+    }
+   ],
+   "usual_mistake": "Sorting numbers as text",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Repair strange characters",
+   "needs": "The file is open",
+   "steps": [
+    {
+     "do": "Look which entry in the Encoding menu has the mark",
+     "check": "The present encoding is known"
+    },
+    {
+     "do": "Choose UTF-8 in the upper part, or a Character Set such as Windows-1252",
+     "check": "The accents look right"
+    },
+    {
+     "do": "Only then choose Convert to UTF-8",
+     "check": "The text still looks right"
+    },
+    {
+     "do": "Save under a new name",
+     "check": "The new file opens with right accents"
+    }
+   ],
+   "usual_mistake": "Choosing Convert to ... while the text looks wrong: the wrong signs are then stored for good",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Number the lines of a list",
+   "needs": "The lines are open",
+   "steps": [
+    {
+     "do": "Put the cursor at the start of the first line",
+     "check": "Line 1, column 1 in the status bar"
+    },
+    {
+     "do": "Select downwards with alt+shift+down over all lines",
+     "check": "A thin line through all of them"
+    },
+    {
+     "do": "Press alt+c, choose Number to Insert, set initial number and increase",
+     "check": "The values are right"
+    },
+    {
+     "do": "Click OK",
+     "check": "A number stands before each line"
+    },
+    {
+     "do": "Type a dot and space while the column is still selected, if wanted",
+     "check": "Every number has it"
+    }
+   ],
+   "usual_mistake": "Selecting the lines normally instead of as a column",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

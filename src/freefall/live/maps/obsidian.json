@@ -1,0 +1,696 @@
+{
+ "format": 1,
+ "app": "obsidian",
+ "name": "Obsidian",
+ "seen_version": null,
+ "docs_version": "Obsidian 1.14 help, read 2026-12-22 from its public source",
+ "note": "A vault is an ordinary folder, so writing and reading note files directly is safer than typing in the window. Shortcuts are defaults; the user can change them in Settings, Hotkeys. Echo cannot open obsidian:// links.",
+ "screens": {
+  "settings": {
+   "kind": "dialog",
+   "mark": [
+    "item Hotkeys",
+    "item Core plugins",
+    "item Community plugins"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "vaults": {
+   "kind": "dialog",
+   "mark": [
+    "text Create new vault",
+    "text Open folder as vault"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "more_options": {
+   "kind": "menu",
+   "mark": [
+    "item Export to PDF...",
+    "item Add file property",
+    "item Delete file"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "A vault is a normal folder and each note a plain text file ending in .md: both can be read and written without the app.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Obsidian notices files that other programs add or change in the vault and shows them by itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The hidden folder .obsidian in the vault holds its settings; never write notes there or change it by hand.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Settings for all vaults lie in %APPDATA%\\Obsidian; that folder must never be used as a vault.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+p opens the command palette: any command by its name, with its shortcut beside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A shortcut that does nothing may have been changed; the palette shows the right one, Settings, Hotkeys all of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shortcuts work by the keys of the user's own keyboard, although Obsidian shows them as on a US keyboard.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+o opens a note by name; letters may be left out, so dn finds Daily notes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the ctrl+o box, enter on a name that does not exist makes a new note: check the list before pressing it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the ctrl+o box, shift+enter makes a note with exactly the typed name even when similar ones exist.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the ctrl+o box, ctrl+enter opens the note in a new tab instead of the present one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+n makes a note; its name is written first, and enter goes on to the text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+f searches the whole vault and ctrl+f only the open note.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Two words in the search must both be in the note; OR between them allows either; a minus leaves a word out.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Quotation marks in the search find the exact words.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The search looks only into notes and canvases; other files are found with file: or path: and part of the name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "task-todo: finds open tasks with a word, task-done: finished ones.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "tag:#work finds notes with that tag and passes over the same word in code.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+e switches the note between reading and editing; typing does nothing in the reading view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+h opens find and replace for the open note only, not for the vault.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A link to a note is [[Name]]; [[Name#Heading]] goes to a heading, and ![[Name]] shows the content right there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Links use forward slashes for folders, also on Windows.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Do not use # | ^ : or square brackets in a note's name: links to it would break.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Renaming with f2 inside Obsidian also changes all links to the note; renaming the file outside does not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "- [ ] at the start of a line is an open task, - [x] a finished one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Properties stand between two lines of --- at the very beginning of the file; nothing may stand above them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+; adds a property to the open note without typing the --- lines.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A tag has no spaces and needs at least one character that is no digit: #y1984 works and #1984 does not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tags in the properties are a list under tags, written without #.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The command Open today's daily note opens it or makes it; the usual name is the date as YYYY-MM-DD.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Another folder or name form for daily notes is possible: look in Settings, Daily notes before writing the file by hand.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert template works only after a template folder is set, and puts the text where the cursor is.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a template {{title}}, {{date}} and {{time}} are filled in when it is inserted, not when the file is copied.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pictures and other files dropped into a note are copied into the vault, by default to its top folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A deleted note goes to the Windows recycle bin by default; the settings can choose the vault's .trash folder or deleting for good at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File recovery in Settings keeps states of notes for 7 days by default, at least 5 minutes apart, only on this PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+tab goes to the next tab, ctrl+1 to ctrl+8 to a tab by its place and ctrl+shift+t opens a closed one again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Brackets and list signs can be completed while typing, so paste ready text or write the file instead of typing it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A note is saved as PDF with Export to PDF in its three-dots menu.",
+   "screen": "more_options",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+k deletes the whole line the cursor is in; ctrl+c with nothing marked copies the paragraph.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Another vault is opened with the vault's name at the bottom of the left side, then Manage Vaults.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line since 1.12: switched on in Settings, General; then obsidian create, read, search, daily and tasks work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the command line, overwrite replaces an existing note without asking: leave it out.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the command line, daily:append content= adds a line to today's note, wherever the user keeps it.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "write_new_note": {
+   "args": [
+    "vault",
+    "name",
+    "text"
+   ],
+   "needs": {
+    "app": "obsidian"
+   },
+   "lines": [
+    "file.write \"{vault}\\{name}.md\" \"{text}\"",
+    "wait 1"
+   ],
+   "after": {
+    "file": "{vault}\\{name}.md"
+   },
+   "changes": "file",
+   "note": "vault as Echo writes folders, for example Documents\\Notes. Never overwrites. Obsidian shows the note by itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "search_vault": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "obsidian"
+   },
+   "lines": [
+    "press ctrl+shift+f",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_note": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "obsidian"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait 1",
+    "type \"{name}\"",
+    "wait for \"{name}\" 5"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "none",
+   "note": "Stops at the list on purpose: enter on a name without a hit would make a new note.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_today": {
+   "args": [
+    "date"
+   ],
+   "needs": {
+    "app": "obsidian"
+   },
+   "lines": [
+    "press ctrl+p",
+    "wait 1",
+    "type \"Open today's daily note\"",
+    "wait 1",
+    "press enter",
+    "wait 2"
+   ],
+   "after": {
+    "see": "{date}"
+   },
+   "changes": "file",
+   "note": "date is today as YYYY-MM-DD, the usual name of a daily note; only for checking. Makes the note if it does not exist. In another language of the app the command has another name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "run_command_list": {
+   "args": [
+    "command"
+   ],
+   "needs": {
+    "app": "obsidian"
+   },
+   "lines": [
+    "press ctrl+p",
+    "wait 1",
+    "type \"{command}\"",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "see": "{command}"
+   },
+   "changes": "none",
+   "note": "Stops at the list so that the right command can be read before enter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_in_note": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "obsidian"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_note": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "obsidian"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait 1",
+    "type \"{name}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "file",
+   "note": "Leaves the cursor in the empty note.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "switch_reading_editing": {
+   "args": [],
+   "needs": {
+    "app": "obsidian"
+   },
+   "lines": [
+    "press ctrl+e",
+    "wait 1"
+   ],
+   "after": {
+    "app": "obsidian"
+   },
+   "changes": "none",
+   "note": "The same key goes back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_template_list": {
+   "args": [],
+   "needs": {
+    "app": "obsidian"
+   },
+   "lines": [
+    "press ctrl+p",
+    "wait 1",
+    "type \"Insert template\"",
+    "wait 1",
+    "press enter",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "obsidian"
+   },
+   "changes": "none",
+   "note": "Shows the templates; choosing one puts it at the cursor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "rename_note": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "obsidian"
+   },
+   "lines": [
+    "press f2",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "file",
+   "note": "Changes the links to this note too.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Write a new note with links and tags",
+   "needs": "the vault's folder, a name and the text",
+   "steps": [
+    {
+     "do": "Find the vault's folder and look at a few notes to see how the user names and orders them",
+     "check": "folder and style are known"
+    },
+    {
+     "do": "Make the text with properties at the very top, then headings, text and [[links]]",
+     "check": "the first line is --- and the name has none of # | ^ : [ ]"
+    },
+    {
+     "do": "Write it as a new .md file into the vault with file.write",
+     "check": "the file line reports success"
+    },
+    {
+     "do": "Open Obsidian and press ctrl+o, then write the name",
+     "check": "exactly this note is in the list"
+    },
+    {
+     "do": "Press enter",
+     "check": "headings and properties look right and links are coloured as links"
+    }
+   ],
+   "usual_mistake": "Typing the text into the window: brackets and lists are completed while typing and end up double.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add something to today's note",
+   "needs": "the text",
+   "steps": [
+    {
+     "do": "Press ctrl+p, write Open today's daily note and press enter",
+     "check": "a note with today's date is open"
+    },
+    {
+     "do": "Look whether it is in the editing view; if not, press ctrl+e",
+     "check": "the cursor can be placed in the text"
+    },
+    {
+     "do": "Press ctrl+end and enter",
+     "check": "the cursor is on a new line at the end"
+    },
+    {
+     "do": "Write the text",
+     "check": "it is at the end and the old text is unchanged"
+    }
+   ],
+   "usual_mistake": "Writing the file by hand in the wrong folder: the user may keep daily notes somewhere else.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out what the notes say about something",
+   "needs": "one or two good words",
+   "steps": [
+    {
+     "do": "Search the .md files in the vault with file.read and the word, or press ctrl+shift+f",
+     "check": "a list of places shows"
+    },
+    {
+     "do": "Try a second word that means the same",
+     "check": "no important note is missed"
+    },
+    {
+     "do": "Read the notes that fit",
+     "check": "the answer is in them"
+    },
+    {
+     "do": "Tell the user the answer with the names of the notes",
+     "check": "each point has its note"
+    }
+   ],
+   "usual_mistake": "Searching for a whole sentence: every word must then be there. Use one or two words.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Rename a note without breaking links",
+   "needs": "the old and the new name",
+   "steps": [
+    {
+     "do": "Open the note with ctrl+o",
+     "check": "its name is at the top"
+    },
+    {
+     "do": "Press f2, write the new name and press enter",
+     "check": "the new name is at the top"
+    },
+    {
+     "do": "If a question about links shows, choose to update them",
+     "check": "the question is gone"
+    },
+    {
+     "do": "Search the vault for the old name in [[ ]]",
+     "check": "no link with the old name is left"
+    }
+   ],
+   "usual_mistake": "Renaming the file in Explorer: the links in the other notes stay old.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a template and use it",
+   "needs": "the text of the template",
+   "steps": [
+    {
+     "do": "Write the template as a .md file in a folder of the vault, for example Templates",
+     "check": "the file is there"
+    },
+    {
+     "do": "In Settings, Core plugins, Templates set the folder",
+     "check": "the name of the folder shows"
+    },
+    {
+     "do": "Open a new note and place the cursor in it",
+     "check": "the cursor blinks in the text"
+    },
+    {
+     "do": "Press ctrl+p, write Insert template and press enter",
+     "check": "the list of templates shows"
+    },
+    {
+     "do": "Choose it",
+     "check": "the text is there and {{date}} has become a date"
+    }
+   ],
+   "usual_mistake": "Inserting before the folder is set: then nothing is offered.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a note as PDF",
+   "needs": "the note and a new name for the PDF",
+   "steps": [
+    {
+     "do": "Open the note",
+     "check": "its name is at the top"
+    },
+    {
+     "do": "Click the three dots at the top right and choose Export to PDF...",
+     "check": "a window with paper size and margins opens"
+    },
+    {
+     "do": "Confirm",
+     "check": "Windows asks where to save"
+    },
+    {
+     "do": "Write a new full path and save",
+     "check": "the PDF is in that folder"
+    }
+   ],
+   "usual_mistake": "Saving over an older PDF with the same name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring a deleted or changed note back",
+   "needs": "the name and about when it was right",
+   "steps": [
+    {
+     "do": "Look in the Windows recycle bin for the name with .md",
+     "check": "the file is there, or it is not"
+    },
+    {
+     "do": "If it is there, restore it",
+     "check": "it shows in the vault again"
+    },
+    {
+     "do": "If the note is there but the text is wrong, open File recovery in the settings",
+     "check": "earlier states with times show"
+    },
+    {
+     "do": "Open the right state and compare",
+     "check": "it has the missing text"
+    },
+    {
+     "do": "Stop and ask the user before restoring it over the present text",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Writing on in the note before looking for the earlier state.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Tidy tags in many notes",
+   "needs": "the old and the new tag",
+   "steps": [
+    {
+     "do": "List the notes with the old tag by searching tag:#old",
+     "check": "the number of notes is known"
+    },
+    {
+     "do": "Copy the vault's folder as a backup",
+     "check": "the copy has as many files"
+    },
+    {
+     "do": "Change the tag in the files with a script or one by one, in the text and in the properties",
+     "check": "the script reports the same number"
+    },
+    {
+     "do": "Search again for the old tag",
+     "check": "nothing is found"
+    },
+    {
+     "do": "Search the new tag",
+     "check": "the number fits"
+    }
+   ],
+   "usual_mistake": "Replacing the bare word: longer tags that begin the same way are changed too.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

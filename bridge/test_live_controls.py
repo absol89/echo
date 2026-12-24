@@ -42,7 +42,7 @@ class Controls(unittest.TestCase):
                             {"type": "live.undo", "steps": 3}, {"type": "live.undo", "steps": True}):
                     yield json.dumps(msg)
 
-            hub = Mock(clients=set(), live_phone=None)
+            hub = Mock(clients=set(), live_other=None)
             hub.ff.live = True
             hub.ff.send = AsyncMock(return_value=True)
             client = Mock(send=AsyncMock())
@@ -64,7 +64,7 @@ class Controls(unittest.TestCase):
         self.assertIn("task.pause", bridge.FEATURES)
 
         async def run():
-            hub = Mock(clients=set(), live_phone=None, task_id="t-1", busy=True, paused=False, last_say="")
+            hub = Mock(clients=set(), live_other=None, task_id="t-1", busy=True, paused=False, last_say="")
             hub.broadcast = AsyncMock()
             hub.publish_status = AsyncMock()
             hub._schedule_pause_expiry = lambda tid, ttl_s=600.0: bridge.Hub._schedule_pause_expiry(hub, tid, ttl_s)
@@ -114,7 +114,7 @@ class Controls(unittest.TestCase):
         self.assertIn("Tokyo", bridge._short_done_summary("Tokyo is the capital of Japan.", "What is the capital of Japan?"))
 
         async def run():
-            hub = Mock(clients=set(), live_phone=None, task_id=None, busy=False, last_say="")
+            hub = Mock(clients=set(), live_other=None, task_id=None, busy=False, last_say="")
             hub._last_task_text = ""
             hub._last_task_t = 0.0
             hub._last_task_ok = False

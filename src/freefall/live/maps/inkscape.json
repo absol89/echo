@@ -1,0 +1,849 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "inkscape",
+ "name": "Inkscape",
+ "seen_version": null,
+ "docs_version": "Inkscape 1.4 key list and command line page, 1.2 and 1.4 release notes, Beginners' Guide (1.3), read 2026-12-22; the app itself was not available",
+ "note": "Shortcuts are the defaults for a US keyboard and can be changed in Edit > Preferences > Interface > Keyboard. Inkscape draws its own windows, so Windows may not see all its buttons.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Object",
+    "menu Path",
+    "menu Text",
+    "menu Extensions"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "fill_and_stroke": {
+   "kind": "page",
+   "mark": [
+    "tab Fill",
+    "tab Stroke paint",
+    "tab Stroke style"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "text_and_font": {
+   "kind": "page",
+   "mark": [
+    "tab Font",
+    "tab Variants",
+    "button Apply"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "document_properties": {
+   "kind": "page",
+   "mark": [
+    "window Document Properties",
+    "tab Display"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "align": {
+   "kind": "page",
+   "mark": [
+    "text Align",
+    "text Distribute",
+    "list Relative to"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "page",
+   "mark": [
+    "tab Single Image",
+    "tab Batch Export",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "trace_bitmap": {
+   "kind": "page",
+   "mark": [
+    "window Trace Bitmap",
+    "button Update"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Object",
+    "item Fill and Stroke..."
+   ],
+   "to": "fill_and_stroke",
+   "key": "ctrl+shift+f",
+   "names": {
+    "en": [
+     "Object",
+     "Fill and Stroke..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Text",
+    "item Text and Font..."
+   ],
+   "to": "text_and_font",
+   "key": "ctrl+shift+t",
+   "names": {
+    "en": [
+     "Text",
+     "Text and Font..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Document Properties..."
+   ],
+   "to": "document_properties",
+   "key": "ctrl+shift+d",
+   "names": {
+    "en": [
+     "File",
+     "Document Properties..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Path",
+    "item Trace Bitmap..."
+   ],
+   "to": "trace_bitmap",
+   "key": "shift+alt+b",
+   "names": {
+    "en": [
+     "Path",
+     "Trace Bitmap..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "The ? key opens the command palette: type what you want, such as union or export, and run it. Best way without knowing the menu.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One-letter shortcuts are typed as text while a text is being edited: press escape first.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "S or F1 is the Selector, N or F2 the Node tool, R rectangle, E ellipse, B pen, P pencil, T text, G gradient.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Nearly everything needs a selected object first; the bar at the bottom says what is selected and why an action failed.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Inkscape makes vector drawings: photos can be placed and traced, but not retouched like in a photo program.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With the Selector, alt+x jumps to the number boxes for position and size at the top; tab goes on, enter applies.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hold ctrl while scaling to keep the proportions, while drawing to get a true square or circle.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Click a selected object once more to get the arrows for turning and slanting.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A box drawn around objects selects only those that lie completely inside it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+click selects the object below the selected one, ctrl+click one object inside a group.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tab selects the next object in the stack, shift+tab the one before: with nothing selected shift+tab takes the newest.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+a selects all in the present layer only; ctrl+alt+a in all layers that are visible and not locked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Home brings the object to the front, end sends it to the back, page up and page down move it one step.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+g groups, ctrl+u ungroups. A double-click enters the group to change one part.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+d makes a copy exactly on top of the original: it looks as if nothing happened until you move it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+d makes a clone, which follows all changes of its original; shift+alt+d cuts the tie.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Click a color in the palette at the bottom for the filling, shift+click for the outline.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fill and Stroke (ctrl+shift+f) has the exact colors, outline width, dashes, corners, arrow heads and opacity.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An object with no fill and no outline is invisible but still there: ctrl+a shows its frame.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shapes such as rectangles and stars keep their own handles; their points can be edited only after turning them into a path.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Path > Object to Path (ctrl+shift+c) turns shapes or text into points. There is no way back except undo, so keep a copy of text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Union is ctrl++, Difference ctrl+-, Intersection ctrl+*; Difference cuts the upper object out of the lower one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shape operations need at least two objects, and which of them lies on top decides the result.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+k combines paths into one object, ctrl+shift+k breaks one into its parts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+l simplifies a path with too many points; pressed again quickly it gets stronger and changes the form.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Align and Distribute is ctrl+shift+a: look at Relative to first, it says what stays in place.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Object > Clip > Set Clip (ctrl+m) hides all of an object that lies outside the shape on top; Release Clip (alt+m) gives it back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With a mask, white parts show and dark or transparent parts hide the object below.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click with the text tool makes a free line, dragging makes a box in which the text wraps.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text and Font is ctrl+shift+t; press Apply, or the change is not taken over.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A font installed while Inkscape is open shows only after all its windows were closed and it was started again.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text > Put on Path lays a selected text along a selected line; the line can still be changed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text > Flow into Frame fills a selected shape with a selected text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The frame on the canvas is the page. What lies outside is saved but not shown in most exports.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Page size is in File > Document Properties (ctrl+shift+d); ctrl+shift+r fits the page to the selection or the whole drawing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The key 5 shows the whole page, 4 the whole drawing, 3 the selection: use 4 when the canvas looks empty.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F12 hides and shows all open panels.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Files are saved as SVG with all details. Always keep this file, even when you give away a PDF or PNG.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Plain SVG in the save window is for other programs and web pages; Inkscape SVG keeps all editing data.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export is ctrl+shift+e: choose page, drawing or selection, then size or DPI, file name and type, then the Export button.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A PNG has a transparent background unless an object lies behind or the page color is made opaque.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For PDF use File > Save a Copy and the PDF type; it takes all pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Batch Export makes one file for each selected object, layer or page, also in several sizes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A document can have several pages, made with the Page tool at the bottom of the tool bar. Browsers show only the first page of an SVG.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A picture that is only linked shows as a red frame when its file was moved; embed it when importing to avoid this.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Path > Trace Bitmap turns a picture into paths; good for dark forms on light ground, not for photos.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The traced drawing lies exactly on top of the picture: move it aside to see both.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many files without a window: inkscape in.svg --export-filename=out.png --export-width=1000 ; the name's ending decides the type.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: --export-area-drawing takes only the drawing, --export-id one object, --export-text-to-path turns text into paths.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "run_command": {
+   "args": [
+    "command",
+    "expected_text"
+   ],
+   "needs": {
+    "app": "inkscape"
+   },
+   "lines": [
+    "press esc",
+    "press ?",
+    "wait 1",
+    "type \"{command}\"",
+    "wait 2",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{expected_text}"
+   },
+   "changes": "document",
+   "note": "command is a command name such as Union. expected_text is a word that must show afterwards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_fill_and_stroke": {
+   "args": [],
+   "needs": {
+    "app": "inkscape"
+   },
+   "lines": [
+    "press esc",
+    "press ctrl+shift+f",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Stroke paint",
+     "Stroke style"
+    ]
+   },
+   "changes": "none",
+   "note": "Colors and lines of the selected object.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_text_and_font": {
+   "args": [],
+   "needs": {
+    "app": "inkscape"
+   },
+   "lines": [
+    "press ctrl+shift+t",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Variants",
+     "Apply"
+    ]
+   },
+   "changes": "none",
+   "note": "Select the text first; changes need Apply.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_copy": {
+   "args": [
+    "full_path"
+   ],
+   "needs": {
+    "app": "inkscape"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Save a Copy...\"",
+    "wait 3",
+    "press alt+n",
+    "type \"{full_path}\"",
+    "click @\"Save\"",
+    "wait 5"
+   ],
+   "after": {
+    "file": "{full_path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "A new name with the ending .svg or .pdf. For PDF a window with options follows; its default values are fine.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "import_picture": {
+   "args": [
+    "full_path"
+   ],
+   "needs": {
+    "app": "inkscape"
+   },
+   "lines": [
+    "press esc",
+    "press ctrl+i",
+    "wait 3",
+    "press alt+n",
+    "type \"{full_path}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "see_any": [
+     "Embed",
+     "Link"
+    ]
+   },
+   "changes": "document",
+   "note": "Ends at the question embed or link; the planner answers it, normally with embed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_export": {
+   "args": [],
+   "needs": {
+    "app": "inkscape"
+   },
+   "lines": [
+    "press esc",
+    "press ctrl+shift+e",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Single Image",
+     "Batch Export"
+    ]
+   },
+   "changes": "none",
+   "note": "Then choose area, size, type and a new file name by looking.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_document_properties": {
+   "args": [],
+   "needs": {
+    "app": "inkscape"
+   },
+   "lines": [
+    "press esc",
+    "press ctrl+shift+d",
+    "wait 2"
+   ],
+   "after": {
+    "reopen": "document_properties"
+   },
+   "changes": "none",
+   "note": "Page size, unit and background.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a simple logo",
+   "needs": "name; shape; colors",
+   "steps": [
+    {
+     "do": "Draw the basic shapes with rectangle, ellipse or star",
+     "check": "they are on the page"
+    },
+    {
+     "do": "Give them colors from the palette and remove outlines",
+     "check": "they look as planned"
+    },
+    {
+     "do": "Join or cut them with Union or Difference",
+     "check": "one clean form is left"
+    },
+    {
+     "do": "Write the name with the text tool and choose the font",
+     "check": "the spelling is right"
+    },
+    {
+     "do": "Center all with Align and Distribute",
+     "check": "the axis is the same"
+    },
+    {
+     "do": "Save as SVG, then turn a copy of the text into a path",
+     "check": "the first file still has real text"
+    },
+    {
+     "do": "Fit the page to the drawing and export a PNG",
+     "check": "the picture has no empty edge"
+    }
+   ],
+   "usual_mistake": "Text left as text looks different on a PC without that font.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn a picture into a vector drawing",
+   "needs": "which picture; how many colors",
+   "steps": [
+    {
+     "do": "Import the picture and embed it",
+     "check": "it is on the canvas"
+    },
+    {
+     "do": "Select it and open Path > Trace Bitmap",
+     "check": "a preview can be shown"
+    },
+    {
+     "do": "For one color choose brightness cutoff, for more choose colors",
+     "check": "the preview shows the form"
+    },
+    {
+     "do": "Confirm with the button at the bottom (Apply or OK) and wait",
+     "check": "an object lies on top of the picture"
+    },
+    {
+     "do": "Move it aside and delete the picture",
+     "check": "the drawing stays sharp when zoomed in"
+    },
+    {
+     "do": "Simplify only if there are very many points",
+     "check": "the form has not changed"
+    },
+    {
+     "do": "Save as SVG",
+     "check": "the file opens again"
+    }
+   ],
+   "usual_mistake": "Tracing a photo in many colors gives a heap of parts that is hard to edit.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export a drawing as PNG or PDF",
+   "needs": "format; size; whole page or one object",
+   "steps": [
+    {
+     "do": "Save the SVG file first",
+     "check": "the title shows its name"
+    },
+    {
+     "do": "Check that all is inside the page frame",
+     "check": "nothing sticks out"
+    },
+    {
+     "do": "For PNG open Export and choose Page or Selection",
+     "check": "the preview is right"
+    },
+    {
+     "do": "Set the width in pixels or the DPI",
+     "check": "both numbers fit the purpose"
+    },
+    {
+     "do": "Choose a new file name and export",
+     "check": "the file is in the folder"
+    },
+    {
+     "do": "For PDF use Save a Copy and the PDF type",
+     "check": "the PDF opens"
+    }
+   ],
+   "usual_mistake": "Exporting Selection with something else selected.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Write text in a circle",
+   "needs": "text; size; above or below",
+   "steps": [
+    {
+     "do": "Draw a circle with ctrl held",
+     "check": "it is round"
+    },
+    {
+     "do": "Write the text and select both",
+     "check": "the bottom bar says two objects"
+    },
+    {
+     "do": "Choose Text > Put on Path",
+     "check": "the text follows the circle"
+    },
+    {
+     "do": "Turn the circle until the text is where it should be",
+     "check": "it reads well"
+    },
+    {
+     "do": "Take color and outline away from the circle, do not delete it",
+     "check": "only the text is seen"
+    }
+   ],
+   "usual_mistake": "Deleting the circle: the text loses its form.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Draw a diagram with boxes and arrows",
+   "needs": "the boxes; how they connect",
+   "steps": [
+    {
+     "do": "Draw one box with text and group both",
+     "check": "they move together"
+    },
+    {
+     "do": "Make copies and change the texts",
+     "check": "all boxes have the same size"
+    },
+    {
+     "do": "Place them and use Align and Distribute",
+     "check": "rows are straight with equal gaps"
+    },
+    {
+     "do": "Draw lines between them with the pen",
+     "check": "each line meets its boxes"
+    },
+    {
+     "do": "Choose an end marker in Stroke style",
+     "check": "the arrows point the right way"
+    },
+    {
+     "do": "Export a PNG or PDF",
+     "check": "all is on the page"
+    }
+   ],
+   "usual_mistake": "Making each box by hand: sizes differ.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare a drawing for a cutter or other program",
+   "needs": "which format; size in mm",
+   "steps": [
+    {
+     "do": "Ask for format, size and rules for lines",
+     "check": "they are known"
+    },
+    {
+     "do": "Save a copy under a new name",
+     "check": "the original stays editable"
+    },
+    {
+     "do": "Set the unit to mm and check the size of the drawing",
+     "check": "width and height are right"
+    },
+    {
+     "do": "Turn text and shapes into paths",
+     "check": "the Node tool shows points"
+    },
+    {
+     "do": "Join overlapping parts with Union",
+     "check": "no line crosses inside"
+    },
+    {
+     "do": "Save a copy in the wanted type",
+     "check": "the other program opens it in the right size"
+    }
+   ],
+   "usual_mistake": "Text not turned into paths: it disappears or changes there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Cut a photo into a shape",
+   "needs": "photo; shape",
+   "steps": [
+    {
+     "do": "Import the photo and embed it",
+     "check": "it is on the canvas"
+    },
+    {
+     "do": "Draw the shape on top of the part to keep",
+     "check": "the shape covers that part"
+    },
+    {
+     "do": "Select photo and shape",
+     "check": "two objects are selected"
+    },
+    {
+     "do": "Use Object > Clip > Set",
+     "check": "only the part in the shape is left"
+    },
+    {
+     "do": "Fit the page to the selection and export",
+     "check": "the picture has the shape with transparent edge"
+    }
+   ],
+   "usual_mistake": "The shape lies under the photo: bring it to the front first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change the page size",
+   "needs": "new size; scale the drawing or not",
+   "steps": [
+    {
+     "do": "Open Document Properties",
+     "check": "the present size shows"
+    },
+    {
+     "do": "Choose a size from the list or type width and height with the unit",
+     "check": "the frame on the canvas changes"
+    },
+    {
+     "do": "Press 5 to see the whole page",
+     "check": "the frame is right"
+    },
+    {
+     "do": "If the drawing must fit select all, group and scale with ctrl held",
+     "check": "it lies inside the frame"
+    },
+    {
+     "do": "Save under a new name",
+     "check": "the title shows it"
+    }
+   ],
+   "usual_mistake": "The page size does not change the drawing itself.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

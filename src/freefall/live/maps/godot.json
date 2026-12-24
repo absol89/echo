@@ -1,0 +1,865 @@
+{
+ "format": 1,
+ "app": "godot",
+ "exe": [
+  "godot.exe",
+  "godot_v4.8-stable_win64.exe",
+  "godot_v4.8-stable_mono_win64.exe"
+ ],
+ "name": "Godot Engine",
+ "seen_version": null,
+ "docs_version": "Godot 4.8 (December 2026), official \"stable\" documentation",
+ "sends_with_enter": false,
+ "note": "Keys are the Windows defaults; Editor > Editor Settings > Shortcuts shows and changes them. The program file is a portable exe whose name holds its version.",
+ "screens": {
+  "project_manager": {
+   "kind": "page",
+   "mark": [
+    "button Create",
+    "button Import",
+    "tab Projects",
+    "tab Asset Library"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu Scene",
+    "menu Project",
+    "menu Debug",
+    "menu Editor",
+    "tab FileSystem",
+    "tab Inspector"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_node": {
+   "kind": "dialog",
+   "mark": [
+    "window Create New Node",
+    "button Create"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "project_settings": {
+   "kind": "dialog",
+   "mark": [
+    "window Project Settings",
+    "tab Input Map",
+    "checkbox Advanced Settings"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "attach_script": {
+   "kind": "dialog",
+   "mark": [
+    "window Attach Node Script",
+    "text Template",
+    "button Create"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "dialog",
+   "mark": [
+    "window Export",
+    "button Add...",
+    "button Export Project...",
+    "button Export PCK/ZIP..."
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_project": {
+   "kind": "dialog",
+   "mark": [
+    "window Create New Project",
+    "field Path",
+    "button Create"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "project_manager",
+   "how": [
+    "button Create"
+   ],
+   "to": "new_project",
+   "names": {
+    "en": [
+     "Create"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Project",
+    "item Project Settings..."
+   ],
+   "to": "project_settings",
+   "names": {
+    "en": [
+     "Project",
+     "Project Settings..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Project",
+    "item Export..."
+   ],
+   "to": "export",
+   "names": {
+    "en": [
+     "Project",
+     "Export..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Add Child Node"
+   ],
+   "key": "ctrl+a",
+   "to": "new_node",
+   "names": {
+    "en": [
+     "Add Child Node"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Godot starts with the Project Manager, a list of games; only after a double-click on one does the editor open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new project needs a name and an empty folder; a green tick shows that the folder is right.",
+   "screen": "new_project",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Import takes a folder with a project.godot file, or a .zip.",
+   "screen": "project_manager",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Asset Library is offline until Go Online is pressed; ask the user first, it goes to the internet.",
+   "screen": "project_manager",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Main areas: Scene dock (tree of nodes), FileSystem (files), Inspector (settings of the selected node), panels at the bottom.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The buttons 2D, 3D, Script, Game at the top change the big middle area; the wrong one shows an empty view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Docks have gone? The button for distraction-free mode, right of the scene tabs, hides and shows them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Output, Debugger and Animation are folded at the bottom: click their name to open them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A game is made of scenes, a scene is a tree of nodes; each node has one job, such as picture, sound, text or shape.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An empty scene first needs a root node: 2D Scene, 3D Scene, User Interface or Other Node in the Scene dock.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+A adds a node BELOW the selected one: select the right parent first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Type the node's exact name to find it, for example Sprite2D, Label, Camera2D, CharacterBody2D.",
+   "screen": "new_node",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F5 runs the whole game from its main scene, F6 only the scene that is open. Something else shows? The wrong key was used.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "At the first F5 a window asks for the main scene: press Select and choose the .tscn file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A star or unsaved mark on a scene tab means it is not saved; Ctrl+S saves the scene as a .tscn file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Reuse: the chain link button at the top of the Scene dock puts a saved scene under the selected node.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changes in a saved scene reach all its copies, but not a value that was changed by hand in one copy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Inspector always shows the selected node; values changed from the default get a revert arrow beside them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hover a property to see its name in code: Gravity Scale is gravity_scale.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A picture gets into a Sprite2D by dragging the file from FileSystem to Texture; dropping it in the view makes the node itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A property that is itself a resource, such as Shape, reads <empty>: click it and choose New ...",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A script must be attached to a node: right-click the node > Attach Script. A .gd file alone in the folder does nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "GDScript goes by indents, with tabs: Indented block expected means that a line stands too far left.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_ready() runs once at the start, _process(delta) every picture; multiply movement by delta.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "$Name finds a child node; capitals count, and null instance in an error means the name or place is wrong.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text of print() shows in the Output panel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+D in the script editor also selects the next same word; Find in Files searches the whole project.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scripts are plain .gd text files: writing the file in the project folder is safer than typing into the editor, which adds indents.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Signals tell other nodes that something happened: select the node, Signals tab beside the Inspector, double-click e.g. pressed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The connection needs a receiver node with a script; the editor writes an empty function _on_button_pressed there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copying only that function into a script is not enough: the connection must exist too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keys for the player: tab Input Map, type a name such as move_right, Add, then the plus and press the key.",
+   "screen": "project_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Window size: Display > Window, Viewport Width and Height; Stretch Mode canvas_items keeps it right on all screens.",
+   "screen": "project_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A setting is not in the list? Turn on Advanced Settings.",
+   "screen": "project_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Paths inside a project begin with res://, which is the project folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A yellow warning sign beside a node tells what is missing; most often a body or area needs a CollisionShape2D below it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "CharacterBody2D is for players moved by code, RigidBody2D for things that fall, StaticBody2D for floors, Area2D for sensing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "2D tools: Q select, W move, E rotate, R scale; they work only with the pointer in the view. Space and drag moves the view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A part moves alone instead of the whole figure? Use the button beside the lock that groups a node with its children.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "3D view: hold the right mouse button and use W A S D to fly.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "3D is lit in the editor but dark in the game: that light is a preview; add DirectionalLight3D and WorldEnvironment.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A game without a camera in 3D shows only grey: add a Camera3D.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+F1 goes to the 2D view.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A red error stops the game and opens the Debugger: read its first line, a click leads to the place in the code.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click left of a line number makes a breakpoint, a red dot where the game stops; click it again to remove it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Debug > Visible Collision Shapes shows the shapes in the running game: useful when things do not touch.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copy pictures and sounds into the project folder; Godot imports them when its window comes to the front.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Import settings of a file: select it in FileSystem, Import tab, change, then Reimport; without Reimport nothing changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Do not delete the .import files beside pictures; the hidden .godot folder can be made again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rename and move files inside Godot's FileSystem dock, or scenes lose them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The export window is empty at first: Add..., then choose Windows Desktop, Web or another system.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Red text about templates: Editor > Manage Export Templates must get them once, a large download; ask the user.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export Project makes the playable game; Export PCK/ZIP only its data, which does not run alone.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The .exe needs the .pck file beside it, unless Embed PCK is on: give both to others.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A web game needs a web server; index.html is the suggested name for its page; a double-click on the file does not run it.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: godot --path FOLDER runs the project, with -e it opens the editor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: godot --headless --path FOLDER --export-release \"Windows Desktop\" build/game.exe exports; the preset must exist.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: --headless --path FOLDER --import imports all files; the folder for an export must exist already.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "run_project": {
+   "does": "Runs the game from its main scene",
+   "args": [],
+   "needs": {
+    "app": "godot"
+   },
+   "lines": [
+    "press f5",
+    "wait 5"
+   ],
+   "after": {
+    "window": "(DEBUG)"
+   },
+   "changes": "none",
+   "note": "The first time a question for the main scene comes. Since 4.8 new projects run the game inside the editor, then no new window comes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_scene": {
+   "does": "Saves the open scene that already has a file",
+   "args": [],
+   "needs": {
+    "app": "godot"
+   },
+   "lines": [
+    "press ctrl+s",
+    "wait 1"
+   ],
+   "after": {
+    "gone": "(*)"
+   },
+   "changes": "document",
+   "note": "A new scene asks for a name instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_node_search": {
+   "does": "Opens the list of nodes and searches one, below the selected node",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "godot"
+   },
+   "lines": [
+    "press ctrl+a",
+    "wait for \"Create New Node\" 5",
+    "type \"{name}\"",
+    "wait 1"
+   ],
+   "after": {
+    "window": "Create New Node"
+   },
+   "changes": "none",
+   "note": "The keyboard must be in the Scene dock or view. Then Create adds the marked node.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_export": {
+   "does": "Opens the export window",
+   "args": [],
+   "needs": {
+    "app": "godot"
+   },
+   "lines": [
+    "click @\"Project\"",
+    "wait 1",
+    "click @\"Export...\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "export"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "write_script_file": {
+   "does": "Writes a new GDScript file into the project folder. path ends in .gd",
+   "args": [
+    "path",
+    "code"
+   ],
+   "needs": {
+    "app": "godot"
+   },
+   "lines": [
+    "file.write \"{path}\" \"{code}\""
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "file",
+   "note": "Indents are tabs. It must still be attached to a node.",
+   "status": "unverified",
+   "from": "docs",
+   "multiline": [
+    "code"
+   ]
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Start a new game project",
+   "needs": "A name and a place",
+   "steps": [
+    {
+     "do": "In the Project Manager press Create",
+     "check": "Create New Project opens"
+    },
+    {
+     "do": "Type the name and choose a folder, with Create Folder on",
+     "check": "A green tick shows"
+    },
+    {
+     "do": "Choose the renderer; Compatibility for old PCs and web",
+     "check": "It is marked"
+    },
+    {
+     "do": "Press Create",
+     "check": "The editor opens with an empty scene"
+    },
+    {
+     "do": "Choose 2D Scene or 3D Scene in the Scene dock",
+     "check": "A root node is in the tree"
+    },
+    {
+     "do": "Save with Ctrl+S as main.tscn",
+     "check": "The tab shows this name"
+    },
+    {
+     "do": "Press F5, then Select, and choose main.tscn",
+     "check": "An empty game window opens"
+    }
+   ],
+   "usual_mistake": "Choosing a folder that already holds other files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a player that moves with the arrow keys",
+   "needs": "An open 2D project",
+   "steps": [
+    {
+     "do": "Make a new scene and choose Other Node > CharacterBody2D",
+     "check": "It is the root"
+    },
+    {
+     "do": "Add below it a Sprite2D and give it a picture as Texture",
+     "check": "The picture shows"
+    },
+    {
+     "do": "Add below the root a CollisionShape2D and give it a new shape that covers the picture",
+     "check": "The warning sign is gone"
+    },
+    {
+     "do": "Attach a script to the root that reads the keys and calls move_and_slide()",
+     "check": "The script opens"
+    },
+    {
+     "do": "Save the scene as player.tscn",
+     "check": "The tab shows it"
+    },
+    {
+     "do": "Open main.tscn and add player.tscn with the chain link button",
+     "check": "The player is in the main scene"
+    },
+    {
+     "do": "Add a floor: StaticBody2D with a CollisionShape2D",
+     "check": "It stands under the player"
+    },
+    {
+     "do": "Press F5 and use the arrow keys",
+     "check": "The player moves and does not fall through"
+    }
+   ],
+   "usual_mistake": "A missing or tiny collision shape, so the player falls through the floor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a button do something",
+   "needs": "A scene with a Button and a node with a script",
+   "steps": [
+    {
+     "do": "Select the Button",
+     "check": "The Inspector shows its Text"
+    },
+    {
+     "do": "Type its label at Text",
+     "check": "The label shows"
+    },
+    {
+     "do": "Open the Signals tab beside the Inspector and double-click pressed",
+     "check": "A window to connect opens"
+    },
+    {
+     "do": "Choose the node that has the script and press Connect",
+     "check": "The script opens with a new function"
+    },
+    {
+     "do": "Replace pass by what should happen",
+     "check": "No line is red"
+    },
+    {
+     "do": "Press F6 and click the button",
+     "check": "It happens"
+    }
+   ],
+   "usual_mistake": "Writing the function by hand without connecting the signal.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add keys to the game",
+   "needs": "The names of the actions and the keys",
+   "steps": [
+    {
+     "do": "Open Project > Project Settings > Input Map",
+     "check": "The list shows"
+    },
+    {
+     "do": "Type the name, for example jump, and press Add",
+     "check": "It is in the list"
+    },
+    {
+     "do": "Press the plus at its right",
+     "check": "A window listens for a key"
+    },
+    {
+     "do": "Press the key and then OK",
+     "check": "The key is under the action"
+    },
+    {
+     "do": "Do the same for the others and close",
+     "check": "All are there"
+    },
+    {
+     "do": "Use Input.is_action_pressed with the same name in the script",
+     "check": "No error"
+    },
+    {
+     "do": "Run and try the keys",
+     "check": "They work"
+    }
+   ],
+   "usual_mistake": "Another spelling of the action in the script.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why the game does not work",
+   "needs": "The error or what is wrong",
+   "steps": [
+    {
+     "do": "Run it with F5",
+     "check": "The error comes again"
+    },
+    {
+     "do": "Open Debugger at the bottom",
+     "check": "The first red line shows a file and a line"
+    },
+    {
+     "do": "Click it",
+     "check": "The script opens at this line"
+    },
+    {
+     "do": "Read the words: null instance means a wrong node name, Indented block a missing tab",
+     "check": "The reason is clear"
+    },
+    {
+     "do": "Correct it and save",
+     "check": "The red mark is gone"
+    },
+    {
+     "do": "Without an error put print lines at the doubtful places",
+     "check": "They show in Output"
+    },
+    {
+     "do": "Run again",
+     "check": "It works"
+    }
+   ],
+   "usual_mistake": "Correcting the last error first; the first one often causes all others.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export the game for Windows",
+   "needs": "A game that runs with F5, and the export templates",
+   "steps": [
+    {
+     "do": "Open Project > Export",
+     "check": "The window opens"
+    },
+    {
+     "do": "Press Add... and choose Windows Desktop",
+     "check": "It is in the list"
+    },
+    {
+     "do": "If red text speaks of templates, ask the user about the download",
+     "check": "The red text is gone"
+    },
+    {
+     "do": "Turn on Embed PCK if one single file is wanted",
+     "check": "It is on"
+    },
+    {
+     "do": "Press Export Project and choose a new empty folder and a name.exe",
+     "check": "A save window shows"
+    },
+    {
+     "do": "Turn off Export With Debug for the final version and save",
+     "check": "The progress ends"
+    },
+    {
+     "do": "Start the new .exe from the folder",
+     "check": "The game runs without the editor"
+    }
+   ],
+   "usual_mistake": "Giving away only the .exe without its .pck.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Animate something",
+   "needs": "The node and its two states",
+   "steps": [
+    {
+     "do": "Add an AnimationPlayer below the node",
+     "check": "It is in the tree"
+    },
+    {
+     "do": "Open Animation at the bottom and choose Animation > New",
+     "check": "An empty timeline with a name shows"
+    },
+    {
+     "do": "Put the time to 0, select the node, keep only the location switch on and press the key button above the view",
+     "check": "A diamond shows at 0"
+    },
+    {
+     "do": "Move the time, change the value and press the key sign again",
+     "check": "A second diamond shows"
+    },
+    {
+     "do": "Set the length and, if wanted, Animation Looping",
+     "check": "They show"
+    },
+    {
+     "do": "Press play in the panel",
+     "check": "The node moves"
+    },
+    {
+     "do": "Turn on Autoplay on Load if it should run by itself",
+     "check": "Its button is lit"
+    }
+   ],
+   "usual_mistake": "Changing the value without pressing the key sign.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add a picture or sound to the project",
+   "needs": "The file",
+   "steps": [
+    {
+     "do": "Copy the file into the project folder with Explorer",
+     "check": "It is there"
+    },
+    {
+     "do": "Go back to Godot",
+     "check": "A short import runs and the file is in FileSystem"
+    },
+    {
+     "do": "Drag a picture into the 2D view, or a sound to the Stream of an AudioStreamPlayer",
+     "check": "The node has it"
+    },
+    {
+     "do": "Pixel art looks blurred: set the node's texture filter to Nearest",
+     "check": "The edges are sharp"
+    },
+    {
+     "do": "Save the scene",
+     "check": "The tab has no unsaved mark"
+    },
+    {
+     "do": "Run it",
+     "check": "It is seen or heard"
+    }
+   ],
+   "usual_mistake": "Using a file outside the project folder: it is missing in the exported game.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

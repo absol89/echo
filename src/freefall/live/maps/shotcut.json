@@ -1,0 +1,959 @@
+{
+ "format": 1,
+ "app": "shotcut",
+ "exe": [
+  "shotcut.exe"
+ ],
+ "name": "Shotcut",
+ "seen_version": null,
+ "docs_version": "Shotcut 26.11 (15 November 2026); keyboard list and news on shotcut.org and the makers' user guide (table of contents of 16 December 2026)",
+ "sends_with_enter": false,
+ "note": "Keys are the Windows defaults; Settings > Shortcuts (Help > Actions and Shortcuts) shows and changes them.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu Settings",
+    "menu Player",
+    "button Open Other",
+    "button Playlist",
+    "button Timeline",
+    "button Filters"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_project": {
+   "kind": "page",
+   "mark": [
+    "text New Project",
+    "field Project name",
+    "text Projects folder",
+    "button Start"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "page",
+   "mark": [
+    "text Presets",
+    "button Export File",
+    "button Advanced",
+    "button Reset"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "generate_text": {
+   "kind": "dialog",
+   "mark": [
+    "window Text",
+    "text Background color",
+    "radio Simple",
+    "radio Rich",
+    "radio Typewriter"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Export",
+    "item Video..."
+   ],
+   "key": "ctrl+e",
+   "to": "export",
+   "names": {
+    "en": [
+     "File",
+     "Export",
+     "Video..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item New",
+    "item Text"
+   ],
+   "to": "generate_text",
+   "names": {
+    "en": [
+     "File",
+     "New",
+     "Text"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Set the Video mode before anything else, for example HD 1080p 30 fps; changing it later can shift the edits.",
+   "screen": "new_project",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A project name and Start make a folder with an .mlt file; opening a file directly skips this.",
+   "screen": "new_project",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save makes an .mlt project that plays nowhere; a video for others comes only from the Export panel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The project only points to the videos: moving or deleting them breaks it; at the next opening a window asks for the missing files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "There is one project at a time: File > Close brings the New Project page back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Upright video for phones: Settings > Video Mode > Non-Broadcast has vertical and square sizes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a mode like UHD 2160p 30 fps the first number is the height, the last the pictures a second; UHD is 4K.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Three places: Source is one opened file, Playlist a list of clips, Timeline the tracks for real editing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Opening a file only shows it in the Source player; it is not in the timeline until Append (A) or dragging.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Project tab under the player shows the timeline, Source the single file. If the change is not seen, the wrong tab is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The current track has a gold background; Append, Paste and Overwrite go to this track. Up and Down change it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tracks: V1, V2 are video and higher ones cover lower ones; A1, A2 are sound. The first clip makes the first track.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new track: Ctrl+I video, Ctrl+U audio.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A logo or text must be on a video track above the film to be seen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The buttons on the track head mute the sound, hide the picture and lock the track; Alt+click on Mute silences all others.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The button at the left end of the Timeline toolbar opens all Timeline commands.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Space plays and stops; K also stops, J plays backwards, L faster. Arrow keys go one frame, Page Down one second.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit keys act where the focus is: click the clip in the timeline first; Shift+Esc brings the focus back to it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "S splits the clip at the playhead on the current track; Shift+S splits all tracks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "X deletes the clip and closes the hole; Z or Delete leaves a hole. Ctrl+X closes the hole too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A adds the Source clip at the end of the track; V inserts it at the playhead, B writes over what is there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "I and O cut the start or end of the top clip under the playhead, selected or not; Shift+I and Shift+O also close the hole.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the Source player I and O set which part of the file is taken over.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Undo Ctrl+Z, redo Ctrl+Y. The History panel is Ctrl+8.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "0 shows the whole timeline, = zooms in, - zooms out; Ctrl and the mouse wheel do it too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+Left and Alt+Right jump to the previous or next cut; Home goes to the start.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Panels: Ctrl+2 Properties, Ctrl+4 Playlist, Ctrl+5 Timeline, Ctrl+6 Filters, Ctrl+7 Keyframes, Ctrl+9 Export, Ctrl+0 Jobs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+2 brings the usual editing layout back when panels are lost.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+T goes to the time field; a number without colons counts as a frame, with colons as time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "M sets a marker at the playhead; < and > jump between markers.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Shift+E saves the picture shown as an image file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filters are the effects: select the clip, open Filters (Ctrl+6), press F or the plus and type a name to search.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With Filters open but its buttons grey nothing is selected: click a clip.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A filter acts on what is selected: a clip, a whole track by its head, or everything by Output above the track heads.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "All is black, shifted or silent? A filter was put on Output by mistake: click Output and look.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The box beside a filter switches it off without losing its settings; the order from top to bottom matters.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Zoom, move, turn or picture in picture: filter Size, Position & Rotate; Distort allows another shape.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Cut away edges: filter Crop: Source or Crop: Rectangle. Volume: filter Gain / Volume, 0 dB is no change.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fades: drag the small round handle at the upper corner of a clip inward; the same as the filters Fade In and Fade Out.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Stabilize does nothing until Analyze was pressed and its job has finished.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging the line in a clip's waveform with Ctrl+Alt changes its volume; without the keys nothing changes since 26.9.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Since 26.9 each track head has a volume control and a level meter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Speed of a clip: Properties, field Speed; 2 is twice as fast, 0.5 half. The clip's length changes with it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pitch Compensation keeps voices natural at a changed speed. Reverse in Properties makes a new file that plays backwards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Freeze frame: playhead on the picture, right-click the clip, Freeze Frame; it makes a clip of one second.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A transition is not in a list: drag a clip over the end of the one before it, and the overlap becomes a dissolve.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Click the transition and open Properties to choose another style, such as a wipe.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ripple off leaves a hole when a clip is moved; Ripple on moves all later clips with it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text as its own clip: File > New > Text. A text filter on a film clip mixes with all other filters of that clip.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Simple has one font, Rich allows mixed fonts and colours, Typewriter shows the letters one after another.",
+   "screen": "generate_text",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Subtitles panel: Ctrl+Shift+9. Speech to text there writes subtitles by itself, on this PC, in two jobs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Subtitles are seen in every player only with the filter Subtitle Burn In, which goes on Output, not on a clip.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Music quieter while someone speaks: click the music track's head, Properties, automatic ducking; since 26.9.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ducking listens to the tracks above it: the speech must be on a track higher than the music.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Timeline > menu > Edit > Audio Mixing Assistant (26.11) proposes volumes; a role must be given to each track first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without choosing anything Export makes a good MP4 (H.264) in the size of the Video mode; the preset Default brings this back.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "From chooses what is exported: Timeline, the Playlist, Source or a marker. Source exports only the single open clip!",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Exporting is a job in the Jobs panel (Ctrl+0) that takes minutes: Shotcut must stay open until it is done.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Failed job: right-click it > View Log. Could not open is often Windows' Controlled folder access.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The name of the new video must not be the name of one of the videos used.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Playback stutters: Settings > Preview Scaling (F7 is 360p), then Settings > Proxy > Use Proxy; the export stays in full quality.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A window asking to convert to edit-friendly comes with phone and screen videos of changing frame rate: OK is right, it makes a copy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Record Audio (microphone in the Timeline toolbar) records from the playhead on; the same button stops it.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_file": {
+   "does": "Opens a video, sound, picture or project. path is the full path, name the file name",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "shotcut"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "It is then in the Source player, not in the timeline. A question about saving or converting: tell the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_project_as": {
+   "does": "Saves the project under a new name. path is the full path of a new .mlt file",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "shotcut"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 2"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_export": {
+   "does": "Shows the Export panel",
+   "args": [],
+   "needs": {
+    "app": "shotcut"
+   },
+   "lines": [
+    "press ctrl+e",
+    "wait for \"Export File\" 5"
+   ],
+   "after": {
+    "screen": "export"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_video": {
+   "does": "Starts the export of the timeline with the settings shown. path is the full path of a new .mp4 file",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "export"
+   },
+   "lines": [
+    "click @\"Export File\"",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 30"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "From must be Timeline. The file is only ready when its job in Jobs (Ctrl+0) says done.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_picture": {
+   "does": "Saves the picture under the playhead as a new image. path is the full path with .png or .jpg",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "shotcut"
+   },
+   "lines": [
+    "press ctrl+shift+e",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_filter_search": {
+   "does": "Opens the list of filters for the selected clip and searches",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "shotcut"
+   },
+   "lines": [
+    "press ctrl+6",
+    "wait 1",
+    "press f",
+    "wait 1",
+    "type \"{name}\"",
+    "wait 1"
+   ],
+   "after": {
+    "see": [
+     "Favorites",
+     "Audio"
+    ]
+   },
+   "changes": "none",
+   "note": "A clip must be selected. Enter chooses the first result and adds it. Ctrl+6 hides the panel when it was open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_text": {
+   "does": "Opens the window for a text clip",
+   "args": [],
+   "needs": {
+    "app": "shotcut"
+   },
+   "lines": [
+    "click @\"File\"",
+    "wait 1",
+    "click @\"New\"",
+    "wait 1",
+    "click @\"Text\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": [
+     "Background color",
+     "Typewriter"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Cut pieces out of a video",
+   "needs": "The video and what must go, best with times",
+   "steps": [
+    {
+     "do": "On the New Project page give a name, choose the video mode of the film and press Start",
+     "check": "The page is gone"
+    },
+    {
+     "do": "Open the video with Ctrl+O",
+     "check": "It plays in the Source player"
+    },
+    {
+     "do": "Press A",
+     "check": "A clip is on track V1"
+    },
+    {
+     "do": "Go to the start of the bad piece and press S",
+     "check": "A cut line shows"
+    },
+    {
+     "do": "Go to its end and press S again",
+     "check": "The bad piece is a clip of its own"
+    },
+    {
+     "do": "Click it and press X",
+     "check": "It is gone and the rest has moved up"
+    },
+    {
+     "do": "Play over the cut",
+     "check": "It runs without a black gap"
+    },
+    {
+     "do": "Export as a new MP4",
+     "check": "The job is done and the file plays"
+    }
+   ],
+   "usual_mistake": "Pressing Delete instead of X, which leaves a black hole.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Join several videos",
+   "needs": "The videos in their order",
+   "steps": [
+    {
+     "do": "Start a project in the size of the first video",
+     "check": "The video mode is set"
+    },
+    {
+     "do": "Open all of them with Ctrl+O, marking several in the window",
+     "check": "They are in the Playlist"
+    },
+    {
+     "do": "Mark all in the Playlist and append them to the timeline",
+     "check": "Clips stand one behind another on V1"
+    },
+    {
+     "do": "Press 0",
+     "check": "The whole row is seen"
+    },
+    {
+     "do": "Drag clips to change the order, if needed",
+     "check": "The order is right"
+    },
+    {
+     "do": "Choose Export, From Timeline",
+     "check": "Timeline shows"
+    },
+    {
+     "do": "Export under a new name and wait for the job",
+     "check": "The length is the sum of all"
+    }
+   ],
+   "usual_mistake": "Exporting From Source, which holds only the last opened clip.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put music under a video",
+   "needs": "The film in the timeline and a sound file",
+   "steps": [
+    {
+     "do": "Press Ctrl+U for an audio track",
+     "check": "A1 shows and is gold"
+    },
+    {
+     "do": "Open the music with Ctrl+O",
+     "check": "It plays in Source"
+    },
+    {
+     "do": "Go to the start of the timeline and press V",
+     "check": "The music lies on A1"
+    },
+    {
+     "do": "Cut its end with S and X where the film ends",
+     "check": "Both end together"
+    },
+    {
+     "do": "Drag the round handle at the end of the music inward",
+     "check": "A slope shows"
+    },
+    {
+     "do": "Lower the track's volume on its head",
+     "check": "Voices can be understood"
+    },
+    {
+     "do": "Play a part with speech",
+     "check": "Speech is louder than the music"
+    }
+   ],
+   "usual_mistake": "The film's track is gold, so the music lands in the film.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Write a title over the film",
+   "needs": "The text and the time it shows",
+   "steps": [
+    {
+     "do": "Move the playhead to where the title begins",
+     "check": "The right picture shows"
+    },
+    {
+     "do": "Choose File > New > Text",
+     "check": "A window with a large box opens"
+    },
+    {
+     "do": "Type the text, choose Simple and press Add To Timeline",
+     "check": "A clip lies on a track above the film"
+    },
+    {
+     "do": "Select it and open Filters (Ctrl+6)",
+     "check": "Text: Simple is in the list"
+    },
+    {
+     "do": "Set font, size, colour and place there",
+     "check": "The picture shows it"
+    },
+    {
+     "do": "Drag the clip's right edge to the wanted length",
+     "check": "It ends in time"
+    },
+    {
+     "do": "Play this part",
+     "check": "The title comes and goes"
+    }
+   ],
+   "usual_mistake": "The text on a track under the film, where it is hidden.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a dissolve between two clips",
+   "needs": "Two clips side by side on one track",
+   "steps": [
+    {
+     "do": "Click the second clip",
+     "check": "It has a red edge"
+    },
+    {
+     "do": "Drag it left over the end of the first one",
+     "check": "A small sign shows the length of the overlap"
+    },
+    {
+     "do": "Let go at about one second",
+     "check": "A box with an X is between them"
+    },
+    {
+     "do": "Close the hole behind it if Ripple was off",
+     "check": "The next clips follow"
+    },
+    {
+     "do": "Click the box and open Properties for another style",
+     "check": "Dissolve or a wipe shows"
+    },
+    {
+     "do": "Play it",
+     "check": "One picture melts into the other"
+    }
+   ],
+   "usual_mistake": "Looking for transitions in the filter list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a picture in picture",
+   "needs": "The main film and the small video",
+   "steps": [
+    {
+     "do": "Put the main film on V1",
+     "check": "It is there"
+    },
+    {
+     "do": "Press Ctrl+I",
+     "check": "V2 is above it and gold"
+    },
+    {
+     "do": "Put the small video on V2 at the right time",
+     "check": "It covers the film"
+    },
+    {
+     "do": "Select it and add the filter Size, Position & Rotate",
+     "check": "A frame shows in the player"
+    },
+    {
+     "do": "Drag the frame's corner and move it to the wanted corner",
+     "check": "The main film is seen around it"
+    },
+    {
+     "do": "Mute V2 or V1 if both speak",
+     "check": "Only one voice is heard"
+    },
+    {
+     "do": "Play it",
+     "check": "Both run together"
+    }
+   ],
+   "usual_mistake": "The filter on the film below instead of the small video.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make subtitles from speech",
+   "needs": "The film in the timeline",
+   "steps": [
+    {
+     "do": "Open the Subtitles panel with Ctrl+Shift+9",
+     "check": "It shows"
+    },
+    {
+     "do": "Press Detect speech and choose the language",
+     "check": "A window with settings opens"
+    },
+    {
+     "do": "Press OK and wait for two jobs in Jobs (Ctrl+0)",
+     "check": "Both are done"
+    },
+    {
+     "do": "Read the lines and correct names and mistakes",
+     "check": "The text is right"
+    },
+    {
+     "do": "Click Output above the track heads and add the filter Subtitle Burn In",
+     "check": "The words show in the player"
+    },
+    {
+     "do": "Export the timeline",
+     "check": "The words are in the new video"
+    }
+   ],
+   "usual_mistake": "Putting the burn-in filter on a clip instead of Output.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make an upright video for TikTok or Shorts",
+   "needs": "A wide or tall film",
+   "steps": [
+    {
+     "do": "Start a new project",
+     "check": "The New Project page shows"
+    },
+    {
+     "do": "Choose Settings > Video Mode > Non-Broadcast and a vertical size",
+     "check": "The player is tall"
+    },
+    {
+     "do": "Open the film and append it",
+     "check": "It has black bars if it was wide"
+    },
+    {
+     "do": "Add the filter Size, Position & Rotate",
+     "check": "A frame shows"
+    },
+    {
+     "do": "Make the frame larger until the picture fills the height",
+     "check": "No bars are left"
+    },
+    {
+     "do": "Move it so that the person is in the middle",
+     "check": "The face is seen at all times"
+    },
+    {
+     "do": "Export",
+     "check": "The new video is taller than wide"
+    }
+   ],
+   "usual_mistake": "Changing the mode after all cuts were made.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Speed a clip up or slow it down",
+   "needs": "The clip and how much",
+   "steps": [
+    {
+     "do": "Split the film so that the part is a clip of its own",
+     "check": "Two cut lines show"
+    },
+    {
+     "do": "Click the part and open Properties (Ctrl+2)",
+     "check": "Its name and Speed show"
+    },
+    {
+     "do": "Type the speed, for example 2, and press Enter",
+     "check": "The clip gets shorter"
+    },
+    {
+     "do": "Turn Pitch Compensation on if someone speaks",
+     "check": "It is ticked"
+    },
+    {
+     "do": "Close or make room for the hole behind it",
+     "check": "No clip is covered"
+    },
+    {
+     "do": "Play it",
+     "check": "The speed is right"
+    }
+   ],
+   "usual_mistake": "Changing the whole film because it was not split.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why an export failed",
+   "needs": "The failed job",
+   "steps": [
+    {
+     "do": "Open Jobs with Ctrl+0",
+     "check": "The job is marked as failed"
+    },
+    {
+     "do": "Right-click it and choose View Log",
+     "check": "A text opens"
+    },
+    {
+     "do": "Read the last lines",
+     "check": "A reason or a time shows"
+    },
+    {
+     "do": "With Could not open: export to another folder, such as Videos",
+     "check": "The new job starts"
+    },
+    {
+     "do": "With a time: look at the clip there and convert it in Properties",
+     "check": "It is replaced"
+    },
+    {
+     "do": "Export again under a new name with the preset Default",
+     "check": "The job is done"
+    }
+   ],
+   "usual_mistake": "Trying again and again with other presets without reading the log.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

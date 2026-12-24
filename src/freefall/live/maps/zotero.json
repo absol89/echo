@@ -1,0 +1,610 @@
+{
+ "format": 1,
+ "app": "zotero",
+ "exe": [
+  "zotero"
+ ],
+ "sends_with_enter": false,
+ "name": "Zotero",
+ "docs_version": "Zotero 11.0 (21 December 2026), documentation read 2026-12-22",
+ "note": "Zotero collects sources and writes citations in Word, LibreOffice and Google Docs. For pages in a browser the Zotero Connector is needed there. Numbers 1 to 9 and some letters are commands while the list has the keyboard. The account for syncing is left to the user.",
+ "seen_version": null,
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Zotero",
+    "item My Library|tree My Library",
+    "button Add Item by Identifier|button Add Item(s) by Identifier"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "bibliography": {
+   "kind": "dialog",
+   "mark": [
+    "window Create Citation/Bibliography|text Citation Style",
+    "radio Copy to Clipboard",
+    "radio Save as RTF"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "item Create Bibliography from Item(s)"
+   ],
+   "to": "bibliography",
+   "names": {
+    "en": [
+     "Create Bibliography from Item(s)"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Zotero has three parts: collections at the left, the list of sources in the middle, details of the marked one at the right.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The best way to add a source is the save button of the Zotero Connector in the browser, on the page of the article or book.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A grey page as picture of that button means the site gives no details: only title, address and date are saved.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On a list of results the button is a folder and asks which ones to save.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The wand button Add Item by Identifier takes an ISBN, DOI, PubMed or arXiv number, several with commas or spaces.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A PDF dragged into the list is looked up and gets its details by itself; scans and private papers often do not.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A PDF without details: right click, Create Parent Item, then a DOI or ISBN, or Manual Entry.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file dropped on a source becomes part of it, a file dropped between two lines stands alone.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The new source goes into the collection that is open at that moment.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A source can be in many collections at once without being copied: they are like playlists, not folders.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "My Library always shows everything, also what is in no collection.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging a source to a collection adds it there; with shift held it is also taken out of the present one.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a collection delete only takes the source out of it; in My Library delete puts it into the trash, emptied after 30 days by default.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Delete Collection keeps the sources; Delete Collection and Items puts them into the trash too.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tags go along when sources are copied to a group, collections do not.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+n makes a new source by hand, ctrl+shift+o a new note, ctrl+shift+i brings in a file from another program.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+alt+i brings in sources, for example BibTeX, from the clipboard.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f or ctrl+shift+k goes to the quick search; ctrl+shift+l to the collections.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+c copies the bibliography of the marked sources, ctrl+shift+a a citation, in the style set for Quick Copy.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl held shows in colour which collections hold the marked source.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+a marks all and the right side then tells how many there are.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Plus and minus open and close all lines with files and notes under them.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Numbers 1 to 9 put coloured tags on the marked source or take them off: do not type into the list by accident.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many of these shortcuts can be changed in the settings under Shortcuts.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Version 11 has more windows and tabs: File, New Window and File, New Library Tab; ctrl+shift+t opens a closed one again.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Since version 11 the quick search takes conditions: by:smith after:2020 tag:\"to read\", or creator is smith.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ranges work there too: year:1970-2000.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The date field takes ranges and \"ca. 1995\" since version 11; a date in quotes is cited just as it is written.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Styles such as APA are chosen in Create Bibliography, or for quick copies in the settings under Export.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The wrong style or a missing name in a citation is corrected in the source's details, not in the text.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Create Bibliography from Item(s), by right click, can copy, save as RTF or HTML, or print.",
+   "screen": "bibliography",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Word a tab Zotero has Add/Edit Citation, Add/Edit Bibliography, Document Preferences, Refresh and Unlink Citations.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the citation box write a name, title or year, choose with enter, and press enter again to put it into the text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A page is added by writing p.34 after the source is chosen, or by a click on its bubble.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The bibliography in Word grows by itself with each citation; what is changed in it by hand is overwritten.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The style of a whole text is changed in Document Preferences; all citations follow.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Unlink Citations cannot be taken back: do it only in a copy for handing in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A double click on a source with a PDF opens it in a tab with tools for reading.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the PDF alt+1 is the highlighter, alt+2 underline, alt+3 a note, alt+5 marks a picture; escape puts the tool away.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the PDF ctrl+alt+g goes to the box for the page, ctrl+f searches, alt+left goes back after a link.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the PDF r or l reads aloud; space stops and goes on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Marks are kept in Zotero, not in the PDF file itself.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "quick_search": {
+   "does": "Shows only the sources that fit",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+shift+k",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{text}\"",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Weak check: read the list. Empty the field afterwards or sources seem to be missing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "clear_search": {
+   "does": "Shows all sources again",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+shift+k",
+    "wait 1",
+    "press ctrl+a",
+    "press backspace",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_by_number": {
+   "does": "Adds a source by ISBN, DOI, PubMed or arXiv number",
+   "args": [
+    "number"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"Add Item by Identifier|Add Item(s) by Identifier\"",
+    "wait 2",
+    "type \"{number}\"",
+    "press enter",
+    "wait 8",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "note": "Goes into the open collection. Weak check: the new title must show and be the right work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "copy_bibliography": {
+   "does": "Copies the bibliography of the marked sources",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+shift+c",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Mark the sources first. The clipboard is changed; the style is that of Quick Copy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "copy_citation": {
+   "does": "Copies the short citation of the marked sources",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+shift+a",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Mark the sources first. The clipboard is changed.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Collect sources from the web",
+   "needs": "the topic and a collection",
+   "steps": [
+    {
+     "do": "Open Zotero and choose or make the collection",
+     "check": "it is marked at the left"
+    },
+    {
+     "do": "In the browser open the page of the first article or book itself",
+     "check": "title and authors show"
+    },
+    {
+     "do": "Click the save button of the Zotero Connector",
+     "check": "a small box names the collection"
+    },
+    {
+     "do": "Correct the collection there if it is wrong",
+     "check": "the right name shows"
+    },
+    {
+     "do": "Go on with the other pages",
+     "check": "each time the box says it is done"
+    },
+    {
+     "do": "Go to Zotero",
+     "check": "each source has title, author and year"
+    },
+    {
+     "do": "Correct what is missing at the right",
+     "check": "the details are complete"
+    }
+   ],
+   "usual_mistake": "Saving the PDF page instead of the page about the article, which gives poorer details.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Write a citation in Word",
+   "needs": "the source, the place and the page",
+   "steps": [
+    {
+     "do": "Open Zotero and the text in Word",
+     "check": "both are open"
+    },
+    {
+     "do": "Put the cursor where the citation belongs",
+     "check": "it blinks there"
+    },
+    {
+     "do": "Click Add/Edit Citation in the tab Zotero",
+     "check": "a long box opens; the first time it asks for the style"
+    },
+    {
+     "do": "Write the name and year",
+     "check": "sources show below"
+    },
+    {
+     "do": "Choose the right one",
+     "check": "it is a bubble in the box"
+    },
+    {
+     "do": "Write p. and the number for a page",
+     "check": "the bubble shows it"
+    },
+    {
+     "do": "Press enter",
+     "check": "the citation stands in the text"
+    }
+   ],
+   "usual_mistake": "Typing the citation by hand, so it is missing in the bibliography.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make the bibliography of a text",
+   "needs": "the text with citations in Word",
+   "steps": [
+    {
+     "do": "Go to the end of the text and write the heading",
+     "check": "the cursor is under it"
+    },
+    {
+     "do": "Click Add/Edit Bibliography",
+     "check": "all cited sources show in order"
+    },
+    {
+     "do": "Compare some with the text",
+     "check": "each cited one is there"
+    },
+    {
+     "do": "Correct wrong names or years in Zotero, not in Word",
+     "check": "they are right there"
+    },
+    {
+     "do": "Click Refresh",
+     "check": "the text shows the corrected ones"
+    },
+    {
+     "do": "To change the style use Document Preferences",
+     "check": "citations and list both change"
+    }
+   ],
+   "usual_mistake": "Correcting the list in Word: the next refresh writes over it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a list of sources without Word",
+   "needs": "which sources and the style",
+   "steps": [
+    {
+     "do": "Open the collection",
+     "check": "its sources show"
+    },
+    {
+     "do": "Mark them with ctrl and clicks, or ctrl+a for all",
+     "check": "the number shows at the right"
+    },
+    {
+     "do": "Right click and choose Create Bibliography from Item(s)",
+     "check": "a window with styles opens"
+    },
+    {
+     "do": "Choose the style and Bibliography",
+     "check": "both are marked"
+    },
+    {
+     "do": "Choose Copy to Clipboard and OK",
+     "check": "the window closes"
+    },
+    {
+     "do": "Paste it in the text",
+     "check": "the list has all sources"
+    }
+   ],
+   "usual_mistake": "Forgetting to mark all of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add PDFs from the computer",
+   "needs": "the files",
+   "steps": [
+    {
+     "do": "Open the collection",
+     "check": "it is marked at the left"
+    },
+    {
+     "do": "Drag the files between two lines of the list",
+     "check": "they show one by one"
+    },
+    {
+     "do": "Wait for the look up",
+     "check": "most get a line with title and author above them"
+    },
+    {
+     "do": "For one without details right click it and choose Create Parent Item",
+     "check": "a window opens"
+    },
+    {
+     "do": "Write its DOI or ISBN, or choose Manual Entry",
+     "check": "details show or can be typed"
+    },
+    {
+     "do": "Check title and year against the first page",
+     "check": "they are right"
+    }
+   ],
+   "usual_mistake": "Trusting the details of a wrong hit.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find sources again",
+   "needs": "what is known: name, year, tag",
+   "steps": [
+    {
+     "do": "Click My Library",
+     "check": "all sources can be found, not only those of one collection"
+    },
+    {
+     "do": "Go to the quick search",
+     "check": "the cursor is in it"
+    },
+    {
+     "do": "Write for example by:smith after:2015",
+     "check": "the list gets short"
+    },
+    {
+     "do": "Open the right one",
+     "check": "its details show"
+    },
+    {
+     "do": "Hold ctrl",
+     "check": "the collections that hold it are coloured"
+    },
+    {
+     "do": "Empty the search",
+     "check": "all sources show again"
+    }
+   ],
+   "usual_mistake": "Searching inside a collection and thinking that the source is gone.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -1,0 +1,454 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "winrar",
+ "name": "WinRAR",
+ "seen_version": "WinRAR 7.23",
+ "ui_languages": "en",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu Commands",
+    "menu Tools",
+    "menu Favorites",
+    "menu Options"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_dialog": {
+   "kind": "dialog",
+   "mark": [
+    "window Archive name and parameters",
+    "text Compression method",
+    "text Dictionary size"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "extract_dialog": {
+   "kind": "dialog",
+   "mark": [
+    "window Extraction path and options",
+    "text Destination path",
+    "text Overwrite mode"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Commands",
+    "item Add files to archive"
+   ],
+   "key": "alt+a",
+   "to": "add_dialog",
+   "names": {
+    "en": [
+     "Commands",
+     "Add files to archive"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Commands",
+    "item Extract to a specified folder"
+   ],
+   "key": "alt+e",
+   "to": "extract_dialog",
+   "names": {
+    "en": [
+     "Commands",
+     "Extract to a specified folder"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "The window shows either normal files of a folder or, after opening an archive, the files inside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "backspace goes to the folder above and at the end leaves the archive.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+a packs, alt+e unpacks to a chosen folder, alt+t tests, alt+v views, alt+i shows information.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If no file is selected, extracting and testing take all files of the archive.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+a selects all; space selects one file after another and keeps the selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In File Explorer, right-click an archive: Extract files asks for the place, Extract Here unpacks into the same folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Extract to with the folder's name is the tidy way: Extract Here can scatter hundreds of files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "WinRAR makes RAR and ZIP; it can also open 7Z, ISO, TAR, GZ, CAB and others, but not create them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ZIP can be opened by everybody; RAR packs tighter and can hold repair data.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Compression methods go from Store (no packing, fast) to Best (small, slow); Normal is the usual choice.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Delete files after archiving removes the originals, normally for good. Leave it off unless the user asks.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An archive can be split into parts of a fixed size; to unpack, all parts must be in one folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Passwords are only entered by the user. A forgotten password cannot be recovered.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Even with a password the file names stay visible, unless Encrypt file names is on; this exists only for RAR.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When a file exists already, WinRAR asks before replacing it. Rename automatically or Skip existing files is safe.",
+   "screen": "extract_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The destination folder is made if it does not exist.",
+   "screen": "extract_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting inside an open archive is final; there is no Recycle Bin for it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting files in the normal list moves them to the Recycle Bin, with shift for good.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+c on files inside an archive and ctrl+v in File Explorer unpacks just those files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f3 finds files by name or text, also inside archives.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Repair (alt+r) makes a new file rebuilt.NAME.rar or fixed.NAME.rar and leaves the damaged one as it is.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Repair works for RAR and ZIP and best when the archive has a recovery record; alt+p adds one beforehand.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A solid archive is smaller, but one damaged place makes all files after it unreadable.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "rar.exe and unrar.exe in the WinRAR folder do the same jobs in a terminal.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "rar a new.rar folder packs a folder with all subfolders; -ep1 leaves the upper path out of the names.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "rar x file.rar target\\ unpacks with folders; the target needs the backslash at the end, -o- skips existing files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "rar t file.rar tests an archive, rar l file.rar lists what is in it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "rar ends with code 0 when all went well; 3 means damaged data, 11 a wrong password.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "rar a -v100m splits into parts of 100 MB, -m5 packs as tightly as possible.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "-df on the command line deletes the originals after packing; do not use it.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_archive": {
+   "does": "Shows the contents of an archive; path is the full path",
+   "args": [
+    "path",
+    "archive_name"
+   ],
+   "needs": {
+    "app": "winrar"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait 1",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 2"
+   ],
+   "after": {
+    "window": "{archive_name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_extract_dialog": {
+   "does": "Opens the window for unpacking; unpacks nothing yet",
+   "args": [],
+   "needs": {
+    "app": "winrar"
+   },
+   "lines": [
+    "press alt+e",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "extract_dialog"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "extract_to_folder": {
+   "does": "Unpacks the selected files, or all, into a folder. Use a new folder; if WinRAR asks about replacing, stop",
+   "args": [
+    "folder"
+   ],
+   "needs": {
+    "app": "winrar"
+   },
+   "lines": [
+    "press alt+e",
+    "wait for \"Extraction path and options\" 4",
+    "press ctrl+a",
+    "type \"{folder}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{folder}"
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_add_dialog": {
+   "does": "Opens the window for packing the selected files; packs nothing yet",
+   "args": [],
+   "needs": {
+    "app": "winrar"
+   },
+   "lines": [
+    "press alt+a",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "add_dialog"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Unpack an archive",
+   "needs": "Path of the archive, target folder",
+   "steps": [
+    {
+     "do": "Open the archive and look at the list",
+     "check": "Names and sizes; no unexpected programs (.exe, .scr, .bat)"
+    },
+    {
+     "do": "Press alt+e",
+     "check": "The window Extraction path and options"
+    },
+    {
+     "do": "Enter a new folder as destination",
+     "check": "The path is right"
+    },
+    {
+     "do": "Set Overwrite mode to Skip existing files or Rename automatically",
+     "check": "No old file can be lost"
+    },
+    {
+     "do": "Start; if a password is asked for, the user enters it",
+     "check": "A progress to the end"
+    },
+    {
+     "do": "Open the folder",
+     "check": "The files are there"
+    }
+   ],
+   "usual_mistake": "Starting a file directly from the archive window instead of unpacking first",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Pack a folder to send it",
+   "needs": "Folder, name of the archive",
+   "steps": [
+    {
+     "do": "Go to the folder above and select the folder",
+     "check": "Its name is highlighted"
+    },
+    {
+     "do": "Press alt+a",
+     "check": "The window Archive name and parameters"
+    },
+    {
+     "do": "Choose ZIP if the receiver is unknown",
+     "check": "The name ends with .zip"
+    },
+    {
+     "do": "Enter a new name; deleting the originals stays off",
+     "check": "The box is empty"
+    },
+    {
+     "do": "Click OK",
+     "check": "The archive is in the folder"
+    },
+    {
+     "do": "Press alt+t with the archive selected",
+     "check": "The test finds no errors"
+    },
+    {
+     "do": "Tell the user size and place",
+     "check": "Sending is done by the user"
+    }
+   ],
+   "usual_mistake": "Packing the archive into the same folder that is being packed",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Split a large archive",
+   "needs": "Folder and largest size of a part",
+   "steps": [
+    {
+     "do": "Select the folder and press alt+a",
+     "check": "The window for packing"
+    },
+    {
+     "do": "Enter the size for the volumes with its unit",
+     "check": "For example 2 GB"
+    },
+    {
+     "do": "Click OK",
+     "check": "Several files with part1, part2 ..."
+    },
+    {
+     "do": "Add up their sizes",
+     "check": "No part is larger than allowed"
+    },
+    {
+     "do": "Tell the user that all parts belong together",
+     "check": "The user knows it"
+    }
+   ],
+   "usual_mistake": "Sending only some parts",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Open a damaged archive",
+   "needs": "The archive",
+   "steps": [
+    {
+     "do": "Test it with alt+t",
+     "check": "The messages name the damaged files"
+    },
+    {
+     "do": "If it was downloaded, propose loading it again",
+     "check": "The new file may be whole"
+    },
+    {
+     "do": "Otherwise press alt+r and choose a folder",
+     "check": "A new file fixed or rebuilt"
+    },
+    {
+     "do": "Test the new file",
+     "check": "Which files are whole"
+    },
+    {
+     "do": "Unpack the whole ones",
+     "check": "The user knows what is lost"
+    }
+   ],
+   "usual_mistake": "Working on the only copy and deleting it too early",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

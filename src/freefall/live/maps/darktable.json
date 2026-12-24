@@ -1,0 +1,855 @@
+{
+ "format": 1,
+ "app": "darktable",
+ "exe": [
+  "darktable.exe"
+ ],
+ "name": "darktable",
+ "seen_version": null,
+ "docs_version": "darktable 5.8 (21 December 2026), official manual for 5.8; keys also from the program's source of release 5.8.0",
+ "sends_with_enter": false,
+ "note": "Keys are the defaults; H in any view lists them, preferences > shortcuts changes them. Its windows are drawn by itself, so names are read from the picture.",
+ "screens": {
+  "lighttable": {
+   "kind": "main",
+   "mark": [
+    "text lighttable",
+    "text import",
+    "text collections",
+    "text actions on selection",
+    "text export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "darkroom": {
+   "kind": "main",
+   "mark": [
+    "text darkroom",
+    "text navigation",
+    "text snapshots",
+    "text history stack",
+    "text export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "import_dialog": {
+   "kind": "dialog",
+   "mark": [
+    "text places",
+    "text folders"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export_panel": {
+   "kind": "page",
+   "mark": [
+    "text target storage",
+    "text file format",
+    "text on conflict",
+    "text set size"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "lighttable",
+   "how": [
+    "text darkroom"
+   ],
+   "key": "d",
+   "to": "darkroom",
+   "names": {
+    "en": [
+     "darkroom"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "darkroom",
+   "how": [
+    "text lighttable"
+   ],
+   "key": "l",
+   "to": "lighttable",
+   "names": {
+    "en": [
+     "lighttable"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Two main views: lighttable is for choosing and sorting photos, darkroom for editing one; the names are at the upper right.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "L goes to lighttable, D to the darkroom with the photo under the mouse or the marked one. M is map, P print, S slideshow.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Holding H down shows all keys of the view that is open; the list closes when H is let go.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Letter keys do things at once and at the place of the mouse; they only write text when a text field is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In lighttable a key works on the photo under the mouse, not always on the marked ones: move the mouse away or onto the right one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click marks a photo, Shift+click a row, Ctrl+click adds one; a double-click opens it in the darkroom.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The small triangles at the edges of the window hide and show the side panels; the panels are often only hidden.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Panels such as import or export are closed: click their name to open them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Photos must be imported first; darktable does not open a file with an Open command.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "import > add to library leaves the photos where they are; copy & import makes copies in another folder.",
+   "screen": "lighttable",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Imported photos are not copied: if the file is moved in Explorer, darktable can no longer find it, though the old small picture may still show.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The original photo is never changed; edits are kept in a small .xmp file beside it. Do not delete these files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "There is no Save: every change is kept at once. A picture for others is made only by export.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "actions on selection > remove only takes the photo out of the library; delete also takes the file from the disk.",
+   "screen": "lighttable",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Moving and renaming photos: use actions on selection inside darktable, not Explorer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "1 to 5 give stars, 0 takes them away, R rejects a photo and R again takes this back.",
+   "screen": "lighttable",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Photos seem to be gone? The filter at the top or in collections hides them, for example by stars.",
+   "screen": "lighttable",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hold W to see the photo under the mouse large, Ctrl+W also shows where it is sharp.",
+   "screen": "lighttable",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "X puts a few photos side by side to choose the best, Ctrl+X all marked ones; the same key goes back.",
+   "screen": "lighttable",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl and the mouse wheel changes the size of the thumbnails.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The same edit for many photos: mark the finished one, Ctrl+C, mark the others, Ctrl+V.",
+   "screen": "lighttable",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Shift+C and Ctrl+Shift+V let single steps be chosen, for example all but the crop.",
+   "screen": "lighttable",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "discard history takes away all edits of the marked photos and cannot be undone.",
+   "screen": "lighttable",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "styles keep an edit under a name for later photos.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The raw photo looks flatter than the camera's JPEG at first: this is normal, it is not edited yet.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The usual order: exposure for the brightness, a tone mapper for light and dark ends, then colour, then details.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "exposure first: set how bright the main thing is, even if the sky gets too bright; the tone mapper brings it back.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "There are four tone mappers: AgX, filmic rgb, sigmoid and spektrafilm. Use only one at a time.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "More colour: color balance rgb, with its preset for basic colorfulness as a start.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "White balance is changed in color calibration, not in the module white balance, or colours turn out wrong.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A module is not seen? Type its name in search module at the upper right; the tabs show only a part of all.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+B puts a white and grey frame round the photo to judge brightness; it is not in the export.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The round button at the left of a module's name switches it on and off: good for comparing before and after.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Double-click on a slider's name brings back its default; right-click on a slider lets a number be typed.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The mouse wheel over a slider can change it by mistake while scrolling the panel: Ctrl+Z.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Z undoes, Ctrl+Y does it again, but only until another photo is opened; history stack goes back further.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Space goes to the next photo, Backspace to the one before. Middle click changes between whole photo and 1:1.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sharpness and noise can only be judged at 1:1.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "snapshots > take snapshot keeps the present state to compare it with later ones.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "duplicate manager makes a second version, such as black and white, without copying the file.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "crop: drag the edges, aspect sets the shape; it takes effect when another module is clicked.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Straighten: right-click and drag along the horizon, in the module rotate and perspective or with none open.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Spots and small things: module retouch with heal. Noise: denoise (profiled), usually good just by switching it on.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "lens correction straightens lines and corners; switch it on before exposure, since it changes the brightness.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dark shadows and bright sky in one photo: tone equalizer has presets that press both together.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Since 5.8 there is one masks panel for drawn, value-based and AI masks; older guides show separate buttons.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "AI object in the masks panel marks a thing by a click, Shift+click takes a part away again.",
+   "screen": "darkroom",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "AI tools are off in a new installation and need models to be downloaded in preferences: ask the user first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Printing from Windows works since 5.8. An older version can no longer open the library once 5.8 has used it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Exports the marked photos; in the darkroom the open one if none is marked. Ctrl+E starts it at once.",
+   "screen": "export_panel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "on conflict: create unique filename is safe; overwrite replaces older files.",
+   "screen": "export_panel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "max size 0 and 0 means full size; for the web set the longer side, for example 2048, in both fields.",
+   "screen": "export_panel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The files go where the filename template says; the button beside it chooses another folder.",
+   "screen": "export_panel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "JPEG quality 95 is very good, 90 enough for the web; TIFF for more work in another editor.",
+   "screen": "export_panel",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: darktable-cli photo.raw photo.xmp new.jpg --width 2048 --height 2048 exports without opening a window.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_import": {
+   "does": "Opens the window to add photos to the library",
+   "args": [],
+   "needs": {
+    "screen": "lighttable"
+   },
+   "lines": [
+    "press ctrl+shift+i",
+    "wait 3"
+   ],
+   "after": {
+    "screen": "import_dialog"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "copy_edit": {
+   "does": "Copies the edit of the marked photo",
+   "args": [],
+   "needs": {
+    "screen": "lighttable"
+   },
+   "lines": [
+    "press ctrl+c",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "lighttable"
+   },
+   "changes": "none",
+   "note": "Exactly one photo must be marked, with the mouse on it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "undo_edit": {
+   "does": "Takes the last change back",
+   "args": [],
+   "needs": {
+    "screen": "darkroom"
+   },
+   "lines": [
+    "press ctrl+z",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "darkroom"
+   },
+   "changes": "document",
+   "note": "See in history stack that the last line is gone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_darkroom": {
+   "does": "Opens the marked photo for editing",
+   "args": [],
+   "needs": {
+    "screen": "lighttable"
+   },
+   "lines": [
+    "press d",
+    "wait 4"
+   ],
+   "after": {
+    "screen": "darkroom"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_lighttable": {
+   "does": "Goes back to all photos",
+   "args": [],
+   "needs": {
+    "screen": "darkroom"
+   },
+   "lines": [
+    "press l",
+    "wait 3"
+   ],
+   "after": {
+    "screen": "lighttable"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_export_panel": {
+   "does": "Opens the export panel",
+   "args": [],
+   "needs": {
+    "app": "darktable"
+   },
+   "lines": [
+    "click @\"export\"",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "export_panel"
+   },
+   "changes": "none",
+   "note": "If it was open, the click closes it.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Import photos from a folder or card",
+   "needs": "The folder, and whether the photos should be copied",
+   "steps": [
+    {
+     "do": "Go to lighttable with L",
+     "check": "Thumbnails or an empty table show"
+    },
+    {
+     "do": "Open import at the left",
+     "check": "Its buttons show"
+    },
+    {
+     "do": "Choose add to library for photos on the PC, copy & import for a card",
+     "check": "A window with folders opens"
+    },
+    {
+     "do": "Choose the folder, also with its subfolders if wanted",
+     "check": "The photos are listed"
+    },
+    {
+     "do": "Mark all or some",
+     "check": "They are marked"
+    },
+    {
+     "do": "For a card set the target folder",
+     "check": "It is shown"
+    },
+    {
+     "do": "Start it with the button at the lower right",
+     "check": "The window closes and thumbnails appear"
+    },
+    {
+     "do": "Compare the number",
+     "check": "It fits"
+    }
+   ],
+   "usual_mistake": "add to library from a card: once it is taken out all photos are missing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a dull raw photo look good",
+   "needs": "The photo",
+   "steps": [
+    {
+     "do": "Double-click it in lighttable",
+     "check": "The darkroom opens"
+    },
+    {
+     "do": "Switch on lens correction",
+     "check": "Edges and corners change a little"
+    },
+    {
+     "do": "Open exposure and move the slider until the main thing is bright enough",
+     "check": "It is right, the sky may be too bright"
+    },
+    {
+     "do": "Open the tone mapper that is on, such as AgX or filmic rgb, and press the pickers for white and black",
+     "check": "Sky and shadows have detail"
+    },
+    {
+     "do": "Open color balance rgb and choose the preset for basic colorfulness",
+     "check": "Colours are fuller"
+    },
+    {
+     "do": "Go to 1:1 and switch on denoise (profiled) if it is grainy",
+     "check": "Grain is less"
+    },
+    {
+     "do": "Switch the modules off and on",
+     "check": "The edit is better than before"
+    }
+   ],
+   "usual_mistake": "Two tone mappers at the same time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Straighten and crop",
+   "needs": "The shape, such as 3:2 or square",
+   "steps": [
+    {
+     "do": "Open the photo in the darkroom",
+     "check": "It shows"
+    },
+    {
+     "do": "Open rotate and perspective",
+     "check": "Its controls show"
+    },
+    {
+     "do": "Right-click and drag along the horizon",
+     "check": "The photo turns"
+    },
+    {
+     "do": "Open crop",
+     "check": "A frame shows"
+    },
+    {
+     "do": "Choose aspect",
+     "check": "The frame has this shape"
+    },
+    {
+     "do": "Drag the frame to the wanted part",
+     "check": "It is inside"
+    },
+    {
+     "do": "Click another module's name",
+     "check": "The rest is cut away in the view"
+    }
+   ],
+   "usual_mistake": "Forgetting to leave crop: the whole photo is still seen then.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give many photos the same edit",
+   "needs": "One finished photo and the others from the same light",
+   "steps": [
+    {
+     "do": "Edit one photo and go to lighttable",
+     "check": "Its thumbnail shows the edit"
+    },
+    {
+     "do": "Mark only this one",
+     "check": "One is marked"
+    },
+    {
+     "do": "Press Ctrl+C, or Ctrl+Shift+C to leave out crop and retouch",
+     "check": "A message says that it was copied"
+    },
+    {
+     "do": "Mark the others",
+     "check": "They are marked, the first one is not"
+    },
+    {
+     "do": "Press Ctrl+V",
+     "check": "The thumbnails change"
+    },
+    {
+     "do": "Look through them with W held down",
+     "check": "Each looks right"
+    },
+    {
+     "do": "Change exposure on those that are too dark",
+     "check": "All fit together"
+    }
+   ],
+   "usual_mistake": "Copying the crop too, which cuts other photos wrongly.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Choose the best photos of a day",
+   "needs": "The imported folder",
+   "steps": [
+    {
+     "do": "Choose the folder in collections",
+     "check": "Only its photos show"
+    },
+    {
+     "do": "Go through them with the mouse and press R for bad ones, 1 for possible ones",
+     "check": "Signs show"
+    },
+    {
+     "do": "Set the filter to one star and more",
+     "check": "The rest is hidden"
+    },
+    {
+     "do": "Mark similar ones and press Ctrl+X",
+     "check": "They stand side by side"
+    },
+    {
+     "do": "Give the best one 2 or more stars",
+     "check": "It shows"
+    },
+    {
+     "do": "Press Ctrl+X again and raise the filter",
+     "check": "Only the best are left"
+    },
+    {
+     "do": "Take the filter away at the end",
+     "check": "All photos show again"
+    }
+   ],
+   "usual_mistake": "Thinking hidden photos were deleted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export photos as JPEG",
+   "needs": "Which photos, the size and the folder",
+   "steps": [
+    {
+     "do": "Mark the photos in lighttable",
+     "check": "The number is shown"
+    },
+    {
+     "do": "Open export at the right",
+     "check": "target storage shows"
+    },
+    {
+     "do": "Choose file on disk and a folder",
+     "check": "It is in the template"
+    },
+    {
+     "do": "Set on conflict to create unique filename",
+     "check": "It is set"
+    },
+    {
+     "do": "Choose JPEG and quality 90 to 95",
+     "check": "They show"
+    },
+    {
+     "do": "Set max size, or 0 for full size",
+     "check": "It shows"
+    },
+    {
+     "do": "Press export",
+     "check": "A bar at the lower left runs and goes away"
+    },
+    {
+     "do": "Open the folder",
+     "check": "As many files as marked photos are there and open"
+    }
+   ],
+   "usual_mistake": "Looking for a Save button: there is none.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Remove spots or a small thing",
+   "needs": "The place",
+   "steps": [
+    {
+     "do": "Go to 1:1 in the darkroom at this place",
+     "check": "It is large"
+    },
+    {
+     "do": "Open retouch",
+     "check": "Its tools show"
+    },
+    {
+     "do": "Choose heal and the circle",
+     "check": "They are lit"
+    },
+    {
+     "do": "Click the spot",
+     "check": "Two circles show, for target and source"
+    },
+    {
+     "do": "Drag the source to a clean place alike",
+     "check": "The spot is gone"
+    },
+    {
+     "do": "Change the size with the mouse wheel over the circle",
+     "check": "It just covers the spot"
+    },
+    {
+     "do": "Look at the whole photo",
+     "check": "Nothing repeats itself"
+    }
+   ],
+   "usual_mistake": "A source over an edge or another colour.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a black and white version as well",
+   "needs": "The photo",
+   "steps": [
+    {
+     "do": "Open it in the darkroom",
+     "check": "It shows"
+    },
+    {
+     "do": "Open duplicate manager at the left and press duplicate with history",
+     "check": "A second version is in the list"
+    },
+    {
+     "do": "Double-click the second one",
+     "check": "It is open"
+    },
+    {
+     "do": "Open color calibration and choose a preset for black and white",
+     "check": "The photo is grey"
+    },
+    {
+     "do": "Change contrast in the tone mapper",
+     "check": "It looks right"
+    },
+    {
+     "do": "Go to lighttable",
+     "check": "Both versions are there"
+    },
+    {
+     "do": "Export the second one",
+     "check": "A grey file is there"
+    }
+   ],
+   "usual_mistake": "Changing the only version, so that the colour edit is lost.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring back an edit that went wrong",
+   "needs": "The photo",
+   "steps": [
+    {
+     "do": "Press Ctrl+Z some times if it happened just now",
+     "check": "The change is gone"
+    },
+    {
+     "do": "Otherwise open history stack at the left",
+     "check": "The steps are listed from bottom to top"
+    },
+    {
+     "do": "Click the last good step",
+     "check": "The photo looks as it did then"
+    },
+    {
+     "do": "Look at it at 1:1 and whole",
+     "check": "It is right"
+    },
+    {
+     "do": "Go on editing from here",
+     "check": "The later steps are replaced"
+    },
+    {
+     "do": "To begin all over, tell the user that discard history cannot be undone",
+     "check": "The user decides"
+    }
+   ],
+   "usual_mistake": "Pressing discard history or compress at once.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

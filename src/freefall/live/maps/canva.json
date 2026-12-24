@@ -1,0 +1,618 @@
+{
+ "format": 1,
+ "app": "canva",
+ "site": [
+  "canva.com"
+ ],
+ "name": "Canva",
+ "seen_version": null,
+ "docs_version": "Canva Help Center, read 2026-12-22 as summaries from a search engine, because the site refuses automated readers; the app has no fixed version and was not available",
+ "note": "Second-hand reading: these entries need a try before others. Help pages for different regions name some menus differently.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Resize",
+    "button Share"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "share_menu": {
+   "kind": "menu",
+   "mark": [
+    "window Share",
+    "item Download",
+    "button Copy link"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "download": {
+   "kind": "page",
+   "mark": [
+    "window Download",
+    "list File type",
+    "button Download"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_replace": {
+   "kind": "page",
+   "mark": [
+    "window Find and replace text",
+    "button Replace all"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "resize": {
+   "kind": "menu",
+   "mark": [
+    "window Resize",
+    "item Custom size"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button Share"
+   ],
+   "to": "share_menu",
+   "names": {
+    "en": [
+     "Share"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "share_menu",
+   "how": [
+    "item Download"
+   ],
+   "to": "download",
+   "names": {
+    "en": [
+     "Download"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Resize"
+   ],
+   "to": "resize",
+   "names": {
+    "en": [
+     "Resize"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Find and replace text"
+   ],
+   "to": "find_replace",
+   "key": "ctrl+f",
+   "names": {
+    "en": [
+     "File",
+     "Find and replace text"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Canva saves online by itself while you work; the mark in the top bar tells if the last changes are saved.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A design is not a file on the PC. To get one, use Share > Download and choose the file type.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The / key or ctrl+e opens Quick actions: type what you want to add or do and press enter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Single letters add things when no text is being edited: T text, R rectangle, L line, C circle.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Press escape before a one-letter shortcut, or the letter is typed into the text box.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Double-click a text box to change its words; one click only selects the box.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Font, size, color and effects are in the toolbar above the page, and it changes with what is selected.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To replace a color everywhere, choose the new color for one element, then use the offer to change it on all pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Position in the toolbar holds order and alignment: one selected element aligns to the page, several align to each other.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+] brings an element forward, ctrl+[ sends it back.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+1 shows the list of layers: the way to select an element hidden behind others.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+g groups selected elements, ctrl+d makes a copy, alt+shift+t spaces them evenly.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An element with a lock sign cannot be moved or changed until it is unlocked. There is also a lock for the position only.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+f finds and replaces text in the design; text in locked elements is not changed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+ctrl+0 zooms so that the page fits the window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+enter adds an empty page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Resize sits in the top bar. Changing the size of a finished design needs a paid plan; a custom size can be in px, in, mm or cm.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Removing the background of a picture needs a paid plan.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A download with transparent background needs a paid plan, PNG or WebP as type, and the tick at Transparent background.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A transparent download removes only the page color: a photo keeps its own background until that is removed too.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Elements marked as premium put a watermark on free accounts until they are paid; replace them with free ones to avoid costs.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the last button offers to pay before the download, stop and ask the user: the design holds paid elements.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PNG suits text, logos and social media; for printing choose PDF with the Print preset, which has 300 DPI.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the download window the page list lets you take all pages, the present one or chosen ones.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Moving designs are saved as MP4 video or GIF; the other types are still pictures.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Bleed is shown from the File menu; crop marks are ticked in the PDF print download. Stretch backgrounds up to the edge.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Uploads in the side bar holds your own pictures and videos: upload first, then click one to put it on the page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Animate in the toolbar works on the page, one element or one text; remove it there too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To shorten a video, select it and drag the ends of its strip in the timeline, or use the trim button.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Bulk create fills one design with rows of a CSV or Excel file, one page for each row; Canva lists it as a feature of the paid plans.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+ctrl+p starts the presentation; escape ends it. Presenter view shows notes and the next slides in a second window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Version history is in the File menu, but only for paid plans and people who may edit.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Working offline needs preparing: the design must be made available offline while there is internet.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new design is private. A link for anyone can be passed on, so check first if it allows viewing or editing.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "quick_action": {
+   "args": [
+    "action",
+    "expected_text"
+   ],
+   "needs": {
+    "app": "canva"
+   },
+   "lines": [
+    "press esc",
+    "press ctrl+e",
+    "wait 1",
+    "type \"{action}\"",
+    "wait 1",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{expected_text}"
+   },
+   "changes": "document",
+   "note": "action in the language of the app, such as Rectangle. expected_text is a word that must show afterwards. Not for publishing, buying or deleting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_find_replace": {
+   "args": [],
+   "needs": {
+    "app": "canva"
+   },
+   "lines": [
+    "press esc",
+    "press ctrl+f",
+    "wait 2"
+   ],
+   "after": {
+    "see": "Replace all"
+   },
+   "changes": "none",
+   "note": "Opens the panel; the planner fills it and checks the hits first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_download": {
+   "args": [],
+   "needs": {
+    "app": "canva"
+   },
+   "lines": [
+    "click @\"Share\"",
+    "wait for \"Download\" 10",
+    "click @\"Download\"",
+    "wait for \"File type\" 10"
+   ],
+   "after": {
+    "see": "File type"
+   },
+   "changes": "none",
+   "note": "Stops before the last button, because it can offer to pay.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_resize": {
+   "args": [],
+   "needs": {
+    "app": "canva"
+   },
+   "lines": [
+    "press esc",
+    "click @\"Resize\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": "Custom size"
+   },
+   "changes": "none",
+   "note": "Opens the menu only. Changing a finished design needs a paid plan.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_layers": {
+   "args": [],
+   "needs": {
+    "app": "canva"
+   },
+   "lines": [
+    "press esc",
+    "press alt+1",
+    "wait 1"
+   ],
+   "after": {
+    "see": "Layers"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a post for social media",
+   "needs": "which network; text; picture; colors",
+   "steps": [
+    {
+     "do": "Create a design of the type the network needs, or with a custom size",
+     "check": "the page has the right shape"
+    },
+    {
+     "do": "Choose a template or a background",
+     "check": "it fits the message"
+    },
+    {
+     "do": "Double-click each text and write your own",
+     "check": "no sample text is left"
+    },
+    {
+     "do": "Replace the sample pictures with your uploads",
+     "check": "no foreign picture is left"
+    },
+    {
+     "do": "Align the parts with Position",
+     "check": "nothing touches the edge by mistake"
+    },
+    {
+     "do": "Look for premium marks",
+     "check": "none, or the user agrees to pay"
+    },
+    {
+     "do": "Download as PNG",
+     "check": "the picture is in the downloads folder and is sharp"
+    }
+   ],
+   "usual_mistake": "Leaving a sample text or web address of the template in the design.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a flyer to print",
+   "needs": "size; text; pictures; who prints",
+   "steps": [
+    {
+     "do": "Create a design in the paper size in mm or inches",
+     "check": "the size shows in the design's details"
+    },
+    {
+     "do": "Fill in title, details and contact",
+     "check": "all facts are right"
+    },
+    {
+     "do": "Show the print bleed from the File menu",
+     "check": "a dashed line shows near the edge"
+    },
+    {
+     "do": "Stretch the background over the dashed line, keep text well inside",
+     "check": "no white gap and no text near the edge"
+    },
+    {
+     "do": "Choose Share, Download and PDF for print",
+     "check": "the type shows PDF and Print"
+    },
+    {
+     "do": "Tick crop marks and bleed if the print shop wants them",
+     "check": "it is on"
+    },
+    {
+     "do": "Download and open the PDF",
+     "check": "all pages are complete"
+    }
+   ],
+   "usual_mistake": "Sending a PNG for screens to the print shop.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change the size of a design",
+   "needs": "new size; keep the old one?",
+   "steps": [
+    {
+     "do": "Ask if the account has a paid plan",
+     "check": "the user knows"
+    },
+    {
+     "do": "Open Resize and type the new size with its unit",
+     "check": "numbers and unit are right"
+    },
+    {
+     "do": "Choose to copy and resize, so the old design stays",
+     "check": "a new design opens"
+    },
+    {
+     "do": "Go through each page",
+     "check": "nothing is cut or too small"
+    },
+    {
+     "do": "Move and scale parts by hand where needed",
+     "check": "it looks balanced again"
+    }
+   ],
+   "usual_mistake": "Without a paid plan: make a new design in that size and copy the parts over.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Replace a word in the design",
+   "needs": "old and new text",
+   "steps": [
+    {
+     "do": "Press ctrl+f",
+     "check": "the find and replace panel shows"
+    },
+    {
+     "do": "Fill in both texts",
+     "check": "the number of hits is shown"
+    },
+    {
+     "do": "Replace one by one, or all",
+     "check": "the old text has no hits"
+    },
+    {
+     "do": "Look at locked elements",
+     "check": "the word is changed there too"
+    },
+    {
+     "do": "Look at the pages",
+     "check": "longer words still fit"
+    }
+   ],
+   "usual_mistake": "Locked text stays as it was: unlock it first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make name cards from a list",
+   "needs": "the design; list as CSV",
+   "steps": [
+    {
+     "do": "Prepare the list with one column for each field",
+     "check": "the first row has the names"
+    },
+    {
+     "do": "Open Bulk create in the side panel and upload the file",
+     "check": "the fields are listed"
+    },
+    {
+     "do": "Select each text in the design and match it with a field",
+     "check": "the field name shows in the text"
+    },
+    {
+     "do": "Choose the rows and create the designs",
+     "check": "one page for each row"
+    },
+    {
+     "do": "Look through all pages",
+     "check": "long names fit"
+    },
+    {
+     "do": "Download as PDF",
+     "check": "the page count equals the rows"
+    }
+   ],
+   "usual_mistake": "Bulk create missing in the side panel: the plan may not have it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give a presentation in Canva",
+   "needs": "which design; one or two screens",
+   "steps": [
+    {
+     "do": "Open the design and look through all pages",
+     "check": "order and text are right"
+    },
+    {
+     "do": "Write notes under Notes",
+     "check": "they show at the page"
+    },
+    {
+     "do": "Choose Present and Presenter view, or full screen",
+     "check": "the show opens"
+    },
+    {
+     "do": "Move the audience window to the second screen",
+     "check": "the others see only the slides"
+    },
+    {
+     "do": "Go on with the arrow keys",
+     "check": "the next slide shows"
+    },
+    {
+     "do": "End with escape",
+     "check": "the editor is back"
+    }
+   ],
+   "usual_mistake": "No internet in the room: make the design available offline before.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

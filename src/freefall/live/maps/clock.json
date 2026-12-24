@@ -1,0 +1,680 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "clock",
+ "title": "Clock",
+ "seen_version": "Windows 11 version of the support pages (read 2026-12); the app was not on the PC used for names",
+ "docs_version": "release notes to 11.2610.8.0 (December 2026); support pages read 2026-12-22; button names of alarms and timers from two independent guides each",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "item Timer",
+    "item Alarm",
+    "item World clock",
+    "item Focus sessions"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "world_clock": {
+   "kind": "page",
+   "mark": [
+    "button Add a new city",
+    "button Compare"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "focus": {
+   "kind": "page",
+   "mark": [
+    "button Start focus session",
+    "item Focus sessions"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_alarm": {
+   "kind": "dialog",
+   "mark": [
+    "text Add new alarm",
+    "checkbox Repeat alarm",
+    "button Save"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "stopwatch": {
+   "kind": "page",
+   "mark": [
+    "item Stopwatch",
+    "button Laps / Splits"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "item World clock"
+   ],
+   "names": {
+    "en": [
+     "World clock"
+    ]
+   },
+   "to": "world_clock",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "item Focus sessions"
+   ],
+   "names": {
+    "en": [
+     "Focus sessions"
+    ]
+   },
+   "to": "focus",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "item Stopwatch"
+   ],
+   "to": "stopwatch",
+   "names": {
+    "en": [
+     "Stopwatch"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "The parts of Clock are in the menu at the left: Focus sessions, Timer, Alarm, Stopwatch and World clock.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the menu at the left is not visible, Toggle navigation in the upper left opens it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Timer comes with four ready timers and Alarm with one that is off; the plus button at the bottom right makes a new one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alarms and timers also go off when the app is closed or the PC is locked.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A PC that is off or in hibernation gives no alarm or timer signal, and many give none in sleep: keep it awake.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clock can warn that notifications show only while the PC is awake; sleep times are in Settings, Power & battery.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The sound of an alarm follows the volume of the PC, so a muted PC may not be heard.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An alarm that goes off offers Snooze to repeat it later, with a choice of minutes, and Dismiss to stop it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The time zone of the PC is changed in Settings under Date & time, not in Clock.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "World clock: Add a new city is at the bottom; type the first letters, choose the place in the list, then Add.",
+   "screen": "world_clock",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a town is not in the World clock list, use a bigger city in the same time zone.",
+   "screen": "world_clock",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Compare in World clock shows all cities at another time with a slider; the back arrow in the upper left ends it.",
+   "screen": "world_clock",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A focus session needs a length and a choice about breaks, then Start focus session.",
+   "screen": "focus",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Starting a focus session also turns on Do not disturb and quiets the taskbar, so other apps' messages stay silent.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If Do not disturb was on before a focus session, it stays on after the session ends.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A focus session can also start from the notification area (win+n) or from Settings, System, Focus.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Windows' focus sessions need the Clock app; without it they cannot run.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While a focus session runs, a small timer is on the screen; expand it to get the full Clock app back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Use Alarm for a time of day, Timer for a length of time, Stopwatch to measure how long something takes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The window for a new alarm has the time, a name, Repeat alarm with the weekdays, the sound and the snooze time, then Save.",
+   "screen": "new_alarm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without Repeat alarm an alarm rings once and then switches itself off; with days chosen it stays on.",
+   "screen": "new_alarm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alarms have no date: for a certain day far ahead use a calendar, not Clock.",
+   "screen": "new_alarm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Check AM and PM, or the 24 hour form, after setting an alarm time: 7:00 can be the wrong half of the day.",
+   "screen": "new_alarm",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Each alarm has a switch; an alarm that is in the list but switched off never rings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Switching an alarm off keeps it for later; deleting removes it for good.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click on an alarm opens it for editing; there or in its right-click menu it can be deleted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit alarms is the pencil button at the bottom, beside the plus.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A saved timer does not run yet: it needs its own Start (play) button.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A timer card can be paused and reset; reset puts it back to its full time without starting it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several timers can run at the same time; give each a name so the notifications can be told apart.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click on a timer opens its hours, minutes and seconds for changing; Save closes it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A timer keeps running when Clock is minimised or closed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Keep on top makes a timer or the stopwatch a small window over other apps; Back to full view ends that.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the stopwatch the flag button, Laps / Splits, notes an intermediate time while the clock goes on.",
+   "screen": "stopwatch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pause stops the stopwatch and keeps the time; Reset, the round arrow, clears the time and all laps.",
+   "screen": "stopwatch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Expand makes the timer or stopwatch large on the screen.",
+   "screen": "stopwatch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "No sound at the end of a timer: look at the volume, the chosen speaker and the Clock switch in Settings, Notifications.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Do not disturb can hide the banner of an alarm, depending on the settings under Notifications: test it before relying on an alarm.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Since version 11.2605 snooze also has 15 minutes, and the daily goal of Focus sessions can be off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In version 11.2605 a finished timer counted on below zero; from 11.2610 it stops at zero.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Focus sessions can show tasks from Microsoft To Do and play Spotify; both need the user's own sign-in there.",
+   "screen": "focus",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The clock in the taskbar shows seconds only by a switch in Settings, Date & time, not in Clock.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Older PCs call the app Alarms & Clock; it is the same app.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_world_clock": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"Clock\"",
+    "wait for \"World clock\" 10",
+    "click @\"World clock\"",
+    "wait for \"Add a new city\" 5"
+   ],
+   "after": {
+    "see": "Add a new city"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_city": {
+   "args": [
+    "city"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"Clock\"",
+    "wait for \"World clock\" 10",
+    "click @\"World clock\"",
+    "click @\"Add a new city\"",
+    "wait 1",
+    "type \"{city}\"",
+    "press enter",
+    "click @\"Add\""
+   ],
+   "after": {
+    "screen": "world_clock",
+    "see": "{city}"
+   },
+   "changes": "app-setting",
+   "note": "The support page says to choose the place in the list; enter for the first match is a guess to try.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_focus_sessions": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"Clock\"",
+    "wait for \"Focus sessions\" 10",
+    "click @\"Focus sessions\"",
+    "wait for \"Start focus session\" 5"
+   ],
+   "after": {
+    "see": "Start focus session"
+   },
+   "changes": "none",
+   "note": "Opens the page only; starting one changes Do not disturb.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Set an alarm",
+   "needs": "The time, and whether it repeats",
+   "steps": [
+    {
+     "do": "Open Clock and choose Alarm at the left",
+     "check": "The list of alarms shows"
+    },
+    {
+     "do": "Press the plus button at the bottom right",
+     "check": "The window for a new alarm opens"
+    },
+    {
+     "do": "Set the hour, the minute and AM or PM",
+     "check": "The full time is right"
+    },
+    {
+     "do": "Give a name; for a repeat tick Repeat alarm and choose the days",
+     "check": "The name and the days show"
+    },
+    {
+     "do": "Press Save",
+     "check": "The alarm is in the list with the right time"
+    },
+    {
+     "do": "Look at its switch",
+     "check": "It is on"
+    }
+   ],
+   "usual_mistake": "Leaving without Save, or 7 PM in place of 7 AM",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Set a timer",
+   "needs": "The length of time",
+   "steps": [
+    {
+     "do": "Open Clock and choose Timer at the left",
+     "check": "Timer cards show"
+    },
+    {
+     "do": "If a ready card has the wanted length use it, else press the plus button at the bottom right",
+     "check": "The card or a window for a new timer is there"
+    },
+    {
+     "do": "For a new one set hours, minutes and seconds and a name, then Save",
+     "check": "A card with this length is in the list"
+    },
+    {
+     "do": "Press Start (play) on that card",
+     "check": "Its numbers go down"
+    }
+   ],
+   "usual_mistake": "Stopping after Save; the timer is made but not running",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn an alarm off",
+   "needs": "Which alarm",
+   "steps": [
+    {
+     "do": "Open Clock and choose Alarm",
+     "check": "The list shows"
+    },
+    {
+     "do": "Find the alarm by time and name",
+     "check": "It is the asked one"
+    },
+    {
+     "do": "Click its switch",
+     "check": "The switch is off and the alarm is still in the list"
+    }
+   ],
+   "usual_mistake": "Deleting it when only one day should be skipped",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change the time of an alarm",
+   "needs": "Which alarm and the new time",
+   "steps": [
+    {
+     "do": "Open Clock and choose Alarm",
+     "check": "The list shows"
+    },
+    {
+     "do": "Click the alarm itself, not its switch",
+     "check": "Its window opens with the old time"
+    },
+    {
+     "do": "Set the new time and check AM or PM",
+     "check": "The new time shows"
+    },
+    {
+     "do": "Press Save",
+     "check": "The list shows the new time"
+    },
+    {
+     "do": "Look at the switch",
+     "check": "It is on if the alarm should ring"
+    }
+   ],
+   "usual_mistake": "Making a second alarm and leaving the old one on",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Measure time with the stopwatch",
+   "needs": "Nothing",
+   "steps": [
+    {
+     "do": "Open Clock and choose Stopwatch",
+     "check": "The stopwatch page shows"
+    },
+    {
+     "do": "If an old time is there press Reset",
+     "check": "It shows zero"
+    },
+    {
+     "do": "Press Start",
+     "check": "The time runs"
+    },
+    {
+     "do": "For each lap press the flag button",
+     "check": "A new line is in the list of laps"
+    },
+    {
+     "do": "Press Pause at the end",
+     "check": "The time stands still and can be read"
+    }
+   ],
+   "usual_mistake": "Pressing Reset at the end, which clears the result",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Keep a timer visible over other windows",
+   "needs": "A timer or the stopwatch is in Clock",
+   "steps": [
+    {
+     "do": "Start the timer",
+     "check": "Its numbers go down"
+    },
+    {
+     "do": "Press Keep on top on it",
+     "check": "A small window with the time is left"
+    },
+    {
+     "do": "Open the other app",
+     "check": "The small window stays in front"
+    },
+    {
+     "do": "To end it press Back to full view",
+     "check": "The whole Clock window is back"
+    }
+   ],
+   "usual_mistake": "Closing the small window to get rid of it instead of going back to the full view",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "See the time in another city",
+   "needs": "The city",
+   "steps": [
+    {
+     "do": "Open Clock and choose World clock",
+     "check": "A map or list of cities shows"
+    },
+    {
+     "do": "If the city is missing press Add a new city",
+     "check": "A box for the name opens"
+    },
+    {
+     "do": "Type the first letters and choose the place in the list",
+     "check": "The right country stands beside it"
+    },
+    {
+     "do": "Press Add",
+     "check": "The city is listed with its time and the difference in hours"
+    }
+   ],
+   "usual_mistake": "Taking a city of the same name in another country",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Compare times for a call between cities",
+   "needs": "The cities and the planned hour",
+   "steps": [
+    {
+     "do": "Open World clock and add the missing cities",
+     "check": "All are listed"
+    },
+    {
+     "do": "Press Compare",
+     "check": "A line with hours shows for all cities"
+    },
+    {
+     "do": "Choose the planned hour on the slider",
+     "check": "Each city shows its own time"
+    },
+    {
+     "do": "Read the times and also the day",
+     "check": "They fit waking hours"
+    },
+    {
+     "do": "Go back with the arrow at the upper left",
+     "check": "The list of cities is back"
+    }
+   ],
+   "usual_mistake": "Missing that it is already the next day in one of the cities",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Start a focus session",
+   "needs": "How many minutes, and that notifications may go silent",
+   "steps": [
+    {
+     "do": "Open Clock and choose Focus sessions",
+     "check": "A length in minutes shows"
+    },
+    {
+     "do": "Set the length and the choice about breaks",
+     "check": "Both are as asked"
+    },
+    {
+     "do": "Press Start focus session",
+     "check": "A focus timer runs"
+    },
+    {
+     "do": "Look at the bell in the taskbar",
+     "check": "It shows Do not disturb"
+    }
+   ],
+   "usual_mistake": "Forgetting that messages are held back until the session ends; they wait in the notification center",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find out why an alarm did not ring",
+   "needs": "Which alarm it was",
+   "steps": [
+    {
+     "do": "Look at the alarm in Clock",
+     "check": "Its switch is on and time, AM or PM and days are right"
+    },
+    {
+     "do": "Look at the volume and the chosen speaker in the taskbar",
+     "check": "Not muted, and the right device"
+    },
+    {
+     "do": "Open Settings, System, Notifications and find Clock",
+     "check": "Its switch is on"
+    },
+    {
+     "do": "Look at the sleep times in Settings, System, Power & battery",
+     "check": "The PC would be awake at the alarm time"
+    },
+    {
+     "do": "Make a timer of ten seconds as a test",
+     "check": "It is heard and seen"
+    }
+   ],
+   "usual_mistake": "Blaming Clock when the PC was asleep or switched off",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

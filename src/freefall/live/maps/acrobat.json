@@ -1,0 +1,576 @@
+{
+ "format": 1,
+ "app": "acrobat",
+ "name": "Adobe Acrobat and Acrobat Reader",
+ "seen_version": null,
+ "docs_version": "Acrobat and Reader for Windows with the new look (All tools at the left), help read 2026-12-22 through search extracts, because Adobe's pages refuse programs",
+ "note": "One program, two sets of rights: Reader is free, many tools need a paid plan. Menu names are from the new look; the old one has a menu bar and a Tools tab. Nothing here signs, sends or shares.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button All tools",
+    "button Menu"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "organize": {
+   "kind": "page",
+   "mark": [
+    "button Extract pages",
+    "button Split",
+    "button Delete pages"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "combine": {
+   "kind": "page",
+   "mark": [
+    "button Add Files",
+    "button Combine"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [],
+ "facts": [
+  {
+   "text": "Reader opens, shows, prints, searches, comments and fills PDFs for free; changing text or pages mostly needs a paid plan.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A tool that asks to buy or try something is not part of the user's plan: stop and tell the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools are under All tools at the left; the Menu button at the top left holds save, print and combine.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f finds words in the open PDF; f3 or ctrl+g goes to the next hit and shift+f3 to the one before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Advanced Search looks through many PDFs in a folder and also in comments and bookmarks.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/acrobat/using/searching-pdfs.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+shift+n asks for a page number and goes there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "home goes to the first page and end to the last; the left and right arrows turn one page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+= makes the page larger and ctrl+- smaller.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+tab goes to the next open document and ctrl+f4 closes the present one.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/acrobat/desktop/get-started/preferences-and-settings/keyboard-shortcuts.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "escape puts the hand or the pointer back when another tool is active.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tools with single letters, such as s for a note or u for highlighting, work only when switched on in the preferences.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "tab jumps to the next field of a form and shift+tab back to the one before.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/reader/desktop/fill-forms.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A form with real fields can be written in directly; a form without them needs All tools, Fill & Sign.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fill & Sign puts loose text on the page, which must be placed by hand on the lines.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Marking text shows a small bar with Add a comment, Highlight text and Underline text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+y switches reading aloud on; ctrl+shift+v reads the page and ctrl+shift+b on to the end.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+e stops reading aloud, ctrl+shift+c pauses it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+4 lets the text of a tagged PDF flow in one column, good for narrow windows; pressed again, the page looks normal.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+d is for deleting pages and ctrl+shift+i for inserting files, only where the plan has these tools.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Organize pages shows small pictures of all pages; the numbers in its page field decide what a button acts on.",
+   "screen": "organize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rotating, deleting and moving pages changes the open file only when it is saved; save under a new name.",
+   "screen": "organize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Extract pages makes a new PDF and leaves the first one as it is, unless deleting after extracting is ticked.",
+   "screen": "organize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Split divides by number of pages, by file size or by top bookmarks, and lets you choose folder and names.",
+   "screen": "organize",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/split-pdfs.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "At least one page must stay in a PDF, so all pages cannot be deleted.",
+   "screen": "organize",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/delete-pages.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Combine files opens the result as a new file, often called Binder1.pdf, that is not saved in its place yet.",
+   "screen": "combine",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Combine files takes the files in the order shown; drag the small pictures before pressing Combine.",
+   "screen": "combine",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Combine files keeps its options for the next time, even Always delete source files after combining: look under Options first.",
+   "screen": "combine",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Read mode hides all tools; if the buttons are missing, it may be on.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_pdf": {
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"{path}\"",
+    "wait for \"{name}\" 15"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "Opens in the PDF program that Windows uses; that may be a browser. name is the file's name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_text": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "acrobat"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "next_hit": {
+   "args": [],
+   "needs": {
+    "app": "acrobat"
+   },
+   "lines": [
+    "press f3",
+    "wait 1"
+   ],
+   "after": {
+    "app": "acrobat"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_page": {
+   "args": [
+    "page"
+   ],
+   "needs": {
+    "app": "acrobat"
+   },
+   "lines": [
+    "press ctrl+shift+n",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{page}\"",
+    "press enter",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "acrobat"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "first_page": {
+   "args": [],
+   "needs": {
+    "app": "acrobat"
+   },
+   "lines": [
+    "press ctrl+shift+pageup",
+    "wait 1"
+   ],
+   "after": {
+    "app": "acrobat"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "last_page": {
+   "args": [],
+   "needs": {
+    "app": "acrobat"
+   },
+   "lines": [
+    "press ctrl+shift+pagedown",
+    "wait 1"
+   ],
+   "after": {
+    "app": "acrobat"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "next_document": {
+   "args": [],
+   "needs": {
+    "app": "acrobat"
+   },
+   "lines": [
+    "press ctrl+tab",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "app": "acrobat"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_organize_pages": {
+   "args": [],
+   "needs": {
+    "app": "acrobat"
+   },
+   "lines": [
+    "click @\"All tools\"",
+    "wait for \"Organize pages\" 5",
+    "click @\"Organize pages\"",
+    "wait for \"Extract pages\" 8"
+   ],
+   "after": {
+    "screen": "organize"
+   },
+   "changes": "none",
+   "note": "Needs a paid plan. English names.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_combine": {
+   "args": [],
+   "needs": {
+    "app": "acrobat"
+   },
+   "lines": [
+    "click @\"Menu\"",
+    "wait for \"Combine files\" 5",
+    "click @\"Combine files\"",
+    "wait for \"Add Files\" 8"
+   ],
+   "after": {
+    "screen": "combine"
+   },
+   "changes": "none",
+   "note": "Needs a paid plan in most cases. English names.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Join several PDFs into one",
+   "needs": "the files in the right order and a new name",
+   "steps": [
+    {
+     "do": "Click Menu and then Combine files",
+     "check": "a window with Add Files opens"
+    },
+    {
+     "do": "Click Add Files, choose the files with their full paths",
+     "check": "all files show as small pictures"
+    },
+    {
+     "do": "Drag them into the right order",
+     "check": "the first page is at the front"
+    },
+    {
+     "do": "Click Combine",
+     "check": "a new PDF opens, often called Binder1"
+    },
+    {
+     "do": "Save it under a new name with a full path",
+     "check": "the new name is in the tab"
+    },
+    {
+     "do": "Compare the number of pages with the sum of the parts",
+     "check": "both numbers are the same"
+    }
+   ],
+   "usual_mistake": "Closing the result without saving, because it looks like a finished file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take some pages out as a new PDF",
+   "needs": "the file and the page numbers",
+   "steps": [
+    {
+     "do": "Open the file, then All tools and Organize pages",
+     "check": "small pictures of the pages show"
+    },
+    {
+     "do": "Write the page numbers into the page field",
+     "check": "exactly these pages are marked"
+    },
+    {
+     "do": "Click Extract pages and leave the tick for deleting off",
+     "check": "the number of pages is right"
+    },
+    {
+     "do": "Extract",
+     "check": "a new PDF opens"
+    },
+    {
+     "do": "Save it under a new name",
+     "check": "it has the right pages and the first file is unchanged"
+    }
+   ],
+   "usual_mistake": "Taking the number printed on the page: covers and lists shift it against Acrobat's own count.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn pages that lie on their side",
+   "needs": "the file and which pages",
+   "steps": [
+    {
+     "do": "Open All tools and Organize pages",
+     "check": "small pictures show"
+    },
+    {
+     "do": "Choose the pages in the page field: all, even, odd or numbers",
+     "check": "they are marked"
+    },
+    {
+     "do": "Click Rotate page left or Rotate page right",
+     "check": "the pictures stand upright"
+    },
+    {
+     "do": "Close the tool and save under a new name",
+     "check": "the new file opens upright"
+    }
+   ],
+   "usual_mistake": "Turning only the view: that is not kept in the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Delete pages without risk",
+   "needs": "the file and the page numbers",
+   "steps": [
+    {
+     "do": "Save the file under a new name first",
+     "check": "the new name is in the tab"
+    },
+    {
+     "do": "Open All tools and Organize pages and write the numbers",
+     "check": "exactly these pages are marked"
+    },
+    {
+     "do": "Click Delete pages and read the question",
+     "check": "the number of pages in it is right"
+    },
+    {
+     "do": "Confirm and save",
+     "check": "the count of pages is smaller by that number"
+    },
+    {
+     "do": "Look at the pages before and after the gap",
+     "check": "nothing else is missing"
+    }
+   ],
+   "usual_mistake": "Working in the only copy of the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Fill in a form",
+   "needs": "the form and the user's details, given by the user",
+   "steps": [
+    {
+     "do": "Open the form and click the first line",
+     "check": "a cursor shows, or nothing happens"
+    },
+    {
+     "do": "If a cursor shows, write and go on with tab",
+     "check": "each value is in the right field"
+    },
+    {
+     "do": "If not, open All tools and Fill & Sign and click the place for the text",
+     "check": "a text box shows there"
+    },
+    {
+     "do": "Write the values and move them onto the lines",
+     "check": "they can be read and cover nothing"
+    },
+    {
+     "do": "Read all values back to the user",
+     "check": "the user says they are right"
+    },
+    {
+     "do": "Save under a new name",
+     "check": "the new file shows the values"
+    },
+    {
+     "do": "Stop and ask the user: only the user signs",
+     "check": "the user has answered"
+    }
+   ],
+   "usual_mistake": "Printing or closing before saving, which can lose what was written.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find something in many PDFs",
+   "needs": "a folder and one or two words",
+   "steps": [
+    {
+     "do": "Read the files in the folder with file.read and the word, if they hold real text",
+     "check": "the places show with file names"
+    },
+    {
+     "do": "If not, open Advanced Search in Acrobat, choose the folder and write the word",
+     "check": "a list of hits shows"
+    },
+    {
+     "do": "Open a hit",
+     "check": "the word is marked on the page"
+    },
+    {
+     "do": "Tell the user file and page",
+     "check": "each answer has both"
+    }
+   ],
+   "usual_mistake": "Saying that a word is not there when the PDFs are only scanned pictures.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Mark important places",
+   "needs": "the file and what counts as important",
+   "steps": [
+    {
+     "do": "Save under a new name if the user wants to keep a clean copy",
+     "check": "the new name is in the tab"
+    },
+    {
+     "do": "Find the place with ctrl+f",
+     "check": "it is on the screen"
+    },
+    {
+     "do": "Mark the text with the mouse",
+     "check": "a small bar shows"
+    },
+    {
+     "do": "Choose Highlight text",
+     "check": "the text is coloured"
+    },
+    {
+     "do": "Save",
+     "check": "the colour is there after opening it again"
+    }
+   ],
+   "usual_mistake": "Marking text on a scanned page: there is no text to mark there.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

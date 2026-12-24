@@ -1,0 +1,702 @@
+{
+ "format": 1,
+ "app": "sumatrapdf",
+ "exe": [
+  "sumatrapdf"
+ ],
+ "sends_with_enter": false,
+ "name": "SumatraPDF",
+ "docs_version": "SumatraPDF 3.6.1 (2026-04-06), documentation read 2026-12-22; what needs 3.7 (pre-release then) is named so",
+ "note": "Single letters and signs are commands while the page has the keyboard: n goes to the next page, q closes the file. Never type text before a search box or window is open. Letter shortcuts work on other keyboards since 3.6.",
+ "seen_version": null,
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window SumatraPDF",
+    "menu Go To|item Go To",
+    "menu Zoom|item Zoom",
+    "menu Favorites|item Favorites"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "print_dialog": {
+   "kind": "dialog",
+   "mark": [
+    "window Print",
+    "button Print",
+    "tab Advanced|text Page Range"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "key": "ctrl+p",
+   "to": "print_dialog",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "While the page has the keyboard single letters act at once: never type words into the window without an open box.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "q closes the open file, and the program with the last one; r reads the file again from disk.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "n and p, or page down and page up, turn pages; space and shift+space move by one screen.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+g or g asks for a page number; home goes to the first page and end to the last.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+left goes back to the place before a jump, for example after a link in the contents.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F12 shows or hides the bookmarks, which are the contents of the document; F6 moves the keyboard between them and the page.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+0 shows the whole page, ctrl+1 the real size, ctrl+2 the full width, ctrl+3 the content without margins, ctrl+y another size.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+6 shows one page, ctrl+7 two side by side, ctrl+8 like a book with the cover alone.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "c switches between one page at a time and pages that flow on.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift with the numpad plus or minus turns the view right or left; the file on disk stays as it was.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F11 fills the screen, F5 is for presenting; escape ends both.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F8 hides or shows the toolbar and F9 the menu bar: when menus are missing press F9.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+right opens the next document of the same folder, ctrl+shift+left the one before.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F2 gives the open file another name on disk, ctrl+s saves a copy under a new name.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+b keeps the open page as a favorite; favorites have a menu of their own.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+d shows the properties: title, author, number of pages, page size.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+w closes a tab; alt+1 to alt+8 go to a tab and alt+9 to the last.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+a and ctrl+c copy all text of the document; ctrl and dragging marks an area instead of text.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f opens a small search box near the toolbar; places are found while typing and a counter shows how many.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the search box enter goes to the next place and shift+enter back; on the page F3 and shift+F3 do so.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+F3 looks for the text that is marked on the page.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Search finds nothing in a scan that has only pictures of pages.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+k opens the command palette: a few letters of any command and enter run it, also commands no menu shows.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the palette # lists files opened before, @ the open tabs and > all commands.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The palette runs the marked line at enter: read it first, commands such as Delete File are in there too.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The classic print window's Advanced tab has odd or even pages, shrink, fit, stretch and Actual size; forms and labels need Actual size.",
+   "screen": "print_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shrink is chosen at first: pages too large for the paper become smaller, others stay.",
+   "screen": "print_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To print a part of a page mark it with ctrl and the mouse, press ctrl+p and choose Selection as page range.",
+   "screen": "print_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "SumatraPDF is a reader: text of a PDF can be marked and commented; changing the text itself comes only with 3.7.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With text marked, a makes a highlight and u an underline; A or U with shift also open the tools for editing.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Marks are not in the file until ctrl+shift+s saves them into the same PDF; the other command makes a new PDF.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A red dot after the name in the tab means that marks are not saved yet.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "delete removes the mark under the mouse pointer, without any question.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+z for marks came only with 3.7; in 3.6 close without saving to be rid of new ones.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "i shows page number and percent since 3.6, shift+i turns colours round; in 3.5 it was the other way.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dark look: Settings, Theme; the page itself follows with shift+i.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Since 3.6 a file opened from outside comes up in the program window that is already there, as a tab.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A document opens again at the place where it was left; the same settings file keeps that and the history.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F1 opens the manual in the browser.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line, open at a page: SumatraPDF.exe -page 12 \"file.pdf\"; -zoom \"fit width\" and -view \"book view\" can be added.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line, search at once: SumatraPDF.exe -search \"word\" \"file.pdf\".",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line printing sends to paper without a question: -print-to-default \"file.pdf\" or -print-to \"Printer name\" \"file.pdf\".",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With -print-settings pages and more are set: \"1-3,5,fit\", \"odd\", \"duplex\", \"monochrome\"; no spaces after the commas are needed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Everything on the command line that is no option is taken as a file name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "It opens PDF, EPUB, MOBI, XPS, DjVu, CHM and comic files, and is free of charge.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "go_to_page": {
+   "does": "Goes to a page number",
+   "args": [
+    "page"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+g",
+    "wait 1",
+    "type \"{page}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main",
+    "gone": "Go to page"
+   },
+   "changes": "none",
+   "note": "The number counts from the first sheet and may differ from the printed one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_text": {
+   "does": "Finds a word in the open document",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press home",
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "press enter",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Weak check: read the counter beside the box; 0 or none means it is not there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_contents": {
+   "does": "Shows or hides the bookmarks at the left",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press f12",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Pressing again hides them. A document without contents shows none.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "fit_width": {
+   "does": "Makes the page as wide as the window",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+2",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "fit_page": {
+   "does": "Shows the whole page",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+0",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "book_view": {
+   "does": "Shows two pages side by side",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+7",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "ctrl+6 goes back to one page.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "copy_all_text": {
+   "does": "Copies all text of the document",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+a",
+    "wait 1",
+    "press ctrl+c",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "The clipboard is changed. A scan gives no text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_properties": {
+   "does": "Shows title, author, pages and size",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+d",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "window": "Properties"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_favorite": {
+   "does": "Opens the window that keeps the open page as a favorite",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+b",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "window": "Favorite"
+   },
+   "changes": "none",
+   "note": "Give it a name there and confirm.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "full_screen": {
+   "does": "Fills the screen with the page",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press f11",
+    "wait 1"
+   ],
+   "after": {
+    "app": "sumatrapdf"
+   },
+   "changes": "none",
+   "note": "escape goes back.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Find a place in a long document",
+   "needs": "a word that stands there",
+   "steps": [
+    {
+     "do": "Click an empty place of the page",
+     "check": "the page has the keyboard"
+    },
+    {
+     "do": "Press ctrl+f and type the word",
+     "check": "the box shows it and a counter"
+    },
+    {
+     "do": "Press enter until the right place shows",
+     "check": "the word is marked on the page"
+    },
+    {
+     "do": "If there are too many, use two words that stand together",
+     "check": "the counter is smaller"
+    },
+    {
+     "do": "If there are none, look whether text can be marked at all",
+     "check": "a scan has only pictures"
+    },
+    {
+     "do": "Press escape",
+     "check": "the box is gone and the page stays"
+    }
+   ],
+   "usual_mistake": "Typing the word without the box: each letter is a command.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Highlight something and keep it",
+   "needs": "the PDF and the sentence",
+   "steps": [
+    {
+     "do": "Mark the sentence with the mouse",
+     "check": "it is coloured as marked text"
+    },
+    {
+     "do": "Press a",
+     "check": "it has a yellow highlight and the tab a red dot"
+    },
+    {
+     "do": "Do so for the other places",
+     "check": "each one is yellow"
+    },
+    {
+     "do": "If the original must stay clean, use ctrl+k and the command that saves annotations to a new PDF",
+     "check": "a window asks for the name"
+    },
+    {
+     "do": "Otherwise press ctrl+shift+s",
+     "check": "the red dot is gone"
+    },
+    {
+     "do": "Close and open the file again",
+     "check": "the highlights are still there"
+    }
+   ],
+   "usual_mistake": "Closing the file without saving, so all marks are lost.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Print only some pages",
+   "needs": "page numbers and printer",
+   "steps": [
+    {
+     "do": "Press ctrl+p",
+     "check": "the Print window opens"
+    },
+    {
+     "do": "Choose the printer",
+     "check": "its name shows"
+    },
+    {
+     "do": "Write the pages in the page range, for example 2-4",
+     "check": "only these will be printed"
+    },
+    {
+     "do": "Open Advanced for odd or even pages or the real size",
+     "check": "the choice shows"
+    },
+    {
+     "do": "Look at the number of copies",
+     "check": "it is right"
+    },
+    {
+     "do": "Ask the user, then print",
+     "check": "the window closes and the printer starts"
+    }
+   ],
+   "usual_mistake": "Leaving all pages chosen for a book of 300 pages.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Copy a table or picture out of a PDF",
+   "needs": "where it stands",
+   "steps": [
+    {
+     "do": "Go to the page and make it large enough",
+     "check": "all of it shows"
+    },
+    {
+     "do": "Hold ctrl and drag a rectangle around it",
+     "check": "the area is marked"
+    },
+    {
+     "do": "Press ctrl+c",
+     "check": "it is in the clipboard"
+    },
+    {
+     "do": "Paste it in the other program",
+     "check": "text shows"
+    },
+    {
+     "do": "If only text came and the picture is wanted, right click the area for the image command",
+     "check": "an image can be pasted"
+    },
+    {
+     "do": "Compare numbers with the PDF",
+     "check": "all are right"
+    }
+   ],
+   "usual_mistake": "Trusting columns that slipped while copying.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Read a book comfortably",
+   "needs": "the file",
+   "steps": [
+    {
+     "do": "Open it",
+     "check": "it shows the page where it was left"
+    },
+    {
+     "do": "Press F12 and choose a chapter",
+     "check": "the chapter shows"
+    },
+    {
+     "do": "Press ctrl+7 for two pages or ctrl+2 for full width",
+     "check": "lines can be read easily"
+    },
+    {
+     "do": "Press F11",
+     "check": "only the page shows"
+    },
+    {
+     "do": "Turn pages with page down",
+     "check": "the next page shows"
+    },
+    {
+     "do": "Press escape at the end",
+     "check": "menus are back"
+    }
+   ],
+   "usual_mistake": "Looking for a save button for the place: it is kept by itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Read a PDF in the dark",
+   "needs": "the open file",
+   "steps": [
+    {
+     "do": "Open Settings, Theme and choose a dark one",
+     "check": "window and bars are dark"
+    },
+    {
+     "do": "Press shift+i on the page",
+     "check": "paper is dark and letters light"
+    },
+    {
+     "do": "Look at pictures",
+     "check": "they may look like negatives"
+    },
+    {
+     "do": "Press shift+i again for pages with photos",
+     "check": "colours are right"
+    }
+   ],
+   "usual_mistake": "Pressing i without shift: since 3.6 it shows the page number.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

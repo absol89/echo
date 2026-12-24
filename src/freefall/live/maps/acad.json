@@ -1,0 +1,963 @@
+{
+ "format": 1,
+ "app": "acad",
+ "name": "AutoCAD",
+ "seen_version": null,
+ "docs_version": "AutoCAD 2026 Help, read 2026-12-22",
+ "note": "The process is acad.exe; AutoCAD LT is acadlt.exe and lacks some 3D and script functions. Nearly everything can be done by typing commands. Command names are English with an underscore in front (_LINE), which works in every language. Aliases can be changed by the user.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "tab Home",
+    "tab Annotate",
+    "tab Output"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start": {
+   "kind": "page",
+   "mark": [
+    "tab Start",
+    "button New",
+    "button Open"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "layers": {
+   "kind": "dialog",
+   "mark": [
+    "window Layer Properties Manager",
+    "button New Layer"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "plot": {
+   "kind": "dialog",
+   "mark": [
+    "window Plot",
+    "button Preview",
+    "text Plot Area"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "text_style": {
+   "kind": "dialog",
+   "mark": [
+    "window Text Style",
+    "button Set Current"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "purge": {
+   "kind": "dialog",
+   "mark": [
+    "window Purge",
+    "button Purge All"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as": {
+   "kind": "dialog",
+   "mark": [
+    "window Save Drawing As",
+    "button Save"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_file": {
+   "kind": "dialog",
+   "mark": [
+    "window Select File",
+    "button Open"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "properties": {
+   "kind": "page",
+   "mark": [
+    "window Properties",
+    "text General"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button Plot"
+   ],
+   "key": "ctrl+p",
+   "to": "plot",
+   "names": {
+    "en": [
+     "Plot"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Open"
+   ],
+   "key": "ctrl+o",
+   "to": "open_file",
+   "names": {
+    "en": [
+     "Open"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Home",
+    "button Layer Properties"
+   ],
+   "to": "layers",
+   "names": {
+    "en": [
+     "Home",
+     "Layer Properties"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Type a command, press enter, then answer each question in the command line at the bottom; it always says what it wants next.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Read the command line before every answer: it shows the question, the choices in brackets and the default in <>.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In brackets the coloured capital letter picks an option: for Width type w and enter. Enter alone takes the value in <>.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape ends a command that is still running and clears the selection; do it before a new command.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The space bar works like enter in the command line, so a name with a space cannot be typed as usual there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "enter with no command running repeats the last command.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Short names: l line, c circle, z zoom, cp copy. The user can change them, so the full command name is safer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command names here are English. With the underscore in front (_LINE, option _E) they work in every language of AutoCAD.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+9 shows or hides the command line, f2 opens its text history.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Points are typed as x,y with a dot for decimals: 100,50 or 12.5,3. The comma always separates x and y.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With dynamic input on, the second point counts from the last one. Put # before an absolute point: #100,50.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With dynamic input off, x,y is absolute and @x,y counts from the last point. f12 switches it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "@50<30 is a point 50 units away at 30 degrees; angles go counterclockwise from the right.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Point the mouse in a direction and type only a length: the line gets that length. f8 keeps it straight.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drawing units are neutral: decide what 1 unit is (often 1 mm) and draw in real size; scale only when printing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Metric work: start from a metric template, for example Tutorial-mMfg.dwt (millimetres); Tutorial-iMfg.dwt is in inches.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clicking near a corner is not exact: use object snap (f3) or type the point.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Object snaps work only while a command asks for a point; shift+right-click picks one for the next point only.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Not seeing what you drew: type _ZOOM, enter, _E, enter to see everything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drag left to right selects only what is fully inside; right to left also what is touched.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift and click takes an object out of the selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "At Select objects: enter ends the choosing; without it the command does not go on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Objects on a locked layer cannot be selected or changed; frozen or switched-off layers are not seen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New objects go on the current layer: look at the layer list in the tab Home before drawing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Picking a layer while objects are selected moves them to that layer; with nothing selected it sets the current layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Leave colour and line type on ByLayer, so the layer controls them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Do not draw on layer 0 or Defpoints; what is on Defpoints is never printed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_RECTANG makes one closed object, _LINE makes separate lines; _JOIN or a polyline makes them one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rectangle of 200 by 100: _RECTANG, 0,0 then @200,100.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_TRIM and _EXTEND: just click the pieces near the end to cut; shift changes between the two.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_FILLET with shift on the second line makes a sharp corner of two lines that do not meet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_OFFSET makes parallel lines: distance, enter, click the object, click the side; enter ends it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_MOVE and _COPY ask for a base point and a second point; a typed distance counts between the two.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_HATCH needs a closed outline: click inside it, or select the objects that close it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dashed lines look solid or too dense: change LTSCALE (larger number = longer dashes).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_OOPS brings back what was erased last without undoing later work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dimensions follow the object they were made on; measure by picking the object or snap points.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Size and arrows of dimensions come from the dimension style; changing the style changes all of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A block is one object used many times; changing its definition changes every copy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A block that comes in far too large or small has another unit: AutoCAD scales between the units of block and drawing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_EXPLODE breaks a block or polyline into parts and can change colour and line type; avoid it on finished work.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The tab Model holds the drawing in real size, the layout tabs are the sheets of paper.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A layout shows the model through viewports; the scale is set in the viewport, the sheet itself prints 1:1.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Lock a viewport after setting its scale, or zooming inside it changes the scale.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Viewport frames print unless they are on their own layer that is switched off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PDF: _PLOT, printer AutoCAD PDF (General Documentation).pc3, What to plot, scale, OK, then a new file name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_EXPORTPDF writes all layouts into one PDF without a printer setup.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_SAVE writes a copy and stays in the old file; _SAVEAS goes on in the new file. In AutoCAD LT, _SAVE is a plain save.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Every save keeps the version before it as .bak in the same folder; rename it to .dwg to get it back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Autosave files end in .sv$. After a crash _DRAWINGRECOVERY lists what can be opened again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For a damaged file: _RECOVER opens it with repair, _AUDIT repairs the open drawing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_PURGE removes unused layers, blocks and styles and makes the file smaller; nothing drawn is lost.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "DXF for other programs: _SAVEAS, type DXF. A DXF is opened with _OPEN and saved as DWG.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A minus before a command gives questions instead of a window: _-LAYER, _-INSERT, _-PLOT. Needed in scripts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If _SAVEAS asks in the command line instead of a window, FILEDIA is 0; set it to 1 for windows.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A .scr text file holds commands line by line; each space or line end counts as enter, the last line must be empty.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Names with spaces need quotes in a script; lines starting with ; are comments. One undo takes back the whole script.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "_SCRIPT runs a .scr file in the open drawing: good for many objects with known coordinates.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "From outside: acad.exe \"C:\\path\\plan.dwg\" /b \"C:\\path\\job.scr\"; /b must come last.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without a window: accoreconsole.exe /i \"plan.dwg\" /s \"job.scr\"; commands with a window do not work there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "AutoLISP files (.lsp) are loaded with _APPLOAD and only from trusted folders; loading runs their code.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "draw_rectangle": {
+   "args": [
+    "corner",
+    "width",
+    "height"
+   ],
+   "needs": {
+    "app": "acad"
+   },
+   "lines": [
+    "press escape",
+    "press escape",
+    "type \"_RECTANG\"",
+    "press enter",
+    "type \"#{corner}\"",
+    "press enter",
+    "type \"@{width},{height}\"",
+    "press enter"
+   ],
+   "after": {
+    "app": "acad"
+   },
+   "changes": "document",
+   "note": "corner as x,y. Written for dynamic input on. Look at the drawing afterwards; the check only sees that AutoCAD is in front.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "draw_circle": {
+   "args": [
+    "center",
+    "radius"
+   ],
+   "needs": {
+    "app": "acad"
+   },
+   "lines": [
+    "press escape",
+    "press escape",
+    "type \"_CIRCLE\"",
+    "press enter",
+    "type \"#{center}\"",
+    "press enter",
+    "type \"{radius}\"",
+    "press enter"
+   ],
+   "after": {
+    "app": "acad"
+   },
+   "changes": "document",
+   "note": "center as x,y. Written for dynamic input on. Look at the drawing afterwards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "zoom_all_objects": {
+   "args": [],
+   "needs": {
+    "app": "acad"
+   },
+   "lines": [
+    "press escape",
+    "press escape",
+    "type \"_ZOOM\"",
+    "press enter",
+    "type \"_E\"",
+    "press enter"
+   ],
+   "after": {
+    "app": "acad"
+   },
+   "changes": "none",
+   "note": "E is Extents: everything drawn fits the window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_drawing": {
+   "args": [
+    "file",
+    "name"
+   ],
+   "needs": {
+    "app": "acad",
+    "file": "{file}"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+o",
+    "wait for \"Select File\" 10",
+    "press alt+n",
+    "type \"{file}\"",
+    "press enter",
+    "wait 5"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "file is the full path of a .dwg, name its file name without the folder.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_save_as": {
+   "args": [],
+   "needs": {
+    "app": "acad"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+shift+s",
+    "wait for \"Save Drawing As\" 10"
+   ],
+   "after": {
+    "screen": "save_as"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_copy_as": {
+   "args": [
+    "new_file"
+   ],
+   "needs": {
+    "app": "acad"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+shift+s",
+    "wait for \"Save Drawing As\" 10",
+    "press alt+n",
+    "type \"{new_file}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{new_file}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "new_file is a full path that does not exist yet, ending in .dwg. Work goes on in the new file; the original stays as it was at its last save.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_layers": {
+   "args": [],
+   "needs": {
+    "app": "acad"
+   },
+   "lines": [
+    "press escape",
+    "press escape",
+    "type \"_LAYER\"",
+    "press enter",
+    "wait for \"Layer Properties Manager\" 10"
+   ],
+   "after": {
+    "screen": "layers"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_plot": {
+   "args": [],
+   "needs": {
+    "app": "acad"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+p",
+    "wait for \"Plot\" 10"
+   ],
+   "after": {
+    "screen": "plot"
+   },
+   "changes": "none",
+   "note": "If a box about batch plot comes first, choose the single sheet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_purge": {
+   "args": [],
+   "needs": {
+    "app": "acad"
+   },
+   "lines": [
+    "press escape",
+    "press escape",
+    "type \"_PURGE\"",
+    "press enter",
+    "wait for \"Purge\" 10"
+   ],
+   "after": {
+    "screen": "purge"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_properties": {
+   "args": [],
+   "needs": {
+    "app": "acad"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+1",
+    "wait for \"Properties\" 5"
+   ],
+   "after": {
+    "screen": "properties"
+   },
+   "changes": "none",
+   "note": "The same key closes the palette when it is open already.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Draw a room with exact sizes",
+   "needs": "length, width, wall thickness",
+   "steps": [
+    {
+     "do": "New drawing from a metric template",
+     "check": "an empty drawing"
+    },
+    {
+     "do": "Make a layer Walls and set it current",
+     "check": "the layer list shows Walls"
+    },
+    {
+     "do": "_RECTANG from 0,0 with the inner size",
+     "check": "one rectangle"
+    },
+    {
+     "do": "Zoom to everything",
+     "check": "the rectangle is seen"
+    },
+    {
+     "do": "_OFFSET by the wall thickness, click the rectangle, click outside",
+     "check": "a second rectangle around it"
+    },
+    {
+     "do": "Cut the door opening: two lines, then _TRIM",
+     "check": "a gap in both lines"
+    },
+    {
+     "do": "Add dimensions with _DIM",
+     "check": "the numbers are the wanted sizes"
+    },
+    {
+     "do": "Save with a new name",
+     "check": "the name is in the tab"
+    }
+   ],
+   "usual_mistake": "Typing 0,0 and then 5000,4000 with the wrong input mode: check one side with a dimension.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Set up layers for a drawing",
+   "needs": "names and colours",
+   "steps": [
+    {
+     "do": "_LAYER opens the Layer Properties Manager",
+     "check": "the list with layer 0"
+    },
+    {
+     "do": "New Layer, type the name, enter",
+     "check": "the new row"
+    },
+    {
+     "do": "Click the colour square of the row, choose, OK",
+     "check": "the row has the colour"
+    },
+    {
+     "do": "Repeat for the others",
+     "check": "all rows are there"
+    },
+    {
+     "do": "Double-click the layer to draw on",
+     "check": "a green check beside it"
+    },
+    {
+     "do": "Close the palette and draw a test line",
+     "check": "it has the layer's colour"
+    }
+   ],
+   "usual_mistake": "Giving objects their own colour instead of ByLayer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Print a plan to PDF in scale 1:50",
+   "needs": "a finished model in mm",
+   "steps": [
+    {
+     "do": "Click a layout tab",
+     "check": "a white sheet"
+    },
+    {
+     "do": "Right-click the tab > Page Setup Manager > Modify: AutoCAD PDF (General Documentation).pc3, paper, Layout, 1:1",
+     "check": "the sheet has the paper size"
+    },
+    {
+     "do": "Double-click inside the viewport, choose 1:50 in the Viewport Scale list of the status bar",
+     "check": "the plan has the right size on the sheet"
+    },
+    {
+     "do": "Lock the viewport (status bar or right-click menu, Display Locked)",
+     "check": "zooming no longer changes the scale"
+    },
+    {
+     "do": "_PLOT > Preview",
+     "check": "nothing is cut off"
+    },
+    {
+     "do": "OK, new file name",
+     "check": "the PDF exists"
+    }
+   ],
+   "usual_mistake": "Setting 1:50 in the plot window as well: the sheet is then scaled twice.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Print a part of the model quickly to PDF",
+   "needs": "an open drawing",
+   "steps": [
+    {
+     "do": "Tab Model, _PLOT",
+     "check": "the Plot window"
+    },
+    {
+     "do": "Printer AutoCAD PDF (General Documentation).pc3, paper size",
+     "check": "both are shown"
+    },
+    {
+     "do": "What to plot: Window, click two corners",
+     "check": "the Plot window is back"
+    },
+    {
+     "do": "Center the plot, Fit to paper or a scale",
+     "check": "the values are shown"
+    },
+    {
+     "do": "Preview, then escape",
+     "check": "the right part is on the sheet"
+    },
+    {
+     "do": "OK, new file name",
+     "check": "the PDF exists"
+    }
+   ],
+   "usual_mistake": "Leaving What to plot on Display: only the present view is printed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Use one symbol many times",
+   "needs": "the drawn symbol",
+   "steps": [
+    {
+     "do": "_BLOCK, enter a name",
+     "check": "the window for block definition"
+    },
+    {
+     "do": "Pick the base point with an object snap",
+     "check": "the point is taken"
+    },
+    {
+     "do": "Select the objects, enter, OK",
+     "check": "they are one object when clicked"
+    },
+    {
+     "do": "_INSERT, choose the block, click the places",
+     "check": "copies at the places"
+    },
+    {
+     "do": "_INSERT again later from the same block, do not draw it anew",
+     "check": "all copies are the same block"
+    }
+   ],
+   "usual_mistake": "A base point far away from the symbol: it lands away from the click.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Move objects to the right layer",
+   "needs": "an untidy drawing",
+   "steps": [
+    {
+     "do": "Press escape",
+     "check": "nothing is selected"
+    },
+    {
+     "do": "Select the objects",
+     "check": "small squares on them"
+    },
+    {
+     "do": "Choose the layer in the list of the tab Home",
+     "check": "they take its look"
+    },
+    {
+     "do": "Properties (ctrl+1): colour ByLayer",
+     "check": "ByLayer is shown"
+    },
+    {
+     "do": "escape",
+     "check": "nothing is selected"
+    },
+    {
+     "do": "Switch the layer off and on in the list",
+     "check": "just these objects vanish and return"
+    }
+   ],
+   "usual_mistake": "Choosing the layer without a selection: only the current layer changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a drawing smaller and repair it",
+   "needs": "an open drawing",
+   "steps": [
+    {
+     "do": "_SAVEAS under a new name",
+     "check": "the new name is in the tab"
+    },
+    {
+     "do": "_AUDIT, answer yes to fixing",
+     "check": "a report with the number of errors"
+    },
+    {
+     "do": "_PURGE > Purge All",
+     "check": "the list is empty"
+    },
+    {
+     "do": "Zoom to everything and compare",
+     "check": "nothing is missing"
+    },
+    {
+     "do": "Save and compare the file sizes",
+     "check": "the new file is smaller or the same"
+    }
+   ],
+   "usual_mistake": "Working on the original instead of a copy.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Draw many objects from a list of coordinates",
+   "needs": "a list or table",
+   "steps": [
+    {
+     "do": "Write a .scr file with file.write: one command per line, points as x,y, last line empty",
+     "check": "the file has all lines"
+    },
+    {
+     "do": "Try it with the first three lines in a new drawing: _SCRIPT, choose the file",
+     "check": "three objects at the right places"
+    },
+    {
+     "do": "Run the full file",
+     "check": "as many objects as lines"
+    },
+    {
+     "do": "Zoom to everything",
+     "check": "the shape looks right"
+    },
+    {
+     "do": "Wrong result: one undo",
+     "check": "all is gone"
+    }
+   ],
+   "usual_mistake": "A running object snap pulls script points to near objects: switch it off with f3 before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give a drawing to a program that reads DXF",
+   "needs": "an open drawing",
+   "steps": [
+    {
+     "do": "Save the drawing",
+     "check": "its name is in the tab"
+    },
+    {
+     "do": "_SAVEAS, type AutoCAD DXF, a new name",
+     "check": "the DXF exists"
+    },
+    {
+     "do": "Open the original DWG again",
+     "check": "its name is in the tab"
+    },
+    {
+     "do": "Say which unit was used",
+     "check": "the other side can set it"
+    }
+   ],
+   "usual_mistake": "Going on working in the DXF after _SAVEAS.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

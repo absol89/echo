@@ -1,0 +1,1875 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "photoshop",
+ "name": "Adobe Photoshop",
+ "seen_version": "27.10",
+ "docs_version": "Adobe web help for 28.x read 2026-12-22; menu names and shortcuts read from the files of an installed 27.10 (English)",
+ "note": "Shortcuts are the Windows defaults for a US keyboard; Edit > Keyboard Shortcuts or another workspace can change them. A Photoshop script line works on the document in front, counts in pixels and does jobs with exact numbers better than clicking. Programs whose name ends in _copy work on a duplicate or on a new layer, so the original stays.",
+ "names": {
+  "Image": {
+   "es": "Imagen",
+   "from": "docs"
+  },
+  "Canvas Size": {
+   "es": "Tamaño de lienzo",
+   "from": "docs"
+  },
+  "Layer": {
+   "es": "Capa",
+   "from": "docs"
+  },
+  "New": {
+   "es": "Nueva",
+   "from": "docs"
+  },
+  "Layer from Background": {
+   "es": "Capa a partir de fondo",
+   "from": "docs"
+  },
+  "Duplicate Layer": {
+   "es": "Duplicar capa",
+   "from": "docs"
+  }
+ },
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "menu Image",
+    "menu Layer",
+    "menu Select",
+    "menu Filter"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "image_size": {
+   "kind": "dialog",
+   "mark": [
+    "window Image Size|Tamaño de imagen",
+    "field Width|Ancho",
+    "field Height|Alto",
+    "field Resolution|Resolución"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "canvas_size": {
+   "kind": "dialog",
+   "mark": [
+    "window Canvas Size",
+    "field Width",
+    "field Height",
+    "checkbox Relative"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_layer": {
+   "kind": "dialog",
+   "mark": [
+    "window New Layer",
+    "field Name",
+    "field Opacity"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "duplicate_layer": {
+   "kind": "dialog",
+   "mark": [
+    "window Duplicate Layer",
+    "field As"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_group": {
+   "kind": "dialog",
+   "mark": [
+    "window New Group",
+    "field Name"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "color_range": {
+   "kind": "dialog",
+   "mark": [
+    "window Color Range",
+    "slider Fuzziness"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "gaussian_blur": {
+   "kind": "dialog",
+   "mark": [
+    "window Gaussian Blur",
+    "field Radius"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_text": {
+   "kind": "dialog",
+   "mark": [
+    "window Find And Replace Text",
+    "button Change All"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "layer_style": {
+   "kind": "dialog",
+   "mark": [
+    "window Layer Style",
+    "checkbox Drop Shadow",
+    "checkbox Stroke"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "select_mask": {
+   "kind": "page",
+   "mark": [
+    "button Select Subject",
+    "list Output To"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Image",
+    "item Image Size..."
+   ],
+   "to": "image_size",
+   "key": "ctrl+alt+i",
+   "names": {
+    "en": [
+     "Image",
+     "Image Size..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Image",
+    "item Canvas Size..."
+   ],
+   "to": "canvas_size",
+   "key": "ctrl+alt+c",
+   "names": {
+    "en": [
+     "Image",
+     "Canvas Size..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Layer",
+    "item New",
+    "item Layer..."
+   ],
+   "to": "new_layer",
+   "key": "ctrl+shift+n",
+   "names": {
+    "en": [
+     "Layer",
+     "New",
+     "Layer..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Layer",
+    "item New",
+    "item Layer from Background..."
+   ],
+   "to": "new_layer",
+   "names": {
+    "en": [
+     "Layer",
+     "New",
+     "Layer from Background..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Layer",
+    "item Duplicate Layer..."
+   ],
+   "to": "duplicate_layer",
+   "names": {
+    "en": [
+     "Layer",
+     "Duplicate Layer..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Layer",
+    "item New",
+    "item Group..."
+   ],
+   "to": "new_group",
+   "names": {
+    "en": [
+     "Layer",
+     "New",
+     "Group..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Select",
+    "item Color Range..."
+   ],
+   "to": "color_range",
+   "names": {
+    "en": [
+     "Select",
+     "Color Range..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Filter",
+    "item Blur",
+    "item Gaussian Blur..."
+   ],
+   "to": "gaussian_blur",
+   "names": {
+    "en": [
+     "Filter",
+     "Blur",
+     "Gaussian Blur..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Edit",
+    "item Find and Replace Text..."
+   ],
+   "to": "find_text",
+   "names": {
+    "en": [
+     "Edit",
+     "Find and Replace Text..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Layer",
+    "item Layer Style",
+    "item Blending Options..."
+   ],
+   "to": "layer_style",
+   "names": {
+    "en": [
+     "Layer",
+     "Layer Style",
+     "Blending Options..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Select",
+    "item Select and Mask..."
+   ],
+   "to": "select_mask",
+   "key": "ctrl+alt+r",
+   "names": {
+    "en": [
+     "Select",
+     "Select and Mask..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "The window or tab title shows the file name, the zoom, then in brackets the active layer and the color mode: a quick way to see which layer is active.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Paint, erase, fill, filters and adjustments change only the active layer; click the layer's row in the layer list first, or the wrong layer is changed.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Nothing happens or a no-entry pointer shows: the active layer is locked, hidden, empty there, a text layer or a Smart Object. Check the Layers panel first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With a selection active, edits work only inside it. If painting or a filter does nothing, a forgotten selection may be active: deselect and try again.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deselect is ctrl+d, select everything ctrl+a, invert the selection ctrl+shift+i.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Select > Reselect (ctrl+shift+d) brings the last selection back after a deselect.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Background layer is locked at the bottom: no moving, no opacity, no transparency. Layer > New > Layer from Background makes it a normal layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text and shape layers cannot be painted on or filtered until rasterized (Layer > Rasterize); after that the words can no longer be edited.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Turning a layer into a Smart Object first (Layer > Smart Objects) keeps its pixels: scale, rotate and filter it as often as needed without loss.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Painting, dodging, cloning or erasing cannot be done straight on a Smart Object: edit its contents or rasterize it first.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A double-click on a Smart Object's picture in the Layers panel opens its contents as another document; save that document to update the main one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layer > Smart Objects > Replace Contents swaps the picture inside a mockup and keeps its size, warp and effects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+t starts Free Transform. While its frame is open most menus are grey: enter keeps the change, escape drops it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Free Transform keeps the proportions by default; holding shift while dragging a corner stretches freely.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Each separate resize of a normal layer softens it a little: do scale and rotation in one go, or make it a Smart Object first.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image Size changes the whole document's pixels; Canvas Size only adds or cuts space around; Free Transform changes one layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Image Size, with Resample off only the print size and resolution change and the pixel count stays; turn it on to change pixels.",
+   "screen": "image_size",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In Image Size, Width and Height are linked: set one and the other follows. The unit list beside them must say Pixels for pixel numbers.",
+   "screen": "image_size",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Number boxes accept units and sums, such as 300/2 or 3 cm * 50%.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Canvas Size: with Relative ticked the numbers are added to the size; without it they are the new size. The anchor square is where the picture stays.",
+   "screen": "canvas_size",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Crop tool keeps the cut parts when Delete Cropped Pixels is off, so the crop can be changed later.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging the crop frame outward past the picture makes the canvas bigger. Enter does the crop, escape leaves it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image > Trim cuts empty or one-colored edges; Image > Crop cuts to the current selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image > Image Rotation turns or flips the whole picture; Edit > Transform turns or flips only the active layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Automate > Crop and Straighten Photos splits one scan with several photos into separate documents.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/crop-and-straighten-images.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Image > Adjustments changes pixels for good; Layer > New Adjustment Layer gives the same tools as a layer you can edit, hide or delete later.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An adjustment layer's sliders are in the Properties panel, not in a dialog. To change them later, select that layer again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An adjustment layer changes every layer below it; clip it to the layer just below (ctrl+alt+g) to change only that one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a selection is active when an adjustment layer or mask is made, it only acts inside that selection.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On a layer mask white shows, black hides and gray is half visible. Nothing is deleted, so hidden parts can be painted back.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To paint on a mask, click the mask's own small picture first; with the layer picture active, the brush paints the photo itself.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+click on a mask's thumbnail in the Layers panel turns the mask off or on without deleting it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/create-masks/layer-masks/disable-or-enable-layer-masks.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Ctrl+click on a layer's small picture selects its visible pixels; a plain click on the layer's row selects the layer.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A clipping mask shows a layer only where the layer below has pixels: put a photo above a text layer and press ctrl+alt+g to fill the letters.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Select > Subject picks the main person or thing; Select > Inverse then turns that into the background.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Discover panel (ctrl+f) finds a tool or command by name and has quick actions such as Remove Background; it needs the internet.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/get-started/learn-the-basics/access-discover-panel.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Remove Background needs an unlocked, active layer with pixels; it adds a mask and deletes nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Select and Mask (ctrl+alt+r) cleans hair and soft edges; Output To decides if the result is a selection, a mask or a new layer.",
+   "screen": "select_mask",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hidden selection edges are still active: the picture looks unselected but edits stay inside the selection.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A feathered selection may show no outline when no pixel is more than half selected, yet it is there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save a selection for later with Select > Save Selection; it is kept as a channel and comes back with Load Selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To remove an object: select it loosely, then Edit > Content-Aware Fill, and output to a new layer so the photo stays as it was.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Spot Healing Brush and Clone Stamp can work on an empty layer above the photo when Sample is set to all or current and below.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clone Stamp and Healing Brush do nothing until a source point is set with alt+click.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/repair-retouch/heal-clone/retouch-images-with-the-clone-stamp-tool.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Generative Fill, Generative Expand and Generate Image are Firefly AI tools that use up the user's credits; Content-Aware Fill does not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit > Sky Replacement can write its result to new layers, so the original photo stays.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Filters on a Smart Object become Smart Filters in the Layers panel: they can be changed, hidden or removed later.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/effects-filters/get-started-with-filters/filters-overview.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Filters greyed out? Check the color mode first: most need RGB, and 16 or 32 bits per channel switch many of them off.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image > Mode shows and changes the color mode. In grayscale, Hue/Saturation, Color Balance and Photo Filter are not available.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing to bitmap or indexed color joins all layers into one; do it on a duplicate of the document.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For print, Edit > Convert to Profile keeps the look and changes the numbers; Assign Profile keeps the numbers and changes the look.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With the text tool, a click starts one line that never wraps; dragging a box gives a paragraph that wraps inside it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While text is being typed, enter makes a new line. Escape (by default) or the check mark in the options bar saves it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new text layer may start filled with sample words: select all (ctrl+a) inside the text before typing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To change text color or size without opening the text, select its layer and use the Properties or Character panel.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/text-typography/get-started-with-text/change-text-color.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Find and Replace Text works on the visible, unlocked text layers only; words inside a picture are pixels and cannot be found.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a font is missing, the text shows a warning sign; replace it with Type > Manage Missing Fonts before editing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New layers appear above the active layer, and pasted pictures too: if something new is invisible, look for a layer that covers it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Opacity in the Layers panel fades the whole layer with its effects; Fill fades only the content and keeps shadow and stroke.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/apply-layer-effects/set-layer-opacity-and-blending-modes.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Ctrl+j copies the active layer, or only the selected part when a selection is active, to a new layer in the same place.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Flatten Image joins everything, drops hidden layers and turns transparency white; save a layered PSD first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+alt+shift+e puts a merged copy of all visible layers on a new layer and keeps the others.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pasting between documents keeps the pixel size, so a picture can look tiny or huge in the other document: scale it with Free Transform.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Paste in Place (ctrl+shift+v) keeps the position; a normal paste goes to the middle of the canvas.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/copy-and-paste-layers.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Dragging or placing a file into an open document makes a Smart Object layer with a frame; press enter to finish placing it.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/create-open-import-images/import-files/place-a-file-in-photoshop.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Ctrl+[ and ctrl+] move the active layer down or up; with shift it goes to the bottom or top.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With the Move tool (V) arrow keys move the layer by 1 pixel, with shift by 10.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/transform-manipulate-layers/reorder-and-move-layers.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "With Auto-Select on, the Move tool grabs whatever is under the pointer, not the layer you chose in the Layers panel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Align and Distribute need two or more layers selected; with one layer and a selection of the whole canvas it aligns to the canvas.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/align-content-of-layers-and-groups.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Save As offers formats that keep layers; for PNG or JPEG use Save a Copy or File > Export, which leave the open document as it is.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "JPEG keeps no layers and no transparency; PNG keeps transparency; PSD and TIFF keep layers.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/smart-objects/create-embedded-smart-objects.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Ctrl+s on an opened JPEG or PNG writes over that file. Use Save As or Export with a new name to keep the original.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Quick Export (ctrl+shift+') uses the format chosen in Preferences > Export, PNG or another; Export As lets you pick format, size and quality.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Export As, a canvas smaller than the picture cuts the edges; change the image size instead to make the export smaller.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A picture over 30,000 pixels wide or high, or a file over 2 GB, does not fit in PSD: save it as PSB.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving to cloud documents puts the file in the user's Adobe account, not in a folder on the PC; choose the option for this computer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Undo is ctrl+z, repeated for more steps; redo is ctrl+shift+z. The History panel lists the steps; it is emptied when the file is closed.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/get-started/set-up-toolbars-panels/use-undo-redo-commands.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Image Processor (File > Scripts) turns a folder of pictures into JPEG, PSD or TIFF in new subfolders, with an optional maximum size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In File > Automate > Batch, the Save and Close destination overwrites the originals: choose Folder instead.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/automate-tasks/process-a-batch-of-files/batch-process-files.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "All panels gone? The tab key hides and shows them, so press it outside a text box.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Panels missing or moved: Window > Workspace > Reset puts the current workspace back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A tool behaves oddly: right-click its icon in the options bar and choose Reset Tool.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://helpx.adobe.com/photoshop/desktop/troubleshoot/tool-feature-issues/fix-unexpected-tool-behavior-in-photoshop.html",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A brush shown as a small cross instead of a circle means Caps Lock is on.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Home screen hides the open document; escape goes back to it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A scratch disk full message means the drive with the temporary files has no room; free space there or choose another scratch disk.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Opening a PDF turns its pages into pixels at the resolution set in the Import PDF window; place it instead to keep it as a Smart Object.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A Photoshop script line is best for exact size, crop, rotation, mode, text and simple shapes; it cannot see the picture or pick objects in it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a script, app.activeDocument.resizeImage(1200, null) sets the width and keeps the proportions when units are pixels.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a script, resizeCanvas(w, h, AnchorPosition.MIDDLECENTER) adds or cuts space around the picture; crop([left, top, right, bottom]) cuts it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a script, rotateCanvas(90) turns the picture clockwise and flipCanvas(Direction.HORIZONTAL) mirrors it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a script, a text layer's textItem has contents, size, color, position and font; font wants the PostScript name such as ArialMT.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a script, app.activeDocument.artLayers.getByName('Title') finds a layer; a wrong name stops the script with an error.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_picture": {
+   "args": [
+    "file",
+    "file_name"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"{file} in Photoshop\"",
+    "wait for \"{file_name}\" 60"
+   ],
+   "after": {
+    "window": "{file_name}"
+   },
+   "changes": "none",
+   "note": "file as Echo writes it, such as Documents\\\\photo.jpg. file_name is what the title must show.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_image_width": {
+   "args": [
+    "width"
+   ],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "press ctrl+alt+i",
+    "wait for \"Image Size\" 10",
+    "fill \"Width\" \"{width}\"",
+    "click @\"OK\"",
+    "wait gone \"Image Size\" 30"
+   ],
+   "after": {
+    "reopen": "image_size",
+    "equals": {
+     "Width": "{width}"
+    }
+   },
+   "changes": "document",
+   "note": "width in pixels. The unit list in the window must say Pixels. Height follows by itself. Close the window with escape after the check.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_canvas_size": {
+   "args": [
+    "width",
+    "height"
+   ],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "press ctrl+alt+c",
+    "wait for \"Canvas Size\" 10",
+    "fill \"Width\" \"{width}\" \"Height\" \"{height}\"",
+    "click @\"OK\"",
+    "wait gone \"Canvas Size\" 30"
+   ],
+   "after": {
+    "reopen": "canvas_size",
+    "equals": {
+     "Width": "{width}",
+     "Height": "{height}"
+    }
+   },
+   "changes": "document",
+   "note": "In the unit the window shows, with Relative off. A smaller size asks before it cuts: only the user says yes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_layer": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "press ctrl+shift+n",
+    "wait for \"New Layer\" 10",
+    "fill \"Name\" \"{name}\"",
+    "click @\"OK\"",
+    "wait gone \"New Layer\" 10"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "document",
+   "note": "The title of the document shows the active layer's name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_group": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "click @\"Layer\"",
+    "click @\"New\"",
+    "click @\"Group...\"",
+    "wait for \"New Group\" 10",
+    "fill \"Name\" \"{name}\"",
+    "click @\"OK\"",
+    "wait gone \"New Group\" 10"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "unlock_background": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "photoshop",
+    "window": "Background"
+   },
+   "lines": [
+    "click @\"Layer\"",
+    "click @\"New\"",
+    "click @\"Layer from Background...\"",
+    "wait for \"New Layer\" 10",
+    "fill \"Name\" \"{name}\"",
+    "click @\"OK\"",
+    "wait gone \"New Layer\" 10"
+   ],
+   "after": {
+    "window": "{name}",
+    "gone": "New Layer"
+   },
+   "changes": "document",
+   "note": "Only when the title shows Background as the active layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "duplicate_layer": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "click @\"Layer\"",
+    "click @\"Duplicate Layer...\"",
+    "wait for \"Duplicate Layer\" 10",
+    "fill \"As\" \"{name}\"",
+    "click @\"OK\"",
+    "wait gone \"Duplicate Layer\" 10"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "quick_export": {
+   "args": [
+    "full_path"
+   ],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "press ctrl+shift+'",
+    "wait 3",
+    "press alt+n",
+    "type \"{full_path}\"",
+    "click @\"Save\"",
+    "wait 5"
+   ],
+   "after": {
+    "file": "{full_path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "Give a new file name with the ending of the Quick Export format (normally .png). Works when the location setting is to ask each time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as_psd": {
+   "args": [
+    "full_path"
+   ],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait for \"Save As\" 15",
+    "press alt+n",
+    "type \"{full_path}\"",
+    "click @\"Save\"",
+    "wait 8"
+   ],
+   "after": {
+    "file": "{full_path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "note": "full_path is a new name that ends in .psd. A window about cloud or this computer, or about compatibility, may come first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "flat_copy": {
+   "args": [],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "photoshop.run \"app.activeDocument = app.activeDocument.duplicate('Flat copy', true);\"",
+    "wait for \"Flat copy\" 20"
+   ],
+   "after": {
+    "window": "Flat copy"
+   },
+   "changes": "document",
+   "note": "A second document with one layer; the layered one stays open and unchanged.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "cmyk_copy": {
+   "args": [],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "photoshop.run \"var d = app.activeDocument.duplicate('Cmyk copy', true); app.activeDocument = d; d.changeMode(ChangeMode.CMYK);\"",
+    "wait for \"Cmyk copy\" 30"
+   ],
+   "after": {
+    "window": [
+     "Cmyk copy",
+     "CMYK"
+    ]
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "grayscale_copy": {
+   "args": [],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "photoshop.run \"var d = app.activeDocument.duplicate('Grayscale copy', true); app.activeDocument = d; d.changeMode(ChangeMode.GRAYSCALE);\"",
+    "wait for \"Grayscale copy\" 30"
+   ],
+   "after": {
+    "window": [
+     "Grayscale copy",
+     "Gray/"
+    ]
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "half_size_copy": {
+   "args": [],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "photoshop.run \"var d = app.activeDocument.duplicate('Half size copy', true); app.activeDocument = d; d.resizeImage(d.width.as('px') / 2, d.height.as('px') / 2, undefined, ResampleMethod.BICUBICSHARPER);\"",
+    "wait for \"Half size copy\" 30"
+   ],
+   "after": {
+    "window": "Half size copy"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "trimmed_copy": {
+   "args": [],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "photoshop.run \"var d = app.activeDocument.duplicate('Trimmed copy'); app.activeDocument = d; d.trim(TrimType.TRANSPARENT);\"",
+    "wait for \"Trimmed copy\" 30"
+   ],
+   "after": {
+    "window": "Trimmed copy"
+   },
+   "changes": "document",
+   "note": "Cuts the transparent edge around the picture. Stops with an error when there is nothing transparent to cut.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "blurred_layer_copy": {
+   "args": [],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "photoshop.run \"var l = app.activeDocument.activeLayer.duplicate(); app.activeDocument.activeLayer = l; l.name = 'Blurred copy'; l.applyGaussianBlur(12);\"",
+    "wait for \"Blurred copy\" 20"
+   ],
+   "after": {
+    "window": "Blurred copy"
+   },
+   "changes": "document",
+   "note": "Needs a normal picture layer as the active layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "sharpened_layer_copy": {
+   "args": [],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "photoshop.run \"var l = app.activeDocument.activeLayer.duplicate(); app.activeDocument.activeLayer = l; l.name = 'Sharpened copy'; l.applyUnSharpMask(100, 1.5, 3);\"",
+    "wait for \"Sharpened copy\" 20"
+   ],
+   "after": {
+    "window": "Sharpened copy"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "black_and_white_layer_copy": {
+   "args": [],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "photoshop.run \"var l = app.activeDocument.activeLayer.duplicate(); app.activeDocument.activeLayer = l; l.name = 'Black and white copy'; l.desaturate();\"",
+    "wait for \"Black and white copy\" 20"
+   ],
+   "after": {
+    "window": "Black and white copy"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "merged_layer_copy": {
+   "args": [],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "press ctrl+alt+shift+e",
+    "wait 2",
+    "photoshop.run \"app.activeDocument.activeLayer.name = 'All visible merged';\"",
+    "wait for \"All visible merged\" 10"
+   ],
+   "after": {
+    "window": "All visible merged"
+   },
+   "changes": "document",
+   "note": "The active layer must be visible.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "dark_cover_layer": {
+   "args": [],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "photoshop.run \"var l = app.activeDocument.artLayers.add(); l.name = 'Dark cover'; fillAll(0, 0, 0); l.opacity = 45;\"",
+    "wait for \"Dark cover\" 10"
+   ],
+   "after": {
+    "window": "Dark cover"
+   },
+   "changes": "document",
+   "note": "Makes white text readable on a photo. Select the text layer first, then move this layer below it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "cut_out_subject": {
+   "args": [],
+   "needs": {
+    "app": "photoshop"
+   },
+   "lines": [
+    "click @\"Select\"",
+    "click @\"Subject\"",
+    "wait 10",
+    "photoshop.run \"var b = app.activeDocument.selection.bounds;\"",
+    "press ctrl+j",
+    "wait 2",
+    "photoshop.run \"app.activeDocument.activeLayer.name = 'Cut out subject';\""
+   ],
+   "after": {
+    "window": "Cut out subject"
+   },
+   "changes": "document",
+   "note": "The script line stops with an error when no subject was found. The photo layer below stays.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Remove the background from a photo",
+   "needs": "the photo open",
+   "steps": [
+    {
+     "do": "Look at the title: if the active layer is Background, unlock it with Layer > New > Layer from Background",
+     "check": "the title shows the new layer name"
+    },
+    {
+     "do": "Choose Select > Subject",
+     "check": "a moving outline surrounds the person or thing"
+    },
+    {
+     "do": "Choose Layer > Layer Mask > Reveal Selection",
+     "check": "the background shows a gray checkerboard"
+    },
+    {
+     "do": "Zoom to the edges with ctrl+1; if they are rough, open Select > Select and Mask and refine",
+     "check": "hair and edges look clean"
+    },
+    {
+     "do": "Export as PNG under a new name",
+     "check": "the new PNG file exists"
+    }
+   ],
+   "usual_mistake": "Saving as JPEG: it has no transparency, so the empty part gets a solid color.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a person on a new background picture",
+   "needs": "both pictures; which one is the background",
+   "steps": [
+    {
+     "do": "Open the background picture first",
+     "check": "its name is in the title"
+    },
+    {
+     "do": "Bring the person's picture in with File > Place Embedded and press enter",
+     "check": "a new layer with its name is on top"
+    },
+    {
+     "do": "With that layer active choose Select > Subject, then Layer > Layer Mask > Reveal Selection",
+     "check": "only the person is left over the new background"
+    },
+    {
+     "do": "Press ctrl+t, scale and place the person, press enter",
+     "check": "the size fits the scene"
+    },
+    {
+     "do": "Add a Curves or Color Balance adjustment layer clipped to the person (ctrl+alt+g) and match the light",
+     "check": "the person no longer looks pasted in"
+    },
+    {
+     "do": "Save as PSD under a new name",
+     "check": "the PSD exists"
+    }
+   ],
+   "usual_mistake": "Working on the background layer by accident: check the active layer in the title first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Resize a picture to an exact size in pixels",
+   "needs": "width and height; what to do if the shape differs",
+   "steps": [
+    {
+     "do": "Read the present size with Image > Image Size (ctrl+alt+i)",
+     "check": "width, height and unit are known"
+    },
+    {
+     "do": "If the shape is the same, set Width in Pixels with Resample on; or use a script line with resizeImage",
+     "check": "the other side followed by itself"
+    },
+    {
+     "do": "If the shape differs, resize so the picture covers the target, then cut the rest with Image > Canvas Size",
+     "check": "no side is stretched and nothing important is cut"
+    },
+    {
+     "do": "Open Image Size again",
+     "check": "both numbers are as asked"
+    },
+    {
+     "do": "Export under a new name",
+     "check": "the new file exists"
+    }
+   ],
+   "usual_mistake": "Unlinking width and height to force both numbers: people and objects look stretched.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add text to a picture",
+   "needs": "the words; where; style",
+   "steps": [
+    {
+     "do": "Add the text as its own layer, best with a script line: exact words, position, size and color",
+     "check": "the title or Layers panel shows a layer with the words"
+    },
+    {
+     "do": "Look at the picture: the text must be large enough and inside the edges",
+     "check": "all words are readable and nothing is cut"
+    },
+    {
+     "do": "If the background is busy, add Layer > Layer Style > Stroke or Drop Shadow, or a dark layer below the text",
+     "check": "the text stands out"
+    },
+    {
+     "do": "Check spelling against the request",
+     "check": "every letter matches"
+    },
+    {
+     "do": "Export under a new name and save a PSD to keep the text editable",
+     "check": "both files exist"
+    }
+   ],
+   "usual_mistake": "Placing text over a face or the main object.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Remove an object or person from a photo",
+   "needs": "what to remove",
+   "steps": [
+    {
+     "do": "Press ctrl+j to work on a copy of the photo layer",
+     "check": "the title shows the copy"
+    },
+    {
+     "do": "Select the object with the Lasso (L) with a little space around it",
+     "check": "the outline goes all around it, with its shadow"
+    },
+    {
+     "do": "Choose Edit > Content-Aware Fill, look at the preview, Output To new layer, OK",
+     "check": "the object is gone"
+    },
+    {
+     "do": "Zoom in with ctrl+1 and look for repeated patterns or blur",
+     "check": "the area looks natural"
+    },
+    {
+     "do": "Repair leftovers with the Clone Stamp after alt+click on a good spot",
+     "check": "no traces remain"
+    },
+    {
+     "do": "Press ctrl+d and save under a new name",
+     "check": "no outline is left and the file exists"
+    }
+   ],
+   "usual_mistake": "Selecting too tight: the edge or shadow of the object stays as a ghost.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a photo brighter with better colors",
+   "needs": "the photo; how strong",
+   "steps": [
+    {
+     "do": "Add Layer > New Adjustment Layer > Levels",
+     "check": "a Levels layer is above the photo"
+    },
+    {
+     "do": "In the Properties panel move the white and black sliders to the ends of the graph and the middle one for brightness",
+     "check": "bright and dark parts still show detail"
+    },
+    {
+     "do": "Add a Vibrance or Hue/Saturation adjustment layer and raise it a little",
+     "check": "skin still looks natural"
+    },
+    {
+     "do": "Hide and show the adjustment layers with their eye icons",
+     "check": "the new version is clearly better, not extreme"
+    },
+    {
+     "do": "Export under a new name",
+     "check": "the new file exists"
+    }
+   ],
+   "usual_mistake": "Using Image > Adjustments on the photo itself: it cannot be tuned later.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change the color of one object",
+   "needs": "which object; new color",
+   "steps": [
+    {
+     "do": "Select the object with the Object Selection or Quick Selection tool (W)",
+     "check": "the outline fits the object"
+    },
+    {
+     "do": "Add Layer > New Adjustment Layer > Hue/Saturation",
+     "check": "the new layer has a mask in the object's shape"
+    },
+    {
+     "do": "Move Hue in the Properties panel; tick Colorize if the old color shines through",
+     "check": "the object has the new color"
+    },
+    {
+     "do": "Paint the mask black where color spilled, white where it is missing",
+     "check": "only the object changed"
+    },
+    {
+     "do": "Save under a new name",
+     "check": "the file exists"
+    }
+   ],
+   "usual_mistake": "Changing Hue without a selection: the whole picture changes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Blur the background of a photo",
+   "needs": "the photo",
+   "steps": [
+    {
+     "do": "Press ctrl+j to copy the photo layer",
+     "check": "the copy is active"
+    },
+    {
+     "do": "Choose Select > Subject and Layer > Layer Mask > Hide Selection",
+     "check": "the mask is black where the person is"
+    },
+    {
+     "do": "Click the layer's picture, not its mask, and apply Filter > Blur > Gaussian Blur",
+     "check": "only the background is soft"
+    },
+    {
+     "do": "Paint the mask with a soft brush where the edge is wrong",
+     "check": "no sharp halo around the person"
+    },
+    {
+     "do": "Export under a new name",
+     "check": "the file exists"
+    }
+   ],
+   "usual_mistake": "Blurring while the mask is active: the mask gets soft and the photo stays sharp.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn a photo black and white",
+   "needs": "the photo",
+   "steps": [
+    {
+     "do": "Add Layer > New Adjustment Layer > Black & White",
+     "check": "the picture is gray and the photo layer unchanged"
+    },
+    {
+     "do": "Press Auto in the Properties panel or move the color sliders",
+     "check": "face and sky are clearly separated"
+    },
+    {
+     "do": "Add a Levels layer for more contrast if it looks flat",
+     "check": "there is real black and real white"
+    },
+    {
+     "do": "Export under a new name",
+     "check": "the file exists"
+    }
+   ],
+   "usual_mistake": "In a CMYK document Black & White is not available: change to RGB first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Fill text with a photo",
+   "needs": "the words; the photo",
+   "steps": [
+    {
+     "do": "Make a new document and add large, bold text",
+     "check": "the words fill most of the width"
+    },
+    {
+     "do": "Place the photo with File > Place Embedded and press enter",
+     "check": "the photo covers the text"
+    },
+    {
+     "do": "Check in the Layers panel that the photo is just above the text",
+     "check": "it is the next layer up"
+    },
+    {
+     "do": "Press ctrl+alt+g",
+     "check": "the photo shows only inside the letters"
+    },
+    {
+     "do": "Move or scale the photo with ctrl+t",
+     "check": "the best part is inside the letters"
+    },
+    {
+     "do": "Save as PSD and export a PNG",
+     "check": "both files exist"
+    }
+   ],
+   "usual_mistake": "Having another layer between photo and text: the photo is clipped to the wrong one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a poster or thumbnail",
+   "needs": "size; words; pictures; colors",
+   "steps": [
+    {
+     "do": "Create the document in the exact size, best with a script line",
+     "check": "the title shows a new document"
+    },
+    {
+     "do": "Fill the background with a color or gradient, or place a photo and cover the canvas",
+     "check": "no empty edges"
+    },
+    {
+     "do": "Add the main picture as its own layer and scale it with ctrl+t",
+     "check": "it is large and not stretched"
+    },
+    {
+     "do": "Add the headline as one large text layer and the small text separately",
+     "check": "all words are readable at small size"
+    },
+    {
+     "do": "Look at the whole picture with ctrl+0 for overlaps, margins and spelling",
+     "check": "nothing touches the edge or covers a face"
+    },
+    {
+     "do": "Save as PSD, then export PNG or JPEG with new names",
+     "check": "both files exist"
+    }
+   ],
+   "usual_mistake": "Too many words and small text: a thumbnail is seen very small.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Replace the picture inside a mockup",
+   "needs": "the mockup file; the new picture",
+   "steps": [
+    {
+     "do": "Save the mockup under a new name",
+     "check": "the title shows the new name"
+    },
+    {
+     "do": "Find the Smart Object layer in the Layers panel; its thumbnail has a small page icon",
+     "check": "that layer is active"
+    },
+    {
+     "do": "Double-click its thumbnail",
+     "check": "a second document opens"
+    },
+    {
+     "do": "Place the new picture there, fit it to the canvas and press enter",
+     "check": "the old design is covered"
+    },
+    {
+     "do": "Press ctrl+s and close that document",
+     "check": "the mockup shows the new picture in the right shape"
+    },
+    {
+     "do": "Export the mockup under a new name",
+     "check": "the file exists"
+    }
+   ],
+   "usual_mistake": "Saving the inner document under another name: the mockup then does not change.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export a picture for the web in a small file",
+   "needs": "largest width; PNG or JPEG",
+   "steps": [
+    {
+     "do": "Open File > Export > Export As",
+     "check": "the export window shows the picture and a file size"
+    },
+    {
+     "do": "Choose JPG for photos, PNG for logos, text or transparency",
+     "check": "the format list shows it"
+    },
+    {
+     "do": "Set Width in the image size part; Height follows",
+     "check": "both numbers fit the request"
+    },
+    {
+     "do": "Lower Quality step by step until the file is small enough",
+     "check": "the preview still looks clean"
+    },
+    {
+     "do": "Export with a new name",
+     "check": "the new file exists and is smaller"
+    }
+   ],
+   "usual_mistake": "Changing the canvas size in this window: it cuts the picture instead of making it smaller.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Convert or resize a whole folder of pictures",
+   "needs": "the folder; format; largest size",
+   "steps": [
+    {
+     "do": "Choose File > Scripts > Image Processor",
+     "check": "its window opens"
+    },
+    {
+     "do": "Pick the source folder and another folder for the results",
+     "check": "both paths are shown"
+    },
+    {
+     "do": "Tick Save as JPEG and set Quality; tick Resize to Fit and type width and height for a maximum size",
+     "check": "the values are as asked"
+    },
+    {
+     "do": "Run it and wait until Photoshop is idle",
+     "check": "pictures stop opening and closing"
+    },
+    {
+     "do": "Count the files in the new JPEG folder",
+     "check": "as many as in the source folder"
+    }
+   ],
+   "usual_mistake": "Using Batch with Save and Close: that writes over the originals.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Swap the sky in a photo",
+   "needs": "the photo; the kind of sky",
+   "steps": [
+    {
+     "do": "Choose Edit > Sky Replacement",
+     "check": "a window with skies opens and a new sky shows"
+    },
+    {
+     "do": "Pick a sky with light from the same side as the photo",
+     "check": "shadows and sky agree"
+    },
+    {
+     "do": "Adjust Shift Edge and Fade Edge until trees and roofs look clean",
+     "check": "no light line at the horizon"
+    },
+    {
+     "do": "Set Output to new layers and press OK",
+     "check": "new sky layers are in the Layers panel"
+    },
+    {
+     "do": "Export under a new name",
+     "check": "the file exists"
+    }
+   ],
+   "usual_mistake": "Taking a bright midday sky for an evening photo.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make an animated GIF from layers",
+   "needs": "one layer per picture; time per picture",
+   "steps": [
+    {
+     "do": "Open Window > Timeline and choose Create Frame Animation",
+     "check": "the Timeline shows one frame"
+    },
+    {
+     "do": "Duplicate the frame and show only the next layer with the eye icons",
+     "check": "the canvas shows the next picture"
+    },
+    {
+     "do": "Repeat for every layer",
+     "check": "as many frames as pictures"
+    },
+    {
+     "do": "Set the delay under the frames and Forever as the repeat",
+     "check": "each frame shows its time"
+    },
+    {
+     "do": "Press play",
+     "check": "the order and speed are right"
+    },
+    {
+     "do": "Choose File > Export > Save for Web, format GIF, and save with a new name",
+     "check": "the GIF exists and moves when opened"
+    }
+   ],
+   "usual_mistake": "Leaving all layers visible in every frame: they cover each other and nothing seems to move.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Prepare a picture for print",
+   "needs": "size in cm or inches; print shop's color profile",
+   "steps": [
+    {
+     "do": "Work on a duplicate (Image > Duplicate)",
+     "check": "the title shows the copy"
+    },
+    {
+     "do": "In Image Size switch Resample off and set the print width",
+     "check": "the resolution number changes"
+    },
+    {
+     "do": "Check the resolution: around 300 is usual for close viewing",
+     "check": "it is high enough, or the user knows it will look soft"
+    },
+    {
+     "do": "Choose Edit > Convert to Profile and the shop's profile",
+     "check": "the title shows CMYK"
+    },
+    {
+     "do": "Save as TIFF or PDF with the profile embedded, under a new name",
+     "check": "the new file exists"
+    }
+   ],
+   "usual_mistake": "Raising the resolution number with Resample on: that invents pixels and adds no detail.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Split one scan into separate photos",
+   "needs": "the scan",
+   "steps": [
+    {
+     "do": "Open the scan",
+     "check": "its name is in the title"
+    },
+    {
+     "do": "Choose File > Automate > Crop and Straighten Photos",
+     "check": "several new document tabs appear"
+    },
+    {
+     "do": "Look at each new document",
+     "check": "each holds one straight photo"
+    },
+    {
+     "do": "Save each under a new name",
+     "check": "as many files as photos"
+    }
+   ],
+   "usual_mistake": "Photos that touch or overlap on the scan stay together: scan them with space between.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Replace words in a design",
+   "needs": "old and new words",
+   "steps": [
+    {
+     "do": "Save the design under a new name",
+     "check": "the title shows the new name"
+    },
+    {
+     "do": "If a font warning shows, tell the user which font is missing",
+     "check": "the user decided on a font"
+    },
+    {
+     "do": "Open Edit > Find and Replace Text, enter old and new words",
+     "check": "both fields are filled"
+    },
+    {
+     "do": "Press Change All",
+     "check": "a message tells how many were changed"
+    },
+    {
+     "do": "Look at the design",
+     "check": "the new words fit in their space"
+    },
+    {
+     "do": "If a word was not found, it may be on a hidden layer or be a picture",
+     "check": "every place in the design is changed"
+    }
+   ],
+   "usual_mistake": "Expecting it to change words that are part of a photo.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

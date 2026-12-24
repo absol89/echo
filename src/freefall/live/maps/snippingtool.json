@@ -1,0 +1,832 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "snippingtool",
+ "title": "Snipping Tool",
+ "seen_version": "11.2610.26.0 (names); support page read 2026-12",
+ "docs_version": "support page read 2026-12-22; release notes to 11.2611.29.0 (15 December 2026); Microsoft learning page read 2026-12-22",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Snipping Tool",
+    "button New screenshot",
+    "button Delay snip"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "recording": {
+   "kind": "page",
+   "mark": [
+    "window Snipping Tool",
+    "button New recording"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "editor": {
+   "kind": "page",
+   "mark": [
+    "button Save as",
+    "button Copy",
+    "button Image crop",
+    "button Scan text"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "text": {
+   "kind": "page",
+   "mark": [
+    "button Copy all text",
+    "button Quick redact"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "page",
+   "mark": [
+    "text Ask to save edited screenshots",
+    "text Automatically save original screenshots"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button New screenshot"
+   ],
+   "names": {
+    "en": [
+     "New screenshot"
+    ]
+   },
+   "key": "ctrl+n",
+   "to": "editor",
+   "risk": "action",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs",
+   "note": "After an area was chosen."
+  },
+  {
+   "from": "editor",
+   "how": [
+    "button Scan text"
+   ],
+   "names": {
+    "en": [
+     "Scan text"
+    ]
+   },
+   "to": "text",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "win+shift+s starts a screenshot of a part of the screen from any app.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "win+shift+r starts a screen recording; win+shift+t copies text from any place on the screen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A snip goes to the clipboard at once; made with New in Snipping Tool it also opens there to be marked, saved or shared.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Original screenshots are also saved by themselves in Pictures, Screenshots, unless that setting is off.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The saved original has no drawings on it: save again after marking something.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Snipping area chooses Rectangle, Window, Full screen or Freeform; Full screen takes the picture at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Delay snip waits a few seconds, such as 5, enough time to open a menu that should be in the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Snip and Record are two modes of one window; the New button makes a picture or a video depending on the mode.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+n takes a new snip in the last mode, ctrl+s saves the picture as a file and ctrl+c copies it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape closes the grey selection layer without taking a picture.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After New the screen dims and the tool waits: drag an area or choose a window to take the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Quick markup (ctrl+e) before choosing the area allows drawing first; then Capture, Save or Copy ends it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scan text finds the words in a snip; then Copy all text, Copy as table or Quick redact can be used.",
+   "screen": "text",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Microsoft's help calls the text button Text actions; in version 11.2610 the button is named Scan text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copy as table keeps rows and columns, ready to paste into Excel or Word.",
+   "screen": "text",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Quick redact hides mail addresses and phone numbers in the picture; check it by eye before sharing.",
+   "screen": "text",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text is recognised on the PC itself, not on a server.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A recording needs an area first, then Start; Stop ends it and the video goes to Videos, Screen Recordings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Turn the microphone on before the recording starts if a voice should be in it.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A GIF made from a recording holds only its first 30 seconds.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "GIF quality: low makes a smaller file, high keeps more detail.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Captions, music and cuts for a recording are done in Clipchamp: Edit in Clipchamp opens it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit in Paint sends the snip to Paint, for changing its size or rotating it; Snipping Tool itself can only crop.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Perfect screenshot and the colour picker are only on Copilot+ PCs.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Protected windows, such as some video apps, cannot be captured.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Visual Search with Bing sends the picture to the browser: do not use it for private content.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+m opens the list of snip kinds, alt+d the list of delays; shift with the arrow keys moves inside it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Print Screen key normally opens the same dimmed picking layer as win+shift+s; it can be switched off in Settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If Print Screen does not start a snip, look in Settings, Accessibility, Keyboard for the Print screen switch.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After win+shift+s no window opens by itself: a notification comes, and a click on it opens the editor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the notification is missed, the snip is still in the clipboard and, unless that is off, in Pictures, Screenshots.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To see that a snip worked: the editor shows it, or a new file is in Pictures, Screenshots with the time of now.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A menu closes when Snipping Tool is clicked: use Delay snip, open the menu during the countdown, then pick the area.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The window kind takes one whole window by a click on it, also a small message window.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "It cannot take a long scrolling page in one picture; only what is on the screen now.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "From version 11.2611 on, given out in steps, the editor has a Text tool; older versions cannot write text on a snip.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without the Text tool, words are added in Paint: Edit in Paint, then its Text tool.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pen and Highlighter draw, Shapes adds boxes, arrows or emoji, and Eraser takes away only what was drawn, not the picture.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Undo and Redo in the editor work on drawings and on cropping.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To copy only some words of a snip, turn the text button on, mark the words with the mouse and copy them.",
+   "screen": "text",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A QR code in a snip is recognised when the text button is used; the tool offers its link. Follow it only if asked.",
+   "screen": "text",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The share command is behind See more, the three dots in the upper right corner; it lets the user choose the receiver.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Where snips are saved and whether they are saved at all is under See more, Settings.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Printing is done from the folder: right click on the saved picture, then Print.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A recording takes one rectangle of the screen; joining clips, captions and changing the sound are done in Clipchamp.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Trim at the top of a fresh recording cuts its start and end: drag the two grips, then Apply; Cancel drops the cut.",
+   "screen": "recording",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A finished recording is an MP4 file; the GIF button makes a second, moving picture from it without sound.",
+   "screen": "recording",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Snipping Tool also works across several screens: the picking layer covers all of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "win+prtscn saves the whole screen at once in Pictures, Screenshots; alt+prtscn copies only the active window.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://support.microsoft.com/en-ie/help/17317"
+  }
+ ],
+ "programs": {
+  "open_tool": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"Snipping Tool\"",
+    "wait for \"New screenshot\" 10"
+   ],
+   "after": {
+    "window": "Snipping Tool",
+    "see": "New screenshot"
+   },
+   "changes": "none",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "snip_full_screen": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"Snipping Tool\"",
+    "wait for \"New screenshot\" 10",
+    "click @\"Snipping Area Dropdown Menu\"",
+    "click @\"Full screen\"",
+    "click @\"New screenshot\"",
+    "wait for \"Image crop\" 10"
+   ],
+   "after": {
+    "see": [
+     "Save as",
+     "Image crop"
+    ]
+   },
+   "changes": "file",
+   "note": "Takes the whole screen with everything on it; the app also keeps a copy in Pictures, Screenshots.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_snip_as": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+s",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 10"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": [
+     "Confirm Save As",
+     "File name"
+    ]
+   },
+   "changes": "file",
+   "note": "Full path ending in .png.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "copy_text_of_snip": {
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Scan text\"",
+    "wait for \"Copy all text\" 15",
+    "click @\"Copy all text\""
+   ],
+   "after": {
+    "see": "Quick redact"
+   },
+   "changes": "none",
+   "note": "The text is then on the clipboard.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "copy_snip_as_table": {
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Scan text\"",
+    "wait for \"Copy as table\" 15",
+    "click @\"Copy as table\""
+   ],
+   "after": {
+    "see": "Quick redact"
+   },
+   "changes": "none",
+   "note": "Paste it into Excel or Word.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "prepare_recording": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"Snipping Tool\"",
+    "wait for \"Record\" 10",
+    "click @\"Record\"",
+    "wait for \"New recording\" 5"
+   ],
+   "after": {
+    "screen": "recording"
+   },
+   "changes": "none",
+   "note": "Only switches the mode; recording starts after New, an area and Start.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "send_snip_to_paint": {
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Edit in Paint\"",
+    "wait for \"Resize and skew\" 10"
+   ],
+   "after": {
+    "window": "Paint"
+   },
+   "changes": "none",
+   "note": "If the button is not visible it may be behind the menu with three dots.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Take a screenshot of part of the screen",
+   "needs": "What should be in the picture is visible now",
+   "steps": [
+    {
+     "do": "Press win+shift+s",
+     "check": "The screen is dimmed and a small bar is at the top"
+    },
+    {
+     "do": "Look that Rectangle is chosen in the bar",
+     "check": "It is marked"
+    },
+    {
+     "do": "Drag from one corner of the wanted part to the opposite corner",
+     "check": "The dimming ends"
+    },
+    {
+     "do": "Paste where the user wants it, or open the notification for the editor",
+     "check": "The picture shows only the wanted part"
+    }
+   ],
+   "usual_mistake": "Clicking once instead of dragging; that takes no picture",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take a screenshot of one window",
+   "needs": "The window is open and not covered",
+   "steps": [
+    {
+     "do": "Open Snipping Tool",
+     "check": "Its window shows a New button"
+    },
+    {
+     "do": "Choose Window in the list of snip kinds",
+     "check": "Window is shown as the kind"
+    },
+    {
+     "do": "Press the New button",
+     "check": "The screen is dimmed"
+    },
+    {
+     "do": "Click inside the wanted window",
+     "check": "The editor shows that window alone"
+    }
+   ],
+   "usual_mistake": "Taking the full screen with private things around the window",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take a screenshot of an open menu",
+   "needs": "The program whose menu is wanted",
+   "steps": [
+    {
+     "do": "In Snipping Tool set Delay snip to 5 seconds",
+     "check": "The delay shows"
+    },
+    {
+     "do": "Choose Rectangle and press New",
+     "check": "The countdown runs"
+    },
+    {
+     "do": "Open the menu in the other program and leave it open",
+     "check": "The menu is visible when the screen dims"
+    },
+    {
+     "do": "Drag over the menu",
+     "check": "The editor shows the menu"
+    }
+   ],
+   "usual_mistake": "Opening the menu before pressing New, which closes it again",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save the screenshot under a name",
+   "needs": "A snip is open in the editor; the folder and name",
+   "steps": [
+    {
+     "do": "Press ctrl+s",
+     "check": "A Save window with File name is open"
+    },
+    {
+     "do": "Give the full path with the ending .png",
+     "check": "The path stands in File name"
+    },
+    {
+     "do": "Choose Save",
+     "check": "The window closes without a question about replacing"
+    },
+    {
+     "do": "Look for the file in the folder",
+     "check": "It is there with the time of now"
+    }
+   ],
+   "usual_mistake": "Thinking the saved original has the drawings on it; it was saved before they were made",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Copy text from a picture or window",
+   "needs": "The text is readable on the screen",
+   "steps": [
+    {
+     "do": "Take a snip of the part with the text",
+     "check": "The editor shows it"
+    },
+    {
+     "do": "Press the text button, called Scan text or Text actions",
+     "check": "The words found are marked"
+    },
+    {
+     "do": "Choose Copy all text, or Copy as table for rows and columns",
+     "check": "The button reacts and no error shows"
+    },
+    {
+     "do": "Paste into Notepad, Word or Excel",
+     "check": "The words are there"
+    },
+    {
+     "do": "Compare names and numbers with the picture",
+     "check": "They are the same"
+    }
+   ],
+   "usual_mistake": "Trusting similar signs such as 0 and O or 1 and l without a look",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Mark or draw on a screenshot",
+   "needs": "A snip is open in the editor; what should be marked",
+   "steps": [
+    {
+     "do": "Choose Highlighter, Pen or Shapes",
+     "check": "The tool is marked as chosen"
+    },
+    {
+     "do": "Drag over the wanted place",
+     "check": "The mark is on the picture"
+    },
+    {
+     "do": "Undo a bad mark and draw it again",
+     "check": "Only the good mark is left"
+    },
+    {
+     "do": "Save under a new name",
+     "check": "The new file shows the mark"
+    }
+   ],
+   "usual_mistake": "Closing without saving again; the automatic copy has no marks",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Hide mail addresses and phone numbers in a screenshot",
+   "needs": "A snip is open in the editor",
+   "steps": [
+    {
+     "do": "Press the text button, called Scan text or Text actions",
+     "check": "The words found are marked"
+    },
+    {
+     "do": "Choose Quick redact",
+     "check": "Bars cover the addresses and numbers"
+    },
+    {
+     "do": "Look at the whole picture for names, faces and other private things",
+     "check": "All that must be hidden is covered"
+    },
+    {
+     "do": "Cover the rest with a filled shape or crop it off",
+     "check": "Nothing private is readable"
+    },
+    {
+     "do": "Save as a new file",
+     "check": "The new file has the bars"
+    }
+   ],
+   "usual_mistake": "Sharing the automatic copy in Screenshots, which is not redacted",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Record the screen as a video",
+   "needs": "Which part, and whether a voice should be heard",
+   "steps": [
+    {
+     "do": "Press win+shift+r",
+     "check": "The recording bar and the dimmed screen show"
+    },
+    {
+     "do": "Drag over the part to record",
+     "check": "A frame is around it"
+    },
+    {
+     "do": "Set the microphone on or off as wanted",
+     "check": "Its button shows the right state"
+    },
+    {
+     "do": "Press Start",
+     "check": "A clock is running"
+    },
+    {
+     "do": "Do what should be shown, then press Stop",
+     "check": "The recording opens in Snipping Tool"
+    },
+    {
+     "do": "Look in Videos, Screen Recordings",
+     "check": "A new MP4 file is there"
+    }
+   ],
+   "usual_mistake": "Forgetting the microphone; a voice cannot be added here afterwards",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Trim the start and end of a recording",
+   "needs": "A recording was just made and is open in Snipping Tool",
+   "steps": [
+    {
+     "do": "Press Trim at the top",
+     "check": "Two grips stand at the ends of the time line"
+    },
+    {
+     "do": "Drag the left grip to the new start and the right one to the new end",
+     "check": "The wanted part lies between them"
+    },
+    {
+     "do": "Play it",
+     "check": "It begins and ends at the right places"
+    },
+    {
+     "do": "Press Apply",
+     "check": "The shorter length shows"
+    },
+    {
+     "do": "Save it under a new name",
+     "check": "A new file with the shorter length exists"
+    }
+   ],
+   "usual_mistake": "Looking for a cut in the middle; that needs Clipchamp",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a GIF from a screen recording",
+   "needs": "A recording is open in Snipping Tool, best under 30 seconds",
+   "steps": [
+    {
+     "do": "Press the GIF button",
+     "check": "Choices for the quality show"
+    },
+    {
+     "do": "Choose low for a small file or high for more detail",
+     "check": "A preview plays"
+    },
+    {
+     "do": "Watch the preview to the end",
+     "check": "The important part is in it"
+    },
+    {
+     "do": "Choose Save and give a name, or Copy",
+     "check": "The file exists or the GIF can be pasted"
+    }
+   ],
+   "usual_mistake": "Recording more than 30 seconds; the rest is left out",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change where screenshots are saved",
+   "needs": "The new folder",
+   "steps": [
+    {
+     "do": "Open Snipping Tool and choose See more, the three dots",
+     "check": "A menu opens"
+    },
+    {
+     "do": "Choose Settings",
+     "check": "Automatically save original screenshots shows"
+    },
+    {
+     "do": "Change the folder, or the switch, as asked",
+     "check": "The new folder or state shows"
+    },
+    {
+     "do": "Take a small test snip",
+     "check": "Its file is in the new folder"
+    }
+   ],
+   "usual_mistake": "Looking for this in Windows Settings; it is in the app",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "names": {
+  "Rectangle": {
+   "es": "Rectángulo",
+   "from": "docs"
+  },
+  "Window": {
+   "es": "Ventana",
+   "from": "docs"
+  },
+  "Full screen": {
+   "es": "Pantalla completa",
+   "from": "docs"
+  },
+  "Record": {
+   "es": "Grabar",
+   "from": "docs"
+  },
+  "Copy all text": {
+   "es": "Copiar todo el texto",
+   "from": "docs"
+  }
+ }
+}

@@ -11,7 +11,7 @@
 //! everything under them are never listed. The OS crates normalize roles
 //! (UI Automation control types, AT-SPI roles) before calling in here.
 
-use crate::protocol::{AxElement, DisplayInfo};
+use crate::protocol::{AxElement, DisplayInfo, SeenWord};
 
 /// One app instance. A pid alone can be reused; the start time pins it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -85,23 +85,26 @@ fn intersect(a: [f64; 4], b: [f64; 4]) -> Option<[f64; 4]> {
 /// this app instance, pick the display showing the largest part of it.
 /// On equal areas keep the earlier display (primary first).
 pub(crate) fn private_display(binding: TargetBinding, displays: &[DisplayInfo], windows: &[WindowInfo]) -> Option<u32> {
-    for window in windows.iter().filter(|w| w.owner == binding && w.on_screen) {
-        let mut best = None;
-        let mut area = 0.0;
-        for d in displays {
-            let [x, y] = d.origin;
-            if let Some([_, _, w, h]) = intersect(window.rect, [x, y, d.width_pt, d.height_pt])
-                && w * h > area
-            {
-                area = w * h;
-                best = Some(d.id);
-            }
-        }
-        if best.is_some() {
-            return best;
+    windows
+        .iter()
+        .filter(|w| w.owner == binding && w.on_screen)
+        .find_map(|w| display_showing(w.rect, displays))
+}
+
+/// The display that shows the largest part of `rect`; on equal parts the earlier one (primary first).
+pub(crate) fn display_showing(rect: [f64; 4], displays: &[DisplayInfo]) -> Option<u32> {
+    let mut best = None;
+    let mut area = 0.0;
+    for d in displays {
+        let [x, y] = d.origin;
+        if let Some([_, _, w, h]) = intersect(rect, [x, y, d.width_pt, d.height_pt])
+            && w * h > area
+        {
+            area = w * h;
+            best = Some(d.id);
         }
     }
-    None
+    best
 }
 
 /// Decide what one frame may show.
@@ -226,6 +229,8 @@ pub struct AxNode {
     /// `dialog` of every element under it, as on macOS: the gate reads an OK
     /// button under "Delete Report 12? This cannot be undone." as a delete.
     pub dialog: bool,
+    /// Echo: `suggests`, `invalid` or both (`AxElement::marks`).
+    pub marks: Option<String>,
     pub children: Vec<AxNode>,
 }
 
@@ -270,6 +275,63 @@ pub fn dialog_text(d: &AxNode, binding: TargetBinding) -> String {
         }
     }
     out.join(" ").chars().take(DIALOG_LIMIT).collect()
+}
+
+/// Echo: how much of a program's tree a backend reads (nodes, levels). A tree
+/// that was cut off there may hide a password field further on.
+pub const TREE_NODES: usize = 3000;
+pub const TREE_LEVELS: usize = 40;
+
+/// Echo: where the password fields on the screen are, in frame pixels. None when
+/// the tree was cut off: then nobody knows.
+pub fn secure_rects(roots: &[AxNode]) -> Option<Vec<[i64; 4]>> {
+    let mut out = Vec::new();
+    let mut todo: Vec<(&AxNode, usize)> = roots.iter().map(|n| (n, 0)).collect();
+    let mut nodes = 0;
+    while let Some((n, level)) = todo.pop() {
+        nodes += 1;
+        if nodes >= TREE_NODES || level >= TREE_LEVELS {
+            return None;
+        }
+        if n.secure && n.rect[2] > 0 && n.rect[3] > 0 {
+            out.push(n.rect);
+        }
+        todo.extend(n.children.iter().map(|c| (c, level + 1)));
+    }
+    Some(out)
+}
+
+/// Echo: what may be told of the words read in the picture: only those in a
+/// window of `target` (nothing of another program that lies over it or beside
+/// it), and none that touches a password field, whatever is shown in it.
+/// `windows` as they were when the picture was taken, topmost first.
+pub fn words_told(
+    lines: Vec<Vec<SeenWord>>,
+    secure: &[[i64; 4]],
+    windows: &[WindowInfo],
+    target: TargetBinding,
+    region: [f64; 4],
+    frame: [u32; 2],
+) -> Vec<Vec<SeenWord>> {
+    const NEAR: f64 = 4.0;
+    let told = |w: &SeenWord| {
+        let SeenWord(_, x, y, width, height) = *w;
+        let hidden = secure.iter().any(|r| {
+            let [sx, sy, sw, sh] = r.map(|v| v as f64);
+            x < sx + sw + NEAR && sx < x + width + NEAR && y < sy + sh + NEAR && sy < y + height + NEAR
+        });
+        let px = region[0] + (x + width / 2.0) * region[2] / frame[0].max(1) as f64;
+        let py = region[1] + (y + height / 2.0) * region[3] / frame[1].max(1) as f64;
+        let on_top = windows
+            .iter()
+            .find(|i| i.on_screen && px >= i.rect[0] && px < i.rect[0] + i.rect[2] && py >= i.rect[1] && py < i.rect[1] + i.rect[3]);
+        !hidden && on_top.is_some_and(|i| i.owner == target)
+    };
+    lines
+        .into_iter()
+        .map(|line| line.into_iter().filter(|w| told(w)).collect::<Vec<_>>())
+        .filter(|line| !line.is_empty())
+        .collect()
 }
 
 pub const MAX_ELEMENTS: usize = 150;
@@ -342,6 +404,7 @@ pub fn element_table(roots: &[AxNode], binding: TargetBinding, frame: [u32; 2]) 
             value: n.value.clone(),
             enabled: (!n.enabled).then_some(false),
             dialog,
+            marks: n.marks.clone(),
             x: n.rect[0],
             y: n.rect[1],
             w: n.rect[2],

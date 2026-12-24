@@ -1,0 +1,212 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "winstore.app",
+ "name": "Microsoft Store",
+ "seen_version": "Microsoft Store on Windows 11, support pages of December 2026",
+ "ui_languages": "en",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {},
+ "links": [],
+ "facts": [
+  {
+   "text": "Buying, installing and updating apps is only for the user. Never click Get, Install, Buy or a price without a clear yes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many apps look alike: before proposing one, read the name of its maker to the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Library lists the user's apps and games; a download sign beside one means it is not on this PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Updates are found in Downloads > Check for updates; in some versions the button is Get updates in Library.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Apps from the Store update by themselves. This can only be paused, for one to five weeks, not switched off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The pause is in profile picture > Store Settings > App updates.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Some apps are updated by their makers, not by the Store; look inside the app itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the Store shows nothing or hangs: wsreset.exe clears its cache; an empty black window closes by itself after some seconds.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After Windows updates a restart may be needed before the Store installs anything.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An app can be missing because of the country, family settings, the PC's hardware or another account.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the time or region of Windows is wrong, the Store may not open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An installed app that misbehaves: close it, update it, then Repair in Windows Settings > Installed apps. Reset deletes its data.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A deleted Store app can be installed again from Library with the same account.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "winget search NAME lists apps in a terminal without opening the Store; it installs nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "winget list shows installed programs; winget upgrade without a name only lists what has an update.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "winget upgrade --all updates everything at once; propose it, but let the user decide.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Store has links such as ms-windows-store://downloadsandupdates; Echo cannot open them, use the window.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_library": {
+   "does": "Shows the apps of the account",
+   "args": [],
+   "needs": {
+    "app": "winstore.app"
+   },
+   "lines": [
+    "click @\"Library\"",
+    "wait 3"
+   ],
+   "after": {
+    "see": "Library"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_downloads": {
+   "does": "Shows downloads and updates; starts none",
+   "args": [],
+   "needs": {
+    "app": "winstore.app"
+   },
+   "lines": [
+    "click @\"Downloads\"",
+    "wait 3"
+   ],
+   "after": {
+    "see": "Check for updates"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "See which apps have updates",
+   "needs": "Internet connection",
+   "steps": [
+    {
+     "do": "Open Downloads",
+     "check": "A list and the button Check for updates"
+    },
+    {
+     "do": "Ask, then click Check for updates; found updates may start by themselves",
+     "check": "A list of apps with progress, or none"
+    },
+    {
+     "do": "Tell the user the names",
+     "check": "The user knows what is updated"
+    }
+   ],
+   "usual_mistake": "Closing the Store in the middle and thinking it failed",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "An app cannot be found or installed",
+   "needs": "Name of the app",
+   "steps": [
+    {
+     "do": "Search the exact name and the maker",
+     "check": "The right app, or not"
+    },
+    {
+     "do": "Look which account is signed in",
+     "check": "It is the right one"
+    },
+    {
+     "do": "Look whether Windows waits for a restart",
+     "check": "Known"
+    },
+    {
+     "do": "Ask, then run wsreset.exe and wait until the Store opens",
+     "check": "The Store is open"
+    },
+    {
+     "do": "Search again",
+     "check": "The app appears, or the user hears the possible reasons"
+    }
+   ],
+   "usual_mistake": "Downloading the program from an unknown website instead",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Install an app the user asked for",
+   "needs": "Name of the app",
+   "steps": [
+    {
+     "do": "Search the name",
+     "check": "A list of results"
+    },
+    {
+     "do": "Open the right one and read name, maker, price and rating to the user",
+     "check": "The user confirmed that it is the right one"
+    },
+    {
+     "do": "Stop and ask: the user clicks Get or Install",
+     "check": "The button changes to a progress"
+    },
+    {
+     "do": "Wait",
+     "check": "The button says Open"
+    }
+   ],
+   "usual_mistake": "Taking the first result, which may be an advertisement or a copy",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

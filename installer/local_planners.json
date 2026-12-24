@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "note": "Planners that run on this PC (experimental). GB on the card and in RAM are GiB, as Windows shows them. An option is offered only when enabled is true and gb_card_all, step_seconds and either gb_per_moved_layer or ask.spot are filled in; measured false marks its numbers as an estimate. The first option is the most accurate one. ask.spot: the planner finds the clicks by itself, so it runs without Echo's vision model. ask.spot.answer: two numbers are a point, four a box (x1 y1 x2 y2), on a scale from 0 to ask.spot.scale. brain_env: settings of the brain with this model. ask.request: sampling and thinking. gb_ram: what stays in normal RAM by design (Qwen4's n-gram table, only looked up), whatever the card. needs_card_gb and needs_ram_gb are only for the sentence that says why nothing is offered. The role table is a file that has to lie beside the model.",
+  "windows_gb": {
+    "at_least": 2.0,
+    "spare": 0.5
+  },
+  "ram_spare_gb": 8.0,
+  "click_model_gb": {
+    "Q8_0": 9.5,
+    "Q4_K_M": 6.3,
+    "IQ4_XS": 5.6
+  },
+  "options": [
+    {
+      "id": "qwen4-35b-a3b",
+      "enabled": true,
+      "measured": true,
+      "name": "Qwen4 35B A3B",
+      "note": "Experimental: free and private, but less exact than an API key. Echo's live vision model is off while you use it.",
+      "model": "qwen4-35b-a3b",
+      "licence": "Apache-2.0 (Qwen team, Alibaba Cloud). Shrunk by Ora Computing, the n-gram table by Unsloth, the picture reader from ISTA-DASLab's copy. The chat template is the model's own plus three lines that leave reasoning_effort out when thinking is off.",
+      "files": [
+        {
+          "role": "model",
+          "url": "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF/resolve/9ec7eff2ded6ad0ed4b62ed43c0de63f1065e07b/Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf",
+          "bytes": 11868602656,
+          "sha256": "76d60580d7a213024e579e729b12a2d9405ed359b08aa3073ef8094617738558",
+          "dest_rel": "local-ai/models/qwen4-ora/Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf"
+        },
+        {
+          "role": "table",
+          "url": "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF/resolve/9ec7eff2ded6ad0ed4b62ed43c0de63f1065e07b/Qwen4-35B-A3B-Ora-2.6bpw-00002-of-00002.gguf",
+          "bytes": 11520258240,
+          "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+          "dest_rel": "local-ai/models/qwen4-ora/Qwen4-35B-A3B-Ora-2.6bpw-00002-of-00002.gguf"
+        },
+        {
+          "role": "mmproj",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/5b8788d17dd22efd7ba0b78c05ac2d02ce35a121/mmproj-Qwen4-35B-A3B-BF16.gguf",
+          "bytes": 902822048,
+          "sha256": "93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a",
+          "dest_rel": "local-ai/models/qwen4-ora/mmproj-Qwen4-35B-A3B-BF16.gguf"
+        }
+      ],
+      "chat_template": "qwen4-35b-a3b-nothink.jinja",
+      "sampling_flags": [],
+      "server_flags": [
+        "-ngl",
+        "99",
+        "-fit",
+        "off",
+        "-fa",
+        "on",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0",
+        "-c",
+        "32768",
+        "-np",
+        "2",
+        "-b",
+        "2048",
+        "-ub",
+        "1024",
+        "--image-max-tokens",
+        "2048",
+        "--jinja"
+      ],
+      "gb_card_all": 12.6,
+      "movable_layers": {
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "regex": "blk\\.({layers})\\.ffn_.*_exps.*=CPU"
+      },
+      "gb_per_moved_layer": 0.21,
+      "gb_ram": 11.0,
+      "needs_card_gb": 12,
+      "needs_ram_gb": 32,
+      "step_seconds": {
+        "0": 1.5,
+        "12": 2.5,
+        "16": 2.8,
+        "32": 4.4
+      },
+      "tested_on": "AMD Radeon RX 7800 XT 16 GB",
+      "brain_env": {
+        "ECHO_PLAN_LINE": "1",
+        "ECHO_SHORT_PROMPT": "1",
+        "ECHO_PLAN_CLOUD_WIDTH": "1008"
+      },
+      "ask": {
+        "request": {
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "end": "",
+        "spot": {
+          "system": "You find things on a screenshot of a computer. Positions go from 0 to 1000 across and 0 to 1000 down.",
+          "ask": "Locate this on the screenshot: {t}. Report its bbox coordinates in JSON format: {\"bbox_2d\": [x1, y1, x2, y2]}.",
+          "grammar": "root ::= \"{\\\"bbox_2d\\\": [\" [0-9]{1,4} \", \" [0-9]{1,4} \", \" [0-9]{1,4} \", \" [0-9]{1,4} \"]}\"",
+          "answer": "\\[(\\d+), (\\d+), (\\d+), (\\d+)\\]",
+          "scale": 1000,
+          "width": 1440,
+          "tokens": 90,
+          "slot": 1,
+          "second_look": false,
+          "request": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,934 @@
+{
+ "format": 1,
+ "app": "google calendar",
+ "site": [
+  "calendar.google.com"
+ ],
+ "sends_with_enter": false,
+ "name": "Google Calendar (in the browser)",
+ "docs_version": "Google Calendar on the web for a computer, Calendar Help and Google Workspace Updates read 2026-12-22, newest change of 2026-12-14 (the site has no version number)",
+ "note": "Runs in a browser tab; there is no program for Windows. Single letters are commands when no text box has the cursor. As soon as an event has guests, saving, changing or deleting it can reach them: ask the user first.",
+ "seen_version": null,
+ "screens": {
+  "grid": {
+   "kind": "main",
+   "mark": [
+    "button Create",
+    "button Today",
+    "button Settings menu",
+    "text My calendars"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "event": {
+   "kind": "page",
+   "mark": [
+    "button Save",
+    "button Add notification",
+    "tab Find a time"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "page",
+   "mark": [
+    "item Import & export",
+    "item Add calendar",
+    "text Settings for my calendars"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "trash": {
+   "kind": "page",
+   "mark": [
+    "text Trash",
+    "button Empty trash"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "print": {
+   "kind": "dialog",
+   "mark": [
+    "text Print preview",
+    "button Print"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "grid",
+   "how": [
+    "button Settings menu",
+    "item Settings"
+   ],
+   "to": "settings",
+   "names": {
+    "en": [
+     "Settings menu",
+     "Settings"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "grid",
+   "how": [
+    "button Settings menu",
+    "item Trash"
+   ],
+   "to": "trash",
+   "names": {
+    "en": [
+     "Settings menu",
+     "Trash"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "grid",
+   "how": [
+    "button Settings menu",
+    "item Print"
+   ],
+   "to": "print",
+   "names": {
+    "en": [
+     "Settings menu",
+     "Print"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "grid",
+   "how": [
+    "button Create",
+    "item Event"
+   ],
+   "to": "event",
+   "names": {
+    "en": [
+     "Create",
+     "Event"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Create at the top left makes an Event, a Task and more; clicking an empty time does the same with day and hour filled in.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An event is not in the calendar until Save is clicked; closing the page or pressing escape throws it away.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The view is chosen at the top right: Day, Week, Month, Year, Schedule or 4 days; it stays until it is changed.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Schedule shows the events as a list, the easiest view for reading them out.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Today goes back to this day; the arrows beside it move by the size of the view, one week in Week.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For an event without hours tick All day under the date.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The calendar an event goes into is shown beside its colour near the bottom: check it before saving when there are several.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clicking an event only shows it; Edit event, the pencil, opens all its fields.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The colour given to one event is seen only by the user, not by the guests.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An event that seems to be missing can be in a calendar whose box at the left is not ticked, under My calendars or Other calendars.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shortcuts must be on: Settings menu, Settings, Keyboard shortcuts, Enable keyboard shortcuts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "c makes a new event, t goes to today, j or n forward, g goes to a date and / to the search.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "d, w and m or 1, 2 and 3 show day, week and month; a or 5 shows the list of events.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "e opens the chosen event, z undoes and backspace or delete deletes the chosen event at once.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+s saves the event and escape leaves it without saving.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Letters are commands when no text box has the cursor, so typed words can jump to other days or open events.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "s opens the settings and shift+? shows the list of shortcuts.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Repeating: open the list that says Does not repeat and choose how often and when it ends.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A repeating event can come back at most 730 times.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving a change to a repeating event asks: This event, This and following events or All events. All events also changes past ones.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleted events lie 30 days in Settings menu, Trash and can be put back with Restore.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When a repeating event is deleted from one day on, those events do not go to Trash and cannot be restored.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting an event the user made takes it out of the calendars of all guests too.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Trash is kept for each calendar: choose the right one at the left if the event is not there.",
+   "screen": "trash",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "People are added under Guests at the right; saving then offers to send them an invitation by mail.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Find a time shows the guests' free hours, but only for people who share their calendar with the user.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Answering an invitation with Yes, No or Maybe tells the organiser at once.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The round letter icon Email guests writes to all guests; since November 2026 it can open a Gmail message with Compose in Gmail.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Reminders are the lines beside the bell: Add notification makes one more, and a mail or a pop-up can be chosen.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The usual reminder for all new events is set for each calendar, under Event notifications.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pop-up reminders on the PC only come while Calendar is open in the browser and the browser may show notifications.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The plus beside Other calendars has Create new calendar and Subscribe to calendar.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New calendars can only be made in the browser, not on the phone; afterwards the phone shows them too.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The three dots beside a calendar's name have its colour, Hide from list and Settings and sharing.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hide from list only hides a calendar; Delete in its settings removes it with all its events for everyone.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sharing: the calendar's settings, Shared with, Add people and groups. The person gets a mail and must click its link.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "See only free/busy hides names and places of events; Make changes and manage sharing gives full control.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Private hides an event's details from people who only see the calendar: they see Busy. People who may change events still see them.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Birthdays from Google Contacts are corrected in Contacts, not in the calendar; others were made in the calendar itself.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A task is no event: it has a box to complete and can have a Deadline; it is seen under Tasks in My calendars.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pending tasks at the top of the calendar lists open tasks of the last 365 days.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The search finds past and future events, at most 200; the arrow in the box adds What, Who, Where, Doesn't have and dates.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If old events are missing from the results, set the dates in the search box's arrow.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many events at once: write them in a .csv or .ics file and use Settings, Import & export, instead of making each by hand.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A .csv needs English headings; Subject and Start Date are required, dates as month/day/year like 05/30/2027, times like 10:00 AM.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Import adds to the main calendar unless another is chosen in the list; guests in the file are not invited.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Repeating events in a .csv become single events.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export gives a .zip with one .ics file for each calendar; one calendar alone: its settings, Export calendar.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The time zone is in Settings, General, Time zone; one calendar can have its own.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Since December 2026 the grid can be shown in another time zone for a while from the column's heading; closing the tab ends it.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An event shows in the time zone of each person who looks at it, so say the zone when a time is for people elsewhere.",
+   "screen": "event",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The length of new events is set for each calendar under Event duration & buffer, from 15 to 120 minutes.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Out of office is under Create in work and school accounts only; it declines meetings by itself.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Print prints the view that is open: choose Week, Month or Schedule first.",
+   "screen": "print",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_calendar": {
+   "does": "Opens the calendar",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://calendar.google.com/calendar/r\"",
+    "wait for \"Create\" 25",
+    "read"
+   ],
+   "after": {
+    "screen": "grid"
+   },
+   "changes": "none",
+   "note": "If a sign-in page shows, only the user signs in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_event_page": {
+   "does": "Opens the full form for a new event with the cursor in the title and writes the title; not saved",
+   "args": [
+    "title"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://cal.new\"",
+    "wait for \"Save\" 25",
+    "wait 2",
+    "type \"{title}\"",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "see": [
+     "Save",
+     "Add notification"
+    ]
+   },
+   "changes": "document",
+   "note": "Date, time and Save come next. Look that the title stands in the title box.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_settings": {
+   "does": "Opens the settings",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://calendar.google.com/calendar/u/0/r/settings\"",
+    "wait for \"Import & export\" 25"
+   ],
+   "after": {
+    "see": "Import & export"
+   },
+   "changes": "none",
+   "note": "Only looks. u/0 is the first signed-in account.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_create_calendar": {
+   "does": "Opens the form for a new calendar and fills in the name; not made yet",
+   "args": [
+    "name"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"https://calendar.google.com/calendar/r/settings/createcalendar\"",
+    "wait for \"Create calendar\" 25",
+    "fill \"Name\" \"{name}\""
+   ],
+   "after": {
+    "equals": {
+     "Name": "{name}"
+    }
+   },
+   "changes": "document",
+   "note": "Create calendar makes it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_tasks": {
+   "does": "Opens the page with tasks",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://calendar.google.com/calendar/u/0/r/tasks\"",
+    "wait for \"Create\" 25",
+    "read"
+   ],
+   "after": {
+    "window": "Tasks"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_sharing": {
+   "does": "Opens the sharing settings of the main calendar",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://calendar.google.com/calendar/r/settings/calendar/primary?card=sharing\"",
+    "wait for \"Shared with\" 25",
+    "read"
+   ],
+   "after": {
+    "see": "Shared with"
+   },
+   "changes": "none",
+   "note": "Only shows who has access. Adding people is for the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_day": {
+   "does": "Shows one day",
+   "args": [],
+   "needs": {
+    "screen": "grid"
+   },
+   "lines": [
+    "press d",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "Calendar",
+    "see": "Today"
+   },
+   "changes": "none",
+   "note": "Shortcuts must be on and no text box have the cursor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_week": {
+   "does": "Shows a week",
+   "args": [],
+   "needs": {
+    "screen": "grid"
+   },
+   "lines": [
+    "press w",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "Calendar",
+    "see": "Today"
+   },
+   "changes": "none",
+   "note": "Shortcuts must be on and no text box have the cursor.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_list": {
+   "does": "Shows the coming events as a list, best for reading them",
+   "args": [],
+   "needs": {
+    "screen": "grid"
+   },
+   "lines": [
+    "press t",
+    "wait 1",
+    "press a",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "Calendar",
+    "see": "Today"
+   },
+   "changes": "none",
+   "note": "Shortcuts must be on and no text box have the cursor.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Add an appointment",
+   "needs": "what, day, time, how long, and place if there is one",
+   "steps": [
+    {
+     "do": "Click Create and then Event, or open cal.new for the full form",
+     "check": "a form with a title box shows"
+    },
+    {
+     "do": "Write the title",
+     "check": "it stands in the title box"
+    },
+    {
+     "do": "Set the day first, then the start and then the end",
+     "check": "all three are right, also morning or afternoon"
+    },
+    {
+     "do": "Add the place or a note if the user gave one",
+     "check": "they show"
+    },
+    {
+     "do": "Look at the calendar's name near the bottom",
+     "check": "it is the wanted calendar"
+    },
+    {
+     "do": "Click Save",
+     "check": "the form closes"
+    },
+    {
+     "do": "Go to that day",
+     "check": "the event stands at the right hour"
+    }
+   ],
+   "usual_mistake": "Setting the end before the start: changing the start moves the end again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Tell the user what is on",
+   "needs": "the day or week",
+   "steps": [
+    {
+     "do": "Open the calendar and choose Schedule at the top right",
+     "check": "the events show as a list"
+    },
+    {
+     "do": "Click Today, or go to the day in the small calendar",
+     "check": "the wanted day is at the top"
+    },
+    {
+     "do": "Look at the boxes of My calendars at the left",
+     "check": "the calendars that count are ticked"
+    },
+    {
+     "do": "Read time, name and place of each event",
+     "check": "nothing of the asked days is left out"
+    },
+    {
+     "do": "Say also when there is a gap or two events overlap",
+     "check": "the user has the whole answer"
+    }
+   ],
+   "usual_mistake": "Forgetting all-day events, which stand above the hours in Day and Week.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Move an appointment",
+   "needs": "which one and the new time",
+   "steps": [
+    {
+     "do": "Search for it or go to its day and click it",
+     "check": "its name and time show"
+    },
+    {
+     "do": "If it repeats or has guests, ask the user what shall happen with the others",
+     "check": "the user has answered"
+    },
+    {
+     "do": "Click Edit event",
+     "check": "the form opens"
+    },
+    {
+     "do": "Change day and start",
+     "check": "the end moved along and is right"
+    },
+    {
+     "do": "Click Save",
+     "check": "a repeating event asks which ones; choose what the user said"
+    },
+    {
+     "do": "If it asks about telling guests, choose what the user said",
+     "check": "the form closes"
+    },
+    {
+     "do": "Look at the new day",
+     "check": "the event is there and not on the old one"
+    }
+   ],
+   "usual_mistake": "Choosing All events when only one shall move.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make something repeat",
+   "needs": "what, first day, time, how often, until when",
+   "steps": [
+    {
+     "do": "Make the event with its first day and time",
+     "check": "they show in the form"
+    },
+    {
+     "do": "Open the list Does not repeat",
+     "check": "choices such as weekly show"
+    },
+    {
+     "do": "Choose how often and when it ends",
+     "check": "the line now tells the rule"
+    },
+    {
+     "do": "Read the rule to the user",
+     "check": "it is what was asked"
+    },
+    {
+     "do": "Click Save",
+     "check": "the event shows on the first day"
+    },
+    {
+     "do": "Go some weeks forward",
+     "check": "it is there too"
+    }
+   ],
+   "usual_mistake": "Setting the rule while the first day is wrong: weekly follows that weekday.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put in many events from a list",
+   "needs": "the list with days and times, and the calendar",
+   "steps": [
+    {
+     "do": "Write a .csv file with the headings Subject, Start Date, Start Time, End Date, End Time, Location, one line for each event",
+     "check": "the number of lines is right"
+    },
+    {
+     "do": "Dates as month/day/year and times with AM or PM",
+     "check": "the first and last line are right"
+    },
+    {
+     "do": "Open Settings, Import & export",
+     "check": "Select file from your computer shows"
+    },
+    {
+     "do": "Choose the file",
+     "check": "its name shows"
+    },
+    {
+     "do": "Choose the calendar under it",
+     "check": "it is the wanted one, best a new one so that all can be removed again"
+    },
+    {
+     "do": "Click Import",
+     "check": "a message tells how many were added"
+    },
+    {
+     "do": "Look at the first and the last event",
+     "check": "day and hour are right"
+    }
+   ],
+   "usual_mistake": "Day before month in the dates: many events land on wrong days.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Bring back a deleted event",
+   "needs": "its name and calendar",
+   "steps": [
+    {
+     "do": "Click Settings menu and Trash",
+     "check": "a list of deleted events shows"
+    },
+    {
+     "do": "Choose the calendar at the left",
+     "check": "its deleted events show"
+    },
+    {
+     "do": "Find it by name and date",
+     "check": "it is in the list"
+    },
+    {
+     "do": "Click Restore beside it",
+     "check": "it leaves the list"
+    },
+    {
+     "do": "Go back and look at its day",
+     "check": "the event is there"
+    }
+   ],
+   "usual_mistake": "Clicking Delete forever, which stands beside Restore.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Set reminders for an event",
+   "needs": "which event and how long before",
+   "steps": [
+    {
+     "do": "Click the event and then Edit event",
+     "check": "the form opens"
+    },
+    {
+     "do": "Find the lines beside the bell",
+     "check": "the present reminders show"
+    },
+    {
+     "do": "Change the number and unit, or click Add notification",
+     "check": "the wanted time shows"
+    },
+    {
+     "do": "Choose Notification or Email",
+     "check": "the kind is right"
+    },
+    {
+     "do": "Click Save",
+     "check": "the form closes"
+    }
+   ],
+   "usual_mistake": "Changing the reminder of one event when the user meant all: that is in the calendar's settings.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a separate calendar, for example for sport",
+   "needs": "its name",
+   "steps": [
+    {
+     "do": "Click the plus beside Other calendars and Create new calendar",
+     "check": "a form with Name shows"
+    },
+    {
+     "do": "Write the name",
+     "check": "it shows"
+    },
+    {
+     "do": "Click Create calendar and wait",
+     "check": "a message says it was made"
+    },
+    {
+     "do": "Go back to the calendar",
+     "check": "the name is under My calendars with a tick"
+    },
+    {
+     "do": "Give it a colour with the three dots beside its name",
+     "check": "its box has that colour"
+    },
+    {
+     "do": "Make an event and choose this calendar near the bottom",
+     "check": "the event has its colour"
+    }
+   ],
+   "usual_mistake": "Clicking Create calendar twice because the message comes late: there are two then.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Print a week or month",
+   "needs": "which dates",
+   "steps": [
+    {
+     "do": "Choose Week, Month or Schedule and go to the dates",
+     "check": "they show"
+    },
+    {
+     "do": "Untick calendars that shall not be printed",
+     "check": "only the wanted events show"
+    },
+    {
+     "do": "Click Settings menu and Print",
+     "check": "Print preview shows"
+    },
+    {
+     "do": "Choose orientation and font size",
+     "check": "the picture of the page is right"
+    },
+    {
+     "do": "Ask the user, then click Print",
+     "check": "the browser's own print window opens"
+    }
+   ],
+   "usual_mistake": "Printing from the browser's menu, which prints buttons and cut-off text.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

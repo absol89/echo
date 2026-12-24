@@ -75,7 +75,7 @@ from ..commands import (
 )
 from ..decide import base as q
 from ..decide.base import Answer, Decider, MalformedDecision
-from ..decide.local import BACKS_OUT, LocalDecider, normalize, readings, risky
+from ..decide.local import BACKS_OUT, SAVES, UNSAVED, LocalDecider, normalize, readings, risky
 from ..platforms import resolve_platform
 from ..types import Frame
 from .terminal import ask_line
@@ -1588,11 +1588,11 @@ def editor_text_area(el: dict, app: str | None) -> bool:
     surroundings, read like a chat, a prompt or a terminal."""
     app = (app or "").lower()
     role = str(el.get("role") or "")
-    # Echo: Windows 11 Notepad's page is a UIA Edit named "Text editor", which
-    # the Windows client reports as a field; only that exact name counts.
-    notepad_page = app == "win:notepad" and role == "field" and any(
-        n.strip().lower() == "text editor" for n in element_names(el)
-    )
+    # Echo: Windows 11 Notepad's page comes as a field. The client says that it is a page to write on; its name
+    # ("Text editor") is that only on an English Windows (issue #5: a Japanese one asked at every Return).
+    notepad_page = app in ("win:notepad", "win:wordpad") and role == "field" and (el.get("page") is True or (
+        app == "win:notepad" and any(n.strip().lower() == "text editor" for n in element_names(el))
+    ))
     code_page = app in ("win:code", "win:cursor") and role == "field" and any(
         CODE_EDITOR_AREA.search(n) for n in element_names(el)
     )
@@ -2161,7 +2161,7 @@ class SafetyGate:
             if any(risky(n) for n in names):
                 return f"target is {element_describe(el)}"
             dialog = element_dialog(el)
-            if dialog and risky(dialog) and not BACKS_OUT.match(element_name(el)):
+            if dialog and risky(UNSAVED.sub(" ", dialog) if SAVES.match(element_name(el)) else dialog) and not BACKS_OUT.match(element_name(el)):
                 return f"target is {element_describe(el)} in dialog {quote(dialog[:80])}"
         return ""
 

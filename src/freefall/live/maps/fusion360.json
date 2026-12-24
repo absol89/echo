@@ -1,0 +1,1003 @@
+{
+ "format": 1,
+ "app": "fusion360",
+ "name": "Autodesk Fusion",
+ "seen_version": null,
+ "docs_version": "Autodesk Fusion Help (cloud version, no number), read 2026-12-22",
+ "note": "The process is Fusion360.exe. Fusion is updated all the time, so menu places can move; the search with the key s finds a tool wherever it is. Names are for Fusion in English. The free personal licence has fewer functions.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu File",
+    "tab Solid",
+    "tab Utilities"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "sketch": {
+   "kind": "page",
+   "mark": [
+    "tab Sketch",
+    "button Finish Sketch"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_design": {
+   "kind": "dialog",
+   "mark": [
+    "text What do you want to design?",
+    "button Create New"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "extrude": {
+   "kind": "dialog",
+   "mark": [
+    "text Extrude",
+    "text Extent Type",
+    "text Operation"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "parameters": {
+   "kind": "dialog",
+   "mark": [
+    "window Parameters",
+    "text User Parameters"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "export": {
+   "kind": "dialog",
+   "mark": [
+    "window Export",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "scripts": {
+   "kind": "dialog",
+   "mark": [
+    "window Scripts and Add-Ins",
+    "button Run"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "measure": {
+   "kind": "dialog",
+   "mark": [
+    "text Measure",
+    "text Selection 1"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_as_mesh": {
+   "kind": "dialog",
+   "mark": [
+    "text Save As Mesh",
+    "text Unit Type",
+    "text Format"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "drawing": {
+   "kind": "page",
+   "mark": [
+    "menu Export",
+    "text Sheet"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item New Design"
+   ],
+   "key": "ctrl+n",
+   "to": "new_design",
+   "names": {
+    "en": [
+     "File",
+     "New Design"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Solid",
+    "menu Create",
+    "item Extrude"
+   ],
+   "key": "e",
+   "to": "extrude",
+   "names": {
+    "en": [
+     "Solid",
+     "Create",
+     "Extrude"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Inspect",
+    "item Measure"
+   ],
+   "key": "i",
+   "to": "measure",
+   "names": {
+    "en": [
+     "Inspect",
+     "Measure"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "tab Utilities",
+    "menu Add-Ins",
+    "item Scripts and Add-Ins"
+   ],
+   "key": "shift+s",
+   "to": "scripts",
+   "names": {
+    "en": [
+     "Utilities",
+     "Add-Ins",
+     "Scripts and Add-Ins"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Export"
+   ],
+   "to": "export",
+   "names": {
+    "en": [
+     "File",
+     "Export"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Usual way: sketch on a plane or flat face, finish the sketch, extrude it, then fillets and holes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Every step is stored in the timeline at the bottom; double-click a step to change its numbers instead of building anew.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In direct modelling there is no timeline, and work done there cannot be turned into editable steps later.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The key s opens a search box at the pointer: type the tool's name and click it. Click in the empty canvas first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Browser on the left lists components, bodies, sketches and origin; the eye beside each shows or hides it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The planes to sketch on are in the folder Origin of the Browser; they can be hidden, the eye shows them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Workspace menu at the left of the toolbar changes the whole toolbar: Design, Manufacture, Drawing and others.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a tool is missing, look at the workspace and at the tabs Solid, Surface, Mesh, Sheet Metal and Utilities.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sketch keys: l line, r rectangle, c circle, d dimension, t trim, o offset, p project, x construction line.",
+   "screen": "sketch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Solid keys: e extrude, q press pull, f fillet, h hole, m move, j joint, i measure, v show or hide.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A dimension (d) sets the size: click the line, click where the number goes, type the value, enter.",
+   "screen": "sketch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Values can carry a unit: 25 mm, 1 in, 5 cm. Without a unit the design's own unit is used.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Blue sketch lines can still move, black ones are fully fixed; a red lock in the Browser means the sketch is complete.",
+   "screen": "sketch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fix a sketch to the origin with a dimension or constraint; otherwise it can shift although all sizes are set.",
+   "screen": "sketch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A closed outline is shaded blue. No shading means a gap or crossing, and a normal extrude finds no profile.",
+   "screen": "sketch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Thin Extrude makes a wall from an open line; the normal type needs a closed profile.",
+   "screen": "extrude",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Finish Sketch in the toolbar ends the sketch; solid tools and their tabs come back then.",
+   "screen": "sketch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Look At in the Sketch Palette turns the view straight onto the sketch.",
+   "screen": "sketch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text on a part: in a sketch Create > Text, then extrude it; choose the sketch in the Browser to take all letters.",
+   "screen": "sketch",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export DXF is in the right-click menu of a sketch in the Browser: good for laser cutting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For the outline of a finished part: start a sketch on its face, the edges are projected, then export that sketch as DXF.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Extrude > Operation decides the result: Join adds, Cut removes, Intersect keeps the overlap, New Body stays separate.",
+   "screen": "extrude",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Cut works only on bodies that are visible: hide a body to protect it, show it if nothing is cut.",
+   "screen": "extrude",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Extent All goes through everything and stays right when the thickness changes later; Distance does not.",
+   "screen": "extrude",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With one visible profile, Extrude takes it by itself; with several, click the wanted ones.",
+   "screen": "extrude",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Symmetric with Half Length gives the number on each side, with Whole Length in total.",
+   "screen": "extrude",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Many equal holes: put sketch points first, then Hole > From Sketch and choose the points.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Hole tool makes counterbores, countersinks and tapped holes; a plain cut circle has no thread data.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shell hollows a body: click the faces that should be open; choose the body in the Browser for a closed hollow.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Make fillets before Shell; a fillet after it can lose the edge. In the timeline the fillet can be dragged before the shell.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A step cannot be moved in the timeline before the step it was built on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Combine joins or cuts whole bodies: Target Body stays, Tool Bodies change it and vanish unless Keep Tools is on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Circular Pattern can repeat timeline steps: Object Type Features, then the axis, then the quantity.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Free Move is not stored as a step; use Translate or Point to Point when the move should stay changeable.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Suppress in the right-click menu of a step switches it and all that depends on it off without deleting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A yellow or red step in the timeline has a problem: right-click it for the message; often a face it used is gone.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+b computes everything again; do it after changes to early steps, before saving.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the timeline marker is not at the right end, later steps are not shown and new steps are put in the middle.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Modify > Change Parameters lists all sizes. Named user parameters make a whole model change with one number.",
+   "screen": "parameters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new parameter can be made in any number field: Width=50, and later Length=Width*2.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In formulas use a semicolon between arguments, not a comma, and the names with the same capitals.",
+   "screen": "parameters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "User parameters can be exported and imported as CSV in the Parameters window; export first to get the right columns.",
+   "screen": "parameters",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Only components can have joints; bodies inside one component never move against each other.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Activate the component (round button beside its name) before you sketch, or the new parts land in another component.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While a component is active the others look pale and the timeline shows only its steps; activate the top one to go back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Joint moves the component clicked first to the second; choose the moving part first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new design asks for the type: Part (one component), Assembly (parts from other designs) or Hybrid (both).",
+   "screen": "new_design",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Designs are saved in the cloud, not as files on the PC; each save is a new version in the Data Panel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file on the PC needs File > Export: f3d (Fusion), step, iges, sat, dxf, dwg, stl, 3mf, obj, skp, usdz.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f3d keeps the timeline, STEP only the exact shape, STL only triangles. For later changes export f3d as well.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For 3D printing: right-click the body or component in the Browser > Save As Mesh, 3MF or STL, unit millimetre.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "STL has no unit inside: export in millimetres, because slicers read the numbers as millimetres.",
+   "screen": "save_as_mesh",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the 3D Print window a higher Refinement gives smoother round faces and a larger file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert Mesh asks for the unit of the STL; a wrong unit makes it 10 or 25.4 times too large or small.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An inserted STL is a mesh body: solid tools do not work on it until it is converted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Without internet Fusion works up to two weeks, but only with designs opened or cached before; a red dot marks it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After a crash: File > Recover Documents, open the entry, then save.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With a personal licence only 10 designs can be editable at once; set others to read-only in the Data Panel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A drawing does not follow the design by itself: save the design, then click the out-of-date mark in the drawing.",
+   "screen": "drawing",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the view is lost: ctrl+alt+r resets the layout, ctrl+alt+b shows the Browser, ctrl+alt+p the Data Panel.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Python scripts do repeated jobs best: shift+s, tab Scripts, plus sign to add a script from the PC, then Run.",
+   "screen": "scripts",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scripts live in %appdata%\\Autodesk\\Autodesk Fusion\\API\\Scripts\\Name\\Name.py with Name.manifest beside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A script needs def run(context): and starts with adsk.core.Application.get().activeProduct as the design.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Script lengths are always centimetres and angles radians, whatever the screen shows: 10 mm is 1.0.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Script export: em=design.exportManager; em.execute(em.createSTEPExportOptions(path)). Also createSTLExportOptions.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Script size change: design.userParameters.itemByName('Width').expression='80 mm'; good for many sizes in a loop.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New parameter by script: userParameters.add('W', adsk.core.ValueInput.createByString('80 mm'), 'mm', '').",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "start_tool": {
+   "args": [
+    "tool"
+   ],
+   "needs": {
+    "app": "fusion360"
+   },
+   "lines": [
+    "press escape",
+    "press s",
+    "wait 1",
+    "type \"{tool}\"",
+    "wait 1",
+    "click @\"{tool}\""
+   ],
+   "after": {
+    "app": "fusion360"
+   },
+   "changes": "none",
+   "note": "The check only sees the program: look for the window of the tool. Tool name in English as in the menus, for example Shell. Finds tools in every tab of the current workspace.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_new_design": {
+   "args": [],
+   "needs": {
+    "app": "fusion360"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait for \"What do you want to design?\" 10"
+   ],
+   "after": {
+    "screen": "new_design"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_measure": {
+   "args": [],
+   "needs": {
+    "app": "fusion360"
+   },
+   "lines": [
+    "press escape",
+    "press i",
+    "wait for \"Measure\" 5"
+   ],
+   "after": {
+    "screen": "measure"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_extrude": {
+   "args": [],
+   "needs": {
+    "app": "fusion360"
+   },
+   "lines": [
+    "press escape",
+    "press e",
+    "wait for \"Extent Type\" 5"
+   ],
+   "after": {
+    "screen": "extrude"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_scripts": {
+   "args": [],
+   "needs": {
+    "app": "fusion360"
+   },
+   "lines": [
+    "press escape",
+    "press shift+s",
+    "wait for \"Scripts and Add-Ins\" 10"
+   ],
+   "after": {
+    "screen": "scripts"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_parameters": {
+   "args": [],
+   "needs": {
+    "app": "fusion360"
+   },
+   "lines": [
+    "press escape",
+    "press s",
+    "wait 1",
+    "type \"Change Parameters\"",
+    "wait 1",
+    "click @\"Change Parameters\"",
+    "wait for \"User Parameters\" 10"
+   ],
+   "after": {
+    "screen": "parameters"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_export": {
+   "args": [],
+   "needs": {
+    "app": "fusion360"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Export\"",
+    "wait for \"Type\" 10"
+   ],
+   "after": {
+    "screen": "export"
+   },
+   "changes": "none",
+   "note": "Then set name, type and a new place; Export writes the file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "reset_layout": {
+   "args": [],
+   "needs": {
+    "app": "fusion360"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+alt+r"
+   ],
+   "after": {
+    "app": "fusion360"
+   },
+   "changes": "app-setting",
+   "note": "Puts all panels back to their places. The check only sees that Fusion is in front.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a plate with four holes",
+   "needs": "the sizes",
+   "steps": [
+    {
+     "do": "New design, type Part",
+     "check": "an empty canvas and a Browser"
+    },
+    {
+     "do": "Create Sketch, choose the plane XY",
+     "check": "the toolbar has a tab Sketch"
+    },
+    {
+     "do": "r, draw a rectangle around the origin; set length and width with d",
+     "check": "the lines turn black when position and size are fixed"
+    },
+    {
+     "do": "Draw four points for the holes with dimensions to the edges",
+     "check": "all points are black"
+    },
+    {
+     "do": "Finish Sketch",
+     "check": "tab Solid is back"
+    },
+    {
+     "do": "e, choose the rectangle, thickness, Operation New Body",
+     "check": "a plate and a body in the Browser"
+    },
+    {
+     "do": "h, From Sketch, choose the four points, diameter, Extents All",
+     "check": "four holes"
+    },
+    {
+     "do": "Check one hole with i",
+     "check": "the diameter is right"
+    },
+    {
+     "do": "Save with a name",
+     "check": "the name is in the tab"
+    }
+   ],
+   "usual_mistake": "Leaving the sketch blue: a later change moves the holes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a box with a wall thickness",
+   "needs": "outer size, wall",
+   "steps": [
+    {
+     "do": "Extrude a rectangle to the outer size",
+     "check": "a solid block"
+    },
+    {
+     "do": "f, choose the upright edges, enter the radius",
+     "check": "round edges"
+    },
+    {
+     "do": "Modify > Shell, click the top face",
+     "check": "the top is open"
+    },
+    {
+     "do": "Direction Inside, enter the wall thickness",
+     "check": "the preview shows thin walls"
+    },
+    {
+     "do": "i, measure the wall",
+     "check": "the thickness is right"
+    }
+   ],
+   "usual_mistake": "Rounding after Shell with a radius larger than the wall.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Change a size in a finished part",
+   "needs": "the part",
+   "steps": [
+    {
+     "do": "Find the step in the timeline: click the face, the step is highlighted; or read the names",
+     "check": "the right step"
+    },
+    {
+     "do": "Double-click it",
+     "check": "its window or its sketch opens"
+    },
+    {
+     "do": "Enter the new value, OK or Finish Sketch",
+     "check": "the part changes"
+    },
+    {
+     "do": "Look along the timeline",
+     "check": "no yellow or red steps"
+    },
+    {
+     "do": "Red step: open it and choose the missing face or edge again",
+     "check": "it is normal again"
+    },
+    {
+     "do": "Save",
+     "check": "a new version"
+    }
+   ],
+   "usual_mistake": "Adding new steps on top to hide the old size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Build a part that is steered by a few numbers",
+   "needs": "the main sizes",
+   "steps": [
+    {
+     "do": "Modify > Change Parameters, add user parameters such as Width, Height, Wall",
+     "check": "they are in the list"
+    },
+    {
+     "do": "Use the names in sketch dimensions and in the tool windows",
+     "check": "the part has the right size"
+    },
+    {
+     "do": "Change one value in the list and press Apply",
+     "check": "the part follows"
+    },
+    {
+     "do": "Try the smallest and the largest value",
+     "check": "no red steps"
+    },
+    {
+     "do": "Save",
+     "check": "a new version"
+    }
+   ],
+   "usual_mistake": "Typing plain numbers in some places: those do not follow.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export a part for 3D printing",
+   "needs": "a finished body",
+   "steps": [
+    {
+     "do": "Right-click the body in the Browser > Save As Mesh",
+     "check": "the window Save As Mesh"
+    },
+    {
+     "do": "Format 3MF or STL (Binary), Unit Type Millimeter, One File",
+     "check": "the settings are shown"
+    },
+    {
+     "do": "OK, choose a new file name",
+     "check": "the save window closes"
+    },
+    {
+     "do": "Look for the file",
+     "check": "it exists and is not empty"
+    },
+    {
+     "do": "Open it in the slicer",
+     "check": "the size in millimetres matches"
+    }
+   ],
+   "usual_mistake": "Choosing centimetre or inch: the part comes out in the wrong size.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give a part to someone with another CAD program",
+   "needs": "a saved design",
+   "steps": [
+    {
+     "do": "File > Export",
+     "check": "the window Export"
+    },
+    {
+     "do": "Type STEP, enter a new name and a folder",
+     "check": "both are shown"
+    },
+    {
+     "do": "Export",
+     "check": "the window closes"
+    },
+    {
+     "do": "Look for the .step file",
+     "check": "it exists"
+    }
+   ],
+   "usual_mistake": "Sending STL: the other program gets triangles without exact faces.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a dimensioned drawing as PDF",
+   "needs": "a saved design",
+   "steps": [
+    {
+     "do": "Workspace menu > Drawing > From Design",
+     "check": "the window Create Drawing"
+    },
+    {
+     "do": "Manual, standard ISO, unit mm, sheet size, OK",
+     "check": "an empty sheet with a view at the pointer"
+    },
+    {
+     "do": "Place the base view, set scale and direction",
+     "check": "a view on the sheet"
+    },
+    {
+     "do": "Add projected views and dimensions",
+     "check": "the main sizes can be read"
+    },
+    {
+     "do": "Save the drawing",
+     "check": "the name is in the tab"
+    },
+    {
+     "do": "Export > Export PDF, a new file name",
+     "check": "the PDF exists"
+    }
+   ],
+   "usual_mistake": "Forgetting to update the drawing after the design changed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Join two parts with a hinge",
+   "needs": "two components in one design",
+   "steps": [
+    {
+     "do": "Check in the Browser that both are components, not bodies",
+     "check": "each has a component icon"
+    },
+    {
+     "do": "Fix the part that stays with the tool Pin or Ground To Parent",
+     "check": "it does not move when dragged"
+    },
+    {
+     "do": "j, click the hinge edge on the moving part first, then on the fixed one",
+     "check": "the moving part jumps there"
+    },
+    {
+     "do": "Motion type Revolute, choose the axis",
+     "check": "the preview turns"
+    },
+    {
+     "do": "OK, then drag the part",
+     "check": "it turns only round the hinge"
+    }
+   ],
+   "usual_mistake": "Trying a joint between bodies: not possible.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export one part in many sizes",
+   "needs": "user parameters, a list of sizes",
+   "steps": [
+    {
+     "do": "Check that the design changes well for the smallest and largest size",
+     "check": "no red steps"
+    },
+    {
+     "do": "shift+s, Create, Script, Python, give a name",
+     "check": "it is in the list"
+    },
+    {
+     "do": "Write the code into that folder with file.write: for each size set the expressions and export a STEP or STL file",
+     "check": "the .py file has the code"
+    },
+    {
+     "do": "Run for one size only",
+     "check": "one new file, right size"
+    },
+    {
+     "do": "Run for all",
+     "check": "as many files as sizes"
+    },
+    {
+     "do": "Close without saving or set the old values again",
+     "check": "the design is as before"
+    }
+   ],
+   "usual_mistake": "Writing the same file name in each round: only the last one is left.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

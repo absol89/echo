@@ -1,0 +1,878 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "capcut",
+ "name": "CapCut desktop",
+ "seen_version": null,
+ "docs_version": "CapCut Desktop 9.9.0 (maker's tutorial of December 2026; tested by the maker on macOS)",
+ "note": "CapCut has no real manual. Everything rests on short help pages and resource (marketing) pages of the maker; source_strength says medium for the tutorial and help pages of the maker, weak for marketing pages alone. The main tutorial was tested on macOS. CapCut changes its layout often. Keys are those of the set called Shortcut 1; the Shortcut button at the top right shows and changes them. Some tools send material to CapCut's servers or cost money: always ask first.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button Export",
+    "item Captions",
+    "item Transitions",
+    "item Stickers"
+   ],
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  "export": {
+   "kind": "dialog",
+   "mark": [
+    "window Export",
+    "text Resolution",
+    "text Codec",
+    "button Export"
+   ],
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  "captions": {
+   "kind": "page",
+   "mark": [
+    "item Auto captions",
+    "item Add captions",
+    "button Generate"
+   ],
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  "home": {
+   "kind": "page",
+   "mark": [
+    "button Create project",
+    "text Projects"
+   ],
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button Export"
+   ],
+   "key": "ctrl+e",
+   "to": "export",
+   "names": {
+    "en": [
+     "Export"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "from": "main",
+   "how": [
+    "item Captions"
+   ],
+   "to": "captions",
+   "names": {
+    "en": [
+     "Captions"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "from": "home",
+   "how": [
+    "button Create project"
+   ],
+   "to": "main",
+   "names": {
+    "en": [
+     "Create project"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs",
+   "source_strength": "medium"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Media goes into the media list first; it is in the video only after it was dragged or added to the timeline.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "Layout: tools for media, audio, text, captions and effects at the top left, the player in the middle, settings at the right, timeline below.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "The settings panel at the right belongs to the selected clip; with nothing selected it shows the project settings instead.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "If a setting such as speed or volume cannot be found, the clip is not selected: click it on the timeline first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "If shortcuts do nothing, a text or caption box is active: press escape, click the clip, try again.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The Shortcut button at the top right lists all keys and can change them; another set than Shortcut 1 has other keys.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "Panels and names move between versions: search the function in the panels before saying it does not exist.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "ctrl+b splits the selected clip at the playhead; ctrl+shift+b splits all unlocked tracks there.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "b turns on split mode, where every click cuts; a goes back to normal selection. Prefer ctrl+b.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "q removes the part left of the playhead, w the part right of it, for the selected clip.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "delete removes the clip; ctrl+shift+d removes it and closes the gap.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+z undoes and ctrl+shift+z redoes.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "ctrl+r opens the speed panel for the selected clip; r alone rotates it by 90 degrees and ctrl+shift+c crops it.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "ctrl+n makes a new project, ctrl+o opens one and ctrl+s saves.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "The main track closes gaps by itself while its magnet is on, which it is by default; p turns it off or on.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "With the main track magnet on a clip cannot stand alone later in time on the main track; use an upper track or turn it off.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "n turns automatic snapping on or off; it helps to put clips edge to edge.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Lock a track to protect it: split all and gap closing leave locked tracks alone.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "Tracks above the main track cover it: overlays, pictures and text go above, sound below.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "home and end go to the start and end; left and right move one frame, with shift five frames.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "ctrl+plus and ctrl+minus zoom the timeline; shift+z fits the whole video in view.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+left and alt+right nudge the selected clip; ctrl+up and ctrl+down move it to another track.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "m mutes the selected clip; ctrl+shift+s takes its sound out as a clip of its own.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Text: ctrl+t adds a text clip; the words are edited in the panel at the right while the text clip is selected.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "If text does not show, select it and check position, opacity, font size and entry animation, and that no layer lies above it.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "Set the shape (16:9, 9:16, 1:1) at the ratio button of the player before placing text and pictures.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "Auto captions: Captions > Auto captions, choose the spoken language, Generate. It needs internet and clear speech.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/help/auto-captions",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "In older versions auto captions are under Text, not in a Captions tab of their own.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "Auto captions send the sound to CapCut's servers and may be a paid function: ask the user before starting.",
+   "screen": "captions",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "A finished .srt or .txt can be brought in with Captions > Add captions.",
+   "screen": "captions",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Captions can also be saved alone: in Export tick caption export as SRT or TXT and untick video.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Keyframe: press the diamond beside Position, Scale, Rotate, Opacity or Volume; later changes at another time add the next one.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "alt+k opens the keyframe panel, shift+alt+k adds a keyframe, alt+j and alt+l jump between keyframes.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Export with ctrl+e: choose name, folder, resolution, bit rate, codec, format (MP4 or MOV) and frame rate.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "H.264 in an MP4 is the choice the maker gives for YouTube, TikTok and Instagram.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "If 4K is dimmed in Export, the project resolution is lower: raise it in the project settings first.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Only sound: untick video in Export and choose audio as MP3, WAV, AAC or FLAC.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "i marks the start and o the end of a range: Export then writes only the marked part, so clear the marks for the whole video.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "A Pro notice at export names the paid item on the timeline: tell the user, who can replace it or decide to pay. Never buy.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "Free export has no watermark when everything on the timeline is free; a watermark can come from a template's ending clip.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/help/remove-watermark-when-exporting-video",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Blurry result: export at the resolution of the source or higher, with a recommended or higher bit rate.",
+   "screen": "export",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/help/fix-blurry-video",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Media stays where it was on the disk: when a file is moved or deleted CapCut shows Media Not Found, so keep files in place.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "Projects are drafts kept on this PC. Never uninstall CapCut to repair it: drafts can be lost.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "CapCut cannot open Premiere Pro projects or other editors' project files: bring in an exported video instead.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/help/how-to-export-pro-project",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Template search is on the web and phone versions; the desktop version has only a limited set.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/help/problem-of-search-template",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "A message such as This will use credits is a payment: stop and ask the user.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "If heavy 4K files stutter, turn on Proxy in the project settings.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Remove background: select the clip, Video > Remove BG; Auto removal for people, Chroma key for a green screen.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Auto reframe (Video > Basic) keeps the subject in a 9:16 picture; it clears cut-outs, so work on a copy of the project.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "Audio > Basic has Reduce noise and Enhance voice; Enhance voice and some other clean-up tools need Pro, so a Pro notice can come.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "A horizontal clip in a 9:16 project leaves empty bars: scale it up to fill, or put a blurred or coloured canvas behind it.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "weak"
+  },
+  {
+   "text": "If a clip shows no picture, check that it is enabled, its opacity is not zero and the playhead is over it; else convert it to MP4.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "text": "ctrl+d duplicates the selected clip.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "To correct or restyle all auto captions at once, keep Apply to all captions ticked.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://www.capcut.com/resource/capcut-desktop-tutorial"
+  }
+ ],
+ "programs": {
+  "import_media": {
+   "does": "Brings one file into the media list. path is the full path, name the file name",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "capcut"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+i",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"{name}\" 20"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  "open_export": {
+   "does": "Opens the Export window without exporting",
+   "args": [],
+   "needs": {
+    "app": "capcut"
+   },
+   "lines": [
+    "press escape",
+    "press ctrl+e",
+    "wait for \"Resolution\" 10"
+   ],
+   "after": {
+    "screen": "export"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  "open_captions": {
+   "does": "Shows the caption tools without starting one",
+   "args": [],
+   "needs": {
+    "app": "capcut"
+   },
+   "lines": [
+    "press escape",
+    "click @\"Captions\"",
+    "wait for \"Auto captions\" 5"
+   ],
+   "after": {
+    "see": "Auto captions"
+   },
+   "changes": "none",
+   "note": "Older versions have Auto captions under Text.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  "new_project": {
+   "does": "Starts a new empty project from the home screen",
+   "args": [],
+   "needs": {
+    "app": "capcut"
+   },
+   "lines": [
+    "click @\"Create project\"",
+    "wait for \"Export\" 20"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  "fit_timeline": {
+   "does": "Shows the whole video on the timeline with the playhead at the start",
+   "args": [],
+   "needs": {
+    "app": "capcut"
+   },
+   "lines": [
+    "press escape",
+    "press home",
+    "press shift+z"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a short video from several clips",
+   "needs": "The files, their order and the shape (16:9 or 9:16)",
+   "steps": [
+    {
+     "do": "Create a new project",
+     "check": "The editor with an empty timeline shows"
+    },
+    {
+     "do": "Choose the ratio at the player",
+     "check": "The player has the right shape"
+    },
+    {
+     "do": "Import the files with ctrl+i",
+     "check": "They show in the media list"
+    },
+    {
+     "do": "Add them to the timeline in order",
+     "check": "The clips stand one after the other on the main track"
+    },
+    {
+     "do": "For each clip remove the start with q and the end with w at the right place",
+     "check": "Only the good parts are left and no gap shows"
+    },
+    {
+     "do": "Play it once from the start",
+     "check": "Order and cuts are right"
+    },
+    {
+     "do": "Export with ctrl+e under a new name",
+     "check": "The window says it is finished and the file is in the folder"
+    }
+   ],
+   "usual_mistake": "Pressing q or w with another clip selected.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "goal": "Add captions from speech",
+   "needs": "A video with clear speech, internet, and the user's yes to sending the sound to CapCut",
+   "steps": [
+    {
+     "do": "Open Captions and Auto captions",
+     "check": "A language choice and Generate show"
+    },
+    {
+     "do": "Choose the spoken language and press Generate",
+     "check": "A waiting message shows"
+    },
+    {
+     "do": "Stop and ask if a payment, trial or credits message comes",
+     "check": "Nothing was bought"
+    },
+    {
+     "do": "Wait for the captions",
+     "check": "Caption clips are on a track of the timeline"
+    },
+    {
+     "do": "Read them and correct mistakes in the caption list",
+     "check": "The words are right"
+    },
+    {
+     "do": "Choose a style and a place that covers no faces",
+     "check": "The player shows it well"
+    },
+    {
+     "do": "Export",
+     "check": "The captions are in the picture"
+    }
+   ],
+   "usual_mistake": "Editing one caption's style and thinking that all have changed: look at more than one.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "goal": "Export only a part of the video",
+   "needs": "Start and end time",
+   "steps": [
+    {
+     "do": "Put the playhead at the start and press i",
+     "check": "A mark shows on the ruler"
+    },
+    {
+     "do": "Put the playhead at the end and press o",
+     "check": "The range is marked"
+    },
+    {
+     "do": "Open Export with ctrl+e",
+     "check": "The length shown is that of the part"
+    },
+    {
+     "do": "Give a new name and export",
+     "check": "The new file has only that part"
+    },
+    {
+     "do": "Clear the marks afterwards",
+     "check": "The ruler has no range"
+    }
+   ],
+   "usual_mistake": "Leaving the marks on, so that the next export is short as well.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "goal": "Turn a horizontal video into a vertical one",
+   "needs": "A finished project",
+   "steps": [
+    {
+     "do": "Make a copy of the project on the home screen and open the copy",
+     "check": "The copy's name is at the top"
+    },
+    {
+     "do": "Set the ratio to 9:16 at the player",
+     "check": "The player is tall"
+    },
+    {
+     "do": "Select each clip and use Video > Basic > Auto reframe with 9:16, or scale it up by hand",
+     "check": "No empty bars are left"
+    },
+    {
+     "do": "Move the picture where the subject is cut off",
+     "check": "The subject is in view"
+    },
+    {
+     "do": "Put texts back inside the picture",
+     "check": "All words can be read"
+    },
+    {
+     "do": "Export under a new name",
+     "check": "The file is vertical"
+    }
+   ],
+   "usual_mistake": "Doing it in the original, where cut-outs and places are then lost.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "goal": "Zoom in slowly on a clip",
+   "needs": "The clip and the times",
+   "steps": [
+    {
+     "do": "Select the clip and put the playhead at the start of the zoom",
+     "check": "The settings at the right are for this clip"
+    },
+    {
+     "do": "Press the diamond beside Scale",
+     "check": "The diamond is filled"
+    },
+    {
+     "do": "Move the playhead to the end of the zoom",
+     "check": "The time has changed"
+    },
+    {
+     "do": "Set a larger Scale",
+     "check": "A second keyframe appears by itself"
+    },
+    {
+     "do": "Play it",
+     "check": "The picture grows evenly"
+    }
+   ],
+   "usual_mistake": "Changing Scale without a keyframe first, which makes the whole clip bigger.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "goal": "Put music under a video",
+   "needs": "A music file the user may use",
+   "steps": [
+    {
+     "do": "Import the file and add it to the timeline",
+     "check": "It is on an audio track below"
+    },
+    {
+     "do": "Cut the end at the end of the video",
+     "check": "Both end together"
+    },
+    {
+     "do": "Select the music and lower Volume under Audio > Basic",
+     "check": "The number has changed"
+    },
+    {
+     "do": "Set a fade at the end if it is offered",
+     "check": "The sound does not stop suddenly"
+    },
+    {
+     "do": "Play a part with speech",
+     "check": "The words can be understood"
+    }
+   ],
+   "usual_mistake": "Selecting the video, so that the voice gets quieter instead of the music.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "goal": "Replace a green background",
+   "needs": "A green screen clip and a background",
+   "steps": [
+    {
+     "do": "Put the background on the main track and the green clip on the track above",
+     "check": "The green clip covers the background"
+    },
+    {
+     "do": "Select the green clip and open Video > Remove BG",
+     "check": "Auto removal and Chroma key show"
+    },
+    {
+     "do": "Choose Chroma key and pick the green",
+     "check": "The background shows through"
+    },
+    {
+     "do": "Change the strength in small steps",
+     "check": "No green edge and no holes in the person"
+    },
+    {
+     "do": "Play it",
+     "check": "It stays clean when the person moves"
+    }
+   ],
+   "usual_mistake": "Selecting the background clip instead of the green one.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  },
+  {
+   "goal": "Find missing media again",
+   "needs": "The folder where the files were and where they are now",
+   "steps": [
+    {
+     "do": "Look for clips that say Media Not Found",
+     "check": "You know which files are missing"
+    },
+    {
+     "do": "Find the file on the PC by name",
+     "check": "The full path is known"
+    },
+    {
+     "do": "If it was only moved, copy it back to its old folder with its old name",
+     "check": "The file is in the old place"
+    },
+    {
+     "do": "Open the project again",
+     "check": "The picture is back"
+    },
+    {
+     "do": "Repeat for the other missing files",
+     "check": "No clip shows the message"
+    },
+    {
+     "do": "Tell the user to keep the files in that place",
+     "check": "The user knows"
+    }
+   ],
+   "usual_mistake": "Deleting the clip and starting again, which loses its cuts and effects.",
+   "status": "unverified",
+   "from": "docs",
+   "source_strength": "medium"
+  }
+ ]
+}

@@ -1,0 +1,940 @@
+{
+ "format": 1,
+ "app": "google slides",
+ "site": [
+  "docs.google.com/presentation",
+  "slides.google.com"
+ ],
+ "sends_with_enter": false,
+ "name": "Google Slides (in the browser)",
+ "docs_version": "Google Slides on the web, help pages and Google Workspace Updates read 2026-12-22, newest change of 2026-12-04 (the site has no version number)",
+ "note": "Runs in a browser tab. Shortcuts are for Windows. Other people may see each change at once; sharing, mailing and publishing are left to the user. A finished .pptx made by a script and opened in Drive is often faster than building many slides by hand.",
+ "seen_version": null,
+ "screens": {
+  "editor": {
+   "kind": "main",
+   "mark": [
+    "item Slide",
+    "item Arrange",
+    "item Insert",
+    "button Slideshow"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "themes": {
+   "kind": "page",
+   "mark": [
+    "text Themes",
+    "button Import theme"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "background": {
+   "kind": "dialog",
+   "mark": [
+    "button Add to theme",
+    "button Done",
+    "text Image"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "motion": {
+   "kind": "page",
+   "mark": [
+    "text Slide Transition",
+    "text Object Animations"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "versions": {
+   "kind": "page",
+   "mark": [
+    "button Restore this version",
+    "text Version history"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "replace": {
+   "kind": "dialog",
+   "mark": [
+    "field Replace with",
+    "button Replace all"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "editor",
+   "how": [
+    "item Slide",
+    "item Change theme"
+   ],
+   "to": "themes",
+   "names": {
+    "en": [
+     "Slide",
+     "Change theme"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "editor",
+   "how": [
+    "item Slide",
+    "item Change background"
+   ],
+   "to": "background",
+   "names": {
+    "en": [
+     "Slide",
+     "Change background"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "editor",
+   "how": [
+    "item Slide",
+    "item Transition"
+   ],
+   "to": "motion",
+   "names": {
+    "en": [
+     "Slide",
+     "Transition"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "editor",
+   "key": "ctrl+alt+shift+b",
+   "to": "motion",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "editor",
+   "key": "ctrl+alt+shift+h",
+   "to": "versions",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "editor",
+   "key": "ctrl+h",
+   "to": "replace",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Every change is saved in Drive by itself; there is no save button.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The name at the top left is Untitled presentation until it is clicked, a new one written and enter pressed.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A .pptx opened with Open with Google Slides stays a PowerPoint file, and changes go into the original: make a copy first.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A PowerPoint or PDF file is made with File, Download; it goes to the Downloads folder.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File, Make a copy gives an own copy to try things in.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+shift+h shows older states; Restore this version brings one back.",
+   "screen": "versions",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+/ opens the Tool finder: write the name of a command there instead of searching the menus.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Chrome alt and a letter open the menus: f File, e Edit, v View, i Insert, o Format, t Tools; other browsers need alt+shift.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The same key does different things in the list of slides and on the slide: click the place that is meant first.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the list of slides ctrl+up and ctrl+down move the slide; on the slide they move an object behind or before others.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "delete in the list of slides removes the whole slide; on the slide it removes the marked object.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+m adds a slide after the open one with the same layout; ctrl+d copies the slide or object that is marked.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+shift+f goes to the list of slides, c instead of f to the slide itself and s to the speaker notes.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "tab marks the next object on the slide, the way to reach small or hidden ones; enter starts writing in it.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape leaves the text of a box and marks the box; a second escape marks nothing.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While the cursor is in a text, delete and the arrow keys act on letters, not on the box.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+c copies the look of a text or shape and ctrl+alt+v gives it to another.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+g makes a group of the marked objects and ctrl+alt+shift+g takes it apart.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+8 makes bullets, ctrl+shift+7 numbers, ctrl+] moves a line in and ctrl+[ out.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+> and ctrl+shift+< make text larger and smaller.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Arrow keys move a marked object one pixel, with shift further.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Replace all changes every slide at once; ctrl+z takes it back.",
+   "screen": "replace",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The arrow beside New slide offers other layouts, such as a title or two columns.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text written in a text box of its own does not follow the theme like the text in the layout's boxes; use those first.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Several slides are marked with shift and clicks in the list at the left, then moved, copied or deleted together.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Skip slide, by right click, leaves a slide out when presenting but does not delete it.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slide numbers are under Insert; Skip title slides leaves the first one without, Apply to selected numbers only some.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The grid view at the bottom left shows all slides small, best for sorting.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slide, Change theme changes colours, fonts and layouts of all slides, not of one.",
+   "screen": "themes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Change background, Done is for the open slide only and Add to theme for all slides.",
+   "screen": "background",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pictures must be .gif, .jpg or .png under 50 MB.",
+   "screen": "background",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Import theme takes the look of another presentation or a PowerPoint file.",
+   "screen": "themes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slide, Edit theme changes colours and layouts for the whole presentation: a logo put there stands on every slide.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layout changes how the boxes of the open slide are arranged; the text stays.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Templates at the top left offers whole sets of slides; only with English (US) as the language.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert, Image has Upload from computer, Stock & web, Drive & Photos, Camera and By URL.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A picture dragged to the edge of the slide becomes its background; drop it in the middle to put it on the slide.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A chart comes from Google Sheets: Insert, Chart, From Sheets; linked, it can be brought up to date after the numbers change.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Arrange has Order for behind and in front, Align for edges, and Distribute, which needs three or more objects.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Align with only one object marked places it on the slide; with several it lines them up with each other.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A transition is how a slide comes in; an animation is how one object comes in. Both are in the same panel at the right.",
+   "screen": "motion",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new animation starts On click: After previous or With previous make it run by itself.",
+   "screen": "motion",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "By paragraph lets a list appear line by line.",
+   "screen": "motion",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Play in the panel shows the slide's movements; end it before going on with the work.",
+   "screen": "motion",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Slideshow or ctrl+F5 presents from the open slide, not from the first: go to the first slide before.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Presenter view, in the arrow beside Slideshow, opens a second window with notes and time; show the other one to the audience.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While presenting: arrow keys go on and back, a number and enter goes to that slide, home to the first, escape ends.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While presenting: s opens the notes, l is a pointer, b makes the screen black and w white, a opens questions from the audience.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Auto advance is chosen in the bar at the bottom while presenting and must be set again each time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Subtitles of what is said: ctrl+shift+c while presenting; the microphone must be allowed in the browser.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rec records the presentation with voice, up to 30 minutes, only in Chrome or Edge and with some work or school accounts.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Since October 2026 Gemini in the side panel can change many slides at once in some paid plans; undo or versions take it back.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "new_presentation": {
+   "does": "Makes a new empty presentation",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://slides.google.com/create\"",
+    "wait for \"Slideshow\" 30",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "editor",
+    "window": "Untitled presentation"
+   },
+   "changes": "file",
+   "note": "It is in Google Drive at once. If a sign-in page shows, only the user signs in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_slide": {
+   "does": "Adds a slide after the open one",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+m",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "editor"
+   },
+   "changes": "document",
+   "note": "Weak check: count the slides at the left.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_themes": {
+   "does": "Shows the themes at the right",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Slide\"",
+    "wait 1",
+    "click @\"Change theme\"",
+    "wait for \"Import theme\" 8"
+   ],
+   "after": {
+    "see": "Import theme"
+   },
+   "changes": "none",
+   "note": "The menu Slide, not a slide of the list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_background": {
+   "does": "Opens the window for the background",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Slide\"",
+    "wait 1",
+    "click @\"Change background\"",
+    "wait for \"Add to theme\" 8"
+   ],
+   "after": {
+    "screen": "background"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_transitions": {
+   "does": "Opens the panel for movements",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+alt+shift+b",
+    "wait for \"Slide Transition\" 8"
+   ],
+   "after": {
+    "see": "Slide Transition"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_find_replace": {
+   "does": "Opens find and replace and fills it in; nothing is replaced yet",
+   "args": [
+    "old",
+    "new"
+   ],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+h",
+    "wait for \"Replace with\" 8",
+    "fill \"Find\" \"{old}\" \"Replace with\" \"{new}\"",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "equals": {
+     "Replace with": "{new}"
+    }
+   },
+   "changes": "none",
+   "note": "Look at the number of places, then click Replace all if the user wants it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_versions": {
+   "does": "Shows older states",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+alt+shift+h",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "see": "Version history"
+   },
+   "changes": "none",
+   "note": "Restores nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "start_slideshow": {
+   "does": "Presents from the first slide",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+alt+shift+f",
+    "press home",
+    "wait 1",
+    "press ctrl+f5",
+    "wait 4"
+   ],
+   "after": {
+    "window": "Google Slides"
+   },
+   "changes": "none",
+   "note": "Fills the screen; escape ends it. Weak check: look at the screen.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_notes": {
+   "does": "Puts the cursor in the speaker notes of the open slide",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+alt+shift+s",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "editor"
+   },
+   "changes": "none",
+   "note": "Then what is typed goes into the notes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_shortcuts": {
+   "does": "Shows the list of shortcuts",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+/",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see": "Keyboard shortcuts"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a short presentation about something",
+   "needs": "topic, number of slides, main points of each",
+   "steps": [
+    {
+     "do": "Open a new presentation and give it a name at the top left",
+     "check": "the name shows"
+    },
+    {
+     "do": "Choose a theme at the right that fits",
+     "check": "the first slide has its look"
+    },
+    {
+     "do": "Click the title box and write the title, then the box below",
+     "check": "both show"
+    },
+    {
+     "do": "Add a slide with ctrl+m and choose a layout with title and text from the arrow beside New slide if needed",
+     "check": "the empty boxes show"
+    },
+    {
+     "do": "Write the title and three to five short points",
+     "check": "all of it fits into the box"
+    },
+    {
+     "do": "Do so for each slide",
+     "check": "the number at the left is right"
+    },
+    {
+     "do": "Insert pictures where they help",
+     "check": "they cover no words"
+    },
+    {
+     "do": "Go through all slides in the grid view",
+     "check": "no box is empty and none overflows"
+    }
+   ],
+   "usual_mistake": "Writing whole sentences until the text becomes tiny.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn a PowerPoint file into Google Slides or work on it there",
+   "needs": "the .pptx in Drive",
+   "steps": [
+    {
+     "do": "Open Google Drive and find the file",
+     "check": "its name shows"
+    },
+    {
+     "do": "Make a copy if the original must stay as it is",
+     "check": "two files show"
+    },
+    {
+     "do": "Double click it and choose Open with Google Slides",
+     "check": "the slides show"
+    },
+    {
+     "do": "For a real Google file save it as Google Slides in the File menu",
+     "check": "a new file opens"
+    },
+    {
+     "do": "Look at each slide for fonts and moved boxes",
+     "check": "what changed is known"
+    },
+    {
+     "do": "Correct it",
+     "check": "the slides look as before"
+    }
+   ],
+   "usual_mistake": "Changing the original .pptx that others still use in PowerPoint.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give all slides one look",
+   "needs": "colours, font or a file whose look is wanted",
+   "steps": [
+    {
+     "do": "Open Slide, Change theme",
+     "check": "themes show at the right"
+    },
+    {
+     "do": "Click one, or Import theme and choose the other file",
+     "check": "all slides change"
+    },
+    {
+     "do": "Open Slide, Edit theme for colours and fonts of all slides",
+     "check": "the layouts show at the left"
+    },
+    {
+     "do": "Change the uppermost one",
+     "check": "the layouts below follow"
+    },
+    {
+     "do": "Close it and go through the slides",
+     "check": "titles and texts have the new look"
+    },
+    {
+     "do": "For a box that did not follow use Format to clear its own style",
+     "check": "it follows"
+    }
+   ],
+   "usual_mistake": "Changing every slide by hand: later slides look different again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a logo on every slide",
+   "needs": "the picture file",
+   "steps": [
+    {
+     "do": "Open Slide, Edit theme",
+     "check": "the layouts show at the left"
+    },
+    {
+     "do": "Click the uppermost, the theme itself",
+     "check": "it is marked"
+    },
+    {
+     "do": "Use Insert, Image, Upload from computer and choose the file",
+     "check": "the logo is on it"
+    },
+    {
+     "do": "Make it small and move it to a corner",
+     "check": "it covers no box"
+    },
+    {
+     "do": "Close Edit theme",
+     "check": "the slides show again"
+    },
+    {
+     "do": "Look at several slides",
+     "check": "the logo is there; layouts that hide it need it on their own"
+    }
+   ],
+   "usual_mistake": "Putting it on the slide itself, where it can be moved by accident.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Present with notes",
+   "needs": "the finished slides and a second screen",
+   "steps": [
+    {
+     "do": "Write the notes under each slide",
+     "check": "they are saved by themselves"
+    },
+    {
+     "do": "Set Windows to extend the screens, not to mirror them",
+     "check": "two different screens show"
+    },
+    {
+     "do": "Go to the first slide",
+     "check": "it is open"
+    },
+    {
+     "do": "Click the arrow beside Slideshow and Presenter view",
+     "check": "a second window with notes opens"
+    },
+    {
+     "do": "Move the window with the slides to the audience's screen",
+     "check": "the notes stay with the speaker"
+    },
+    {
+     "do": "Press the right arrow once and back",
+     "check": "both windows follow"
+    },
+    {
+     "do": "Press escape at the end",
+     "check": "the editor shows"
+    }
+   ],
+   "usual_mistake": "Sharing the window with the notes in a video call.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save as PDF or PowerPoint",
+   "needs": "which kind",
+   "steps": [
+    {
+     "do": "Look that no slide is empty and the name is right",
+     "check": "the file will get this name"
+    },
+    {
+     "do": "Open File, Download",
+     "check": "a list of kinds shows"
+    },
+    {
+     "do": "Choose the kind",
+     "check": "the browser downloads it"
+    },
+    {
+     "do": "Look in Downloads",
+     "check": "the new file is there"
+    },
+    {
+     "do": "Open it",
+     "check": "all slides are there and letters look right"
+    }
+   ],
+   "usual_mistake": "Sending the link instead of the file when the other person has no access.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Let the points of a list come one by one",
+   "needs": "the slide and list",
+   "steps": [
+    {
+     "do": "Click the box with the list",
+     "check": "it has a frame"
+    },
+    {
+     "do": "Open Insert, Animation",
+     "check": "the panel at the right shows it as a new animation"
+    },
+    {
+     "do": "Choose the movement, for example Appear, and On click",
+     "check": "both show"
+    },
+    {
+     "do": "Tick By paragraph",
+     "check": "the list will come in parts"
+    },
+    {
+     "do": "Click Play and then the slide",
+     "check": "each click brings one line"
+    },
+    {
+     "do": "Stop Play",
+     "check": "the slide can be changed again"
+    }
+   ],
+   "usual_mistake": "Marking only some words: the movement belongs to the whole box.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Show numbers as a chart",
+   "needs": "the numbers",
+   "steps": [
+    {
+     "do": "Put them in a Google Sheet with a heading in each column",
+     "check": "the table is right"
+    },
+    {
+     "do": "Make a chart there and give it a title",
+     "check": "it shows the right columns"
+    },
+    {
+     "do": "In the slide use Insert, Chart, From Sheets",
+     "check": "the user's sheets show"
+    },
+    {
+     "do": "Choose the sheet and Select, then the chart",
+     "check": "it has a frame"
+    },
+    {
+     "do": "Leave Link to spreadsheet ticked if the numbers will change, then Import",
+     "check": "the chart is on the slide"
+    },
+    {
+     "do": "Make it as large as the slide allows",
+     "check": "numbers and names can be read from far"
+    }
+   ],
+   "usual_mistake": "Typing the numbers into a picture that cannot be changed later.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

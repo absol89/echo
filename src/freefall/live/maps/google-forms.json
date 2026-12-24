@@ -1,0 +1,759 @@
+{
+ "format": 1,
+ "app": "google forms",
+ "site": [
+  "docs.google.com/forms",
+  "forms.google.com"
+ ],
+ "sends_with_enter": false,
+ "name": "Google Forms (in the browser)",
+ "docs_version": "Google Forms on the web, help pages read 2026-12-22, with the Publish button of the upgraded forms (all older forms were upgraded in December 2025; the site has no version number)",
+ "note": "Runs in a browser tab. This map is for making a form and reading answers. Publishing, notifying people and deleting answers are left to the user. A form someone else sent is filled in at an address ending in viewform; there Submit sends the answers.",
+ "seen_version": null,
+ "screens": {
+  "editor": {
+   "kind": "main",
+   "mark": [
+    "button Publish",
+    "tab Responses",
+    "tab Settings",
+    "button Customize theme"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "responses": {
+   "kind": "page",
+   "mark": [
+    "tab Summary",
+    "tab Individual",
+    "button Link to Sheets"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "page",
+   "mark": [
+    "text Make this a quiz",
+    "text Responses",
+    "text Presentation"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "theme": {
+   "kind": "page",
+   "mark": [
+    "text Theme",
+    "button Choose image",
+    "text Header"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "editor",
+   "how": [
+    "tab Responses"
+   ],
+   "to": "responses",
+   "names": {
+    "en": [
+     "Responses"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "editor",
+   "how": [
+    "tab Settings"
+   ],
+   "to": "settings",
+   "names": {
+    "en": [
+     "Settings"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "editor",
+   "how": [
+    "button Customize theme"
+   ],
+   "to": "theme",
+   "names": {
+    "en": [
+     "Customize theme"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Every change is saved in Google Drive by itself; there is no save button.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A form has a title and a description at the top, then questions; a blue edge shows the question that is open for editing.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "New questions come right below the one that is open: click the last question first to add at the end.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The bar at the right of the open question holds Add question, Import questions, title and description, Add image, Add Video and Add Section.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A form can hold up to 300 items and 75 sections.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Required is a switch at the bottom of each question and is off at first; without it people can leave the question empty.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Duplicate at the bottom of a question copies it with all its answers, the fast way for similar questions.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Undo at the top right or ctrl+z brings back a question that was deleted by mistake.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Import questions takes questions from older forms.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A video cannot stand inside a question, only before or after it; a picture can be in a question or beside an answer.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shuffle question order is in Settings under Presentation; Shuffle option order is in the three dots of a question.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The list at the right of the question's title sets its kind; Forms can change the kind by itself from the words of the question, so check it.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Multiple choice lets people take one answer, Checkboxes several; Dropdown is one answer from a long list.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Short answer is one line, Paragraph many lines.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Linear scale starts at 0 or 1 and ends at 2 to 10, with words for both ends; Rating uses stars, hearts or thumbs.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Multiple choice grid and Checkbox grid ask the same for several rows.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File upload makes everyone sign in to Google, and the files fill the Drive of the form's owner.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Choices are written one below the other: enter after a choice makes the next line. A list pasted there becomes one choice for each line.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The three dots at the bottom right of a question hold Description, Response validation and Go to section based on answer.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Go to section based on answer exists only for Multiple choice and Dropdown, and only makes sense after the form has several sections.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "At the end of each section a line says where people go next; one branch must lead past the questions of the other.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Response validation checks answers: a number between two values, a mail address, a length, or a pattern, with an own error text.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new form is not open to anyone until Publish is clicked; before that the link shows nothing to other people.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After publishing the button reads Published; click it to copy the link, stop answers or change who can answer.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Manage in the publish window sets who can answer; for everybody General access must be set to anyone with the link.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sharing for editing and access for answering are two things: an editor can change the questions and see all answers.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Limit to 1 response makes everyone sign in to Google; do not use it for people without an account.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Collect email addresses, Allow response editing and Limit to 1 response are in Settings, opened with the arrow beside Responses.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The thank-you text is Confirmation message, and View results summary lets all who answer see the results: both under Presentation.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The link for people who answer is Copy responder link, under Published or Preview; the address of the editor is not for them.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Send responders a copy of their response is in Settings when addresses are collected.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A link with some answers already filled in can be made in the three dots at the top right, for forms sent to one group.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Make this a quiz in Settings gives points and right answers; without it questions have no Answer key.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a quiz each question has Answer key at the bottom left: mark the right answer and write the points at its top right.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "What people see after a quiz, such as missed questions and points, is under Respondent settings.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A quiz is graded by itself for choices; Paragraph answers need points by hand under Individual.",
+   "screen": "responses",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Responses has Summary with charts, Question for one question at a time and Individual for one person at a time.",
+   "screen": "responses",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Summary shows only when there is at least one answer.",
+   "screen": "responses",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Link to Sheets makes a spreadsheet that gets each new answer; deleting answers in the form does not delete them there.",
+   "screen": "responses",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Download responses (.csv) is under the three dots and comes as a .zip or .csv file in Downloads.",
+   "screen": "responses",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Get email notifications for new responses is under the three dots.",
+   "screen": "responses",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Delete all responses cannot be undone.",
+   "screen": "responses",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To close a form click Published and turn off Accepting responses; a closing date or a highest number can be set there too.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Since September 2026 a form takes at most 1 GB and 500,000 answers.",
+   "screen": "responses",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+enter adds a question, ctrl+shift+d copies the open one and ctrl+shift+k or j moves it up or down.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+d deletes the open question without asking.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+p shows the form as others see it; answers sent there count as real ones.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+enter opens the window for publishing and ctrl+/ the list of shortcuts.",
+   "screen": "editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Customize theme has the picture at the top, the colours and the fonts of title, questions and text.",
+   "screen": "theme",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "new_form": {
+   "does": "Makes a new empty form",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://forms.new\"",
+    "wait for \"Untitled form\" 30",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see": [
+     "Untitled form",
+     "Publish"
+    ]
+   },
+   "changes": "file",
+   "note": "It is in Google Drive at once. If a sign-in page shows, only the user signs in. Not run twice: each run makes one more form.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_my_forms": {
+   "does": "Shows the user's forms",
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://forms.google.com\"",
+    "wait for \"Blank form\" 25",
+    "read"
+   ],
+   "after": {
+    "see": "Blank form"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_question": {
+   "does": "Adds an empty question below the open one",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+shift+enter",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see": "Required"
+   },
+   "changes": "document",
+   "note": "Look that one more question shows: Required is also at the questions made before.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_responses": {
+   "does": "Shows the answers",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Responses\"",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "Link to Sheets",
+     "Accepting responses"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_theme": {
+   "does": "Opens colours, picture and fonts",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "click @\"Customize theme\"",
+    "wait for \"Header\" 8"
+   ],
+   "after": {
+    "screen": "theme"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "undo": {
+   "does": "Takes back the last change",
+   "args": [],
+   "needs": {
+    "screen": "editor"
+   },
+   "lines": [
+    "press ctrl+z",
+    "wait 2"
+   ],
+   "after": {
+    "see": "Publish"
+   },
+   "changes": "document",
+   "note": "Weak check: look at the questions.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make a form with several questions",
+   "needs": "title, the questions, their kinds and choices, which must be answered",
+   "steps": [
+    {
+     "do": "Open forms.new",
+     "check": "an empty form with Untitled form and one question shows"
+    },
+    {
+     "do": "Click the title and write the name; write the description below it",
+     "check": "both show"
+    },
+    {
+     "do": "Click the first question, write its text and choose its kind in the list at the right",
+     "check": "the kind shows"
+    },
+    {
+     "do": "Write the choices one below the other",
+     "check": "each has its own line"
+    },
+    {
+     "do": "Turn on Required if it must be answered",
+     "check": "the switch is on"
+    },
+    {
+     "do": "Click Add question at the right",
+     "check": "a new question comes below"
+    },
+    {
+     "do": "Do the same for all others",
+     "check": "the number of questions is right"
+    },
+    {
+     "do": "Look at it with ctrl+shift+p",
+     "check": "questions, kinds and choices are as asked"
+    },
+    {
+     "do": "Close that tab without sending anything",
+     "check": "the editor shows again"
+    },
+    {
+     "do": "Tell the user that it is not yet published",
+     "check": "the user decides who may answer"
+    }
+   ],
+   "usual_mistake": "Writing the next question into a choice because the old question is still open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Let people answer a finished form",
+   "needs": "who may answer",
+   "steps": [
+    {
+     "do": "Look at the form with ctrl+shift+p once more",
+     "check": "it is complete"
+    },
+    {
+     "do": "Click Publish at the top right",
+     "check": "a window with Manage shows"
+    },
+    {
+     "do": "Click Manage and look at General access",
+     "check": "it says who can answer"
+    },
+    {
+     "do": "Set what the user wants, everyone with the link or certain people",
+     "check": "it shows"
+    },
+    {
+     "do": "Ask the user, then click Publish",
+     "check": "the button now reads Published"
+    },
+    {
+     "do": "Click it and choose Copy responder link",
+     "check": "it is in the clipboard"
+    },
+    {
+     "do": "Open the link in a private window if everybody shall answer",
+     "check": "the form shows without a sign-in"
+    }
+   ],
+   "usual_mistake": "Sending the address of the editor, which ends in edit, instead of the link for answers.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a quiz with points",
+   "needs": "questions, right answers, points",
+   "steps": [
+    {
+     "do": "Open Settings and turn on Make this a quiz",
+     "check": "the switch is on"
+    },
+    {
+     "do": "Set under Respondent settings what people see afterwards",
+     "check": "as the user wants"
+    },
+    {
+     "do": "Go back to the questions, click one and then Answer key",
+     "check": "the answers can be marked"
+    },
+    {
+     "do": "Mark the right ones and write the points",
+     "check": "a tick and the number show"
+    },
+    {
+     "do": "Close it with Done",
+     "check": "the question shows its points"
+    },
+    {
+     "do": "Do so for each question",
+     "check": "the total of points at the top is right"
+    }
+   ],
+   "usual_mistake": "Marking the choices in the question itself instead of in Answer key.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Show other questions depending on the answer",
+   "needs": "the question that decides and what follows each answer",
+   "steps": [
+    {
+     "do": "Add a section for each branch with Add Section and name it",
+     "check": "the sections show with numbers"
+    },
+    {
+     "do": "Put the questions of each branch in its section",
+     "check": "each is where it belongs"
+    },
+    {
+     "do": "Click the deciding question; it must be Multiple choice or Dropdown",
+     "check": "its kind is right"
+    },
+    {
+     "do": "Three dots at its bottom right, Go to section based on answer",
+     "check": "a list shows beside each choice"
+    },
+    {
+     "do": "Choose the section for each choice",
+     "check": "all lists are set"
+    },
+    {
+     "do": "At the end of each branch choose where to go next",
+     "check": "no branch leads into the other"
+    },
+    {
+     "do": "Try each answer in the preview without sending",
+     "check": "the right questions show"
+    }
+   ],
+   "usual_mistake": "Leaving the end of the first branch on the next section, so everybody sees both.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Get the answers into a spreadsheet",
+   "needs": "the form",
+   "steps": [
+    {
+     "do": "Open Responses",
+     "check": "the number of answers shows"
+    },
+    {
+     "do": "Click Link to Sheets",
+     "check": "a window with a new or an existing spreadsheet shows"
+    },
+    {
+     "do": "Choose a new one and Create",
+     "check": "Google Sheets opens"
+    },
+    {
+     "do": "Count the lines",
+     "check": "one for each answer, with the time in the first column"
+    },
+    {
+     "do": "Work only in other columns or another sheet",
+     "check": "new answers still arrive"
+    }
+   ],
+   "usual_mistake": "Sorting or changing the sheet the form writes to.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Sum up the results",
+   "needs": "the form and the question of the user",
+   "steps": [
+    {
+     "do": "Open Responses and Summary",
+     "check": "charts and numbers show"
+    },
+    {
+     "do": "Read the number of answers at the top",
+     "check": "it is known how many people answered"
+    },
+    {
+     "do": "Read each chart with its question",
+     "check": "percent and number belong to the right question"
+    },
+    {
+     "do": "For free text read the single answers",
+     "check": "the common points are clear"
+    },
+    {
+     "do": "Tell the user the result with the number of people",
+     "check": "no person is named unless asked"
+    }
+   ],
+   "usual_mistake": "With Checkboxes the percents add up to more than 100.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Close a form",
+   "needs": "the form, and maybe a day",
+   "steps": [
+    {
+     "do": "Click Published at the top right",
+     "check": "a window with Accepting responses shows"
+    },
+    {
+     "do": "Turn it off, or set a closing date or number",
+     "check": "the switch or the date shows"
+    },
+    {
+     "do": "Write a message for late visitors if wanted",
+     "check": "it shows"
+    },
+    {
+     "do": "Close the window",
+     "check": "Responses says that no more answers are taken"
+    }
+   ],
+   "usual_mistake": "Deleting the form: the answers go with it.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

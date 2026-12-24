@@ -1,0 +1,960 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "7zfm",
+ "name": "7-Zip File Manager",
+ "seen_version": null,
+ "docs_version": "26.06 (6 November 2026): its history and language files, source on GitHub; help file 26 read 2026-12-22",
+ "note": "For a plain .zip without a password, file.zip and file.unzip are quicker and need no window. This map is for .7z, .rar, passwords, parts and looking inside. Paths in 7-Zip's own fields are typed in full.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu Favorites|Favoritos",
+    "button Extract|Extraer",
+    "button Test|Probar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_dialog": {
+   "kind": "dialog",
+   "mark": [
+    "window Add to Archive|Agregar al archivo comprimido",
+    "checkbox Encrypt file names|Cifrar nombres de archivo",
+    "checkbox Delete files after compression|Borrar archivos después de la compresión"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "extract_dialog": {
+   "kind": "dialog",
+   "mark": [
+    "window Extract|Extraer",
+    "checkbox Eliminate duplication of root folder|Eliminar duplicado de carpeta raíz",
+    "text Overwrite mode:|Modo de sobrescritura:"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "copy_dialog": {
+   "kind": "dialog",
+   "mark": [
+    "window Copy|Copiar",
+    "text Copy to:|Copiar a:"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "password": {
+   "kind": "dialog",
+   "mark": [
+    "window Enter password|Ingresar contraseña",
+    "checkbox Show password|Mostrar contraseña"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "options": {
+   "kind": "dialog",
+   "mark": [
+    "window Options|Opciones",
+    "tab System|Sistema",
+    "tab Folders|Carpetas",
+    "tab Settings|Ajustes"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "button Add"
+   ],
+   "to": "add_dialog",
+   "names": {
+    "en": [
+     "Add"
+    ],
+    "es": [
+     "Agregar"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Extract"
+   ],
+   "to": "extract_dialog",
+   "names": {
+    "en": [
+     "Extract"
+    ],
+    "es": [
+     "Extraer"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Copy To..."
+   ],
+   "key": "f5",
+   "to": "copy_dialog",
+   "names": {
+    "en": [
+     "File",
+     "Copy To..."
+    ],
+    "es": [
+     "Archivo",
+     "Copiar a..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Tools",
+    "item Options..."
+   ],
+   "to": "options",
+   "names": {
+    "en": [
+     "Tools",
+     "Options..."
+    ],
+    "es": [
+     "Herramientas",
+     "Opciones..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "The window title is the folder or archive now shown, not the words 7-Zip.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An archive opens like a folder: enter goes in, backspace goes up and at the top leaves the archive.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The address bar takes a full path to a folder or straight to an archive; alt+f1 goes there.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Select first, then press Add, Extract or Test; without any item 7-Zip only says to select files.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+a selects everything in the list; ctrl and a click marks or unmarks one item and keeps the others.",
+   "screen": "main",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Inside an open archive, Extract asks only Copy to: and unpacks the selected items there.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the file list, on an archive, Extract opens the full window with folder, overwrite mode and password.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f5 copies the selected items; inside an archive this is how to take out only some files.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Copy to: end a folder with a backslash; without it a single file gets that name instead.",
+   "screen": "copy_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copy to: creates folders that do not exist yet.",
+   "screen": "copy_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add does not work inside an archive; go up to normal folders first.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "delete on a normal file uses the Recycle Bin after asking; shift+delete removes it for good.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting inside an archive changes the archive itself and does not go to the Recycle Bin.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A file opened from inside an archive is a temporary copy; after saving, 7-Zip asks to put it back in.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f3 is view and f4 is edit; both only open the file in another program, they show nothing in 7-Zip.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f9 switches a second panel on or off; tab moves between the two panels.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f7 makes a folder, f2 renames, alt+enter shows the properties of the item or archive.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+c copies only the names of the selected files, never the files themselves.",
+   "screen": "main",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Flat View in the View menu lists the files of all subfolders together, good for finding one in an archive.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The list is not refreshed by itself unless Auto Refresh is on; press ctrl+r after other programs changed files.",
+   "screen": "main",
+   "any_language": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f6 sorts by size, ctrl+f5 by date, ctrl+f3 by name.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File, CRC, SHA-256 shows the checksum of the selected file, to compare with the one on a download page.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Test reads the whole archive and says There are no errors if it is sound; it unpacks nothing.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "7-Zip can make 7z, zip, tar, gzip, bzip2, xz and wim; it opens rar, iso, cab and more but cannot make rar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "gzip and bzip2 hold a single file; for several files choose zip or 7z, or make a tar first.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The archive window starts with the format used last time, so look at Archive format before OK.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing the format also changes the ending of the name; set the format first, then type the full path.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Compression level Store packs without making anything smaller and is the fastest.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Delete files after compression removes the originals once the archive is made; leave it off unless asked for.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Encrypt file names exists only for 7z; without it others can still read the names in a locked archive.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For zip, ZipCrypto is the preset encryption; AES-256 is stronger and is chosen under Encryption method.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The password must be typed twice, unless Show Password is ticked; then the second field is gone.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Split to volumes takes a size like 100m or 1g; a plain number means bytes.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Parts are named .001, .002 and so on; keep them in one folder and open only the first one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Create SFX archive works only with 7z and makes an .exe that unpacks itself.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Update mode Add and replace files puts new files into an archive that exists already and keeps the rest.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Overwrite mode Auto rename keeps both: the unpacked file is called name_1 when the name is taken.",
+   "screen": "extract_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Path mode No pathnames throws all files into one folder and loses the subfolders.",
+   "screen": "extract_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If some zip refuses to open in 7-Zip but opens elsewhere, its headers are wrong; 7-Zip is not broken.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Explorer's right-click entries are chosen in Tools, Options, 7-Zip; cascaded puts them in one 7-Zip submenu.",
+   "screen": "options",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File types are linked to 7-Zip in Tools, Options, System; for all users it must run as administrator.",
+   "screen": "options",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Command line: 7z x file.7z -oC:\\Target unpacks with folders; there is no space after -o.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "7z e instead of 7z x unpacks everything into one folder without the subfolders.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "7z a new.7z folder packs, 7z l lists the content and 7z t tests an archive.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On the command line -aos skips files that exist, -aou renames the new ones and -aoa overwrites.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+page down opens the current file as an archive inside 7-Zip even if its ending is not known as one, such as .docx.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+enter opens an item outside, in the program that belongs to it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f6 moves the selected items to another folder; f5 leaves the originals where they are.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Split file and Combine files in the File menu cut a file into parts and join them again without packing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Extract files in the right-click menu of an archive, under 7-Zip, opens the full Extract window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the right-click menu Add to archive opens the window with all choices; Test archive checks one at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Eliminate duplication of root folder avoids a folder inside a folder of the same name.",
+   "screen": "extract_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ask before overwrite is the careful overwrite mode; Overwrite without prompt destroys files of the same name.",
+   "screen": "extract_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Absolute pathnames can write outside the chosen folder: never use it for archives from others.",
+   "screen": "extract_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Maximum and Ultra pack a little smaller but need more time and memory; Normal is right for most uses.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing a large 7z archive is slow, because parts of it are packed again.",
+   "screen": "add_dialog",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Comment, ctrl+z in 7-Zip, writes a comment; it does not take anything back as in other programs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "There is no undo in 7-Zip: test the new archive before any original is deleted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Each version up to 26.06 (November 2026) closed security holes, so keep it up to date; Help, About 7-Zip shows the version.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Give Extract to a folder of its own; otherwise the files of the archive lie among others.",
+   "screen": "extract_dialog",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_zip": {
+   "args": [
+    "path",
+    "file_name"
+   ],
+   "needs": {},
+   "lines": [
+    "open \"{path} in 7-Zip\"",
+    "wait for \"{file_name}\" 10"
+   ],
+   "after": {
+    "window": "{file_name}"
+   },
+   "changes": "none",
+   "note": "Only for .zip (Echo's open does not take .7z or .rar: use go_to_path). path as Echo writes it: Downloads\\a.zip.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_path": {
+   "args": [
+    "path",
+    "last_name"
+   ],
+   "needs": {
+    "app": "7zfm"
+   },
+   "lines": [
+    "press alt+f1",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "press enter"
+   ],
+   "after": {
+    "window": "{last_name}"
+   },
+   "changes": "none",
+   "note": "path: a folder or an archive, written in full. last_name: its last part.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "extract_all_of_open_archive": {
+   "args": [
+    "folder"
+   ],
+   "needs": {
+    "app": "7zfm"
+   },
+   "lines": [
+    "press ctrl+a",
+    "press f5",
+    "press ctrl+a",
+    "type \"{folder}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{folder}"
+   },
+   "changes": "file",
+   "note": "The archive must be open, so the list shows its content and has the focus. folder: full path of a new folder, ending with a backslash.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "extract_one_item": {
+   "args": [
+    "item",
+    "folder"
+   ],
+   "needs": {
+    "app": "7zfm"
+   },
+   "lines": [
+    "click @\"{item}\"",
+    "press f5",
+    "press ctrl+a",
+    "type \"{folder}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{folder}{item}"
+   },
+   "changes": "file",
+   "note": "item is seen in the open archive. folder: full path ending with a backslash.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "compress_to_zip": {
+   "args": [
+    "item",
+    "zip_path"
+   ],
+   "needs": {
+    "app": "7zfm"
+   },
+   "lines": [
+    "click @\"{item}\"",
+    "click @\"Add\"",
+    "press alt+f",
+    "type \"z\"",
+    "press alt+a",
+    "press ctrl+a",
+    "type \"{zip_path}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{zip_path}"
+   },
+   "changes": "file",
+   "note": "English button name; the alt keys are the same in Spanish. zip_path: a full path that does not exist yet, ending in .zip.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "compress_to_7z": {
+   "args": [
+    "item",
+    "archive_path"
+   ],
+   "needs": {
+    "app": "7zfm"
+   },
+   "lines": [
+    "click @\"{item}\"",
+    "click @\"Add\"",
+    "press alt+f",
+    "type \"7\"",
+    "press alt+a",
+    "press ctrl+a",
+    "type \"{archive_path}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{archive_path}"
+   },
+   "changes": "file",
+   "note": "archive_path: a full path that does not exist yet, ending in .7z.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "compress_in_parts": {
+   "args": [
+    "item",
+    "archive_path",
+    "size"
+   ],
+   "needs": {
+    "app": "7zfm"
+   },
+   "lines": [
+    "click @\"{item}\"",
+    "click @\"Add\"",
+    "press alt+a",
+    "press ctrl+a",
+    "type \"{archive_path}\"",
+    "press alt+v",
+    "type \"{size}\"",
+    "press enter"
+   ],
+   "after": {
+    "file": "{archive_path}.001"
+   },
+   "changes": "file",
+   "note": "size such as 100m. The ending must fit the format shown in the window. Many parts make 7-Zip ask once more.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "make_folder": {
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "7zfm"
+   },
+   "lines": [
+    "press f7",
+    "press ctrl+a",
+    "type \"{name}\"",
+    "press enter"
+   ],
+   "after": {
+    "see": [
+     "{name}"
+    ]
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "test_archive": {
+   "args": [
+    "archive_name"
+   ],
+   "needs": {
+    "app": "7zfm"
+   },
+   "lines": [
+    "click @\"{archive_name}\"",
+    "click @\"Test\"",
+    "wait for \"errors\" 60"
+   ],
+   "after": {
+    "see": [
+     "There are no errors"
+    ]
+   },
+   "changes": "none",
+   "note": "English button name. The archive must be seen in a normal folder, not opened.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Unpack a 7z or rar archive into its own folder",
+   "needs": "The archive and the target folder",
+   "steps": [
+    {
+     "do": "Open 7-Zip and go to the folder of the archive with alt+f1",
+     "check": "The archive is in the list"
+    },
+    {
+     "do": "Click it and press Extract",
+     "check": "The window Extract opens"
+    },
+    {
+     "do": "Type a new folder in Extract to",
+     "check": "The full path stands there"
+    },
+    {
+     "do": "Set Overwrite mode to Ask before overwrite",
+     "check": "It shows"
+    },
+    {
+     "do": "Choose OK and let the user type a password if one is asked",
+     "check": "The progress window closes without errors"
+    },
+    {
+     "do": "Open the folder",
+     "check": "The files are there and not empty"
+    }
+   ],
+   "usual_mistake": "Unpacking straight into Downloads among other files",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take a single file out of an archive",
+   "needs": "The archive and the file's name",
+   "steps": [
+    {
+     "do": "Open the archive in 7-Zip",
+     "check": "Its content shows"
+    },
+    {
+     "do": "If the file is deep inside switch on Flat View",
+     "check": "All files are in one list"
+    },
+    {
+     "do": "Click the file",
+     "check": "Only it is marked"
+    },
+    {
+     "do": "Press f5 and type the target folder with a backslash at the end",
+     "check": "It stands in Copy to:"
+    },
+    {
+     "do": "Choose OK",
+     "check": "The file is in the folder"
+    }
+   ],
+   "usual_mistake": "Only opening it from the archive, which gives a temporary copy",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Pack a folder with a password",
+   "needs": "The folder; the user types the password himself",
+   "steps": [
+    {
+     "do": "Click the folder and press Add",
+     "check": "The window Add to Archive opens"
+    },
+    {
+     "do": "Choose 7z as Archive format",
+     "check": "The name ends in .7z"
+    },
+    {
+     "do": "Check name and folder of the archive",
+     "check": "The path is right and new"
+    },
+    {
+     "do": "Tick Encrypt file names",
+     "check": "It is ticked"
+    },
+    {
+     "do": "Stop and let the user type the password twice",
+     "check": "Both fields are filled"
+    },
+    {
+     "do": "Choose OK, then open the new archive",
+     "check": "It asks for the password before it shows names"
+    }
+   ],
+   "usual_mistake": "Choosing zip, which cannot hide the names",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a zip that everybody can open",
+   "needs": "The files",
+   "steps": [
+    {
+     "do": "Mark the files with ctrl and clicks",
+     "check": "Their number shows at the bottom"
+    },
+    {
+     "do": "Press Add",
+     "check": "The window Add to Archive opens"
+    },
+    {
+     "do": "Choose zip as Archive format, then set the name",
+     "check": "The name ends in .zip"
+    },
+    {
+     "do": "Leave the password empty and choose OK",
+     "check": "The zip is in the list"
+    },
+    {
+     "do": "Click it and press Test",
+     "check": "There are no errors"
+    }
+   ],
+   "usual_mistake": "Sending 7z to someone without a program for it",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Split a big file into parts for sending",
+   "needs": "The largest size of one part",
+   "steps": [
+    {
+     "do": "Click the file or folder and press Add",
+     "check": "The window opens"
+    },
+    {
+     "do": "Check format, name and folder",
+     "check": "They are right"
+    },
+    {
+     "do": "Type the size such as 100m at Split to volumes",
+     "check": "It stands there"
+    },
+    {
+     "do": "Choose OK",
+     "check": "Files ending in .001, .002 and so on show"
+    },
+    {
+     "do": "Click the first and press Test",
+     "check": "There are no errors"
+    },
+    {
+     "do": "Send all parts",
+     "check": "The receiver gets the same number of parts"
+    }
+   ],
+   "usual_mistake": "Typing 100 without m, which means bytes",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Join parts of an archive again",
+   "needs": "All parts are in one folder",
+   "steps": [
+    {
+     "do": "Look at the numbers",
+     "check": "None is missing from .001 to the last"
+    },
+    {
+     "do": "Click only the part .001",
+     "check": "It is marked"
+    },
+    {
+     "do": "Press Extract and choose a folder",
+     "check": "The window closes without errors"
+    },
+    {
+     "do": "For plain cut files choose Combine files in the File menu",
+     "check": "One whole file is made"
+    },
+    {
+     "do": "Open the result",
+     "check": "It works"
+    }
+   ],
+   "usual_mistake": "Unpacking each part on its own",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Check whether a download is damaged",
+   "needs": "The file and the checksum from the maker's page",
+   "steps": [
+    {
+     "do": "Click the archive and press Test",
+     "check": "There are no errors, or a list of them"
+    },
+    {
+     "do": "Click the file and choose File, CRC, SHA-256",
+     "check": "A long number shows"
+    },
+    {
+     "do": "Compare it with the one on the maker's page",
+     "check": "All signs are equal"
+    },
+    {
+     "do": "If not, tell the user to load it again",
+     "check": "The file was not opened"
+    }
+   ],
+   "usual_mistake": "Comparing only the first few signs",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add files to an archive that exists",
+   "needs": "The files and the archive",
+   "steps": [
+    {
+     "do": "Go to the folder with the new files and mark them",
+     "check": "They are marked"
+    },
+    {
+     "do": "Press Add",
+     "check": "The window opens"
+    },
+    {
+     "do": "Choose the existing archive with the button ...",
+     "check": "Its path shows"
+    },
+    {
+     "do": "Set the same format and Update mode Add and replace files",
+     "check": "Both show"
+    },
+    {
+     "do": "Choose OK and open the archive",
+     "check": "Old and new files are both there"
+    }
+   ],
+   "usual_mistake": "Pressing Add while the archive itself is open",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

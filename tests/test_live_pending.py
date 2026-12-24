@@ -59,7 +59,9 @@ def test_after_gate_and_label(event):
             assert out["ok"] == bool(sent), out
             if sent:
                 assert sent[0]["window"] == "a"
+            a.agent_text = "Hello!"  # still being spoken
             a.open_job(new_request=True)
+            assert a.agent_text == ""
             assert not a.refs and not a.ref_targets
             assert not (await a.tool_act("click @" + ref))["ok"]
         finally:

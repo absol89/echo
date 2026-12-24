@@ -1,0 +1,982 @@
+{
+ "format": 1,
+ "app": "reaper",
+ "exe": [
+  "reaper.exe"
+ ],
+ "name": "REAPER",
+ "seen_version": null,
+ "docs_version": "REAPER 7.86 (user guide of November 2026)",
+ "sends_with_enter": false,
+ "note": "Keys are the Windows defaults and can be changed in the Actions list. The main window is Arrange view: tracks on the left, sound items on the timeline.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "menu Insert",
+    "menu Item",
+    "menu Track",
+    "menu Options",
+    "menu Actions"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "render": {
+   "kind": "dialog",
+   "mark": [
+    "window Render to File",
+    "button Add to Render Queue",
+    "text Output format"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "preferences": {
+   "kind": "dialog",
+   "mark": [
+    "text Audio",
+    "text Device",
+    "text Editing Behavior",
+    "button Apply"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "menu Render..."
+   ],
+   "to": "render",
+   "names": {
+    "en": [
+     "File",
+     "Render..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Options",
+    "menu Preferences..."
+   ],
+   "to": "preferences",
+   "names": {
+    "en": [
+     "Options",
+     "Preferences..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Every edit is non-destructive: items on the timeline only point to the recorded files, which are not changed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving makes an .RPP project, not a song; an audio file for others comes only from File > Render.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "REAPER may be tried for 60 days and then needs a licence; the start window about it is the user's matter.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tracks have no type: one track can hold sound, MIDI, pictures and video.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Most commands are in the right-click menu, and it differs for track panel, item, ruler and toolbar button.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Click an item or a track first: commands work on what is selected, and without a selection often nothing happens.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+T adds a track below the selected one; a double-click in the empty track panel does the same.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A double-click on the track's name lets it be named; recordings then get this name too.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert > Media File brings in sound or video at the edit cursor on the selected track; dragging works too.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The space bar plays and stops; W goes back to the beginning.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "R switches repeat on and off: the reason why playback jumps back again and again.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+J jumps to a time or bar, written as on the ruler.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The plus and minus keys, or the arrows up and down, zoom along the time.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+M shows or hides the mixer.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+S switches snapping; with it on, items and selections jump to the grid.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+G shows or hides the grid lines.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "No sound or no input: Audio > Device. ASIO is best if the sound card has it, otherwise WASAPI.",
+   "screen": "preferences",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Enable inputs must be ticked in Audio > Device, or nothing can be recorded.",
+   "screen": "preferences",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Clicks and pops in playback: raise the block size in Audio > Device, for example to 512 or 1024.",
+   "screen": "preferences",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The sound card's own control may be in charge of the block size.",
+   "screen": "preferences",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Before recording a track must be armed with its round record button, and the right input chosen there.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+R starts recording and stops it again, keeping the takes.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Stopping a recording with the space bar asks whether to keep or delete the new files.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An armed track with input monitoring plays the microphone through the speakers: use headphones.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The metronome button switches the click; a right-click on it opens its settings, with count-in before recording.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Recording again over an item adds a take; T shows the next take, Shift+T the one before.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Options > Show all takes (when room) shows the takes of an item under each other when the track is high enough.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Options > Record mode: Time selection auto-punch records only inside the selected time.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "S splits the selected items at the edit cursor; without a selection all tracks may be cut.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shift+S splits at the time selection.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging in the empty part of a track or on the ruler selects time; the loop is set in the upper ruler.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Deleting a middle piece leaves a gap, unless ripple editing is on.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+P changes ripple editing: off, per track, all tracks. All tracks also moves everything after the cut.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ripple editing left on by mistake shifts all later items; look at its toolbar button before deleting.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The upper corners of an item drag a fade in or out; two items pushed over each other are crossfaded.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Heal splits in items joins pieces that were cut and not moved; Glue makes a new file from several items.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F2 opens Media Item Properties: volume, pan, pitch, play rate, reverse and normalize for this item.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dragging an item's edge with Alt stretches it in time instead of cutting it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Z undoes; Ctrl+Alt+Z opens the Undo History with all steps.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "M sets a marker and Shift+M a marker with a name; Shift+R makes a region from the time selection.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Item processing > Dynamic split items can cut out silent passages of a long recording.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The FX button on a track opens its effects; Shift+F opens the FX Browser with all of them.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Effects run from top to bottom; their order changes the sound.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The small switch beside a track's FX button turns its effects off to compare; Ctrl and a click does it for all tracks.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Built in: ReaEQ for tone, ReaComp for level, ReaVerb for room, ReaFir against steady noise, ReaTune for pitch.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ReaFir removes noise only after it has heard a second or two of the noise alone in the mode Subtract.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A plug-in that is missing: add its folder under Preferences > Plug-ins > VST and scan again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Route button of a track sets where its sound goes; without the master send it is not heard.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A folder track carries the sum of the tracks in it: one fader and one effect for the whole group.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A track's envelope button makes curves for volume or pan that change over time.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Freezing a track turns it into finished sound and saves computing power; unfreezing brings it back.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Alt+P opens the Performance Meter, which shows which track needs the most computing power.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new empty MIDI item: select the time and the track, then Insert > New MIDI Item.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A double-click on a MIDI item opens the MIDI editor; on a sound item it opens the properties.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "MIDI alone makes no sound: the track needs an instrument in its FX, such as ReaSynth.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+B shows a virtual keyboard; the track's input must be set to it.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the MIDI editor, Edit > Quantize events moves notes to the grid.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tempo and time signature are boxes in the transport bar; changing the tempo can also stretch recorded items.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Ctrl+Shift+V shows the video window.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Source says what is made: Master mix is the finished song, stems are single files for each selected track.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Bounds says how much: Entire project, or Time selection for only the selected part.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Output format chooses WAV, MP3, FLAC and others; further options for quality appear below it.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The number on the button Render 1 file shows how many files will be made; more than one means stems or regions.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A muted track is silent in the file too, and a soloed one is alone in it: look at both before rendering.",
+   "screen": "render",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Save project as can copy all media into the project folder; without it a project on another PC misses its files.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File > Clean current project directory lists unused recordings and can delete them for good: only with the user's yes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Alt+Enter opens the Project Settings with sample rate and the folder for recordings.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Actions list finds every command by name and shows its key: menu Actions > Show action list.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A project that crashes on opening: hold Ctrl+Shift while opening it, and all effects start switched off.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_project": {
+   "does": "Opens a project. path is the full path of an .rpp file, name the file name without ending",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 6"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "A question about unsaved changes: ask the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_project_as": {
+   "does": "Saves the project under a new name. path is the full path of a new .rpp file",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"File\"",
+    "wait 1",
+    "click @\"Save project as...\"",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": "Confirm Save As"
+   },
+   "changes": "file",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_track": {
+   "does": "Adds an empty track",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+t",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "document",
+   "note": "The name box may wait for a name; Enter ends it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_render": {
+   "does": "Opens the window for making an audio file",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "click @\"File\"",
+    "wait 1",
+    "click @\"Render...\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window": "Render to File"
+   },
+   "changes": "none",
+   "note": "Nothing is made before the button Render 1 file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_mixer": {
+   "does": "Shows or hides the mixer",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+m",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "app-setting",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_fx_browser": {
+   "does": "Opens the list of all effects and instruments",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press shift+f",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see_any": [
+     "ReaEQ",
+     "ReaComp",
+     "VST"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "jump_to": {
+   "does": "Moves the cursor to a time or bar",
+   "args": [
+    "time"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+j",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{time}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Written as the ruler shows it, such as 1:30.000 or 17.1.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "undo_history": {
+   "does": "Shows all steps that can be undone",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press ctrl+alt+z",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "see": [
+     "Undo"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Record a voice or an instrument",
+   "needs": "A microphone or cable, and headphones",
+   "steps": [
+    {
+     "do": "Open Options > Preferences > Audio > Device and look at the input",
+     "check": "The right device shows and inputs are on"
+    },
+    {
+     "do": "Add a track with Ctrl+T and give it a name",
+     "check": "It shows"
+    },
+    {
+     "do": "Press the round record button of the track",
+     "check": "It is red"
+    },
+    {
+     "do": "Choose the input at the track",
+     "check": "Speaking moves the meter"
+    },
+    {
+     "do": "Turn the gain on the device until the loudest part stays below red",
+     "check": "No red shows"
+    },
+    {
+     "do": "Right-click the metronome button for a count-in, if wanted",
+     "check": "It is ticked"
+    },
+    {
+     "do": "Go to the start with W and press Ctrl+R",
+     "check": "A growing item shows"
+    },
+    {
+     "do": "Press Ctrl+R again at the end",
+     "check": "The item stays"
+    },
+    {
+     "do": "Press the record button of the track again and play",
+     "check": "It is heard and not armed"
+    }
+   ],
+   "usual_mistake": "Recording with speakers on, so that the music is in the voice too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Cut a mistake out of a recording",
+   "needs": "The place in the recording",
+   "steps": [
+    {
+     "do": "Listen and select the time of the mistake by dragging on the ruler",
+     "check": "It is highlighted"
+    },
+    {
+     "do": "Look at the ripple button",
+     "check": "Off leaves a gap, on closes it"
+    },
+    {
+     "do": "One track: per track; several that belong together: all tracks",
+     "check": "It shows the right state"
+    },
+    {
+     "do": "Click the item and press Shift+S",
+     "check": "It is cut at both ends"
+    },
+    {
+     "do": "Click the middle piece and press Delete",
+     "check": "It is gone"
+    },
+    {
+     "do": "Play from a few seconds before",
+     "check": "No click is heard"
+    },
+    {
+     "do": "A click: push the items a little over each other",
+     "check": "A crossfade shows"
+    },
+    {
+     "do": "Set ripple editing back to off",
+     "check": "It is off"
+    }
+   ],
+   "usual_mistake": "Cutting one of several microphones, so that they no longer fit together.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Export a finished song as MP3",
+   "needs": "The song; where the file goes",
+   "steps": [
+    {
+     "do": "Look for muted and soloed tracks",
+     "check": "Only the wanted ones sound"
+    },
+    {
+     "do": "Play the loudest place",
+     "check": "The master meter does not turn red"
+    },
+    {
+     "do": "Choose File > Render",
+     "check": "The window Render to File opens"
+    },
+    {
+     "do": "Set Source to Master mix and Bounds to Entire project",
+     "check": "They show"
+    },
+    {
+     "do": "Set the folder and a new file name",
+     "check": "They show"
+    },
+    {
+     "do": "Choose MP3 as Output format and the quality",
+     "check": "They show"
+    },
+    {
+     "do": "Read the number on the render button",
+     "check": "It says 1 file"
+    },
+    {
+     "do": "Press it",
+     "check": "A window with the progress runs"
+    },
+    {
+     "do": "Open the file",
+     "check": "It plays from start to end"
+    }
+   ],
+   "usual_mistake": "Leaving Bounds on Time selection from the last time, which gives a short file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Take steady noise out of a recording",
+   "needs": "A second or two with only the noise",
+   "steps": [
+    {
+     "do": "Press the FX button of the track and add ReaFir",
+     "check": "Its window opens"
+    },
+    {
+     "do": "Set the mode to Subtract",
+     "check": "It shows"
+    },
+    {
+     "do": "Place the cursor where only noise is heard",
+     "check": "It is there"
+    },
+    {
+     "do": "Tick Automatically build noise profile",
+     "check": "It is ticked"
+    },
+    {
+     "do": "Play only this noise and stop",
+     "check": "A red line shows"
+    },
+    {
+     "do": "Untick the box again",
+     "check": "It is empty"
+    },
+    {
+     "do": "Play the voice and use the bypass box to compare",
+     "check": "The noise is less and the voice still natural"
+    }
+   ],
+   "usual_mistake": "Leaving the box ticked, so that the voice is taken for noise.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add an effect to a track",
+   "needs": "The track and what should change",
+   "steps": [
+    {
+     "do": "Press FX on the track",
+     "check": "The list of effects opens"
+    },
+    {
+     "do": "Type a name such as ReaEQ in the filter",
+     "check": "It shows"
+    },
+    {
+     "do": "Double-click it",
+     "check": "Its window opens on the right"
+    },
+    {
+     "do": "Change it while playing",
+     "check": "It is heard"
+    },
+    {
+     "do": "Untick it in the list to compare",
+     "check": "The difference is clear"
+    },
+    {
+     "do": "Close the window",
+     "check": "The FX button shows that effects are on"
+    }
+   ],
+   "usual_mistake": "Putting it on the master track, which changes every track.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Write a melody with the mouse",
+   "needs": "Bars and tempo",
+   "steps": [
+    {
+     "do": "Set the tempo in the transport bar",
+     "check": "It shows"
+    },
+    {
+     "do": "Add a track, press FX and add ReaSynth or another instrument",
+     "check": "Its window opens"
+    },
+    {
+     "do": "Drag over the bars on the ruler",
+     "check": "They are highlighted"
+    },
+    {
+     "do": "Choose Insert > New MIDI Item",
+     "check": "An empty item shows"
+    },
+    {
+     "do": "Double-click it",
+     "check": "The MIDI editor opens"
+    },
+    {
+     "do": "Draw notes in the grid",
+     "check": "They are heard"
+    },
+    {
+     "do": "Choose Edit > Quantize events if they are uneven",
+     "check": "They stand on the grid"
+    },
+    {
+     "do": "Close the editor and play",
+     "check": "The melody is heard"
+    }
+   ],
+   "usual_mistake": "No instrument on the track; then nothing is heard.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a voice louder in one part only",
+   "needs": "The part",
+   "steps": [
+    {
+     "do": "Select the time of the part and the item",
+     "check": "It is highlighted"
+    },
+    {
+     "do": "Press Shift+S",
+     "check": "A single piece shows"
+    },
+    {
+     "do": "Click it and press F2",
+     "check": "Its properties open"
+    },
+    {
+     "do": "Raise the volume a little and press Apply",
+     "check": "The wave is larger"
+    },
+    {
+     "do": "Play over both edges",
+     "check": "The step is not disturbing"
+    },
+    {
+     "do": "For a slow change use a volume envelope of the track instead",
+     "check": "A line with points shows"
+    }
+   ],
+   "usual_mistake": "Moving the track's fader, which changes the whole song.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give a project to another person",
+   "needs": "The project; do they use REAPER too",
+   "steps": [
+    {
+     "do": "Choose File > Save project as",
+     "check": "The window opens"
+    },
+    {
+     "do": "Tick Create subdirectory for project and Copy all media into project directory",
+     "check": "Both are ticked"
+    },
+    {
+     "do": "Choose a new name and save",
+     "check": "The folder is made"
+    },
+    {
+     "do": "Open the folder",
+     "check": "The .RPP file and all sounds are in it"
+    },
+    {
+     "do": "Pack the whole folder",
+     "check": "One file is ready"
+    },
+    {
+     "do": "No REAPER on the other side: render stems instead",
+     "check": "One file for each track"
+    },
+    {
+     "do": "Tell them the tempo and the plug-ins used",
+     "check": "They know them"
+    }
+   ],
+   "usual_mistake": "Sending only the .RPP file, which holds no sound.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

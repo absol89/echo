@@ -4,8 +4,8 @@ Two strictly separated stores:
   1. Shipped library (`app_maps_library.json`, in-repo): generic, reviewed
      UIA navigation routes and structural control names for common Windows apps.
   2. Personal store (`<data_dir>/app_maps.json`, local PC only, gitignored,
-     never uploaded): automatically learns generic structural UIA controls
-     (buttons, tabs, menus) observed during verified sessions.
+     never uploaded): learns the buttons, tabs and menu items Echo itself
+     pressed in a job that worked, if they have a Windows id or are in a menu.
 
 Design guarantees:
   - Strictly UIA names & structural roles only — NEVER pixel coordinates,
@@ -14,16 +14,19 @@ Design guarantees:
 """
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import re
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
 from ..app_notes import AppStore
 from ..safety.gate import fast_name_ok
 from .skills import program, rank
-from .workflows import SCHEMA_VERSION, contains_sensitive, detect_win_lang
+from .uimap import fold, public_name, stable_id
+from .workflows import KNOWN_FOLDERS, SCHEMA_VERSION, contains_sensitive, detect_win_lang
 
 SHIPPED_APP_MAPS = Path(__file__).with_name("app_maps_library.json")
 
@@ -55,7 +58,25 @@ _APP_ALIASES = {
     "systemsettings": "settings",
     "paint": "mspaint",
     "task manager": "taskmgr",
+    "time": "clock",  # Time.exe
+    "microsoft.photos": "photos",
 }
+
+
+_TYPED = re.compile(r"""\b(type|paste|fill)\s+(?:"[^"]*"|'[^']*'|[^\s>|;"']+)""", re.I)
+
+
+def private_names() -> frozenset[str]:
+    """Words that belong to this user, not to an app: the user's and the PC's name, and what lies on the desktop and in
+    the user's folders. Kept in memory only, to keep them out of what is learned or published."""
+    names = {os.environ.get("USERNAME", ""), os.environ.get("COMPUTERNAME", ""), Path.home().name}
+    for folder in KNOWN_FOLDERS:
+        for root in (Path.home() / folder, Path.home() / "OneDrive" / folder):
+            try:
+                names.update(p.stem for p in itertools.islice(root.iterdir(), 500))
+            except OSError:
+                continue
+    return frozenset(f for n in names if len(f := fold(n)) > 2)
 
 
 def canonical_app(name: str | None) -> str:
@@ -135,13 +156,15 @@ class AppMapStore(AppStore):
             return []
         lang = (win_lang or self.win_lang).lower().split("-")[0]
         routes: list[str] = []
-        for entry in (self.read_personal().get(key), self._load_shipped().get(key)):
+        for own, entry in ((True, self.read_personal().get(key)), (False, self._load_shipped().get(key))):
             if not isinstance(entry, dict):
                 continue
             elang = str(entry.get("win_lang") or "").lower().split("-")[0]
             if elang and lang and elang != lang:
                 continue
             for r in entry.get("routes") or []:
+                if own and isinstance(r, str):  # nothing writes these any more; an older file may hold what was typed
+                    r = _TYPED.sub(r'\1 "..."', r)
                 if isinstance(r, str) and r.strip() and not contains_sensitive(r) and r not in routes:
                     routes.append(r.strip())
         if not routes:
@@ -150,28 +173,41 @@ class AppMapStore(AppStore):
             routes = rank(routes, request)
         return [f"Known route ({key}): {r}" for r in routes[:limit]]
 
+    def observe_pressed(self, pressed: Iterable[tuple[str, dict]], *, private: Iterable[str] | None = None) -> int:
+        """Learn from a job that worked: (program in front when it was pressed, the control) for each control Echo used."""
+        by_app: dict[str, list[dict]] = {}
+        for app, control in pressed or ():
+            if app and isinstance(control, dict):
+                by_app.setdefault(app, []).append(control)
+        return sum(self.observe_uia(app, controls, private=private) for app, controls in by_app.items())
+
     def observe_uia(
         self,
         app: str,
-        cands: list[dict] | None,
+        used: list[dict] | None,
         *,
         app_version: str = "",
         win_lang: str | None = None,
+        private: Iterable[str] | None = None,
     ) -> int:
-        """Record generic structural UIA controls (buttons/menus/tabs only) for `app`
-        into the local personal App Map store. Returns count of newly added controls."""
+        """Remember controls of `app` that Echo itself used with success, never everything that was on screen: that list
+        could come from another window, and held file dialogs and the user's own names (2026-12-22). Only a control with
+        a Windows id of its own or in a menu counts. Kept under "used"; the older "controls" are left as they are.
+        Returns the count of newly added controls."""
         key = canonical_app(app)
-        if not key or not cands:
+        if not key or not used:
             return 0
+        private = private_names() if private is None else {fold(p) for p in private}
         observed: list[dict[str, str]] = []
-        seen: set[tuple[str, str]] = set()
-        for c in cands:
+        for c in used:
             clean = _clean_structural_control(c)
-            if clean is not None and clean not in seen:
-                seen.add(clean)
-                observed.append({"role": clean[0], "name": clean[1]})
-            if len(observed) >= 32:
-                break
+            ident = stable_id(c.get("id")) if clean else ""
+            in_menu = bool(clean) and (clean[0] in ("AXMenuItem", "AXMenuBarItem") or c.get("layer") == "menu")
+            if clean is None or not (ident or in_menu) or not public_name(clean[1], private) or (ident and not public_name(ident, private)):
+                continue
+            item = {"role": clean[0], "name": clean[1], **({"id": ident} if ident else {})}
+            if item not in observed:
+                observed.append(item)
         if not observed:
             return 0
         try:
@@ -184,27 +220,16 @@ class AppMapStore(AppStore):
                     "routes": [],
                     "controls": [],
                 }
-                existing = {
-                    (str(x.get("role", "")), str(x.get("name", "")))
-                    for x in (cur.get("controls") or [])
-                    if isinstance(x, dict)
-                }
-                added = 0
-                ctrl_list = list(cur.get("controls") or [])
-                for item in observed:
-                    pair = (item["role"], item["name"])
-                    if pair not in existing and len(ctrl_list) < 48:
-                        existing.add(pair)
-                        ctrl_list.append(item)
-                        added += 1
-                if added == 0:
+                kept = [x for x in cur.get("used") or [] if isinstance(x, dict)]
+                new = [x for x in observed if x not in kept][: max(0, 48 - len(kept))]
+                if not new:
                     return 0
-                cur["controls"] = ctrl_list
+                cur["used"] = kept + new
                 if app_version:
                     cur["app_version"] = str(app_version)[:40]
                 cur["win_lang"] = win_lang or self.win_lang
                 apps[key] = cur
                 self._write_personal(apps)
-                return added
+                return len(new)
         except Exception:
             return 0

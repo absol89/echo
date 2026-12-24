@@ -253,8 +253,6 @@ DIALOG = "Delete “Report 12”? This cannot be undone."
 @pytest.mark.parametrize(
     "name",
     [
-        "Don’t Save",
-        "Don't Save",
         "Fermer",
         "Schließen",
         "Cerrar",
@@ -269,7 +267,7 @@ DIALOG = "Delete “Report 12”? This cannot be undone."
         "Annuler",
     ],
 )
-def test_back_out_buttons_in_a_delete_dialog_run(name):
+def test_back_out_buttons_in_a_delete_dialog_run(name):  # Echo: "Don't Save" loses work and asks (test_echo_throws_away_1223)
     t = parse_table(payload(el(7, "AXButton", name, 2, 2, dialog=DIALOG)))
     assert (
         asyncio.run(

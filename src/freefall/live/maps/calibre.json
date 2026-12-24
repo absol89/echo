@@ -1,0 +1,850 @@
+{
+ "format": 1,
+ "app": "calibre",
+ "exe": [
+  "calibre",
+  "ebook-viewer",
+  "calibre-parallel"
+ ],
+ "sends_with_enter": false,
+ "name": "calibre",
+ "docs_version": "calibre 9.21 (18 Dec 2026), user manual read 2026-12-22",
+ "note": "Single letters are commands while the book list has the keyboard: type only after the search bar is open. The command lines work without the window and are better for many files; calibredb needs the window closed or its server running. Books bought with copy protection cannot be converted.",
+ "seen_version": null,
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window calibre",
+    "button Add books",
+    "button Convert books",
+    "button Edit metadata"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "viewer": {
+   "kind": "main",
+   "mark": [
+    "window E-book viewer",
+    "button Table of Contents|button Bookmarks"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "edit_metadata": {
+   "kind": "dialog",
+   "mark": [
+    "window Edit metadata",
+    "button Download metadata",
+    "button Download cover"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "bulk": {
+   "kind": "dialog",
+   "mark": [
+    "window metadata",
+    "tab Search and replace"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "convert": {
+   "kind": "dialog",
+   "mark": [
+    "window Convert",
+    "text Output format",
+    "text Page setup"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "key": "e",
+   "to": "edit_metadata",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "key": "c",
+   "to": "convert",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "key": "v",
+   "to": "viewer",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "calibre keeps its own copy of each added book in its library folder; the file it came from stays and is not changed.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Never move, rename or delete files inside the library folder by hand; use Save to disk to get a copy out.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Letters act at once in the book list: a adds, c converts, e edits, v opens, s saves, d sends to a reader, t edits the book's inside.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+f or / goes to the search bar; escape empties the search and shift+escape goes to the book list.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When books seem to be missing first press escape: an old search or a virtual library may hide them.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+escape leaves a virtual library.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Most buttons have more choices by right click, for example Add books from folders and sub-folders.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A click on a column title sorts; click title and then author to have each author's books by title.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One line in the list is one book and can hold several formats, such as EPUB and PDF; the panel at the right shows them.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Dropping a file on the book details adds it to the marked book; dropping a picture there changes the cover.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Work such as converting runs in the background; Jobs at the bottom right counts it, 0 means done.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+j shows the list of jobs; a double click on one that failed shows why.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Remove books deletes the library's copy; for some days Restore recently deleted, by right click on the button, brings it back.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Send and delete from library takes the book out of the library too; plain Send to device does not.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Search by field: author:Asimov, title:\"The Ring\", tag, series, format:=epub; and, or, not can join them.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Words without a field are searched in all details of a book, not in its text.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "FT at the left of the search bar searches inside all books; an index must be made first and takes long.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the tag browser the first click on a name shows its books, the second all others, the third everything.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+t shows the tag browser, alt+shift+d the book details, alt+shift+g the covers, alt+shift+h the shelf.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+a shows all books by the author of the marked one; escape shows all again.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Library, Switch/create library makes a second collection; a book goes there by right click, Copy to library.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save to disk makes folders by author and title; the kind that saves only one format is in its right click menu.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fetch news makes a book from a news site; it can run on chosen days while calibre is open.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "One marked book opens the window for one, several open the one that changes them all: look how many are marked.",
+   "screen": "edit_metadata",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "F2 changes only the cell that is marked in the list.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Download metadata looks up title and author on the web; an ISBN as isbn:9780306406157 in Ids finds the right edition.",
+   "screen": "edit_metadata",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Author sort in red means that it does not fit the author; the button beside it fills it in.",
+   "screen": "edit_metadata",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fields left empty in the window for many books are not changed; filled ones go into every marked book.",
+   "screen": "bulk",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Search and replace shows a try on some books: read it before applying.",
+   "screen": "bulk",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Output format at the top right is what comes out; look at it first, it is easily overlooked.",
+   "screen": "convert",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A converted book is a new format beside the old one in the same line; the first format stays.",
+   "screen": "convert",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "EPUB suits most readers and phones.",
+   "screen": "convert",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PDF is the worst thing to convert from: broken lines and page numbers in the text are normal.",
+   "screen": "convert",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For poor text try Heuristic processing, Enable heuristic processing; for good books leave it off.",
+   "screen": "convert",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For PDF as output the paper size is US Letter until it is changed under PDF Output.",
+   "screen": "convert",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "calibre remembers the settings of a book and uses them again the next time.",
+   "screen": "convert",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The ebook-convert program converts a file without the window: give input and output file; the endings tell the formats.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With an input, an output and -h, ebook-convert lists all options for just these two formats.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "calibredb list shows books without the window; --search takes author:Asimov, --fields the columns, --for-machine gives JSON.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "calibredb add puts a book file into the library, with -r a whole folder; books already there are left out.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "calibredb export saves books out of the library by their number; the number comes from calibredb list or search.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "calibredb needs --with-library \"folder\" when the library is not the usual one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "escape or the Menu key shows the viewer's controls; the reading window has no bars of its own.",
+   "screen": "viewer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The viewer opens a book where reading stopped; ctrl+b shows or hides the bookmarks, ctrl+alt+b makes a new one.",
+   "screen": "viewer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+m switches between pages and one long text.",
+   "screen": "viewer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+plus and ctrl+minus change the size of the letters, ctrl+0 brings back the usual one.",
+   "screen": "viewer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Marked text shows a small bar for highlights, notes and looking a word up.",
+   "screen": "viewer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Read aloud in the controls reads the book with a voice.",
+   "screen": "viewer",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Highlights of all books: b in the book list.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For books sent by mail to a Kindle use EPUB; Amazon takes no MOBI or AZW3 by mail any more.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A Kindle or reader shows as Device in the toolbar only when it is connected and set to pass on files.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The library folder is the backup: copy it whole while calibre is closed.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Version 9 added a shelf view and questions to an AI about marked books; an AI must be set up before it answers.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "search_books": {
+   "does": "Shows only the books that fit",
+   "args": [
+    "query"
+   ],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press shift+escape",
+    "press ctrl+f",
+    "wait 1",
+    "press ctrl+a",
+    "type \"{query}\"",
+    "press enter",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Query for example author:Asimov. Weak check: read the list. The whole library comes back with clear_search.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "clear_search": {
+   "does": "Shows all books again",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press shift+escape",
+    "press escape",
+    "wait 1",
+    "press ctrl+escape",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "screen": "main"
+   },
+   "changes": "none",
+   "note": "Leaves a virtual library as well.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_edit_metadata": {
+   "does": "Opens the details of the marked book",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press shift+escape",
+    "press e",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "screen": "edit_metadata"
+   },
+   "changes": "none",
+   "note": "Only one book must be marked. Changes nothing yet.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_convert": {
+   "does": "Opens the window for converting the marked book",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press shift+escape",
+    "press c",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "screen": "convert"
+   },
+   "changes": "none",
+   "note": "Converts nothing yet: set the output format first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "read_book": {
+   "does": "Opens the marked book in the viewer",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press shift+escape",
+    "press v",
+    "wait 5"
+   ],
+   "after": {
+    "window_any": [
+     "E-book viewer"
+    ]
+   },
+   "changes": "none",
+   "note": "PDF and some other formats may open in another program.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_jobs": {
+   "does": "Shows running and finished jobs",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press shift+escape",
+    "press alt+shift+j",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "window": "Jobs"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_add_books": {
+   "does": "Opens the window for choosing book files",
+   "args": [],
+   "needs": {
+    "screen": "main"
+   },
+   "lines": [
+    "press shift+escape",
+    "press a",
+    "wait 2"
+   ],
+   "after": {
+    "see": "File name"
+   },
+   "changes": "none",
+   "note": "Give the full path in the file window and confirm.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "viewer_find": {
+   "does": "Finds a word in the open book",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "window": "E-book viewer"
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 2",
+    "type \"{text}\"",
+    "press enter",
+    "wait 3",
+    "read"
+   ],
+   "after": {
+    "screen": "viewer"
+   },
+   "changes": "none",
+   "note": "Weak check: the list of places shows at the side.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "viewer_larger_text": {
+   "does": "Makes the letters of the open book larger",
+   "args": [],
+   "needs": {
+    "window": "E-book viewer"
+   },
+   "lines": [
+    "press ctrl+plus",
+    "wait 1"
+   ],
+   "after": {
+    "window": "E-book viewer"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Convert a book to another format",
+   "needs": "the book and the format wanted",
+   "steps": [
+    {
+     "do": "Add the file with Add books if it is not in the list",
+     "check": "the book shows as a line"
+    },
+    {
+     "do": "Mark only this book",
+     "check": "one line is coloured"
+    },
+    {
+     "do": "Press c",
+     "check": "the window for converting opens"
+    },
+    {
+     "do": "Choose the format in Output format at the top right",
+     "check": "it shows there"
+    },
+    {
+     "do": "Confirm with OK",
+     "check": "Jobs counts 1"
+    },
+    {
+     "do": "Wait until Jobs is 0",
+     "check": "the new format shows in the book details"
+    },
+    {
+     "do": "Open the new format and look at some pages",
+     "check": "text and pictures are right"
+    },
+    {
+     "do": "Use Save to disk for a file outside the library",
+     "check": "the file is in the chosen folder"
+    }
+   ],
+   "usual_mistake": "Looking for the new file beside the old one: it is inside the library.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Convert many files without the window",
+   "needs": "the folder, both formats",
+   "steps": [
+    {
+     "do": "Look at the files in the folder",
+     "check": "names and number are known"
+    },
+    {
+     "do": "Make a new folder for the results",
+     "check": "it is empty"
+    },
+    {
+     "do": "Run ebook-convert for one file with full paths",
+     "check": "the new file is there"
+    },
+    {
+     "do": "Open it",
+     "check": "it looks right"
+    },
+    {
+     "do": "Run it for each other file with a new name each",
+     "check": "as many new files as old ones"
+    },
+    {
+     "do": "Open two of them",
+     "check": "both can be read"
+    }
+   ],
+   "usual_mistake": "Writing the results over the originals.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put order into wrong titles, authors and covers",
+   "needs": "which books",
+   "steps": [
+    {
+     "do": "Search for the book and mark it",
+     "check": "one line is coloured"
+    },
+    {
+     "do": "Press e",
+     "check": "Edit metadata opens"
+    },
+    {
+     "do": "Correct title and author by hand",
+     "check": "both are right"
+    },
+    {
+     "do": "Write isbn: and the number in Ids if it is known",
+     "check": "the border shows it is valid"
+    },
+    {
+     "do": "Click Download metadata and choose the right edition",
+     "check": "fields and cover are filled"
+    },
+    {
+     "do": "Look at the title and language before OK",
+     "check": "they are those of this book"
+    },
+    {
+     "do": "Confirm",
+     "check": "the list shows the new details"
+    }
+   ],
+   "usual_mistake": "Taking the first result although it is another edition or language.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give many books the same tag or series",
+   "needs": "the books and the word",
+   "steps": [
+    {
+     "do": "Search so that only these books show",
+     "check": "the list is short"
+    },
+    {
+     "do": "Mark them all with ctrl+a in the list",
+     "check": "all lines are coloured"
+    },
+    {
+     "do": "Press e",
+     "check": "the window for many books opens and tells the number"
+    },
+    {
+     "do": "Write the word in the field for adding tags",
+     "check": "only this field is filled"
+    },
+    {
+     "do": "Apply",
+     "check": "the work ends"
+    },
+    {
+     "do": "Click the tag in the tag browser",
+     "check": "exactly these books show"
+    }
+   ],
+   "usual_mistake": "Filling the author field by accident: it goes into all of them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put books on a reader or Kindle",
+   "needs": "the device with its cable",
+   "steps": [
+    {
+     "do": "Connect it and allow the transfer of files on it if it asks",
+     "check": "Device shows in the toolbar"
+    },
+    {
+     "do": "Mark the books",
+     "check": "they are coloured"
+    },
+    {
+     "do": "Look at the formats in the book details",
+     "check": "one fits the reader"
+    },
+    {
+     "do": "Click Send to device",
+     "check": "Jobs counts the work and may ask to convert"
+    },
+    {
+     "do": "Wait until Jobs is 0",
+     "check": "the column for the device has a mark"
+    },
+    {
+     "do": "Click the arrow of Device and Eject",
+     "check": "the device may be unplugged"
+    },
+    {
+     "do": "Look on the reader",
+     "check": "the books are there"
+    }
+   ],
+   "usual_mistake": "Pulling the cable while a job is running.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Find a book by something written in it",
+   "needs": "a word or sentence",
+   "steps": [
+    {
+     "do": "Click FT at the left of the search bar",
+     "check": "the window for full text opens"
+    },
+    {
+     "do": "Turn on the index for this library if it asks",
+     "check": "it counts the books"
+    },
+    {
+     "do": "Wait until enough are done",
+     "check": "the number of open ones is small"
+    },
+    {
+     "do": "Write the words in quotes",
+     "check": "books and places show"
+    },
+    {
+     "do": "Click a result",
+     "check": "the place is shown"
+    },
+    {
+     "do": "Open the book there",
+     "check": "the text is on the page"
+    }
+   ],
+   "usual_mistake": "Using the usual search bar, which looks only at titles and other details.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Move the library to another folder or computer",
+   "needs": "the new place",
+   "steps": [
+    {
+     "do": "Close open books and wait until Jobs is 0",
+     "check": "nothing runs"
+    },
+    {
+     "do": "On the same computer use Library, Switch/create library",
+     "check": "the window shows the present place"
+    },
+    {
+     "do": "Choose an empty folder and the choice for moving the library",
+     "check": "both show"
+    },
+    {
+     "do": "Confirm and wait",
+     "check": "the window ends without an error"
+    },
+    {
+     "do": "For another computer use Library, Export/import all calibre data",
+     "check": "the window asks for a folder"
+    },
+    {
+     "do": "Bring that folder over and import it there",
+     "check": "all books show"
+    }
+   ],
+   "usual_mistake": "Moving the folders in Explorer while calibre is open.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

@@ -171,12 +171,15 @@ class ClickPrewarm:
         self.kind, self.url, self.transport, self.zoom = kind, url, transport, zoom
         self.watcher = self.read = None
         self.stats = {}
+        self.planner_here = False  # the planner reads its screen on this PC's card (agent._operate_plan)
         self._warm_frame = None
         self._warm_sig: bytes | None = None
         self._inflight_sig: bytes | None = None
         self._inflight_frame = None
         self._inflight_started: float = 0.0
         self._cut_short = 0
+        self.eyes = None  # the grounder, for its place and capture_crop
+        self.part = self._part_of = None  # the small window in front, sharp, as the server has read it, and its frame
 
     def costly(self) -> bool:
         """True when a read under way must finish: on a slow card, cancelling at every screen
@@ -193,6 +196,17 @@ class ClickPrewarm:
             self.stop_watcher()
         else:
             self.stop()
+
+    async def _window(self, frame):
+        """The small window in front, sharp: all that a click in it needs. None: the whole screen is read as ever."""
+        from . import sight, swoop
+
+        place, crop = getattr(self.eyes, "place", None), getattr(self.eyes, "capture_crop", None)
+        if self.kind != "minicpm" or not (place and crop and self.zoom) or os.environ.get("ECHO_ONE_LOOK", "1") == "0":
+            return None
+        where = place(frame)
+        win = swoop.small_window(where)
+        return await crop(frame, sight.in_frame(win, where[0], frame)) if win else None
 
     def _body(self, frame):
         from PIL import Image
@@ -233,6 +247,8 @@ class ClickPrewarm:
             return warm
         read = self.read
         inf = self._inflight_frame
+        if self._small(frame):
+            min_elapsed, max_wait = 0.15, 1.3  # it takes 1.2 s: what is left of it is less than a new start
         if (
             read is None
             or read.done()
@@ -253,6 +269,16 @@ class ClickPrewarm:
             return None
         return self.matching_warm_frame(frame)
 
+    def _small(self, frame) -> bool:
+        from . import swoop
+
+        place = getattr(self.eyes, "place", None)
+        return bool(place and frame is not None and swoop.small_window(place(frame)))
+
+    def read_part(self, frame):
+        """The sharp window that was read with this very frame."""
+        return self.part if frame is not None and self._part_of is frame else None
+
     def stop_watcher(self):
         """Stop scheduling new prewarms while letting an already in-flight read
         finish populating the KV cache during AX resolution."""
@@ -271,6 +297,13 @@ class ClickPrewarm:
         self._inflight_started = 0.0
 
     def start(self, ring, entry):
+        if self.planner_here:
+            # 2026-12-22, 122 requests: a planner on the same card read 1.7 s slower with this going on, and most of these
+            # reads were cancelled before they ended. A click the model has to find then reads its screen itself (~1.1 s);
+            # that was 5 of 208 steps, Windows named the target in the others.
+            self.stop()
+            self.stats = entry["grounder_cache"] = {"kind": self.kind, "reads": 0, "skipped": "planner on this PC"}
+            return
         newest = ring.newest() if ring is not None else None
         sig = _thumb_signature(newest.jpeg) if newest is not None else None
         # If lookahead already started warming this exact screen, keep that read
@@ -322,7 +355,13 @@ class ClickPrewarm:
 
     async def _read(self, ring, frame, sig: bytes | None):
         try:
-            payload = await asyncio.to_thread(self._body, frame)
+            part = await self._window(frame)
+            if part is not None:
+                from . import swoop
+
+                payload = {**await asyncio.to_thread(lambda: swoop.minicpm_body(part.image, "", detail=True, scores=True)), "max_tokens": 1}
+            else:
+                payload = await asyncio.to_thread(self._body, frame)
             while _checks_waiting:
                 await asyncio.sleep(0.03)
             newest = ring.newest()
@@ -337,11 +376,13 @@ class ClickPrewarm:
                 sent = time.monotonic()
                 response = await client.post("/chat/completions", json=payload)
                 response.raise_for_status()
-                note_image_time(time.monotonic() - sent)
+                if part is None:  # a small window reads faster than the whole screen this is about
+                    note_image_time(time.monotonic() - sent)
                 self._cut_short = 0
                 if self.read is asyncio.current_task():
                     self._warm_frame = frame
                     self._warm_sig = sig
+                    self.part, self._part_of = part, frame
                     self._inflight_sig = None
                     self._inflight_frame = None
                     self._inflight_started = 0.0

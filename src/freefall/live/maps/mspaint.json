@@ -1,0 +1,992 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "mspaint",
+ "title": "Paint",
+ "seen_version": "11.2609.441.0 (names); Microsoft's shortcut list of 2026-03; release notes to 11.2605",
+ "docs_version": "release notes to 11.2609.401.0 (6 November 2026); Windows Insider posts of January 2026 and 2023; Microsoft's Paint page read 2026-12-22; a guide updated October 2025",
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button Brushes",
+    "button Edit colors",
+    "button Layers",
+    "item File"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "props": {
+   "kind": "dialog",
+   "mark": [
+    "window Image Properties",
+    "field Width",
+    "field Height",
+    "radio Pixels"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "resize": {
+   "kind": "dialog",
+   "mark": [
+    "window Resize and Skew",
+    "field Horizontal",
+    "field Vertical",
+    "radio Percentage"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "layers": {
+   "kind": "page",
+   "mark": [
+    "button Create new layer",
+    "button Layers"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_question": {
+   "kind": "dialog",
+   "mark": [
+    "text Do you want to save your work?",
+    "button Save",
+    "button Don't save"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "flatten_question": {
+   "kind": "dialog",
+   "mark": [
+    "text Save as flattened image?",
+    "button Cancel"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu File",
+    "item Image properties"
+   ],
+   "names": {
+    "en": [
+     "File",
+     "Image properties"
+    ]
+   },
+   "key": "ctrl+e",
+   "to": "props",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Resize and skew"
+   ],
+   "names": {
+    "en": [
+     "Resize and skew"
+    ]
+   },
+   "key": "ctrl+w",
+   "to": "resize",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "button Layers"
+   ],
+   "names": {
+    "en": [
+     "Layers"
+    ]
+   },
+   "to": "layers",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Image properties (ctrl+e) sets the exact size of the canvas; the picture on it keeps its scale.",
+   "screen": "props",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Resize and skew (ctrl+w) scales the picture itself, by percentage or in pixels.",
+   "screen": "resize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+w is Resize and skew in Paint: it does not close the window as in other apps.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With Maintain aspect ratio on, changing one side changes the other; switch it off to give both sides freely.",
+   "screen": "resize",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The numbers in Image Properties follow the chosen unit: choose Pixels first, then give width and height.",
+   "screen": "props",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image Properties also shows when the file was last saved, its size on disk and its resolution.",
+   "screen": "props",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f12 saves under a new name; ctrl+s writes over the open file, so use f12 to keep the original.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Save as has its own list of formats: PNG, JPEG, BMP and GIF picture, and Other format.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://www.microsoft.com/en-us/windows/paint",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Save as project keeps the layers in Paint's own file type; the picture formats hold one flat image.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving layers to a picture format opens the question Save as flattened image?; the saved file then has no layers.",
+   "screen": "flatten_question",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Layers button opens a panel with Create new layer; a layer's own menu can hide, copy, merge or delete it.",
+   "screen": "layers",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The background is a layer of its own that can be hidden or get another colour in the Layers panel.",
+   "screen": "layers",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Remove background is a toolbar button of its own; Hide background in Layers only hides the background layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Color 1 and Color 2 are two separate colours; Edit colors is for a colour that is not in the palette.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The colour picker tool takes a colour from the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shapes have two settings of their own, Shape outline and Shape fill.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Import to canvas in the File menu adds a picture from a file, scanner or camera to the open one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With a selection, the arrow keys move it by one pixel at a time.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+a selects the whole picture; the Selection button also has free-form, invert and transparent selection.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rotate and Flip are toolbar menus: 90 degrees right or left, 180, a custom angle, horizontal and vertical.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+plus and ctrl+minus change the width of the brush, line or outline, not the zoom.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+page up zooms in and ctrl+page down zooms out.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+r shows or hides the ruler, ctrl+g the gridlines.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f11 shows the picture in full screen.",
+   "safe_unverified": true,
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+b, ctrl+i and ctrl+u make the selected text bold, italic or underlined.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Set as desktop background changes the user's desktop and needs a saved picture: use it only when asked.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Closing with changes asks to save the work: Save, Don't save or Cancel; Don't save loses the drawing.",
+   "screen": "save_question",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copy visible layers copies all layers that can be seen, as one picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The tools stand in one bar at the top: Selection, Crop, Rotate, Flip, Pencil, Fill, Text, Eraser, Color picker, Magnifier, Shapes.",
+   "screen": "main",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Crop works only after a part was selected with Selection; without a selection there is nothing to cut to.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Crop, Erase and drawing change the pixels at once; ctrl+z takes the last step back as long as the picture is open.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text: choose the Text tool, click or drag on the picture, type in the box that opens, then click outside it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Choose font, size, colour and bold while the text box is still open; after a click outside, the text is part of the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Finished text cannot be edited again: undo it and type it anew. Text on its own layer can at least be moved or deleted.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The text bar has a background fill; without it the picture shows through behind the letters.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text and outlines take Color 1; choose the colour before drawing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fill colours one closed area; with a gap in its outline the colour runs out over the rest of the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With Fill chosen a slider at the left of the canvas sets the tolerance: higher also fills nearly equal colours.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If Fill leaves a pale edge around letters or lines, raise its tolerance a little.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Eraser makes places transparent on a layer above and shows what lies below; a checkerboard means empty.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Since version 11.2605 the eraser can also be partly transparent: set it to full when something must vanish completely.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PNG and Paint's own project file keep transparent places; JPEG fills them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Edit colors takes a colour by its hex, RGB or HSV number.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Magnifier and the zoom slider at the lower right change only the view, not the size of the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Fit to window at the lower right shows the whole picture; use it first when only a corner is visible.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Shapes has lines, rectangles, circles, arrows, stars and more; hold shift while dragging for a square, circle or straight line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Remove background works on the whole picture, or only inside a rectangle that was selected first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Move a layer up or down in the Layers panel to change what lies in front.",
+   "screen": "layers",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drawing goes to the layer that is selected in the panel; if nothing shows, look whether that layer is hidden or below.",
+   "screen": "layers",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Layers can be merged and duplicated in the panel; after a merge they cannot be moved apart, except by undo.",
+   "screen": "layers",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Saving a turned JPEG photo now writes over the original at once (since 11.2605), so use Save as first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Opening a damaged or unknown file shows an error message; the picture is then not loaded.",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows-insider/release-notes/apps/paint",
+   "documented": "2026-12-23"
+  },
+  {
+   "text": "Dark or light look of Paint is behind the cogwheel at the upper right, App theme.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Image Creator, Coloring book and other tools under Copilot need the user's Microsoft account, some also a Copilot+ PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Generative erase paints the background over a thing that was marked; the plain Eraser only leaves a hole.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Paint opens BMP, JPEG, GIF, TIFF, PNG, ICO, HEIC and WEBP; PDF and Photoshop files are not in its list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Print, Page setup and Print preview are in the File menu; there margins, scaling and alignment on the paper are set.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For light, colour and filters of a photo use the Photos app; Paint is for drawing, shapes, text and cropping.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "After clicking with the Text tool a dotted box shows; it can be moved and resized while it is open.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "set_canvas_size": {
+   "args": [
+    "width",
+    "height"
+   ],
+   "needs": {
+    "app": "mspaint"
+   },
+   "lines": [
+    "press ctrl+e",
+    "wait for \"Image Properties\" 5",
+    "click @\"Pixels\"",
+    "fill \"Width\" \"{width}\" \"Height\" \"{height}\"",
+    "click @\"OK\"",
+    "wait gone \"Image Properties\" 5"
+   ],
+   "after": {
+    "reopen": "props",
+    "equals": {
+     "field Width": "{width}",
+     "field Height": "{height}"
+    }
+   },
+   "changes": "document",
+   "note": "Pixels. Cuts off or adds canvas; the picture is not scaled.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "resize_picture_pixels": {
+   "args": [
+    "width",
+    "height"
+   ],
+   "needs": {
+    "app": "mspaint"
+   },
+   "lines": [
+    "press ctrl+w",
+    "wait for \"Resize and Skew\" 5",
+    "click @\"Pixels\"",
+    "fill \"Maintain aspect ratio\" \"no\" \"Horizontal\" \"{width}\" \"Vertical\" \"{height}\"",
+    "click @\"OK\"",
+    "wait 1"
+   ],
+   "after": {
+    "reopen": "props",
+    "equals": {
+     "field Width": "{width}",
+     "field Height": "{height}"
+    }
+   },
+   "changes": "document",
+   "note": "Sets both sides freely.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "resize_picture_percent": {
+   "args": [
+    "percent"
+   ],
+   "needs": {
+    "app": "mspaint"
+   },
+   "lines": [
+    "press ctrl+w",
+    "wait for \"Resize and Skew\" 5",
+    "click @\"Percentage\"",
+    "fill \"Maintain aspect ratio\" \"yes\" \"Horizontal\" \"{percent}\"",
+    "click @\"OK\"",
+    "wait gone \"Maintain aspect ratio\" 5"
+   ],
+   "after": {
+    "gone": "Maintain aspect ratio"
+   },
+   "changes": "document",
+   "note": "50 is half the size. The check only sees that the window closed; read the size with show_picture_size.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_picture_size": {
+   "args": [],
+   "needs": {
+    "app": "mspaint"
+   },
+   "lines": [
+    "press ctrl+e",
+    "wait for \"Image Properties\" 5"
+   ],
+   "after": {
+    "screen": "props"
+   },
+   "changes": "none",
+   "note": "Leaves the window open for reading; close it with Cancel.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_picture_as": {
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "mspaint"
+   },
+   "lines": [
+    "press f12",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait gone \"File name\" 10"
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": [
+     "Confirm Save As",
+     "File name"
+    ]
+   },
+   "changes": "file",
+   "note": "A new file; the type chosen in the window counts, so use save_picture_as_format for another format.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_picture_as_format": {
+   "args": [
+    "format",
+    "path"
+   ],
+   "needs": {
+    "app": "mspaint"
+   },
+   "lines": [
+    "click @\"File\"",
+    "click @\"Save as\"",
+    "click @\"{format}\"",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Save\""
+   ],
+   "after": {
+    "file": "{path}",
+    "gone": [
+     "Confirm Save As",
+     "File name"
+    ]
+   },
+   "changes": "file",
+   "note": "format: PNG picture, JPEG picture, BMP picture or GIF picture; path with the matching ending.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_picture": {
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "mspaint"
+   },
+   "lines": [
+    "press ctrl+o",
+    "wait for \"File name\" 10",
+    "press alt+n",
+    "press ctrl+a",
+    "type \"{path}\"",
+    "click @\"Open\"",
+    "wait gone \"File name\" 10"
+   ],
+   "after": {
+    "window": "{name}"
+   },
+   "changes": "none",
+   "note": "Unsaved work brings a question first, and then the program stops. name is the file's name.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_layers_panel": {
+   "args": [],
+   "needs": {
+    "app": "mspaint",
+    "gone": "Create new layer"
+   },
+   "lines": [
+    "click @\"Layers\"",
+    "wait for \"Create new layer\" 5"
+   ],
+   "after": {
+    "see": "Create new layer"
+   },
+   "changes": "none",
+   "note": "The button switches the panel, so it runs only while the panel is closed.",
+   "ui_language": "en",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Crop a picture",
+   "needs": "The picture and which part should stay",
+   "steps": [
+    {
+     "do": "Open the picture and press Fit to window",
+     "check": "All of it is visible"
+    },
+    {
+     "do": "Choose Selection, rectangle",
+     "check": "The tool is marked"
+    },
+    {
+     "do": "Drag from one corner of the wanted part to the other",
+     "check": "A dashed frame is around it"
+    },
+    {
+     "do": "Press Crop",
+     "check": "Only the wanted part is left and the size at the bottom is smaller"
+    },
+    {
+     "do": "Press f12 and save under a new name",
+     "check": "The new file exists, the original is unchanged"
+    }
+   ],
+   "usual_mistake": "Pressing Crop with nothing selected",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Resize a picture",
+   "needs": "The new width or height in pixels, or a percentage",
+   "steps": [
+    {
+     "do": "Press ctrl+w",
+     "check": "The window Resize and Skew opens"
+    },
+    {
+     "do": "Choose Pixels or Percentage",
+     "check": "The chosen one is marked"
+    },
+    {
+     "do": "Leave Maintain aspect ratio on and give one side",
+     "check": "The other side changes by itself"
+    },
+    {
+     "do": "Choose OK",
+     "check": "The size at the bottom of the window is the new one"
+    },
+    {
+     "do": "Press f12 and save under a new name",
+     "check": "The new file exists"
+    }
+   ],
+   "usual_mistake": "Using Image properties, which cuts or adds canvas in place of scaling",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add text to a picture",
+   "needs": "The words, their place and colour",
+   "steps": [
+    {
+     "do": "Choose the colour as Color 1",
+     "check": "It shows in the first colour field"
+    },
+    {
+     "do": "Choose the Text tool",
+     "check": "A bar with fonts shows"
+    },
+    {
+     "do": "Drag a box at the place on the picture",
+     "check": "A dashed box with a cursor is there"
+    },
+    {
+     "do": "Set font and size, then type the words",
+     "check": "They are readable and fit in the box"
+    },
+    {
+     "do": "Drag the edge of the box if the place is wrong",
+     "check": "The words stand right"
+    },
+    {
+     "do": "Click outside the box",
+     "check": "The box is gone and the words stay"
+    },
+    {
+     "do": "Press f12 and save under a new name",
+     "check": "The new file shows the words"
+    }
+   ],
+   "usual_mistake": "Clicking outside too early; the text can then not be edited",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Draw an arrow, box or circle on a picture",
+   "needs": "What should be marked and the colour",
+   "steps": [
+    {
+     "do": "Choose the colour as Color 1",
+     "check": "It shows in the first colour field"
+    },
+    {
+     "do": "Choose the arrow, rectangle or oval in Shapes",
+     "check": "It is marked"
+    },
+    {
+     "do": "Set Shape fill to no fill and choose a thick line",
+     "check": "The settings show"
+    },
+    {
+     "do": "Drag from one corner of the place to the other",
+     "check": "The shape is around or points to the thing"
+    },
+    {
+     "do": "If it is wrong press ctrl+z and drag again",
+     "check": "It stands right"
+    },
+    {
+     "do": "Press f12 and save under a new name",
+     "check": "The new file shows it"
+    }
+   ],
+   "usual_mistake": "A filled shape that hides what it should point to",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Remove the background of a picture",
+   "needs": "A picture with a clear subject",
+   "steps": [
+    {
+     "do": "Open the picture",
+     "check": "It is visible"
+    },
+    {
+     "do": "If only one part matters select it with Selection",
+     "check": "A frame is around it"
+    },
+    {
+     "do": "Press Remove background",
+     "check": "A checkerboard shows around the subject"
+    },
+    {
+     "do": "Zoom in and look at hair and edges",
+     "check": "Nothing important is missing"
+    },
+    {
+     "do": "Press f12, choose PNG and a new name",
+     "check": "The new file ends in .png"
+    }
+   ],
+   "usual_mistake": "Saving as JPEG, which has no transparent places",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Convert a picture to PNG or JPG",
+   "needs": "The picture and the wanted format",
+   "steps": [
+    {
+     "do": "Open the picture",
+     "check": "It is visible"
+    },
+    {
+     "do": "Choose File, Save as, then PNG picture or JPEG picture",
+     "check": "The Save window opens with this type"
+    },
+    {
+     "do": "Give a name and folder",
+     "check": "The ending fits the type"
+    },
+    {
+     "do": "Save",
+     "check": "The new file is there and opens"
+    }
+   ],
+   "usual_mistake": "Only renaming the file, which does not change its format",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Combine two pictures side by side",
+   "needs": "Both files",
+   "steps": [
+    {
+     "do": "Open the first picture and note its width and height",
+     "check": "They show at the bottom"
+    },
+    {
+     "do": "Press ctrl+e and set the width to the sum of both",
+     "check": "Empty canvas shows at the right"
+    },
+    {
+     "do": "Choose File, Import to canvas, and take the second picture",
+     "check": "It lies on top of the first one"
+    },
+    {
+     "do": "Drag it to the empty part",
+     "check": "It does not cover the first"
+    },
+    {
+     "do": "Click outside it",
+     "check": "Both pictures stand side by side"
+    },
+    {
+     "do": "Press f12 and save under a new name",
+     "check": "The new file shows both"
+    }
+   ],
+   "usual_mistake": "Clicking outside before the second picture is in its place",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Colour an area with the fill tool",
+   "needs": "The area and the colour",
+   "steps": [
+    {
+     "do": "Choose the colour as Color 1",
+     "check": "It shows"
+    },
+    {
+     "do": "Choose Fill",
+     "check": "A tolerance slider is at the left"
+    },
+    {
+     "do": "Click inside the area",
+     "check": "Only this area has the new colour"
+    },
+    {
+     "do": "If the colour ran out press ctrl+z, close the gap with the Pencil and try again",
+     "check": "Only the area is coloured"
+    },
+    {
+     "do": "If pale spots are left undo, raise the tolerance and click again",
+     "check": "The area is even"
+    }
+   ],
+   "usual_mistake": "Clicking on the outline in place of the area",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Rotate or flip a picture",
+   "needs": "The direction",
+   "steps": [
+    {
+     "do": "Look that nothing is selected",
+     "check": "No dashed frame is on the picture"
+    },
+    {
+     "do": "Open Rotate for 90 or 180 degrees, or Flip for a mirror picture",
+     "check": "The menu shows the directions"
+    },
+    {
+     "do": "Choose the direction",
+     "check": "The whole picture is turned the right way"
+    },
+    {
+     "do": "Press f12 and save under a new name",
+     "check": "The new file is turned too"
+    }
+   ],
+   "usual_mistake": "Having a selection, so only this part turns",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Hide private data in a picture",
+   "needs": "Which data",
+   "steps": [
+    {
+     "do": "Zoom in on the place",
+     "check": "The data is large"
+    },
+    {
+     "do": "Choose the rectangle in Shapes with a solid Shape fill",
+     "check": "The fill is set to one colour"
+    },
+    {
+     "do": "Drag over the data",
+     "check": "Nothing of it is readable"
+    },
+    {
+     "do": "Repeat for the other places",
+     "check": "All are covered"
+    },
+    {
+     "do": "Press f12 and save as PNG or JPEG under a new name",
+     "check": "The new file shows the bars"
+    },
+    {
+     "do": "Share only this new file",
+     "check": "It is not the project file or the original"
+    }
+   ],
+   "usual_mistake": "Keeping the bar as a layer in a project file, where it can be moved away",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a drawing on its own layer",
+   "needs": "The picture",
+   "steps": [
+    {
+     "do": "Press the Layers button",
+     "check": "A panel shows the picture as one layer"
+    },
+    {
+     "do": "Press Create new layer",
+     "check": "A second, empty layer is in the panel"
+    },
+    {
+     "do": "Click the new layer in the panel",
+     "check": "It is marked"
+    },
+    {
+     "do": "Draw or add text",
+     "check": "It shows over the picture"
+    },
+    {
+     "do": "Hide the new layer for a moment",
+     "check": "Only the picture is left, unchanged"
+    },
+    {
+     "do": "Show it again and use Save as project to keep the layers",
+     "check": "The project file exists"
+    }
+   ],
+   "usual_mistake": "Drawing while the picture layer is still selected",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

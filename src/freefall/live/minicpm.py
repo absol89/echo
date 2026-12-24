@@ -13,6 +13,11 @@ from .crop import pixel
 
 
 def client(grounder, operator):
+    if getattr(grounder, "kind", None) == "planner":
+        # The planner takes too long for a check (two pictures, about 5 s). Without the vision model nobody checks.
+        if not grounder.eyes_up:
+            raise ValueError("the vision model is not loaded")
+        grounder = grounder.eyes
     # The click LoRA lives on the grounder server. Some setups share the operator URL.
     if getattr(grounder, "kind", None) == "minicpm":
         return httpx.AsyncClient(base_url=grounder.url, transport=grounder.transport, timeout=httpx.Timeout(30, connect=5), trust_env=False)

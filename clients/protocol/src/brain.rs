@@ -156,6 +156,9 @@ pub struct AxFocus {
     pub title: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub context: Option<String>,
+    /// Echo: a page to write on (text of many lines), whatever it is called in the user's language.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub page: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub after_cmd: Option<String>,
     /// Echo: read after the app had processed the input before it.
@@ -267,6 +270,9 @@ pub struct AxElement {
     /// of the app ("menu", "popover", "sheet" or "dialog"); listed first.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub layer: Option<String>,
+    /// Echo: `suggests`, `invalid` or both, for a text field.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub marks: Option<String>,
     pub x: i64,
     pub y: i64,
     pub w: i64,
@@ -298,6 +304,9 @@ pub struct CropResult {
     pub rect: Option<[u32; 4]>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub size: Option<[u32; 2]>,
+    /// Echo: the answer to `text`: the words of each line that was read.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lines: Option<Vec<Vec<crate::SeenWord>>>,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]

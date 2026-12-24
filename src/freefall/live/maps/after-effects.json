@@ -1,0 +1,1345 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "afterfx",
+ "name": "Adobe After Effects",
+ "seen_version": null,
+ "docs_version": "After Effects 26.3 program files; Adobe online help for 26.x and the After Effects scripting guide (read December 2026)",
+ "note": "Shortcuts are the Windows defaults. A changed set, another keyboard layout or language can alter them (Edit > Keyboard Shortcuts). Keys on the numeric keypad need Num Lock. For building something new, a script (Echo: aftereffects.run) is far more reliable than clicking; clicking is for work the user has open.",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "window Adobe After Effects",
+    "menu Composition|Composición",
+    "menu Layer|Capa",
+    "menu Animation|Animación"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "comp_settings": {
+   "kind": "dialog",
+   "mark": [
+    "window Composition Settings|Ajustes de composición",
+    "field Composition Name:|Nombre de la composición:",
+    "field Width:|Anchura:",
+    "field Height:|Altura:"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "precompose": {
+   "kind": "dialog",
+   "mark": [
+    "window Pre-compose|Precomponer",
+    "field New composition name:|Nuevo nombre de composición:",
+    "radio Move all attributes into the new composition|Transferir todos los atributos a la nueva composición"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "render_queue": {
+   "kind": "page",
+   "mark": [
+    "tab Render Queue|Cola de procesamiento",
+    "button Render|Procesar",
+    "button Queue in AME|Cola de AME"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_time": {
+   "kind": "dialog",
+   "mark": [
+    "window Go to Time|Ir a tiempo",
+    "button OK|Aceptar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "effect_controls": {
+   "kind": "page",
+   "mark": [
+    "tab Effect Controls|Controles de efectos",
+    "menu Effect|Efecto"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "menu Composition",
+    "item New Composition..."
+   ],
+   "key": "ctrl+n",
+   "to": "comp_settings",
+   "names": {
+    "en": [
+     "Composition",
+     "New Composition..."
+    ],
+    "es": [
+     "Composición",
+     "Nueva composición..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Composition",
+    "item Composition Settings..."
+   ],
+   "key": "ctrl+k",
+   "to": "comp_settings",
+   "names": {
+    "en": [
+     "Composition",
+     "Composition Settings..."
+    ],
+    "es": [
+     "Composición",
+     "Ajustes de la composición..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Layer",
+    "item Pre-compose..."
+   ],
+   "key": "ctrl+shift+c",
+   "to": "precompose",
+   "names": {
+    "en": [
+     "Layer",
+     "Pre-compose..."
+    ],
+    "es": [
+     "Capa",
+     "Precomponer..."
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "menu Composition",
+    "item Add to Render Queue"
+   ],
+   "key": "ctrl+m",
+   "to": "render_queue",
+   "names": {
+    "en": [
+     "Composition",
+     "Add to Render Queue"
+    ],
+    "es": [
+     "Composición",
+     "Añadir a la cola de procesamiento"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "key": "ctrl+alt+0",
+   "to": "render_queue",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "key": "alt+shift+j",
+   "to": "go_to_time",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "key": "f3",
+   "to": "effect_controls",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Everything happens in a composition: footage in the Project panel is not in the picture until it is a layer in a comp.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Select a layer in the Timeline first: most keys (p, s, r, t, e, m, u) show or change only the selected layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "When a panel is active its own shortcut wins over the general one: click the Timeline before using layer keys.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While a text is being edited letters are typed into it; ctrl+enter or numpad enter ends text editing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Property keys: p position, s scale, r rotation, t opacity, a anchor point, l audio levels, m mask path, f mask feather.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Hold shift with p, s, r, t or a to add that property to the ones already shown.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "u shows the animated properties of the selected layer; e shows its effects. The quickest way to see what a layer does.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift with p, s, r, t or a sets a keyframe for that property at the current time.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With the stopwatch on, changing a value makes or changes a keyframe at the current time; move the time first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "With the stopwatch off, a new value counts for the whole layer and nothing moves.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Turning a stopwatch off deletes all keyframes of that property; turning it on again does not bring them back, only Undo does.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "j and k jump to the previous and next visible keyframe; only properties shown in the Timeline count.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f9 makes the selected keyframes Easy Ease, shift+f9 eases in only, ctrl+shift+f9 out only: movement looks natural instead of robotic.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+h turns selected keyframes into hold keyframes: the value jumps instead of gliding.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+f3 switches the Timeline between layer bars and the graph editor; if layers seem gone, press it again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A layer higher in the Timeline covers the ones below; ctrl+] and ctrl+[ move it up or down, with shift to the front or back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If a layer cannot be seen: check its eye, its opacity, whether another layer is above it, and whether the time is inside its bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f4 switches the Timeline columns between switches and modes; the Track Matte column may be hidden until then.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A Solo switch on any layer hides all layers without it: if most of the picture is gone, look for a Solo switch.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A Shy layer can be hidden in the Timeline while it is still in the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "[ and ] move the start or end of the layer to the current time; alt+[ and alt+] trim the layer there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+d splits a layer at the current time into two layers; ctrl+d duplicates it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "i and o go to the start and end of the selected layer; b and n set the start and end of the work area.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Preview and render use the work area: if only part is played or rendered, look at the work area bar.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+j opens Go to Time for an exact time; home and end go to the start and end of the comp.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "pageup and pagedown step one frame, with shift ten frames.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Space starts a preview; the first pass is slower while frames are stored. Green over the time ruler means stored in memory, blue on disk.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "If the picture does not refresh, Caps Lock may be on: the panel then says that refresh is disabled.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+j shows full resolution and ctrl+shift+j half; a rough picture is often only the preview resolution, not the result.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+n makes a comp; ctrl+k changes its size, frame rate and length later.",
+   "screen": "comp_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A comp can last 3 hours at most; Start Timecode is only a label and cuts nothing.",
+   "screen": "comp_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Give the comp the frame rate the final video needs: it decides how movement is computed.",
+   "screen": "comp_settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+/ puts the item selected in the Project panel into the comp; ctrl+alt+f fits a layer to the comp size, which may distort it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "To fit without distortion use ctrl+alt+shift+h for the width or ctrl+alt+shift+g for the height.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+home centres the selected layer in the comp; ctrl+alt+home puts the anchor point in the middle of the layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rotation and scale turn around the anchor point: if a layer swings oddly, centre the anchor point first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pre-compose (ctrl+shift+c) packs layers into a comp of their own, so that they can be moved or treated as one.",
+   "screen": "precompose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Leave all attributes works only for one layer with a source of its own; for several layers, text or shapes use Move all attributes.",
+   "screen": "precompose",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Double-click a nested comp layer to edit what is inside; every place that uses this comp changes with it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Drawing with a shape or pen tool while a layer is selected makes a mask on it; press f2 first to get a new shape layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "An adjustment layer (ctrl+alt+y) gives its effects to all layers below it; at the bottom of the stack it does nothing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Parenting passes on position, scale and rotation, not opacity. A null (ctrl+alt+shift+y) is an invisible parent to move many layers.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A track matte takes its shape from any chosen layer: alpha for shape or text, luma for light and dark.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The matte layer's own picture is switched off when it is chosen as a matte: leave it off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Motion blur needs two switches: the one on the layer and the one for the whole comp at the top of the Timeline.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Motion blur only touches movement made in After Effects, not movement inside filmed footage.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Lights and cameras only act on layers with the 3D switch on; most flat layers do not react to them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Effects are found fastest with ctrl+5 and the search box of Effects & Presets; double-click applies them to the selected layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The effects of a layer work from top to bottom; dragging one up or down in Effect Controls changes the result.",
+   "screen": "effect_controls",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text presets such as Typewriter put their first keyframe at the current time: move the time to where the text should begin first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Expression: alt-click the stopwatch of a property and write it, for example wiggle(2,30) for shaking twice a second by 30.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "loopOut(\"cycle\") on a property with keyframes repeats them to the end of the layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A wrong expression is switched off and an error bar with the reason shows at the comp: read it, correct the text, look again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Trim Paths on a shape layer draws a line on: add it from the Add menu of the shape and animate Start or End.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Repeater on a shape layer makes many copies of the shape without new layers; each copy gets the shift set in its Transform.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Create Shapes from Text makes a new shape layer and hides the text layer; the words can no longer be typed there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Music can drive movement: Animation > Keyframe Assistant > Convert Audio to Keyframes makes a layer named Audio Amplitude.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+t turns on time remapping: keyframes then decide which moment of the footage shows, for slow motion or a freeze.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Freeze Frame and Time Stretch are in Layer > Time; a Stretch Factor of 200 % is half speed.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+r plays the selected layer backwards.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Green screen: Keylight takes the colour; add Key Cleaner and Advanced Spill Suppressor for the edges and the green haze.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Roto Brush works in the Layer panel, not in the comp: double-click the layer first, paint, let it spread, then press Freeze.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Motion tracking happens in the Layer panel; Apply writes keyframes to a target, best a null that other layers then follow.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Track Camera finds the movement of the real camera; it analyses in the background, so wait until the track points show.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A layered Photoshop file imported as Composition - Retain Layer Sizes keeps its layers separate; as Footage it is one picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Rendering: ctrl+m puts the comp in the Render Queue; set Output Module and Output To, then press Render.",
+   "screen": "render_queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Adding a comp to the Render Queue writes nothing: the file is made only after Render is pressed.",
+   "screen": "render_queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The Render Queue makes H.264 .mp4 files itself: choose an output module that begins with H.264.",
+   "screen": "render_queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The older module Lossless makes very big files; use it, or High Quality with Alpha, only for further editing.",
+   "screen": "render_queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "For a transparent background choose Channels RGB + Alpha in Output Module; H.264 cannot hold transparency.",
+   "screen": "render_queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Queue in AME sends the comp to Adobe Media Encoder, with its name and place but without the output module settings.",
+   "screen": "render_queue",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Auto-save copies lie in an Auto-Save folder beside the project; look in Preferences, Auto-Save whether it is on, and save yourself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+shift+s saves the project under the next number: do this before a risky step.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Collect Files (File > Dependencies) copies the project with its footage to one folder, for another PC.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Reduce Project deletes everything the selected comps do not use: only on a copy of the project.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In a motion graphics template only the properties added to Essential Graphics can be changed in Premiere Pro.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A closed-file render needs no window: aerender -project in.aep -comp \"Name\" -output out.mp4 -OMtemplate \"module name\".",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "aerender without -comp renders the whole saved queue and ignores -output; it never sees unsaved changes. Always give a new file name.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Render templates present in 26.3: Best Settings; modules H.264 - Match Render Settings - 5, 15 or 40 Mbps, High Quality, Lossless.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A new scene is best built by script: layers, keyframes and effects get exact values and nothing depends on panels.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Script, add an effect: layer.property('ADBE Effect Parade').addProperty('ADBE Gaussian Blur 2'); set its values after adding all effects.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Effect names for scripts: ADBE Drop Shadow, ADBE Fill, ADBE Tint, ADBE Glo2 (Glow), ADBE Gaussian Blur 2, Keylight 906.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Script, keyframes: property.setValueAtTime(seconds, value); ease with property.setTemporalEaseAtKey(index, [inEase], [outEase]).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Script, mask one layer with another: layer.setTrackMatte(matteLayer, TrackMatteType.ALPHA), from version 23.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Script, pack layers: comp.layers.precompose([1, 2], 'Name', true); the numbers count from the top of the Timeline.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "open_project": {
+   "does": "Opens a project, for example Documents\\\\Intro.aep; name is Intro",
+   "args": [
+    "file",
+    "name"
+   ],
+   "lines": [
+    "open \"{file} in After Effects\"",
+    "wait 15"
+   ],
+   "after": {
+    "app": "afterfx",
+    "window": "{name}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "new_composition": {
+   "does": "Makes a new comp with this name and size; frame rate and length stay as last used",
+   "args": [
+    "name",
+    "width",
+    "height"
+   ],
+   "needs": {
+    "app": "afterfx"
+   },
+   "lines": [
+    "press ctrl+n",
+    "wait for \"Composition Name:\" 10",
+    "fill \"Composition Name:\" \"{name}\"",
+    "fill \"Width:\" \"{width}\"",
+    "fill \"Height:\" \"{height}\"",
+    "click @\"OK\"",
+    "wait gone \"Composition Name:\" 10"
+   ],
+   "after": {
+    "reopen": "comp_settings",
+    "equals": {
+     "Composition Name:": "{name}",
+     "Width:": "{width}",
+     "Height:": "{height}"
+    }
+   },
+   "changes": "document",
+   "note": "If the aspect ratio lock is ticked, setting the height changes the width: the check shows it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "set_comp_duration": {
+   "does": "Sets the length of the comp in front, as time code such as 0:00:15:00",
+   "args": [
+    "duration"
+   ],
+   "needs": {
+    "app": "afterfx"
+   },
+   "lines": [
+    "press ctrl+k",
+    "wait for \"Duration:\" 10",
+    "fill \"Duration:\" \"{duration}\"",
+    "click @\"OK\"",
+    "wait gone \"Duration:\" 5"
+   ],
+   "after": {
+    "reopen": "comp_settings",
+    "equals": {
+     "Duration:": "{duration}"
+    }
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "import_file": {
+   "does": "Imports one file into the Project panel. path is the full path, name the file name",
+   "args": [
+    "path",
+    "name"
+   ],
+   "needs": {
+    "app": "afterfx"
+   },
+   "lines": [
+    "press ctrl+i",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "press enter",
+    "wait for \"{name}\" 20"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_time": {
+   "does": "Moves the current time to a time code such as 0:00:03:00",
+   "args": [
+    "time"
+   ],
+   "needs": {
+    "app": "afterfx"
+   },
+   "lines": [
+    "press alt+shift+j",
+    "wait for \"Go to Time\" 5",
+    "press ctrl+a",
+    "type \"{time}\"",
+    "press enter",
+    "wait gone \"Go to Time\" 5"
+   ],
+   "after": {
+    "gone": "Go to Time"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "precompose_selection": {
+   "does": "Packs the selected layers into a new comp with this name",
+   "args": [
+    "name"
+   ],
+   "needs": {
+    "app": "afterfx"
+   },
+   "lines": [
+    "press ctrl+shift+c",
+    "wait for \"New composition name:\" 5",
+    "fill \"New composition name:\" \"{name}\"",
+    "click @\"OK\"",
+    "wait gone \"New composition name:\" 5"
+   ],
+   "after": {
+    "see": "{name}"
+   },
+   "changes": "document",
+   "note": "Layers must be selected in the Timeline. The choice between leaving and moving attributes stays as the box shows it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_to_render_queue": {
+   "does": "Puts the comp in front into the Render Queue without rendering",
+   "args": [],
+   "needs": {
+    "app": "afterfx"
+   },
+   "lines": [
+    "press ctrl+m",
+    "wait for \"Render Queue\" 10"
+   ],
+   "after": {
+    "screen": "render_queue"
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "save_project_as": {
+   "does": "Saves the project under a new full path ending in .aep",
+   "args": [
+    "path"
+   ],
+   "needs": {
+    "app": "afterfx"
+   },
+   "lines": [
+    "press ctrl+shift+s",
+    "wait 2",
+    "press alt+n",
+    "type \"{path}\"",
+    "click @\"Save\"",
+    "wait 3"
+   ],
+   "after": {
+    "file": "{path}"
+   },
+   "changes": "file",
+   "note": "The path must be a new file. If ctrl+shift+s only opens a submenu, choose Save As in it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "show_animation": {
+   "does": "Shows all animated properties of every layer in the comp in front",
+   "args": [],
+   "needs": {
+    "app": "afterfx"
+   },
+   "lines": [
+    "click @\"Timeline\"",
+    "press ctrl+a",
+    "press u",
+    "wait 1"
+   ],
+   "after": {
+    "see_any": [
+     "Position",
+     "Scale",
+     "Opacity",
+     "Rotation",
+     "Posición",
+     "Escala",
+     "Opacidad",
+     "Rotación"
+    ]
+   },
+   "changes": "none",
+   "note": "Pressing u again hides them. Fails the check when only effects are animated.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "make_countdown": {
+   "does": "Makes a new project with a countdown from 10 to 1 (1920 x 1080), and a picture of it",
+   "args": [],
+   "needs": {
+    "app": "afterfx"
+   },
+   "lines": [
+    "aftereffects.run \"new\" \"Documents\\\\Echo countdown.aep\" \"var c = newComp('Countdown', 1920, 1080, 11, 30); fillAll(18, 20, 32); for (var i = 10; i > 0; i--) { var t = addText('' + i, undefined, undefined, 420); t.inPoint = 10 - i; t.outPoint = 11 - i; t.scale.setValueAtTime(10 - i, [140, 140]); t.scale.setValueAtTime(10.6 - i, [100, 100]); } c.time = 2; saveFrame('Documents/Echo countdown.png');\"",
+    "open \"Documents\\\\Echo countdown.aep in After Effects\""
+   ],
+   "after": {
+    "file": "Documents\\Echo countdown.aep"
+   },
+   "changes": "file",
+   "note": "Fixed words, because user text must never go into code. Works once: it does not overwrite. For other words let Echo write its own script line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "make_lower_third": {
+   "does": "Makes a new project with a name bar that slides in; the words NAME and the line below are to be changed",
+   "args": [],
+   "needs": {
+    "app": "afterfx"
+   },
+   "lines": [
+    "aftereffects.run \"new\" \"Documents\\\\Echo lower third.aep\" \"var c = newComp('Lower third', 1920, 1080, 6, 30); var b = addBox(120, 820, 760, 150, 20, 90, 200); var t = addText('NAME', 160, 900, 64); var u = addText('What the person does', 160, 950, 34); b.position.setValueAtTime(0, [-500, 895]); b.position.setValueAtTime(0.6, [500, 895]); t.opacity.setValueAtTime(0.5, 0); t.opacity.setValueAtTime(0.9, 100); u.opacity.setValueAtTime(0.7, 0); u.opacity.setValueAtTime(1.1, 100); c.time = 2; saveFrame('Documents/Echo lower third.png');\"",
+    "open \"Documents\\\\Echo lower third.aep in After Effects\""
+   ],
+   "after": {
+    "file": "Documents\\Echo lower third.aep"
+   },
+   "changes": "file",
+   "note": "Fixed words, because user text must never go into code. Works once: it does not overwrite. For other words let Echo write its own script line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "make_vertical_title": {
+   "does": "Makes a new project with an animated 1080 x 1920 title; the words are to be changed",
+   "args": [],
+   "needs": {
+    "app": "afterfx"
+   },
+   "lines": [
+    "aftereffects.run \"new\" \"Documents\\\\Echo vertical title.aep\" \"var c = newComp('Vertical title', 1080, 1920, 5, 30); fillAll(18, 20, 32); var t = addText('YOUR TITLE', undefined, undefined, 130); t.scale.setValueAtTime(0, [70, 70]); t.scale.setValueAtTime(0.6, [100, 100]); t.opacity.setValueAtTime(0, 0); t.opacity.setValueAtTime(0.5, 100); var e = new KeyframeEase(0, 75); t.scale.setTemporalEaseAtKey(2, [e, e, e], [e, e, e]); c.time = 2; saveFrame('Documents/Echo vertical title.png');\"",
+    "open \"Documents\\\\Echo vertical title.aep in After Effects\""
+   ],
+   "after": {
+    "file": "Documents\\Echo vertical title.aep"
+   },
+   "changes": "file",
+   "note": "Fixed words, because user text must never go into code. Works once: it does not overwrite. For other words let Echo write its own script line.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Make an animated title from nothing",
+   "needs": "The words, the video size and the length",
+   "steps": [
+    {
+     "do": "Write one Echo script line that makes a new comp of that size with a background and the words",
+     "check": "The script reports the comp and its layers"
+    },
+    {
+     "do": "In the same script give Opacity and Scale two keyframes at the start",
+     "check": "The report shows no error"
+    },
+    {
+     "do": "Let the script save a frame as a picture and look at it",
+     "check": "The words are inside the frame and readable"
+    },
+    {
+     "do": "Open the new .aep",
+     "check": "The Timeline shows the text layer"
+    },
+    {
+     "do": "Press u on the text layer",
+     "check": "Two keyframes each show for Scale and Opacity"
+    },
+    {
+     "do": "Preview with space",
+     "check": "The title comes in smoothly"
+    }
+   ],
+   "usual_mistake": "Building it by clicking, where one missed selection changes the wrong layer.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Render a comp to mp4",
+   "needs": "A finished comp and a new file name",
+   "steps": [
+    {
+     "do": "Click the comp's Timeline tab",
+     "check": "The right comp name is in front"
+    },
+    {
+     "do": "Look at the work area bar and stretch it over the whole comp if needed",
+     "check": "It covers what shall be rendered"
+    },
+    {
+     "do": "Press ctrl+m",
+     "check": "The comp is a new line in the Render Queue"
+    },
+    {
+     "do": "Click the link beside Output Module and choose a template that begins with H.264",
+     "check": "The link shows the new name"
+    },
+    {
+     "do": "Click the link beside Output To and set a new name and folder",
+     "check": "The new path shows"
+    },
+    {
+     "do": "Press Render and wait",
+     "check": "The status says Done and the file is in the folder"
+    }
+   ],
+   "usual_mistake": "Leaving the module on Lossless, which gives a huge file.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Animate a layer from one place to another",
+   "needs": "The layer, start and end place, and time",
+   "steps": [
+    {
+     "do": "Select the layer in the Timeline",
+     "check": "Its name is highlighted"
+    },
+    {
+     "do": "Go to the start time and press alt+shift+p",
+     "check": "Position shows with one keyframe"
+    },
+    {
+     "do": "Set the start values for Position",
+     "check": "The layer is at the start place"
+    },
+    {
+     "do": "Go to the end time and set the end values",
+     "check": "A second keyframe appears by itself"
+    },
+    {
+     "do": "Select both keyframes and press f9",
+     "check": "Their icons change to the Easy Ease shape"
+    },
+    {
+     "do": "Preview",
+     "check": "The layer moves softly from start to end"
+    }
+   ],
+   "usual_mistake": "Setting both values at the same time point, so that nothing moves.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Move several layers together",
+   "needs": "The layers that belong together",
+   "steps": [
+    {
+     "do": "Make a null with ctrl+alt+shift+y",
+     "check": "A null layer is on top in the Timeline"
+    },
+    {
+     "do": "Put its position at the centre of the group",
+     "check": "Its marker is there in the picture"
+    },
+    {
+     "do": "Select the layers and set their Parent to the null",
+     "check": "The Parent column shows the null's name"
+    },
+    {
+     "do": "Animate Position, Scale or Rotation of the null",
+     "check": "All layers follow"
+    },
+    {
+     "do": "For a common fade animate the opacity of each layer, or pre-compose them",
+     "check": "They fade together"
+    }
+   ],
+   "usual_mistake": "Expecting that opacity follows the parent.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Fill text with a video or picture",
+   "needs": "A text layer and a picture or video in the same comp",
+   "steps": [
+    {
+     "do": "Put the text layer directly above the picture",
+     "check": "The text covers part of the picture"
+    },
+    {
+     "do": "Show the Modes columns with f4",
+     "check": "A Track Matte column shows"
+    },
+    {
+     "do": "On the picture layer choose the text layer as its matte, type alpha",
+     "check": "The picture shows only inside the letters"
+    },
+    {
+     "do": "Look at the text layer",
+     "check": "Its eye is off, which is right"
+    },
+    {
+     "do": "Add a background layer at the bottom",
+     "check": "The filled letters stand on the background"
+    }
+   ],
+   "usual_mistake": "Setting the matte on the text layer instead of on the picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Reveal a line or drawing",
+   "needs": "A shape made of a stroke",
+   "steps": [
+    {
+     "do": "Press f2 so that nothing is selected, and draw the line with the pen",
+     "check": "A new shape layer appears"
+    },
+    {
+     "do": "Open the shape layer and use Add > Trim Paths",
+     "check": "Trim Paths with Start and End is listed"
+    },
+    {
+     "do": "At the start time set End to 0 % and press its stopwatch",
+     "check": "The line is gone and one keyframe shows"
+    },
+    {
+     "do": "Later set End to 100 %",
+     "check": "The line is whole and a second keyframe shows"
+    },
+    {
+     "do": "Press f9 on the keyframes and preview",
+     "check": "The line draws itself"
+    }
+   ],
+   "usual_mistake": "Drawing while a layer is selected, which makes a mask and no line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Put a text or picture on something that moves in a video",
+   "needs": "A clip with a point of good contrast to follow",
+   "steps": [
+    {
+     "do": "Select the clip and start Track Motion",
+     "check": "The clip opens in the Layer panel with a track point"
+    },
+    {
+     "do": "Put the inner box on the point and the outer box around where it moves",
+     "check": "The point is well inside"
+    },
+    {
+     "do": "Go to the start and run the analysis forward",
+     "check": "A path of small points follows the object"
+    },
+    {
+     "do": "If it slips, go back to the last good frame, move the box and run again",
+     "check": "The path stays on the object"
+    },
+    {
+     "do": "Make a null, set it as target and press Apply",
+     "check": "The null has many Position keyframes"
+    },
+    {
+     "do": "Parent the text to the null",
+     "check": "The text follows the object"
+    }
+   ],
+   "usual_mistake": "Applying the track to the clip itself.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Remove a green background",
+   "needs": "A clip in front of green",
+   "steps": [
+    {
+     "do": "Select the clip and add Keylight",
+     "check": "Keylight shows in Effect Controls"
+    },
+    {
+     "do": "Take the eyedropper for the screen colour and click the green near the person",
+     "check": "The green is gone"
+    },
+    {
+     "do": "Look at the matte view",
+     "check": "The person is white and the background black"
+    },
+    {
+     "do": "Clean with Clip Black and Clip White in small steps",
+     "check": "No grey in either"
+    },
+    {
+     "do": "Add Key Cleaner and Advanced Spill Suppressor and turn the suppressor on",
+     "check": "The edges have no green"
+    },
+    {
+     "do": "Set the view back to the final result",
+     "check": "The person stands on transparency or the new background"
+    }
+   ],
+   "usual_mistake": "Leaving the matte view on for the render.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Cut a person out without green screen",
+   "needs": "A clip; it takes patience",
+   "steps": [
+    {
+     "do": "Double-click the layer",
+     "check": "The Layer panel opens"
+    },
+    {
+     "do": "Choose the Roto Brush with alt+w and paint inside the person",
+     "check": "An outline surrounds the person"
+    },
+    {
+     "do": "Correct with more strokes, or alt strokes to take away",
+     "check": "The outline fits on this frame"
+    },
+    {
+     "do": "Go through the clip and correct where it slips",
+     "check": "The outline fits everywhere"
+    },
+    {
+     "do": "Press Freeze",
+     "check": "The result is stored"
+    },
+    {
+     "do": "Go back to the comp",
+     "check": "Only the person shows"
+    }
+   ],
+   "usual_mistake": "Painting in the Composition panel, where the brush has no effect.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make part of a clip slow or freeze it",
+   "needs": "The clip and the moments",
+   "steps": [
+    {
+     "do": "Select the layer and press ctrl+alt+t",
+     "check": "Time Remap shows with a keyframe at start and end"
+    },
+    {
+     "do": "Set keyframes at the start and the end of the part",
+     "check": "Two new keyframes show"
+    },
+    {
+     "do": "Move the last keyframes later to slow the part down",
+     "check": "The distance between them is larger"
+    },
+    {
+     "do": "For a freeze copy one keyframe and paste it later",
+     "check": "Two keyframes have the same value"
+    },
+    {
+     "do": "Make the layer longer if it ends too early",
+     "check": "The bar goes on to the new end"
+    },
+    {
+     "do": "Preview",
+     "check": "The part is slow or stands still"
+    }
+   ],
+   "usual_mistake": "Moving only one keyframe, which changes the speed of the rest too.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a soft look on the whole comp",
+   "needs": "A finished comp",
+   "steps": [
+    {
+     "do": "Make an adjustment layer with ctrl+alt+y",
+     "check": "It is on top in the Timeline"
+    },
+    {
+     "do": "With it selected find the effect in Effects & Presets and double-click it",
+     "check": "The effect shows in Effect Controls"
+    },
+    {
+     "do": "Set small values",
+     "check": "All layers below change"
+    },
+    {
+     "do": "Turn its eye off and on",
+     "check": "The difference shows"
+    },
+    {
+     "do": "Put layers that must stay sharp above it",
+     "check": "They no longer change"
+    }
+   ],
+   "usual_mistake": "Adding the effect to each layer, which is slow and hard to change.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make something shake or pulse without keyframes",
+   "needs": "The layer and property",
+   "steps": [
+    {
+     "do": "Show the property, for example p for Position",
+     "check": "It is listed below the layer"
+    },
+    {
+     "do": "Alt-click its stopwatch",
+     "check": "A text field opens"
+    },
+    {
+     "do": "Write wiggle(2,30) and click outside",
+     "check": "The value turns red and no error bar shows"
+    },
+    {
+     "do": "Preview",
+     "check": "The layer moves a little all the time"
+    },
+    {
+     "do": "Change the first number for speed and the second for size",
+     "check": "It moves as wanted"
+    }
+   ],
+   "usual_mistake": "Pressing enter in the field, which only makes a new line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Turn layers of a Photoshop file into an animation",
+   "needs": "A layered .psd in RGB",
+   "steps": [
+    {
+     "do": "Import it with ctrl+i and choose Composition - Retain Layer Sizes",
+     "check": "Project has a comp and a folder of layers"
+    },
+    {
+     "do": "Open the comp",
+     "check": "Each Photoshop layer is a layer"
+    },
+    {
+     "do": "Check the anchor points",
+     "check": "Each is in the middle of its layer"
+    },
+    {
+     "do": "Animate the layers one by one",
+     "check": "Keyframes show with u"
+    },
+    {
+     "do": "Preview",
+     "check": "The parts move separately"
+    }
+   ],
+   "usual_mistake": "Importing as Footage, which gives one flat picture.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give a template to Premiere Pro",
+   "needs": "A comp with text to be changed",
+   "steps": [
+    {
+     "do": "Open Essential Graphics and choose the comp as primary",
+     "check": "The comp's name shows in the panel"
+    },
+    {
+     "do": "Drag the text and other properties into the panel",
+     "check": "They are listed there"
+    },
+    {
+     "do": "Give them clear names",
+     "check": "The names say what they change"
+    },
+    {
+     "do": "Export as a motion graphics template with a new name",
+     "check": "The .mogrt file is in the chosen folder"
+    },
+    {
+     "do": "Tell the user to install it in Premiere Pro if it was saved to a normal folder",
+     "check": "The user knows where it is"
+    }
+   ],
+   "usual_mistake": "Forgetting a property: what is not listed cannot be changed in Premiere.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

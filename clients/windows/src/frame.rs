@@ -71,6 +71,76 @@ impl Bgra {
     }
 }
 
+/// Echo: one byte a pixel, for reading the words in it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Gray {
+    pub width: u32,
+    pub height: u32,
+    pub data: Vec<u8>,
+}
+
+impl Gray {
+    pub fn of(src: &Bgra) -> Gray {
+        let light = |p: &[u8]| ((p[0] as u32 * 29 + p[1] as u32 * 150 + p[2] as u32 * 77 + 128) >> 8) as u8;
+        Gray {
+            width: src.width,
+            height: src.height,
+            data: src.data.chunks_exact(4).map(light).collect(),
+        }
+    }
+
+    /// One and a half times as large, with sharp edges (Lanczos, 6 taps).
+    pub fn larger(&self) -> Gray {
+        let (w, h) = (self.width as usize, self.height as usize);
+        let (nw, nh) = (w * 3 / 2, h * 3 / 2);
+        if nw == 0 || nh == 0 {
+            return self.clone();
+        }
+        // The places repeat every 3 pixels: which 6 pixels of the source, and their weights.
+        let taps = |n: usize, size: usize| -> (Vec<usize>, [f32; 6]) {
+            let at = (n as f64 + 0.5) / 1.5 - 0.5;
+            let first = at.floor() as i64 - 2;
+            let sinc = |x: f64| {
+                let x = x * std::f64::consts::PI;
+                if x.abs() < 1e-9 { 1.0 } else { x.sin() / x }
+            };
+            let raw: Vec<f64> = (0..6)
+                .map(|i| at - (first + i) as f64)
+                .map(|d| if d.abs() < 3.0 { sinc(d) * sinc(d / 3.0) } else { 0.0 })
+                .collect();
+            let sum: f64 = raw.iter().sum();
+            let from = (0..6).map(|i| (first + i).clamp(0, size as i64 - 1) as usize).collect();
+            (from, std::array::from_fn(|i| (raw[i] / sum) as f32))
+        };
+        let across: Vec<(Vec<usize>, [f32; 6])> = (0..nw).map(|x| taps(x, w)).collect();
+        let mut wide = vec![0f32; nw * h];
+        for (from, to) in self.data.chunks_exact(w).zip(wide.chunks_exact_mut(nw)) {
+            for (out, (at, k)) in to.iter_mut().zip(&across) {
+                *out = (0..6).map(|i| from[at[i]] as f32 * k[i]).sum();
+            }
+        }
+        let mut data = vec![0u8; nw * nh];
+        let mut row = vec![0f32; nw];
+        for (y, to) in data.chunks_exact_mut(nw).enumerate() {
+            let (at, k) = taps(y, h);
+            row.fill(0.0);
+            for i in 0..6 {
+                for (sum, v) in row.iter_mut().zip(&wide[at[i] * nw..][..nw]) {
+                    *sum += v * k[i];
+                }
+            }
+            for (out, v) in to.iter_mut().zip(&row) {
+                *out = (v + 0.5) as u8; // a float outside 0..255 becomes the nearest end
+            }
+        }
+        Gray {
+            width: nw as u32,
+            height: nh as u32,
+            data,
+        }
+    }
+}
+
 fn clamp_rect(r: [f64; 4], w: u32, h: u32) -> Option<[u32; 4]> {
     let x0 = r[0].floor().max(0.0) as i64;
     let y0 = r[1].floor().max(0.0) as i64;
@@ -704,6 +774,17 @@ mod tests {
             height: h,
             data: vec![v; (w * h * 4) as usize],
         }
+    }
+
+    #[test]
+    fn a_picture_is_made_one_and_a_half_times_as_large_for_reading() {
+        let g = Gray::of(&flat(40, 20, 90)).larger();
+        assert_eq!((g.width, g.height, g.data.len()), (60, 30, 1800));
+        assert!(g.data.iter().all(|v| *v == 90));
+        // An edge stays where it is, and nothing beside it runs over.
+        let half = Gray { width: 40, height: 4, data: (0..160).map(|i| if i % 40 < 20 { 0 } else { 255 }).collect() };
+        let row = &half.larger().data[..60];
+        assert!(row[..27].iter().all(|v| *v < 30) && row[33..].iter().all(|v| *v > 225), "{row:?}");
     }
 
     #[test]

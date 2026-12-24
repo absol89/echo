@@ -1,0 +1,1021 @@
+{
+ "format": 1,
+ "sends_with_enter": false,
+ "app": "google sheets",
+ "site": ["docs.google.com/spreadsheets"],
+ "name": "Google Sheets (in the browser)",
+ "seen_version": null,
+ "docs_version": "Google Sheets on the web, help pages read 2026-12-22 (the site has no version number)",
+ "note": "Runs in a browser tab: the browser's window must be in front with this sheet's tab open. Shortcuts are for Windows and a US keyboard. Other people may see each change at once. Sharing is never done here.",
+ "screens": {
+  "grid": {
+   "kind": "main",
+   "mark": [
+    "item File",
+    "item Insert",
+    "item Format",
+    "item Data"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_replace": {
+   "kind": "dialog",
+   "mark": [
+    "text Find and replace",
+    "field Replace with",
+    "button Replace all"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "chart_editor": {
+   "kind": "page",
+   "mark": [
+    "tab Setup",
+    "tab Customize",
+    "text Chart type"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "import_options": {
+   "kind": "dialog",
+   "mark": [
+    "text Create new spreadsheet",
+    "text Insert new sheets",
+    "text Replace spreadsheet"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "dialog",
+   "mark": [
+    "text Locale",
+    "text Time zone",
+    "button Save settings"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "grid",
+   "key": "ctrl+h",
+   "to": "find_replace",
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "grid",
+   "how": [
+    "item Insert",
+    "item Chart"
+   ],
+   "to": "chart_editor",
+   "names": {
+    "en": [
+     "Insert",
+     "Chart"
+    ],
+    "es": [
+     "Insertar",
+     "Gráfico"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "grid",
+   "how": [
+    "item File",
+    "item Settings"
+   ],
+   "to": "settings",
+   "names": {
+    "en": [
+     "File",
+     "Settings"
+    ],
+    "es": [
+     "Archivo",
+     "Configuración"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Every change is saved in Drive by itself while online; there is no save button.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+/ opens a finder for all commands: type the name of a command there.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In Chrome alt and a letter open the menus: f File, e Edit, v View, i Insert, o Format, d Data, t Tools.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In browsers other than Chrome the menus open with alt+shift and the letter.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A formula begins with an equal sign, for example =SUM(B2:B20).",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The country of the file sets the usual currency, dates and numbers; it is Locale in File, Settings.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Changing Locale changes the sheet for everyone who works on it.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Function names may be English or in the user's language; a box in File, Settings decides.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "While a formula is written, F4 changes between fixed and moving references.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+d fills the marked cells from the top one, ctrl+r from the left one.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Mark the range first, write the formula, then ctrl+enter to fill the whole range.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+v pastes only the values, without formulas and looks.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+space marks the column and shift+space the row.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+home goes to the start of the sheet and ctrl+end to its end.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+backspace scrolls back to the active cell when the view is somewhere else.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+down goes to the next sheet, alt+up to the one before, alt+shift+k lists all sheets.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+f11 adds a new sheet to the file.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+1 shows numbers with decimals, 3 as date, 4 as money and 5 as percent.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+; writes today's date; in Spain, Italy, Germany and Portugal it is ctrl+shift+d.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+\\ removes the formatting of the marked cells.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+9 hides the marked row and ctrl+alt+0 the column; with shift instead of alt they come back.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+= opens the menu for inserting cells, rows or columns; ctrl+alt+- the one for deleting them.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sort the whole table with Data, Sort range, Advanced range sorting options, and tick that there is a header row.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Sort sheet A to Z in the menu of a column letter sorts the whole sheet; freeze the header row first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Create a filter is in Data; the others see the same filter and hidden rows.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Remove filter in Data shows all rows again.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Merged cells can stop a filter from being made; undo the merging first.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "View, Freeze keeps the first rows or columns in place when scrolling.",
+   "screen": "grid",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert, Chart makes a chart from the marked cells and opens an editor at the right.",
+   "screen": "chart_editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A double click on a chart opens its editor; Setup holds type and range, Customize the looks.",
+   "screen": "chart_editor",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert, Pivot table needs a heading above every column of the data.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In the pivot table's side panel fields go to Rows, Columns and Values with their Add buttons.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Format, Conditional formatting colours cells by a rule; the choice Custom formula is takes an own formula.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A custom rule is written for the first row of the range and is moved along for the others.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Insert, Dropdown gives cells a fixed list; other values are refused unless a warning is chosen instead.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File, Import takes xlsx, ods, csv and tsv files, among others, without a password.",
+   "screen": "import_options",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "On import, Replace spreadsheet and Replace current sheet destroy what is there; Insert new sheets keeps it.",
+   "screen": "import_options",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Data, Split text to columns divides pasted lines into cells; choose the separator when it guesses wrong.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Data, Data cleanup has Remove duplicates and Trim whitespace.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Remove duplicates treats cells as equal even if capital letters, formats or formulas differ.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Protecting a sheet stops mistakes but is not a safety measure: others can still copy the data.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+t turns the marked range into a table with column types.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "shift+f2 writes a note in a cell; ctrl+alt+m makes a comment for the others.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "File, Download saves a copy as Excel, PDF or others; the sheet in Drive stays.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+alt+shift+h opens the version history, where an old state can be seen and copied.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The address sheets.google.com/create opens a new empty sheet in the signed-in account.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ],
+ "programs": {
+  "new_spreadsheet": {
+   "args": [],
+   "needs": {},
+   "lines": [
+    "open \"https://sheets.google.com/create\"",
+    "wait 8",
+    "read"
+   ],
+   "after": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "changes": "document",
+   "note": "Makes an empty file in the account that is signed in. If a sign-in page shows, only the user signs in.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find_text": {
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+f",
+    "wait 1",
+    "type \"{text}\"",
+    "press enter",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "see": "{text}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_find_replace": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+h",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "find_replace"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "go_to_start": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+home",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "changes": "none",
+   "note": "The grid must have the focus.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "next_sheet": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "press alt+down",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "previous_sheet": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "press alt+up",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "add_sheet": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "press shift+f11",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "changes": "document",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "write_in_active_cell": {
+   "args": [
+    "value"
+   ],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "type \"{value}\"",
+    "press enter",
+    "wait 1"
+   ],
+   "after": {
+    "see": "{value}"
+   },
+   "changes": "document",
+   "note": "Replaces what is in the cell; look first which cell is active.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "fill_down": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+d",
+    "wait 1",
+    "read"
+   ],
+   "after": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "changes": "document",
+   "note": "The range must be marked with the formula in its top cell.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "insert_chart": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "click @\"Insert\"",
+    "wait 1",
+    "click @\"Chart\"",
+    "wait 3"
+   ],
+   "after": {
+    "screen": "chart_editor"
+   },
+   "changes": "document",
+   "note": "Mark the data with its headings first. English names; in Spanish Insertar and Gráfico.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "create_filter": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "click @\"Data\"",
+    "wait 1",
+    "click @\"Create a filter\"",
+    "wait 2"
+   ],
+   "after": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "changes": "document",
+   "note": "Mark the table first; others see the filter too. In Spanish Datos and Crear un filtro.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_conditional_formatting": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "click @\"Format\"",
+    "wait 1",
+    "click @\"Conditional formatting\"",
+    "wait 2"
+   ],
+   "after": {
+    "see": "Format cells if"
+   },
+   "changes": "none",
+   "note": "Mark the cells first. In Spanish Formato and Formato condicional.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_settings": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "click @\"File\"",
+    "wait 1",
+    "click @\"Settings\"",
+    "wait 2"
+   ],
+   "after": {
+    "screen": "settings"
+   },
+   "changes": "none",
+   "note": "Only for looking at the country; a change counts for the whole file. In Spanish Archivo and Configuración.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_version_history": {
+   "args": [],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "press ctrl+alt+shift+h",
+    "wait 4",
+    "read"
+   ],
+   "after": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "changes": "none",
+   "note": "Only shows; restoring is a decision of the user.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "command_finder": {
+   "args": [
+    "command"
+   ],
+   "needs": {
+    "window_any": [
+     "Google Sheets",
+     "Hojas de cálculo de Google"
+    ]
+   },
+   "lines": [
+    "press alt+/",
+    "wait 1",
+    "type \"{command}\"",
+    "wait 2",
+    "read"
+   ],
+   "after": {
+    "see": "{command}"
+   },
+   "changes": "none",
+   "note": "Stops at the list so that the right command can be read; never choose Share or Email there.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Bring data from a file into Google Sheets",
+   "needs": "the full path of a csv or xlsx file",
+   "steps": [
+    {
+     "do": "Open sheets.google.com/create, or the sheet where the data belongs",
+     "check": "the right name is at the top"
+    },
+    {
+     "do": "Choose File, Import and give the file",
+     "check": "a window with import options opens"
+    },
+    {
+     "do": "Choose Insert new sheets, or Create new spreadsheet",
+     "check": "no choice with the word Replace is marked"
+    },
+    {
+     "do": "For a text file choose the separator",
+     "check": "the choice fits the file"
+    },
+    {
+     "do": "Import",
+     "check": "a new sheet with the data shows"
+    },
+    {
+     "do": "Compare the number of rows and the last row with the file",
+     "check": "both are the same"
+    }
+   ],
+   "usual_mistake": "Leaving the choice at a Replace option, which removes the data that was there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Add up a column",
+   "needs": "the column and where the result goes",
+   "steps": [
+    {
+     "do": "Press ctrl+home and read the headings",
+     "check": "the right column is found"
+    },
+    {
+     "do": "Find the first and last row with numbers",
+     "check": "both row numbers are known"
+    },
+    {
+     "do": "Click the empty cell for the result",
+     "check": "it is active"
+    },
+    {
+     "do": "Write =SUM with the range, for example =SUM(B2:B20), and press enter",
+     "check": "a number shows"
+    },
+    {
+     "do": "Check it with a rough sum",
+     "check": "it is near"
+    },
+    {
+     "do": "If an error shows, open the function's help box and compare the form",
+     "check": "the formula works"
+    }
+   ],
+   "usual_mistake": "Including the result cell itself in the range.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Sort a table and keep its rows together",
+   "needs": "the column to sort by and the direction",
+   "steps": [
+    {
+     "do": "Mark the whole table with its headings",
+     "check": "all columns are inside the marking"
+    },
+    {
+     "do": "Choose Data, Sort range, Advanced range sorting options",
+     "check": "a window opens"
+    },
+    {
+     "do": "Tick that the data has a header row",
+     "check": "the names of the columns can be chosen"
+    },
+    {
+     "do": "Choose column and direction and click Sort",
+     "check": "the order is right"
+    },
+    {
+     "do": "Compare one row with its state before",
+     "check": "its values still belong together"
+    }
+   ],
+   "usual_mistake": "Marking only one column: its values are then torn from their rows.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Make a chart",
+   "needs": "what it should show",
+   "steps": [
+    {
+     "do": "Mark headings and numbers",
+     "check": "the marking has no sums or empty rows"
+    },
+    {
+     "do": "Choose Insert, Chart",
+     "check": "a chart and an editor at the right show"
+    },
+    {
+     "do": "Open Setup and choose the chart type",
+     "check": "the chart fits the question"
+    },
+    {
+     "do": "Check the data range",
+     "check": "it is the same as the marking"
+    },
+    {
+     "do": "Open Customize for titles and colours",
+     "check": "the title says what is shown"
+    },
+    {
+     "do": "Close the editor",
+     "check": "the chart covers no data"
+    }
+   ],
+   "usual_mistake": "Marking a column with sums, which makes all other bars small.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Sum up by group with a pivot table",
+   "needs": "the group column and the number column",
+   "steps": [
+    {
+     "do": "Look whether each column has a heading",
+     "check": "no heading is empty"
+    },
+    {
+     "do": "Mark the data and choose Insert, Pivot table",
+     "check": "a place for it is asked or a new sheet opens"
+    },
+    {
+     "do": "Click Add at Rows and choose the group",
+     "check": "each group is one row"
+    },
+    {
+     "do": "Click Add at Values and choose the number",
+     "check": "a number is next to each group"
+    },
+    {
+     "do": "Look whether it adds up or counts",
+     "check": "the way fits the question"
+    },
+    {
+     "do": "Compare the total with the sum of the data",
+     "check": "both are the same"
+    }
+   ],
+   "usual_mistake": "Reading a count as if it were a sum.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Colour cells by a rule",
+   "needs": "the range and the rule",
+   "steps": [
+    {
+     "do": "Mark the cells",
+     "check": "only the wanted range is marked"
+    },
+    {
+     "do": "Choose Format, Conditional formatting",
+     "check": "a panel opens at the right"
+    },
+    {
+     "do": "Choose the condition under Format cells if and give its value",
+     "check": "it fits the rule"
+    },
+    {
+     "do": "Choose the colour and click Done",
+     "check": "cells that fit are coloured"
+    },
+    {
+     "do": "Look at one cell that fits and one that does not",
+     "check": "both are right"
+    }
+   ],
+   "usual_mistake": "Colouring by hand: the colour then stays when the values change.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Give cells a list to choose from",
+   "needs": "the cells and the choices",
+   "steps": [
+    {
+     "do": "Mark the cells",
+     "check": "the heading is not in it"
+    },
+    {
+     "do": "Choose Insert, Dropdown",
+     "check": "a panel with rules opens"
+    },
+    {
+     "do": "Write each choice, with Add another item for more",
+     "check": "all choices are in the list"
+    },
+    {
+     "do": "Click Done",
+     "check": "the cells show a sign for the list"
+    },
+    {
+     "do": "Open the list in one cell",
+     "check": "all choices show"
+    }
+   ],
+   "usual_mistake": "Choices with spaces before or after them: they look equal but are not.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Split lines with separators into columns",
+   "needs": "the lines and their separator",
+   "steps": [
+    {
+     "do": "Look whether the cells to the right are empty",
+     "check": "nothing can be written over"
+    },
+    {
+     "do": "Paste the lines below each other in one column",
+     "check": "each line is in its own row"
+    },
+    {
+     "do": "Mark them and choose Data, Split text to columns",
+     "check": "the text goes into several columns"
+    },
+    {
+     "do": "If it is wrong, choose the separator in the small box",
+     "check": "the columns are right"
+    },
+    {
+     "do": "Compare a middle row with its line",
+     "check": "all parts are there"
+    }
+   ],
+   "usual_mistake": "Data in the columns to the right, where the parts will be written.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save a copy as Excel or PDF",
+   "needs": "the format",
+   "steps": [
+    {
+     "do": "Look at the name of the file and the sheet",
+     "check": "both are right"
+    },
+    {
+     "do": "Choose File, Download and the format",
+     "check": "the browser shows a finished download, or a print view first"
+    },
+    {
+     "do": "Look in the Downloads folder",
+     "check": "a new file is there"
+    },
+    {
+     "do": "Open it",
+     "check": "the numbers are the same"
+    }
+   ],
+   "usual_mistake": "Changing the downloaded file and expecting the change in Drive.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Clean a list",
+   "needs": "the range",
+   "steps": [
+    {
+     "do": "Make a copy with File, Make a copy",
+     "check": "the copy's name is at the top"
+    },
+    {
+     "do": "Mark the range and choose Data, Data cleanup, Trim whitespace",
+     "check": "words that looked different only by spaces are now equal"
+    },
+    {
+     "do": "Choose Data, Data cleanup, Remove duplicates",
+     "check": "a window opens"
+    },
+    {
+     "do": "Choose the columns and whether there are headings",
+     "check": "only columns that make a row unique are ticked"
+    },
+    {
+     "do": "Confirm",
+     "check": "there are fewer rows"
+    },
+    {
+     "do": "Compare the number of rows with before",
+     "check": "the difference is the same number"
+    }
+   ],
+   "usual_mistake": "Ticking only one column, so that different rows with the same name vanish.",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

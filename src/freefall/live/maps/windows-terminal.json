@@ -1,0 +1,499 @@
+{
+ "format": 1,
+ "app": "windowsterminal",
+ "name": "Windows Terminal with PowerShell",
+ "seen_version": "Windows Terminal 1.24-1.25 (default key bindings), Windows PowerShell 5.1 and PowerShell 7.5",
+ "ui_languages": [
+  "en",
+  "es"
+ ],
+ "status": "unverified",
+ "from": "docs",
+ "screens": {
+  "main": {
+   "kind": "main",
+   "mark": [
+    "button New Tab|button Nueva pestaña",
+    "button Minimize|button Minimizar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "find": {
+   "kind": "dialog",
+   "mark": [
+    "field Find|field Buscar",
+    "button Find Up|button Buscar hacia arriba",
+    "button Find Down|button Buscar hacia abajo"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "palette": {
+   "kind": "dialog",
+   "mark": [
+    "field Type a command name...|field Escriba el nombre de un comando...",
+    "window Command palette|window Paleta de comandos"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "settings": {
+   "kind": "page",
+   "mark": [
+    "item Startup|item Inicio",
+    "item Interaction|item Interacción",
+    "item Color schemes|item Combinaciones de colores",
+    "button Save|button Guardar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  },
+  "paste_warning": {
+   "kind": "dialog",
+   "mark": [
+    "button Paste anyway|button Pegar de todas formas",
+    "button Cancel|button Cancelar"
+   ],
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "links": [
+  {
+   "from": "main",
+   "how": [
+    "item Find"
+   ],
+   "key": "ctrl+shift+f",
+   "to": "find",
+   "names": {
+    "en": [
+     "Find"
+    ],
+    "es": [
+     "Buscar"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "item Command palette"
+   ],
+   "key": "ctrl+shift+p",
+   "to": "palette",
+   "names": {
+    "en": [
+     "Command palette"
+    ],
+    "es": [
+     "Paleta de comandos"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  },
+  {
+   "from": "main",
+   "how": [
+    "item Settings"
+   ],
+   "key": "ctrl+,",
+   "to": "settings",
+   "names": {
+    "en": [
+     "Settings"
+    ],
+    "es": [
+     "Configuración"
+    ]
+   },
+   "risk": "open",
+   "ok": 0,
+   "bad": 0,
+   "status": "unverified",
+   "source": "docs"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Terminal is only the window; each tab runs a shell such as Windows PowerShell, PowerShell 7 or Command Prompt, and the commands belong to that shell.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Terminal's own shortcuts mostly use ctrl+shift: new tab ctrl+shift+t, close pane or tab ctrl+shift+w, find ctrl+shift+f. ctrl+v pastes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+w closes the pane in focus, and the tab only when it has a single pane. A program running in it is ended.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Copy: select text, then ctrl+shift+c. Paste: ctrl+shift+v. Select everything in the pane: ctrl+shift+a.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+c copies while text is selected in the pane; with nothing selected it goes to the shell and cancels the line.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "By default a right click pastes, or copies when text is selected. It is no context menu unless that setting is switched on.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pasting several lines or more than 5 KiB opens a warning with Paste anyway and Cancel, because each line would run as a command.",
+   "screen": "paste_warning",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+f searches the text of the pane in focus only, starting from the bottom and going up.",
+   "screen": "find",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Tab switching: ctrl+tab next, ctrl+shift+tab previous, ctrl+alt+1 to ctrl+alt+8 for a tab by position, ctrl+alt+9 for the last tab.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+1 to ctrl+shift+9 open a NEW tab with the first to ninth profile; they do not switch between open tabs.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The small arrow next to the plus button lists the profiles (PowerShell, Command Prompt, WSL...); ctrl+shift+space opens it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Split the window: alt+shift+plus puts a copy of the pane to the right, alt+shift+minus below. alt+arrow moves between panes.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "alt+shift+arrow resizes the pane in focus.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+d duplicates the tab; ctrl+shift+n opens a new window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Text size: ctrl+plus, ctrl+minus, ctrl+0 for normal. It lasts for the session, not as a saved setting.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "f11 or alt+enter switches full screen on and off.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Scroll the output with ctrl+shift+pageup or pagedown; ctrl+shift+home goes to the oldest line, ctrl+shift+end to the newest.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+shift+k clears the whole buffer of the pane, so earlier output cannot be scrolled back to or exported any more.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Right-click a tab for Rename tab, Change tab color, Duplicate tab, Split tab, Export text and Find.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Export text in the tab's right-click menu saves everything shown in the pane as a text file; an existing file of that name is replaced.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The command palette (ctrl+shift+p) finds every Terminal action by name, in the language of the app, also those without a shortcut.",
+   "screen": "palette",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Delete the > in the command palette and it takes wt command lines instead of action names, run in the current window.",
+   "screen": "palette",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "ctrl+, opens Settings as a tab; changes there do nothing until Save is clicked. ctrl+shift+, opens the settings.json file instead.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "settings.json of the Store version is in %LOCALAPPDATA%\\Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\LocalState.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "wt -d \"folder\" opens Terminal in that folder; -p \"profile name\" picks the profile. wt always starts a new window unless -w is given.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "wt -w 0 nt -d \"folder\" opens a new tab in the window used last, instead of a new window.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "In PowerShell a wt line with several parts needs a backtick before each semicolon, else PowerShell ends the command there.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "wt split-pane: -V puts the new pane to the right, -H below; --size .4 gives it 40 percent.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PowerShell: escape clears the typed line, up arrow brings back earlier commands, f8 finds an earlier one that starts with the typed text.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PowerShell: ctrl+r searches the command history backwards while typing.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PowerShell: tab completes a command, path or parameter; ctrl+space shows all possible completions as a list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PowerShell: shift+enter adds another line without running; enter runs the whole input.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A prompt that changed to >> means PowerShell waits for a missing quote or bracket; ctrl+c cancels it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PowerShell: ctrl+l clears the view; the command being typed stays.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "PowerShell: f2 switches command suggestions between one inline suggestion and a list.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Add -WhatIf to a PowerShell command that supports it to see what it would do without doing it.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "A script in the current folder needs its path: .\\name.ps1. Its bare name alone is not found.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "'running scripts is disabled on this system' is the execution policy: Restricted is the default on Windows PCs. Changing it is the user's decision.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Out-File replaces an existing file; -Append adds to it, -NoClobber refuses. Windows PowerShell 5.1 writes UTF-16, PowerShell 7 UTF-8.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Get-History (h) numbers the session's commands; Invoke-History (r) with a number runs one again at once.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "Pressing enter in a terminal makes Echo stop and ask the user, so type the command first and say what it does.",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "text": "The shell that new tabs open with is chosen in Settings, Startup, Default profile; then click Save.",
+   "screen": "settings",
+   "status": "unverified",
+   "from": "docs",
+   "url": "https://learn.microsoft.com/en-us/windows/terminal/customize-settings/startup"
+  }
+ ],
+ "programs": {
+  "find_in_output": {
+   "does": "Searches the output of the pane in focus, newest first. The text goes into the search box, not to the shell",
+   "args": [
+    "text"
+   ],
+   "needs": {
+    "app": "windowsterminal"
+   },
+   "lines": [
+    "press ctrl+shift+f",
+    "wait for \"Find Up\" 3",
+    "type \"{text}\"",
+    "click @\"Find Up\""
+   ],
+   "after": {
+    "screen": "find",
+    "equals": {
+     "field Find|Buscar": "{text}"
+    }
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "close_find": {
+   "does": "Closes the search box",
+   "args": [],
+   "needs": {
+    "screen": "find"
+   },
+   "lines": [
+    "click @\"Close Search Box\"",
+    "wait gone \"Find Up\" 3"
+   ],
+   "after": {
+    "gone": "Find Up"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_command_palette": {
+   "does": "Opens the list of all Terminal actions",
+   "args": [],
+   "needs": {
+    "app": "windowsterminal"
+   },
+   "lines": [
+    "press ctrl+shift+p",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "palette"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_settings": {
+   "does": "Opens Terminal's own settings; changes nothing",
+   "args": [],
+   "needs": {
+    "app": "windowsterminal"
+   },
+   "lines": [
+    "press ctrl+comma",
+    "wait for \"Color schemes\" 5"
+   ],
+   "after": {
+    "screen": "settings"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  },
+  "open_settings_page": {
+   "does": "Shows a page of the settings (Startup, Interaction, Color schemes, Defaults...); changes nothing",
+   "args": [
+    "page"
+   ],
+   "needs": {
+    "screen": "settings"
+   },
+   "lines": [
+    "click @\"{page}\"",
+    "wait 1"
+   ],
+   "after": {
+    "screen": "settings",
+    "see": "{page}"
+   },
+   "changes": "none",
+   "status": "unverified",
+   "from": "docs"
+  }
+ },
+ "recipes": [
+  {
+   "goal": "Run a command and tell the user the result",
+   "needs": "A tab with the right shell",
+   "steps": [
+    {
+     "do": "Look at the prompt: PS C:\\...> is PowerShell, C:\\...> is Command Prompt, $ is usually WSL",
+     "check": "The shell fits the command"
+    },
+    {
+     "do": "Press escape, then type the command",
+     "check": "The whole command stands on the line, nothing cut off"
+    },
+    {
+     "do": "Tell the user what it does; stop and ask before pressing enter",
+     "check": "The user agreed"
+    },
+    {
+     "do": "Press enter and wait until the prompt is back",
+     "check": "A new empty prompt under the output"
+    },
+    {
+     "do": "Read the output, scrolling up with ctrl+shift+pageup if it is long",
+     "check": "No red error text; the value asked for is visible"
+    }
+   ],
+   "usual_mistake": "Reading the result before the prompt has come back",
+   "status": "unverified",
+   "from": "docs"
+  },
+  {
+   "goal": "Save what a command printed to a file",
+   "needs": "The output is still in the pane",
+   "steps": [
+    {
+     "do": "Right-click the tab and choose Export text",
+     "check": "A Save window opens"
+    },
+    {
+     "do": "Give a new file name with its full path",
+     "check": "The name is not in the list of existing files"
+    },
+    {
+     "do": "Click Save",
+     "check": "The window is gone"
+    },
+    {
+     "do": "Look for the file in its folder",
+     "check": "The file is there and not empty"
+    }
+   ],
+   "usual_mistake": "Clearing the pane first (ctrl+shift+k), which loses the output; or choosing an existing name, which replaces that file",
+   "status": "unverified",
+   "from": "docs"
+  }
+ ]
+}

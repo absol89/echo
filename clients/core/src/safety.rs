@@ -99,6 +99,28 @@ impl Hand {
     }
 }
 
+/// Echo: how long the user's mouse has been moving without a rest. While Echo only thinks between
+/// two steps nothing is moved or typed, so a short move there is no takeover; one that goes on is.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Going {
+    /// When this movement began and when it was last seen.
+    moved: Option<(f64, f64)>,
+}
+
+const GOES_ON_S: f64 = 0.7;
+
+impl Going {
+    /// The mouse moved at `t`: has it been moving for long enough to be a takeover?
+    pub fn goes_on(&mut self, t: f64) -> bool {
+        let began = match self.moved {
+            Some((began, last)) if t - last <= HAND_REST_S => began,
+            _ => t,
+        };
+        self.moved = Some((began, t));
+        t - began >= GOES_ON_S
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct UserEvent {
     pub kind: UserEventKind,
@@ -164,7 +186,7 @@ impl InputArbiter {
 
 /// Echo: a confirmation the user answers on screen (a dialog on Windows),
 /// as the macOS companion's Cancel / Now pill. Non-blocking: the session
-/// keeps pumping (Esc twice, frames, an answer from the phone) and sends
+/// keeps pumping (Esc twice, frames, an answer from elsewhere) and sends
 /// `confirm.reply` once [`PendingConfirm::answer`] has one.
 pub trait Confirmer {
     /// Show `summary` with a countdown of `seconds`; running out answers no.
@@ -256,6 +278,15 @@ mod tests {
         assert!(!h.still_moving(5.1));
         // No move at first, one later: a takeover.
         assert!(!Hand::started(0.0).still_moving(2.5));
+    }
+
+    #[test]
+    fn a_move_that_goes_on_is_told_from_a_short_one() {
+        let mut g = Going::default();
+        assert!((0..7).all(|i| !g.goes_on(10.0 + f64::from(i) * 0.1)));
+        assert!(g.goes_on(10.75), "moving for over 0.7 s");
+        assert!(!g.goes_on(11.5), "it rested: a new move");
+        assert!(!g.goes_on(12.0), "and again");
     }
 
     fn key(escape: bool, t: f64) -> UserEvent {

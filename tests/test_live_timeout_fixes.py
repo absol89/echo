@@ -289,3 +289,23 @@ def test_new_app_tips_pass_safety_clean_and_length():
         for tip in APP_TIPS[app]:
             assert len(tip) < 160, f"{app}: too long: {tip}"
             assert skills.clean(tip) == tip, f"{app}: failed clean(): {tip}"
+
+
+def test_the_last_check_reads_the_title_of_now(monkeypatch):
+    """After "Save as" the PC still told the old title: "seats.png" got a finished "seats paid.png" refused (2026-12-23)."""
+    from freefall.live import sight
+
+    seen = []
+
+    class FakeDecider:
+        async def decide(self, questions, *, images=()):
+            seen.append(questions[0].instructions)
+            return [Answer("done", "predicate", probability=0.95)]
+
+    agent, session, _ = _make_agent(lambda lines: [f"{lines[0]} (ok)"])
+    agent.decider = FakeDecider()
+    agent.s.state = {"front_title": "seats.png - Paint"}
+    for now, want in ((("seats paid.png - Paint", "mspaint"), "seats paid.png - Paint"), (None, "seats.png - Paint")):
+        monkeypatch.setattr(sight, "front_now", lambda f, now=now: now)
+        asyncio.run(agent._screen_shows_done("The seats are green."))
+        assert f"window title: {want!r}" in seen[-1]
