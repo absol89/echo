@@ -228,6 +228,12 @@ fn raw_window(h: HWND) -> RawWindow {
             tool: ex & WS_EX_TOOLWINDOW.0 != 0 && ex & WS_EX_APPWINDOW.0 == 0,
             click_through_overlay,
             bounds: [r.left, r.top, r.right, r.bottom],
+            see_through: ex & (WS_EX_LAYERED.0 | WS_EX_TRANSPARENT.0) != 0,
+            excluded_from_capture: {
+                let mut affinity = 0u32;
+                // An unreadable affinity counts as excluded: it never covers a vault.
+                GetWindowDisplayAffinity(h, &mut affinity).is_err() || affinity != 0
+            },
         }
     }
 }
@@ -272,6 +278,13 @@ pub fn front_rect() -> Option<[f64; 4]> {
     let raw = raw_window(h);
     let [l, t, r, b] = raw.bounds.map(f64::from);
     (!raw.iconic && r > l && b > t).then_some([l, t, r - l, b - t])
+}
+
+/// On-screen password manager windows, `[x, y, w, h]` (winlist::password_manager_rects).
+pub fn password_manager_windows() -> Vec<[f64; 4]> {
+    let seen = std::cell::RefCell::new(std::collections::HashMap::new());
+    let exe = |pid: u32| seen.borrow_mut().entry(pid).or_insert_with(|| image_path(pid)).clone();
+    winlist::password_manager_rects(&raw_windows(), &exe, &title)
 }
 
 /// The real process probe for the frame guard.

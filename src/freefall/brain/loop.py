@@ -66,6 +66,8 @@ from ..safety.acting import acting
 from ..safety.killswitch import KillSwitch
 from ..tasks import TaskStore
 from ..telemetry import Telemetry
+from ..typed_text import remember as remember_typed
+from ..typed_text import scrub as scrub_typed
 from ..types import Frame
 from ..platforms import resolve_platform
 from .prompt import build_context, system_prompt
@@ -146,6 +148,18 @@ TEXT_ROLES = {
 # A client refused a line with `secure_field`: the focus is a password field,
 # or the client could not read it (it fails closed).
 SECURE_FOCUS_REASON = "always asks: credentials: the focused field is a password field, or could not be read"
+
+
+def typed_kind(reason: str | None) -> str:
+    """The kind of a typed value, from the reason the gate gave for its line."""
+    reason = reason or ""
+    if "password field" in reason:
+        return "password"
+    if "credentials" in reason:
+        return "credential"
+    if "payment" in reason:
+        return "payment"
+    return "text"
 
 
 def _flagged(cmd: Command, verdict: Verdict) -> Command:
@@ -484,12 +498,14 @@ class Printer:
         self.clock = clock
         self.out = out or sys.stdout
 
+    # The app keeps this output as brain.log: typed values print as their
+    # length and kind only (typed_text.scrub).
     def __call__(self, msg: str) -> None:
-        self.out.write(f"[{self.clock.now():7.3f}] {msg}\n")
+        self.out.write(f"[{self.clock.now():7.3f}] {scrub_typed(msg)}\n")
         self.out.flush()
 
     def raw(self, msg: str) -> None:
-        self.out.write(msg + "\n")
+        self.out.write(scrub_typed(msg) + "\n")
         self.out.flush()
 
 
@@ -1682,6 +1698,9 @@ class Brain:
             # Echo: why a line asked or was refused, in the run log (the
             # gate's own words; it may name the target element). Local log only.
             timing.extra["reason"] = verdict.reason[:200]
+        if cmd.verb in ("type", "el_type"):
+            # Name the kind the logs keep for this value (a password, a credential, a payment).
+            remember_typed(cmd.args.get("text"), typed_kind(verdict.reason))
         if verdict.fast:
             timing.extra["risk_backend"] = verdict.backend
         if verdict.risk is not None:
@@ -1730,6 +1749,7 @@ class Brain:
             # the user, whatever the confirmations setting, then send the
             # line again with the yes.
             self.print(f"  {cmd.raw}: the client says the focused field is or may be a password field, asking first")
+            remember_typed(cmd.args.get("text"), "password")
             self._log("secure_field_ask", line=cmd.raw)
             self._secure_focus = True  # Space and Return there ask too
             verdict = await self._finalize(cmd, Verdict("confirm", SECURE_FOCUS_REASON, force=True))

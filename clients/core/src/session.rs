@@ -21,6 +21,7 @@ use crate::privacy::{self, CaptureScope, FrameGuard, TargetBinding, WindowInfo};
 use crate::protocol::*;
 use crate::safety::{self, ConfirmAnswer, ConfirmPolicy, Confirmer, Decision, InputArbiter, PendingConfirm, UserEvent};
 use crate::transport::{Incoming, Transport};
+use crate::typed::without_typed_text;
 
 #[derive(Debug, Clone)]
 pub struct ClientConfig {
@@ -41,6 +42,9 @@ pub struct ClientConfig {
     /// never pause a task: Echo waits for a short gap, clicks, and puts the
     /// pointer back where the user had it. Only Esc twice stops.
     pub own_cursor: bool,
+    /// Black out password manager windows in every frame (on by default;
+    /// `--show-password-managers` turns it off).
+    pub hide_password_managers: bool,
 }
 
 impl ClientConfig {
@@ -54,6 +58,7 @@ impl ClientConfig {
             platform: platform_of(client_name).map(str::to_string),
             owner_token: None,
             own_cursor: false,
+            hide_password_managers: true,
         }
     }
 }
@@ -766,13 +771,18 @@ impl<T: Transport> Client<T> {
         let display = self.cfg.scope.display();
         let bounds = self.b.capture.display_bounds(display).ok_or("unknown display")?;
         let windows = self.b.capture.windows();
-        let plan = match privacy::plan_capture(&self.cfg.scope, bounds, &windows) {
+        let mut plan = match privacy::plan_capture(&self.cfg.scope, bounds, &windows) {
             Ok(p) => p,
             Err(why) => {
                 self.log.push(format!("no frame: {why:?}"));
                 return Ok(false);
             }
         };
+        if self.cfg.hide_password_managers {
+            // Read before the grab; the backend reads again after it (CapturePlan::hidden_after_grab).
+            plan.hide = privacy::hidden_rects(&self.b.capture.password_manager_windows(), plan.region);
+            plan.hide_password_managers = true;
+        }
         // Commands run in this same loop, so every input acknowledged so far
         // was posted before this instant and none during the grab.
         let window = self.b.capture.window_stamp();
@@ -886,8 +896,19 @@ impl<T: Transport> Client<T> {
         Ok(true)
     }
 
+    /// Echo: the target's tree without anything inside a password manager
+    /// window. The picture shows those black, so their names stay here too.
+    fn read_tree(&mut self, target: TargetBinding, region: [f64; 4], frame: [u32; 2]) -> Result<Vec<privacy::AxNode>, String> {
+        let tree = self.b.ax.tree(target, region, frame)?;
+        if !self.cfg.hide_password_managers {
+            return Ok(tree);
+        }
+        let hide = privacy::hidden_rects(&self.b.capture.password_manager_windows(), region);
+        Ok(privacy::without_hidden(tree, &hide, region, frame))
+    }
+
     fn send_table(&mut self, target: TargetBinding, seq: u32, region: [f64; 4], size: [u32; 2]) -> Result<(), String> {
-        let tree = self.b.ax.tree(target, region, size)?;
+        let tree = self.read_tree(target, region, size)?;
         self.secure = privacy::secure_rects(&tree);
         let (elements, truncated) = privacy::element_table(&tree, target, size);
         if self.last_table.as_ref() == Some(&(target, elements.clone(), size))
@@ -1022,7 +1043,9 @@ impl<T: Transport> Client<T> {
                 self.labels.push(l.label.clone());
             }
             BrainEvent::Say(s) => self.said.push(s.text.clone()),
-            BrainEvent::Error(e) => self.log.push(format!("brain error {}: {}", e.code, e.message)),
+            BrainEvent::Error(e) => self
+                .log
+                .push(without_typed_text(&format!("brain error {}: {}", e.code, e.message))),
             BrainEvent::Commands(c) => {
                 self.queue.extend(c.cmds.iter().cloned());
                 self.run_queue()?;
@@ -1055,7 +1078,9 @@ impl<T: Transport> Client<T> {
             }
             BrainEvent::ConfirmRequest(r) => {
                 let approved = self.cfg.confirm == ConfirmPolicy::Approve && !self.stopped;
-                self.log.push(format!("confirm {:?}: {}", approved, r.summary));
+                // The summary is the line asked about: a typed value prints as its length.
+                self.log
+                    .push(without_typed_text(&format!("confirm {:?}: {}", approved, r.summary)));
                 self.send(
                     ev::CONFIRM_REPLY,
                     &ConfirmReply {
@@ -1092,7 +1117,7 @@ impl<T: Transport> Client<T> {
                 // Only the bound target's elements; without one, nothing (no other app is read).
                 let (elements, frame) = match (self.table_target(), self.frames.back().map(|(_, m, _)| *m)) {
                     (Some(target), Some(m)) => {
-                        let tree = self.b.ax.tree(target, m.region, m.frame)?;
+                        let tree = self.read_tree(target, m.region, m.frame)?;
                         self.secure = privacy::secure_rects(&tree);
                         (privacy::element_table(&tree, target, m.frame).0, Some(m.frame))
                     }
@@ -1531,7 +1556,7 @@ impl<T: Transport> Client<T> {
                 fn protected(nodes: &[privacy::AxNode]) -> bool {
                     nodes.iter().any(|n| n.secure || protected(&n.children))
                 }
-                if protected(&self.b.ax.tree(target, mapping.region, mapping.frame)?) {
+                if protected(&self.read_tree(target, mapping.region, mapping.frame)?) {
                     return Err("protected_field".into());
                 }
             }
@@ -1593,7 +1618,7 @@ impl<T: Transport> Client<T> {
             fn protected(nodes: &[privacy::AxNode]) -> bool {
                 nodes.iter().any(|n| n.secure || protected(&n.children))
             }
-            if protected(&self.b.ax.tree(target, mapping.region, mapping.frame)?) {
+            if protected(&self.read_tree(target, mapping.region, mapping.frame)?) {
                 return Err("drawing hidden near secure fields".into());
             }
         }
@@ -1817,7 +1842,7 @@ impl<T: Transport> Client<T> {
                 None => return true,
             },
         };
-        match self.b.ax.tree(target, m.region, m.frame) {
+        match self.read_tree(target, m.region, m.frame) {
             Ok(tree) => privacy::types_into_secure(&tree, target, clicked),
             Err(e) => {
                 self.log
@@ -1911,7 +1936,7 @@ impl<T: Transport> Client<T> {
             {
                 // The picture may be from just before this look: what was a password field then counts too.
                 let before = self.secure.take();
-                self.secure = match self.b.ax.tree(target, mapping.region, mapping.frame) {
+                self.secure = match self.read_tree(target, mapping.region, mapping.frame) {
                     Ok(tree) => privacy::secure_rects(&tree),
                     Err(_) => None,
                 };
@@ -2086,7 +2111,7 @@ impl<T: Transport> Client<T> {
         let (Some(target), Some(m)) = (target, self.frames.back().map(|(_, m, _)| *m)) else {
             return all("missing");
         };
-        let Ok(tree) = self.b.ax.tree(target, m.region, m.frame) else {
+        let Ok(tree) = self.read_tree(target, m.region, m.frame) else {
             return all("missing");
         };
         let (table, _) = privacy::element_table(&tree, target, m.frame);
@@ -2169,7 +2194,7 @@ impl<T: Transport> Client<T> {
         let el = table.iter().find(|e| e.n == Some(n)).cloned().ok_or("stale_target")?;
         // Re-read: the element must still be there with the same role, name and frame.
         let m = self.frames.back().map(|(_, m, _)| *m).ok_or("no_frame_mapping")?;
-        let tree = self.b.ax.tree(target, m.region, m.frame)?;
+        let tree = self.read_tree(target, m.region, m.frame)?;
         let (now, _) = privacy::element_table(&tree, target, m.frame);
         let same = |e: &AxElement| {
             e.role == el.role

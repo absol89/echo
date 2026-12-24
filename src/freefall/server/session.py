@@ -52,6 +52,8 @@ from ..safety import egress
 from ..safety.gate import TypedLine
 from ..tasks import TaskStore
 from ..tasks.routines import Recording
+from ..typed_text import remember as remember_typed
+from ..typed_text import scrub as scrub_typed
 from ..elements import ElementStore
 from ..types import Frame
 from .dispatch import DryRunOnly, MissingKey, SessionBrain, WireGate, WireSink, scripted
@@ -183,8 +185,9 @@ def _point(value):
 
 
 def log(line: str) -> None:
-    """One line on stderr: the app keeps the brain's stderr as brain.log."""
-    print(line, file=sys.stderr, flush=True)
+    """One line on stderr: the app keeps the brain's stderr as brain.log.
+    Typed values print as their length and kind only."""
+    print(scrub_typed(line), file=sys.stderr, flush=True)
 
 
 def slow_local_hint(cfg, platform) -> str:
@@ -1473,6 +1476,9 @@ class Session:
                 web_search=(not self.target_app) or instant.is_browser(self.target_app),
             )
             if intent is not None:
+                if intent.kind == "type":
+                    # "type hunter2": the task title holds the value; it is stored as its length.
+                    remember_typed(intent.text)
                 return self.start_instant(text, intent, mode, decider, user=user)
         self.require_key(provider or self.cfg.provider)
         # A scripted planner (fake:demo and friends) replays fixed clicks and

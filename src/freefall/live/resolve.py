@@ -64,7 +64,6 @@ ROLE_WORDS: dict[str, set[str]] = {
     "cuadro": TEXT_ROLES,
     "button": BUTTON_ROLES,
     "boton": BUTTON_ROLES,
-    "password": {"AXSecureTextField"},
     "link": {"AXLink"},
     "enlace": {"AXLink"},
     "checkbox": {"AXCheckBox"},
