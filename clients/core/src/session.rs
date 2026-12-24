@@ -120,14 +120,17 @@ struct Settle {
 }
 const KEEP_TABLES: usize = 8;
 
-/// Echo, own cursor: input goes out once the user has not pressed, let go or
-/// scrolled for this long, so it never lands inside a word or a double click.
-const USER_GAP_S: f64 = 0.35;
+/// Echo, own cursor: input goes out once the user has finished typing for this
+/// long: Echo's click may bring another window forward, where their next words
+/// would land.
+const TYPING_GAP_S: f64 = 2.0;
+/// The same for mouse buttons and scrolling, so it never lands in a double click.
+const MOUSE_GAP_S: f64 = 0.35;
 /// How often that gap is looked for, and how long a line waits for one. Then
 /// it is refused as `stale_target`: nothing ran, the brain looks again and
 /// goes on. The brain gives up on a line after 30 s.
 const USER_GAP_POLL: Duration = Duration::from_millis(40);
-const USER_GAP_MAX: Duration = Duration::from_secs(10);
+const USER_GAP_MAX: Duration = Duration::from_secs(25);
 /// Echo, own cursor: the pointer stays this long after a click. Some apps ask
 /// where it is when they handle the click, not where the click was.
 const CLICK_REST: Duration = Duration::from_millis(60);
@@ -189,9 +192,11 @@ pub struct Client<T: Transport> {
     hand: Option<safety::Hand>,
     /// Suppress Live commands already in transit until the brain acknowledges stop.
     awaiting_pause: bool,
-    /// Echo, own cursor (times are `safety::clock`): the user's last press,
-    /// release or scroll, and their last key or button press.
-    last_touch: f64,
+    /// Echo, own cursor (times are `safety::clock`): the user's last key
+    /// down or up, their last mouse button or scroll, and their last press of
+    /// either kind.
+    last_key: f64,
+    last_mouse: f64,
     last_press: f64,
     /// Presses up to here do not make a typed line stale: Echo has clicked
     /// since, or they answered a confirmation.
@@ -278,7 +283,8 @@ impl<T: Transport> Client<T> {
             live_work: false,
             hand: None,
             awaiting_pause: false,
-            last_touch: f64::NEG_INFINITY,
+            last_key: f64::NEG_INFINITY,
+            last_mouse: f64::NEG_INFINITY,
             last_press: f64::NEG_INFINITY,
             press_floor: f64::NEG_INFINITY,
             gap_since: None,
@@ -980,8 +986,11 @@ impl<T: Transport> Client<T> {
             return false;
         }
         let acts = lines::parse(&c.line).is_ok_and(|l| l.posts_input() && !matches!(l, Line::Release { .. }));
+        let now = safety::clock();
         acts && self.b.input.held().is_empty()
-            && (self.b.input.user_busy() || safety::clock() - self.last_touch < USER_GAP_S)
+            && (self.b.input.user_busy()
+                || now - self.last_key < TYPING_GAP_S
+                || now - self.last_mouse < MOUSE_GAP_S)
     }
 
     /// Echo, own cursor: the user pressed a key or a button after the picture
@@ -1689,11 +1698,11 @@ impl<T: Transport> Client<T> {
             use safety::UserEventKind::*;
             match e.kind {
                 MouseMove => self.home = None,
-                KeyDown { .. } | MouseDown => {
-                    self.last_touch = self.last_touch.max(e.t);
-                    self.last_press = self.last_press.max(e.t);
-                }
-                KeyUp | MouseUp | Scroll => self.last_touch = self.last_touch.max(e.t),
+                KeyDown { .. } | KeyUp => self.last_key = self.last_key.max(e.t),
+                MouseDown | MouseUp | Scroll => self.last_mouse = self.last_mouse.max(e.t),
+            }
+            if matches!(e.kind, KeyDown { .. } | MouseDown) {
+                self.last_press = self.last_press.max(e.t);
             }
         }
         // Sharing the PC, nothing the user does interrupts but Esc twice.

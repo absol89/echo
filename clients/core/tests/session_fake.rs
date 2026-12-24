@@ -1936,14 +1936,26 @@ fn a_click_waits_for_the_users_drag_to_end() {
 }
 
 #[test]
-fn a_click_waits_for_a_gap_in_the_users_typing_and_esc_twice_ends_the_wait() {
+fn a_click_waits_only_briefly_after_the_users_own_click() {
+    let (mut c, mut brain, _h) = shared_session();
+    let click = on_new_frame(&mut c, &mut brain, "c1", "click 100 100");
+    c.on_user_event(user(UserEventKind::MouseUp)).unwrap();
+    let clicked = Instant::now();
+    brain.say("computer.commands", json!({"cmds": [click]}));
+    finish(&mut c, 1);
+    let took = clicked.elapsed();
+    assert!(took >= Duration::from_millis(300) && took < Duration::from_millis(1500), "{took:?}");
+}
+
+#[test]
+fn a_click_waits_until_two_seconds_after_the_users_typing_and_esc_twice_ends_the_wait() {
     let (mut c, mut brain, h) = shared_session();
     let click = on_new_frame(&mut c, &mut brain, "c1", "click 100 100");
     c.on_user_event(user(UserEventKind::KeyDown { escape: false })).unwrap();
     let typed = Instant::now();
     brain.say("computer.commands", json!({"cmds": [click]}));
     finish(&mut c, 1);
-    assert!(typed.elapsed() >= Duration::from_millis(300), "{:?}", typed.elapsed());
+    assert!(typed.elapsed() >= Duration::from_millis(1950), "{:?}", typed.elapsed());
     assert_eq!(h.posted.borrow().len(), 3);
 
     *h.user_busy.borrow_mut() = true;

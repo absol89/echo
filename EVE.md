@@ -28,8 +28,9 @@ What is different here:
 
 - **The pointer stays yours.** For a click, double-click, drag or scroll Echo borrows the Windows pointer and puts it
   back where you had it, moved on by what your hand did meanwhile. A hover keeps it until Echo's next click or the end of
-  the task, unless you move it. Before it clicks or types, Echo waits until no mouse button or modifier key is down and
-  you have not pressed or scrolled for 0.35 seconds; after 10 seconds without such a gap it looks again. A key or click of
+  the task, unless you move it. Before it clicks or types, Echo waits until no mouse button or modifier key is down,
+  you finished typing 2 seconds ago, and your last click or scroll was 0.35 seconds ago; after 25 seconds without such
+  a gap it looks again. A key or click of
   yours cuts a line that Echo is typing short, and Echo looks again. Echo's arrow stays where it last worked, and
   the Windows pointer stays visible (`ECHO_HIDE_CURSOR=1` hides it while Echo acts, as upstream does).
   - Not solved yet: Echo works in the window in front. Its click brings that window forward, and what you type next
