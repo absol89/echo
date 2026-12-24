@@ -207,6 +207,9 @@ pub struct RunHooks {
     /// the bundled brain). None: the token a launcher put in the environment
     /// for this brain URL, if any (`owner::from_env`).
     pub owner_token: Option<String>,
+    /// Echo: `ClientConfig::own_cursor`, for a client that can give the
+    /// pointer back.
+    pub own_cursor: bool,
 }
 
 impl RunHooks {
@@ -222,6 +225,7 @@ impl RunHooks {
             hotkey: None,
             consent: None,
             owner_token: None,
+            own_cursor: false,
         }
     }
 }
@@ -269,6 +273,7 @@ pub fn run_with_output(
         return Err(DRIVE_NEEDS_OWNER.into());
     }
     cfg.mode = a.mode;
+    cfg.own_cursor = hooks.own_cursor;
     // Echo: the launcher is the user's consent to Drive; the brain grants it
     // only to the session that proves the token.
     cfg.drive_consent = a.mode == Mode::Drive && verified;

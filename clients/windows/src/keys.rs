@@ -335,6 +335,16 @@ pub fn modifier_guard(is_down: &dyn Fn(u16) -> bool, agent_holds: &[u16]) -> Res
     Ok(())
 }
 
+/// The left, right and middle mouse buttons.
+const BUTTON_VKS: [u16; 3] = [0x01, 0x02, 0x04];
+
+/// Echo: the user holds a mouse button (they are dragging or clicking) or a
+/// modifier key. False while the agent holds something: `is_down` reports
+/// the agent's own buttons too.
+pub fn user_busy(is_down: &dyn Fn(u16) -> bool, held: &Held) -> bool {
+    held.is_empty() && BUTTON_VKS.iter().chain(&MODIFIER_VKS).any(|vk| is_down(*vk))
+}
+
 /// The virtual keys of the keys the agent holds.
 pub fn held_vks(held: &Held) -> Vec<u16> {
     held.keys()
@@ -683,6 +693,17 @@ mod tests {
             };
             assert!(EXTENDED_VKS.contains(&vk), "{k} {vk:#x}");
         }
+    }
+
+    #[test]
+    fn a_held_button_or_modifier_is_the_user_busy_unless_the_agent_holds_it() {
+        let mut held = Held::default();
+        assert!(!user_busy(&|_| false, &held));
+        assert!(user_busy(&|vk| vk == 0x01, &held), "a drag");
+        assert!(user_busy(&|vk| vk == 0xA2, &held), "left Ctrl");
+        assert!(!user_busy(&|vk| vk == 0x41, &held), "a letter is not held for long");
+        held.apply(&PlannedEvent::MouseDown { button: Button::Left });
+        assert!(!user_busy(&|vk| vk == 0x01, &held), "the agent's own drag");
     }
 
     #[test]

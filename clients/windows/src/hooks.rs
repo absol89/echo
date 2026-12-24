@@ -57,14 +57,14 @@ pub fn hooks_lost(t: f64) -> [UserEvent; 2] {
     [esc(t), esc(t + 0.01)]
 }
 
-/// Input that stops a typed line in drive mode: a key or button press or a
-/// scroll by the user, not the agent's own tagged input. Releases and plain
-/// pointer moves do not count.
+/// Input that cuts a typed line short in drive mode: a key or button press by
+/// the user, not the agent's own tagged input: it can change the text or where
+/// it goes. Releases, pointer moves and (Echo) scrolls change neither.
 pub fn counts_as_user_input(e: &UserEvent) -> bool {
     e.tag != freefall_client_core::safety::EVENT_TAG
         && matches!(
             e.kind,
-            UserEventKind::KeyDown { .. } | UserEventKind::MouseDown | UserEventKind::Scroll
+            UserEventKind::KeyDown { .. } | UserEventKind::MouseDown
         )
 }
 
@@ -205,16 +205,16 @@ mod tests {
     }
 
     #[test]
-    fn only_the_users_presses_and_scrolls_stop_a_typed_line() {
+    fn only_the_users_presses_stop_a_typed_line() {
         let user = |e: Option<UserEvent>| counts_as_user_input(&e.unwrap());
         assert!(user(keyboard(WM_KEYDOWN, VK_ESCAPE, 0, 0.0)));
         assert!(user(keyboard(WM_SYSKEYDOWN, 0x12, 0, 0.0)));
         assert!(user(mouse(WM_RBUTTONDOWN, 0, 0.0)));
-        assert!(user(mouse(WM_MOUSEWHEEL, 0, 0.0)));
         // The agent's own typing is tagged and never stops itself.
         assert!(!user(keyboard(WM_KEYDOWN, 0x41, EXTRA_INFO, 0.0)));
         assert!(!user(mouse(WM_LBUTTONDOWN, EXTRA_INFO, 0.0)));
-        // Releases and a bumped mouse do not count.
+        // Releases, scrolls and a bumped mouse do not count.
+        assert!(!user(mouse(WM_MOUSEWHEEL, 0, 0.0)));
         assert!(!user(keyboard(WM_KEYUP, 0x10, 0, 0.0)));
         assert!(!user(mouse(WM_LBUTTONUP, 0, 0.0)));
         assert!(!user(mouse(WM_MOUSEMOVE, 0, 0.0)));

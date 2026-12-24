@@ -15,9 +15,8 @@ What is different here:
     that and never opens the microphone by itself.
   - The risk check before a click runs offline (`decider = "local"`). Whether a whole task is done is asked through Eve.
   - Echo waits for the whole sentence before planning, and a spoken "stop" never waits for the planner.
-  - Using the PC while the planner thinks keeps the request: its answer waits until the mouse and keyboard have rested
-    for 2 seconds, and Echo looks again if another window is in front by then, or if this
-    window changed and the step starts with keys. Input while Echo acts still pauses it.
+  - Using the PC never pauses a request. If another window is in front when a step is ready, or a key or button was
+    pressed since the picture that a typed step was planned on, Echo looks again and goes on.
   - On a graphics card that needs more than 1.5 seconds for a new screenshot, a look at the screen that has started runs
     to its end, and step checks wait longer, up to 25 seconds. On a faster card those
     limits stay short. On every card one request to the local model may take 30 seconds (it was 8 or 10) and finding a
@@ -27,6 +26,14 @@ What is different here:
   - Eve takes at most 60,000 characters per request, so "continue" after a takeover passes on at most about 12,000
     characters of the steps before the pause.
 
+- **The pointer stays yours.** For a click, double-click, drag or scroll Echo borrows the Windows pointer and puts it
+  back where you had it, moved on by what your hand did meanwhile. A hover keeps it until Echo's next click or the end of
+  the task, unless you move it. Before it clicks or types, Echo waits until no mouse button or modifier key is down and
+  you have not pressed or scrolled for 0.35 seconds; after 10 seconds without such a gap it looks again. A key or click of
+  yours cuts a line that Echo is typing short, and Echo looks again. Echo's arrow stays where it last worked, and
+  the Windows pointer stays visible (`ECHO_HIDE_CURSOR=1` hides it while Echo acts, as upstream does).
+  - Not solved yet: Echo works in the window in front. Its click brings that window forward, and what you type next
+    goes there.
 - **Files and scripts ask first.** Lines that act without a click (`file.*`, `blender.run`, `photoshop.run`,
   `aftereffects.run`, `premiere.timeline`) use the same question as risky clicks; only `file.list` runs by itself. Stopping
   Echo also ends a running Blender or After Effects script. Photoshop itself finishes a script it has already started.
@@ -50,7 +57,7 @@ The Kokoro voice files are checked the same way. The Parakeet speech model alrea
 Echo controls the real mouse and keyboard when you talk to it. These protections stay on by default:
 
 - Risky steps ask first (`confirmations = true`).
-- Pressing Esc twice stops everything, and using the mouse or keyboard yourself while it acts takes over.
+- Pressing Esc twice stops everything.
 - The contents of password fields are never read from the app.
 
 Set `ECHO_SERVICE_MODE=dry-run` to make it plan without clicking or typing.

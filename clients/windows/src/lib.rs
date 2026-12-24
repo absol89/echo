@@ -55,7 +55,7 @@ pub fn disclosure(a: &Args) -> String {
          click another window first, or close this terminal to stop.",
         a.brain,
         drive = if a.mode == freefall_client_core::protocol::Mode::Drive {
-            " Drive mode: Freefall moves your mouse and types; pressing a key, clicking or scrolling yourself stops what it is doing."
+            " Drive mode: Freefall clicks with your pointer and puts it back, and types. Using the mouse or keyboard yourself does not stop it."
         } else {
             ""
         },
@@ -218,6 +218,8 @@ fn real(a: &Args, owner_token: Option<String>, output: impl FnMut(String)) -> Re
         // What is shared, printed once the user said yes.
         consent: Some(Gate::terminal(a.yes).sharing(disclosure(a))),
         owner_token,
+        // Echo: the user's mouse and keyboard stay theirs while it works.
+        own_cursor: true,
     };
     runner::run_with_output(CLIENT_NAME, a, backends, hooks, output)
 }
@@ -233,6 +235,7 @@ fn real(a: &Args, owner_token: Option<String>, _: impl FnMut(String)) -> Result<
         hotkey: None,
         consent: Some(Gate::terminal(a.yes)),
         owner_token,
+        own_cursor: false,
     };
     Err("the real Windows backends run on Windows only; use --fake here".into())
 }

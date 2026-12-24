@@ -54,14 +54,11 @@ pub fn show_overlay_in_capture() -> bool {
 }
 
 /// Hide the real Windows system cursor while Echo's pointer is actively
-/// working/flying so the OS arrow never sits on top of Echo's cursor.
-/// Enabled by default (opt-out with `ECHO_HIDE_CURSOR=0`); unconditionally
+/// working/flying. Off by default: the Windows cursor is the user's, who keeps
+/// using it while Echo works. On with `ECHO_HIDE_CURSOR=1`; unconditionally
 /// restores system cursors on pause, takeover, done, error, exit, and panic.
 pub fn hide_cursor_while_working() -> bool {
-    match std::env::var("ECHO_HIDE_CURSOR").ok().as_deref() {
-        Some(v) => parse_env_flag(Some(v)),
-        None => true,
-    }
+    parse_env_flag(std::env::var("ECHO_HIDE_CURSOR").ok().as_deref())
 }
 
 /// Kept for backwards compatibility with demo-mode tests.
@@ -492,6 +489,9 @@ pub struct Model {
     pub flight: Option<Flight>,
     /// The task ended: the Windows cursor comes back at once.
     ended: bool,
+    /// Echo's arrow has gone to a target in this task: it stays where it last
+    /// worked and no longer follows the user's pointer.
+    placed: bool,
     ripple: Option<((f64, f64), f64)>,
     burst: Option<f64>,
     /// `(text, start_t, persistent)`: questions stay until replaced (never auto-fade);
@@ -548,6 +548,7 @@ impl Model {
             velocity: (0.0, 0.0),
             flight: None,
             ended: true,
+            placed: false,
             ripple: None,
             burst: None,
             bubble: None,
@@ -677,6 +678,7 @@ impl Model {
         self.bubble = None;
         self.bubble_expire_at = None;
         self.last_activity = now;
+        self.placed = true;
         self.flight = Some(Flight::plan(self.tip, target, now, self.k));
     }
 
@@ -782,7 +784,7 @@ impl Model {
                 self.ripple = Some((f.end, t));
                 self.velocity = (0.0, 0.0);
             }
-        } else if !matches!(self.state, State::Working | State::Waiting | State::Paused) {
+        } else if !self.placed && !matches!(self.state, State::Working | State::Waiting | State::Paused) {
             // A damped spring toward the pointer's rest offset.
             let target = (pointer.0 + REST.0 * self.k, pointer.1 + REST.1 * self.k);
             let (k, damp) = (120.0, 2.0 * 120f64.sqrt() * 0.72);
@@ -805,6 +807,7 @@ impl Model {
         }
         if self.hide_at.is_some_and(|h| t >= h) {
             self.shown = false;
+            self.placed = false;
             self.hide_at = None;
             self.state = State::Idle;
             self.text.clear();
@@ -2181,6 +2184,23 @@ mod tests {
             .unwrap();
             paint::save_png(&s, &std::path::Path::new(&dir).join(format!("g{n:03}.png"))).unwrap();
         }
+    }
+
+    #[test]
+    fn the_arrow_stays_where_it_worked_while_the_users_pointer_moves() {
+        let mut m = Model::new(1.0);
+        m.label("Working", None, 0.0, (100.0, 100.0));
+        m.fly((800.0, 500.0), 0.0, (100.0, 100.0));
+        m.label("Thinking", None, 0.5, (100.0, 100.0));
+        for n in 0..120 {
+            m.advance((n as f64 * 5.0, 50.0), 0.5 + n as f64 / 60.0, 1.0 / 60.0);
+        }
+        assert_eq!(m.tip, (800.0, 500.0));
+        // The next task starts by the user's pointer again.
+        m.finish(true, 3.0);
+        assert!(!m.advance((50.0, 50.0), 4.5, 1.0 / 60.0));
+        m.label("Thinking", None, 5.0, (50.0, 50.0));
+        assert_eq!(m.tip, (50.0 + REST.0, 50.0 + REST.1));
     }
 
     #[test]

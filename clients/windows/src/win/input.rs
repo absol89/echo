@@ -558,6 +558,23 @@ impl Input for WinInput {
         Some((p.x as f64, p.y as f64))
     }
 
+    /// Echo: a mouse button or a modifier is down that the agent does not hold.
+    fn user_busy(&self) -> bool {
+        // SAFETY: GetAsyncKeyState only reads key state.
+        let down = |vk: u16| unsafe { GetAsyncKeyState(vk as i32) } < 0;
+        keys::user_busy(&down, &self.held)
+    }
+
+    /// Echo: tagged like all of Echo's input, so the hooks do not take it for the user.
+    fn move_pointer(&mut self, x: f64, y: f64) -> Result<(), String> {
+        let (screen, _) = screen_and_layout();
+        let records = keys::records(&[PlannedEvent::MouseMove { x, y }], screen)?;
+        if send(&records) < records.len() {
+            return Err("input: Windows blocked the move".into());
+        }
+        Ok(())
+    }
+
     fn post(
         &mut self,
         events: &[PlannedEvent],

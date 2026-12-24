@@ -159,6 +159,17 @@ pub trait Input {
     fn pointer(&self) -> Option<(f64, f64)> {
         None
     }
+    /// Echo: whether the user is in the middle of something a posted event
+    /// would break: a mouse button down (a drag) or a modifier key held.
+    /// Keys and buttons the agent holds do not count.
+    fn user_busy(&self) -> bool {
+        false
+    }
+    /// Echo: put the system pointer at a global point, as the agent's own
+    /// (tagged) move, to give it back to the user after a click.
+    fn move_pointer(&mut self, _x: f64, _y: f64) -> Result<(), String> {
+        Err("this client cannot move the pointer back".into())
+    }
     /// Echo: `open "Name"` (crate::open): an app, a folder or a link, with
     /// no input events. The session has already refused what Private mode
     /// and dry-run do not allow. Backends without a launcher keep the default.

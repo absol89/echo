@@ -122,9 +122,26 @@ pub struct FakeInput {
     pub opened: Rc<RefCell<Vec<crate::open::OpenRequest>>>,
     /// Echo: whether this fake opens (false: like a client without a launcher).
     pub open_works: Rc<RefCell<bool>>,
+    /// Echo: the system pointer (None: the backend cannot tell). Posted
+    /// moves and `move_pointer` move it.
+    pub pointer: Rc<RefCell<Option<(f64, f64)>>>,
+    /// Echo: how far the user's hand moves the pointer during the next post.
+    pub nudge: Rc<RefCell<(f64, f64)>>,
+    /// Echo: the user holds a mouse button or a modifier.
+    pub user_busy: Rc<RefCell<bool>>,
 }
 
 impl Input for FakeInput {
+    fn pointer(&self) -> Option<(f64, f64)> {
+        *self.pointer.borrow()
+    }
+    fn user_busy(&self) -> bool {
+        *self.user_busy.borrow()
+    }
+    fn move_pointer(&mut self, x: f64, y: f64) -> Result<(), String> {
+        *self.pointer.borrow_mut() = Some((x, y));
+        Ok(())
+    }
     fn name(&self) -> &'static str {
         "fake"
     }
@@ -142,6 +159,13 @@ impl Input for FakeInput {
         for e in events.iter().take(cut.unwrap_or(usize::MAX)) {
             self.posted.borrow_mut().push((mode, e.clone()));
             self.held.borrow_mut().apply(e);
+            if let (PlannedEvent::MouseMove { x, y }, Some(p)) = (e, self.pointer.borrow_mut().as_mut()) {
+                *p = (*x, *y);
+            }
+        }
+        let (dx, dy) = self.nudge.take();
+        if let Some(p) = self.pointer.borrow_mut().as_mut() {
+            *p = (p.0 + dx, p.1 + dy);
         }
         if cut.is_some_and(|n| n < events.len()) {
             self.release_all()?;
@@ -228,6 +252,10 @@ pub struct FakeHandles {
     /// Echo: `open` requests, and whether the fake opens at all.
     pub opened: Rc<RefCell<Vec<crate::open::OpenRequest>>>,
     pub open_works: Rc<RefCell<bool>>,
+    /// Echo: the fake system pointer, the user's hand and held buttons.
+    pub pointer: Rc<RefCell<Option<(f64, f64)>>>,
+    pub nudge: Rc<RefCell<(f64, f64)>>,
+    pub user_busy: Rc<RefCell<bool>>,
     /// Echo: the fake probe's front app.
     pub front: Rc<RefCell<Option<TargetBinding>>>,
 }
@@ -262,6 +290,9 @@ pub fn backends(target: Option<TargetBinding>) -> (Backends, FakeHandles) {
         alive: probe.alive.clone(),
         opened: input.opened.clone(),
         open_works: input.open_works.clone(),
+        pointer: input.pointer.clone(),
+        nudge: input.nudge.clone(),
+        user_busy: input.user_busy.clone(),
         front: probe.front.clone(),
     };
     (

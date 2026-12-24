@@ -27,7 +27,7 @@ fn now() -> f64 {
     freefall_client_core::safety::clock()
 }
 
-/// Key or button presses and scrolls by the user (not the agent's own
+/// Key or button presses by the user (not the agent's own
 /// tagged input), counted on the hook thread. Drive mode reads it between
 /// typed characters to stop a long line at once (`keys::TypingWatch`); the
 /// events still go to the session, which decides Esc twice or a takeover.
