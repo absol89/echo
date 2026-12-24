@@ -17,11 +17,13 @@ What is different here:
   - Echo waits for the whole sentence before planning, and a spoken "stop" never waits for the planner.
   - Using the PC while the planner thinks keeps the request: its answer waits until the mouse and keyboard have rested
     for 2 seconds, and Echo looks again if another window is in front by then, or if this
-    window changed and the step starts with keys. Input while Echo acts still pauses it.
+    window changed and the step starts with keys. Input while Echo acts still pauses it, and the bar says why.
   - On a graphics card that needs more than 1.5 seconds for a new screenshot, a look at the screen that has started runs
     to its end, and step checks wait longer, up to 25 seconds. On a faster card those
     limits stay short. On every card one request to the local model may take 30 seconds (it was 8 or 10) and finding a
     click target 40 (it was 15), so a model server that hangs is noticed later.
+  - Describing the screen in words may take 2 minutes. Echo reads no screen ahead meanwhile, because both use the same
+    graphics card. If it fails, `bridge.log` names the reason and the time, never what was on the screen.
   - Page text goes to the provider without a question: when the planner writes `read`, and once per request by Echo itself
     when the answer has a figure from a web page it has not read since its last action. At most about 7,000 characters each.
   - Eve takes at most 60,000 characters per request, so "continue" after a takeover passes on at most about 12,000
