@@ -19,6 +19,13 @@ from freefall.server.session import Session
 PRESS = {"lines": ["press escape"], "end": "done", "text": "Closed"}
 
 
+OPEN = [
+    {"window": "7:1:1:[]", "app": "calculatorapp", "title": "Calculator", "screen": "left screen", "minimized": False, "front": True},
+    {"window": "8:2:1:[]", "app": "notepad", "title": "Shopping - Notepad", "screen": "right screen", "minimized": False, "front": False},
+    {"window": "9:3:1:[]", "app": "msedge", "title": "Divorce lawyers with good reviews - Edge", "screen": "", "minimized": True, "front": False},
+]
+
+
 class Client:
     """The client's side: whose window is in front, and what it was asked."""
 
@@ -33,6 +40,7 @@ class Client:
         if op == "give":
             self.front = "user"
             return {"ok": True}
+        self.shown = data.get("window")
         if self.gone:
             return {"ok": False, "why": "gone"}
         if self.busy:
@@ -43,7 +51,7 @@ class Client:
             frame = _frame("white", seq_t=9.0)
             frame.meta["window"] = "7:1:1:[]"
             self.ring.push(frame)
-        return {"ok": True, "moved": moved, "touched": self.touched, "window": "7:1:1:[]"}
+        return {"ok": True, "moved": moved, "touched": self.touched, "window": "7:1:1:[]", "open": OPEN if op == "look" else []}
 
 
 @pytest.fixture(autouse=True)
@@ -53,7 +61,7 @@ def quick(monkeypatch):
     monkeypatch.setenv("ECHO_STEP_CHECK", "off")
 
 
-def run(answers=(PRESS,), during=None, results=None, **client):
+def run(answers=(PRESS,), during=None, results=None, request="close the popup", **client):
     ran, seen, labels = [], [], []
 
     async def go():
@@ -80,7 +88,8 @@ def run(answers=(PRESS,), during=None, results=None, **client):
         planner.transport = httpx.MockTransport(think)
         agent._plan_cloud_provider = lambda: planner
         agent.request_started()
-        out = await asyncio.wait_for(agent.tool_operate("close the popup"), 20)
+        agent.request_text = request
+        out = await asyncio.wait_for(agent.tool_operate(request), 20)
         agent.request_end()
         await agent._leaving
         return out, pc
@@ -197,3 +206,50 @@ def test_only_the_rest_is_marked_for_the_client():
     assert PendingLine.go_on is False and PendingLine.new_window is False
     assert live_agent._ANOTHER_WINDOW.search("write it in a new Notepad window")
     assert not live_agent._ANOTHER_WINDOW.search("write the result in a Notepad document")
+
+
+def test_the_planner_knows_the_windows_and_only_the_titles_that_were_spoken_of():
+    """2026-12-24: Notepad was open on the other screen, and Echo did not know of it."""
+    agent = SimpleNamespace(open_windows=OPEN)
+    said = frontwin.others(agent, "write hello in the open Notepad with my name")
+    assert 'window 2: notepad (right screen, "Shopping - Notepad")' in said and "window 3: msedge (minimized)" in said
+    assert "It is on the left screen, and the picture shows only that screen" in said and "ivorce" not in said
+    assert "Shopping" not in frontwin.others(agent, "add 2 and 3")
+    assert "Shopping" in frontwin.others(agent, "add milk to my shopping list")
+    assert "ivorce" in frontwin.others(agent, "close that page in Edge")
+    assert frontwin.others(SimpleNamespace(), "anything") == ""
+    one = [{**OPEN[0], "screen": ""}]
+    assert frontwin.others(SimpleNamespace(open_windows=one), "anything") == ""
+
+
+def test_an_open_window_comes_forward_and_nothing_runs_in_it_unseen():
+    r = run(({"lines": ['open "window 2"', "press delete"], "end": None, "text": ""}, PRESS))
+    assert "window 2: notepad" in r.seen[0]["text"]
+    assert "show" in r.pc.asked and r.ran == ["press escape"]  # the client never gets the line, nor what stood after it
+    assert frontwin.SHOWN[:30] in r.seen[1]["text"]
+
+
+def test_a_window_that_is_not_in_the_list_is_said():
+    r = run(({"lines": ['open "window 9"'], "end": None, "text": ""}, PRESS))
+    assert "show" not in r.pc.asked and r.ran == ["press escape"] and "no such window" in r.seen[1]["text"]
+
+
+def test_a_window_the_request_names_is_looked_at_whatever_is_in_front():
+    """Eric, 2026-12-24: with two screens, what is visible counts, not what is in front."""
+    r = run(request="write hello in Notepad on the right screen")
+    assert r.pc.asked[:2] == ["look fresh", "show"] and "show" not in r.pc.asked[2:]
+    assert "It is on the right screen" in r.seen[0]["text"] and "window 1: calculatorapp (left screen)" in r.seen[0]["text"]
+
+
+def test_which_window_a_request_names():
+    calc, note, edge = OPEN
+    left = {**note, "window": "10:2:1:[]", "screen": "left screen"}
+    ask = frontwin.asked_for
+    assert ask(OPEN, "type hello in Notepad") is note
+    assert ask([calc, note, left], "type hello in Notepad") is None  # the planner picks, or asks
+    assert ask([calc, note, left], "type hello in Notepad on the left screen") is left
+    assert ask([calc, {**note, "covered": True}], "type hello in Notepad")["window"] == note["window"]
+    assert ask(OPEN, "add 2 and 3 in Calculator and write it in Notepad") is None  # two programs: the planner orders them
+    assert ask(OPEN, "add 2 and 3 in Calculator") is None  # in front already
+    assert ask(OPEN, "write hello in a new Notepad") is None and ask(OPEN, "write a poem") is None
+    assert "mostly covered" in frontwin.others(SimpleNamespace(open_windows=[calc, {**note, "covered": True}]), "x")

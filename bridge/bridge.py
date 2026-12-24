@@ -570,7 +570,11 @@ class Hub:
                     await self.end_live_task()
 
                 self._live_idle = asyncio.create_task(idle())
+        elif kind == "answer.lost":  # Windows could not draw the card with Echo's words: the bar has them
+            if words := getattr(self, "_last_words", ""):
+                await self.broadcast_local({"type": "note", "text": words})
         elif kind == "say":
+            self._last_words = str(ev.get("text", ""))[:300]
             self.last_say = str(ev.get("text", ""))[:300]
             await self.broadcast({"type": "say", "id": tid, "text": self.last_say})
         elif kind == "confirm":
@@ -618,6 +622,8 @@ class Hub:
         elif kind == "transcript":
             role = ev.get("role")
             text = str(ev.get("text", ""))
+            if role == "agent" and text.strip():
+                self._last_words = text
             await self.broadcast({"type": "live.transcript", "role": role, "text": text})
             if role == "user":
                 sc = classify_self_control(text)

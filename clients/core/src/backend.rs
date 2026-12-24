@@ -47,6 +47,21 @@ pub struct NativeCrop {
 /// Echo: the lines of words read in a part of the picture, in frame pixels.
 pub type ReadLines = Vec<Vec<SeenWord>>;
 
+/// Eve's branch: a window the user has open.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct OpenWindow {
+    /// As `Capture::window_stamp` names it.
+    pub stamp: String,
+    /// The program's file name, without its ending.
+    pub app: String,
+    /// Empty for a private browser window, or one that keeps out of pictures.
+    pub title: String,
+    pub rect: [f64; 4],
+    pub minimized: bool,
+    /// Echo's own bar, menu or tour: never a window to work in.
+    pub ours: bool,
+}
+
 pub trait Capture {
     /// Optional Live foreground identity, including owner instance and geometry.
     fn window_stamp(&self) -> Option<String> {
@@ -61,6 +76,11 @@ pub trait Capture {
     /// not come.
     fn bring_front(&mut self, _stamp: &str) -> Result<(), String> {
         Err("not on this system".into())
+    }
+    /// Eve's branch: the windows that are open, topmost first, without those
+    /// of password managers. Empty where `bring_front` cannot be used.
+    fn open_windows(&self) -> Vec<OpenWindow> {
+        Vec::new()
     }
     /// Echo: where the window in front is, in global points. None: not known, or it says nothing about where the
     /// work is (the desktop, the taskbar): the display shown stays.

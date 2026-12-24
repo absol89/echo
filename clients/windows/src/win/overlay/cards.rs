@@ -253,6 +253,9 @@ struct Card {
     arrow_dirty: bool,
     dirty: bool,
     window: Option<(HWND, Surface)>,
+    /// Times in a row that Windows could not draw it, and when to try again.
+    failed: u32,
+    again: f64,
 }
 
 fn ease(u: f32) -> f32 {
@@ -447,7 +450,8 @@ impl Card {
         }
         let fresh = self.window.is_none();
         if fresh {
-            self.window = Some((window(w, h)?, Surface::new(w, h)?));
+            let surface = Surface::new(w, h)?; // first: a window without one would stay
+            self.window = Some((window(w, h)?, surface));
         }
         let (left, top) = ((at.x - out).round(), (at.y - out).round());
         let Some((hwnd, mut surface)) = self.window.take() else { return Ok(()) };
@@ -538,6 +542,9 @@ unsafe extern "system" fn card_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam
     }
 }
 
+/// How often a card is tried, over 3 seconds in all.
+const TRIES: u32 = 5;
+
 fn window(w: i32, h: i32) -> Result<HWND, String> {
     static ONCE: Once = Once::new();
     ONCE.call_once(|| {
@@ -568,12 +575,12 @@ fn window(w: i32, h: i32) -> Result<HWND, String> {
             Some(GetModuleHandleW(None).map_err(|e| e.to_string())?.into()),
             None,
         )
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| format!("no window ({e})"))?;
         if !show_overlay_in_capture()
             && let Err(e) = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE)
         {
             let _ = DestroyWindow(hwnd);
-            return Err(e.to_string());
+            return Err(format!("not kept out of pictures ({e})"));
         }
         Ok(hwnd)
     }
@@ -1059,6 +1066,8 @@ impl Cards {
             arrow_dirty: arrow.is_some(),
             dirty: true,
             window: None,
+            failed: 0,
+            again: f64::NEG_INFINITY,
             style,
         };
         if rewrite {
@@ -1176,10 +1185,27 @@ impl Cards {
             }
             let moving = c.animating(now);
             c.step(now, dt);
-            if moving || c.dirty {
-                if let Err(e) = c.show(now) {
-                    eprintln!("card: {e}");
-                    c.closing = Some(f64::NEG_INFINITY);
+            if (moving || c.dirty) && now >= c.again {
+                match c.show(now) {
+                    Ok(()) => c.failed = 0,
+                    Err(e) => {
+                        c.failed += 1;
+                        if c.failed == 1 {
+                            eprintln!("card: {e}, at {:.0} x {:.0}", c.rect.w, c.rect.h);
+                        }
+                        // All of it new the next time: Windows can be short of something for a moment.
+                        if let Some((hwnd, _)) = c.window.take() {
+                            // SAFETY: this thread's own window, removed once.
+                            unsafe { _ = DestroyWindow(hwnd) };
+                        }
+                        c.dirty = true;
+                        c.again = now + 0.3 * c.failed as f64;
+                        if c.failed >= TRIES {
+                            // The bridge shows the words in Echo's bar instead (freefall_service.CARD_LOST).
+                            eprintln!("card not shown{}: {e}", if c.remark || c.id == ANSWER { " (answer)" } else { "" });
+                            c.closing = Some(f64::NEG_INFINITY);
+                        }
+                    }
                 }
             }
             if raise && let Some((h, _)) = &c.window {

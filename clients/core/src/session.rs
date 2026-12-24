@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 use serde::Serialize;
 use serde_json::{Value, json};
 
+use crate::front::same_window;
 use crate::backend::{AxAction, Backends, ReadLines, TypingPlace};
 use crate::lines::{self, Line};
 use crate::media::{self, MediaKind};
@@ -362,6 +363,10 @@ pub struct Client<T: Transport> {
     /// waits for a pause in the user's input.
     work: crate::front::Work,
     fronting: Option<(FrontQuery, Instant)>,
+    /// When the last request began (`safety::clock`).
+    began: f64,
+    /// The window in front that the brain last heard of.
+    told_front: String,
     /// The field where the last `type` line began is remembered (`Accessibility::typing_begins`).
     field_known: bool,
     /// A `type` line that waited too long for its rest, should the brain send it again.
@@ -482,6 +487,8 @@ impl<T: Transport> Client<T> {
             press_floor: f64::NEG_INFINITY,
             work: Default::default(),
             fronting: None,
+            began: f64::NEG_INFINITY,
+            told_front: String::new(),
             field_known: false,
             unfinished: None,
             opened: Vec::new(),
@@ -664,7 +671,8 @@ impl<T: Transport> Client<T> {
     /// Echo: the user asked for something, typed or spoken. The hand that did it may still move, and
     /// nothing was done for it yet. A request on top of work that goes on changes only the first.
     fn request_began(&mut self) {
-        self.hand = Some(safety::Hand::started(safety::clock()));
+        self.began = safety::clock();
+        self.hand = Some(safety::Hand::started(self.began));
         if !self.live_work {
             self.acted = false;
         }
@@ -1371,6 +1379,25 @@ impl<T: Transport> Client<T> {
         }
     }
 
+    fn listed_windows(&self, front: &str) -> Vec<brain::ListedWindow> {
+        let displays = self.b.capture.displays();
+        let mut above: Vec<[f64; 4]> = Vec::new();
+        let mut listed = |w: crate::backend::OpenWindow| brain::ListedWindow {
+            covered: !w.minimized && {
+                let seen: f64 = privacy::visible_parts(w.rect, &above).iter().map(|r| r[2] * r[3]).sum();
+                above.push(w.rect);
+                seen < 0.4 * w.rect[2] * w.rect[3]
+            },
+            screen: if w.minimized { String::new() } else { crate::front::screen_name(w.rect, &displays) },
+            front: same_window(&w.stamp, front),
+            window: w.stamp,
+            app: w.app,
+            title: w.title.chars().take(200).collect(),
+            minimized: w.minimized,
+        };
+        self.b.capture.open_windows().into_iter().filter(|w| !w.ours).take(24).map(&mut listed).collect()
+    }
+
     /// Answers `window.front`, once the user pauses if their window is in front.
     fn poll_front(&mut self) -> Result<(), String> {
         let front = self.track_front();
@@ -1391,6 +1418,7 @@ impl<T: Transport> Client<T> {
             why: None,
             window: None,
             waited_ms: waited.as_millis() as u64,
+            open: Vec::new(),
         };
         let no = |answer: &mut brain::FrontResult, why: &str| {
             answer.ok = false;
@@ -1411,13 +1439,29 @@ impl<T: Transport> Client<T> {
                     self.opened.clear();
                     self.unfinished = None;
                 }
-                if self.work.window.is_none() && !front.is_empty() {
+                let open = if matches!(q.op, FrontOp::Look | FrontOp::Show) { self.b.capture.open_windows() } else { Vec::new() };
+                let ours = open.iter().any(|w| w.ours && same_window(&w.stamp, &front));
+                // The key or click that sent the request is no work in another window.
+                let sent = ours && self.last_press <= self.began && self.last_mouse <= self.began;
+                if self.work.window.is_none() && ours {
+                    // The request was typed in Echo's own box and that is still in front: the work is in the window below.
+                    if let Some(below) = open.iter().find(|w| !w.ours && !w.minimized) {
+                        self.work.begin(&below.stamp, safety::clock());
+                        self.work.there = false;
+                    }
+                } else if self.work.window.is_none() && !front.is_empty() {
                     self.work.begin(&front, safety::clock());
                 }
-                if let Some(mine) = self.work.window.clone()
-                    && !self.work.there
-                {
-                    if self.user_is_at_it() {
+                let mut wanted = self.work.window.clone().filter(|_| !self.work.there);
+                if q.op == FrontOp::Show {
+                    wanted = q.window.clone().filter(|w| open.iter().any(|o| !o.ours && same_window(&o.stamp, w)));
+                    if wanted.is_none() {
+                        no(&mut answer, "gone");
+                    }
+                }
+                if let Some(mine) = wanted {
+                    let was_there = self.work.there;
+                    if !sent && self.user_is_at_it() {
                         if waited.as_secs_f64() < q.wait_s {
                             return Ok(());
                         }
@@ -1426,9 +1470,10 @@ impl<T: Transport> Client<T> {
                         self.log.push(format!("Echo's window did not come forward: {e}"));
                         no(&mut answer, "gone");
                     } else {
-                        if !front.is_empty() {
+                        if !front.is_empty() && !was_there && !(ours && q.fresh) {
                             self.work.theirs = Some(front);
                         }
+                        self.work.window = Some(mine);
                         self.work.there = true;
                         self.work.acted = safety::clock();
                         answer.moved = true;
@@ -1442,7 +1487,12 @@ impl<T: Transport> Client<T> {
         }
         self.fronting = None;
         answer.window = self.b.capture.window_stamp().filter(|w| !w.is_empty());
-        if answer.moved {
+        if q.op == FrontOp::Look {
+            answer.open = self.listed_windows(answer.window.as_deref().unwrap_or_default());
+        }
+        // The brain checks the program in front before it types: it may only know of the box the request was typed in.
+        let news = answer.window.as_ref().is_some_and(|w| !same_window(w, &self.told_front));
+        if answer.moved || news && q.op != FrontOp::Give {
             self.last_focus = None;
             self.report_focus(None, true, false)?;
         }
@@ -1683,6 +1733,7 @@ impl<T: Transport> Client<T> {
             return Ok(());
         }
         self.last_focus = Some(key);
+        self.told_front = self.b.capture.window_stamp().unwrap_or_default();
         let ax_focus = focus.map(|f| brain::AxFocus {
             role: f.role,
             title: f.title,

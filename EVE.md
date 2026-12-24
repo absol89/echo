@@ -91,6 +91,11 @@ What is different here:
   one of them on or clicks the microphone button, and a typed request never opens it. If the brain restarts while Live is on (a new key, planner or model), Live
   stays off and Echo says so. The bridge also refuses a Live start marked `auto`. `ECHO_BAR_NO_AUTO_LISTEN` is no longer
   read.
+- **Two screens.** Echo goes by the window the request names, on any screen, not by the one in front. Before each plan it
+  lists the open windows: program, screen, minimized or mostly covered. The planner gets that list as text, and a title only
+  when the request speaks of that program or of a word in the title. Windows of password managers are not listed; private
+  browser windows and windows that keep out of pictures are listed without a title. The picture still shows one screen.
+  Echo's own box never counts as the window in front.
 - **Vulkan only.** llama.cpp's CUDA build is neither downloaded nor used unless `ECHO_GPU_BACKEND=cuda` is set.
 - **No self-update.** `bridge/updater.py` is gone. The menu item and "update yourself" only say that updates are off.
 - **Pinned model.** `installer/models.json` downloads Echo Vision 1 from one fixed Hugging Face commit

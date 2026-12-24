@@ -2875,6 +2875,87 @@ fn key(t: f64) -> UserEvent {
     UserEvent { t, ..user(UserEventKind::KeyDown { escape: false }) }
 }
 
+const BOX: &str = "9:90:5:[0, 0, 9, 9]";
+
+fn window(stamp: &str, app: &str, ours: bool) -> freefall_client_core::backend::OpenWindow {
+    freefall_client_core::backend::OpenWindow { stamp: stamp.into(), app: app.into(), title: "t".into(), ours, ..Default::default() }
+}
+
+#[test]
+fn a_request_typed_in_echos_box_starts_in_the_window_below_it() {
+    let (mut c, mut brain, h) = shared_session();
+    *h.stamp.borrow_mut() = Some(BOX.into());
+    *h.touch.borrow_mut() = Some(f64::NEG_INFINITY);
+    let hidden = freefall_client_core::backend::OpenWindow { minimized: true, ..window(THEIRS, "mail", false) };
+    *h.open.borrow_mut() = vec![window(BOX, "echo", true), hidden, window(MINE, "notepad", false)];
+    c.on_user_event(key(now())).unwrap(); // Enter in the box
+    c.live_text("write hello").unwrap();
+    let r = front(&mut c, &mut brain, json!({"op": "look", "fresh": true, "wait_s": 5}));
+    assert_eq!((&r["ok"], &r["moved"]), (&json!(true), &json!(true)), "at once");
+    assert_eq!(*h.brought.borrow(), [MINE]);
+    let open = r["open"].as_array().unwrap();
+    assert_eq!(open.len(), 2, "the box is not among them");
+    assert_eq!((&open[0]["minimized"], &open[1]["covered"]), (&json!(true), &json!(false)));
+    assert_eq!((&open[1]["app"], &open[1]["front"]), (&json!("notepad"), &json!(true)));
+    // The box is no window to go back to.
+    front(&mut c, &mut brain, json!({"op": "give"}));
+    assert_eq!(h.brought.borrow().len(), 1);
+}
+
+#[test]
+fn a_window_under_another_is_listed_as_covered() {
+    let (mut c, mut brain, h) = beside_the_user();
+    let at = |stamp: &str, rect| freefall_client_core::backend::OpenWindow { rect, ..window(stamp, "a", false) };
+    *h.open.borrow_mut() = vec![
+        at("1:1:1:", [0.0, 0.0, 100.0, 100.0]),
+        at("2:1:1:", [0.0, 0.0, 100.0, 120.0]),
+        at("3:1:1:", [0.0, 0.0, 100.0, 300.0]),
+        at("4:1:1:", [2000.0, 0.0, 100.0, 100.0]),
+    ];
+    let r = front(&mut c, &mut brain, json!({"op": "look"}));
+    let covered: Vec<_> = r["open"].as_array().unwrap().iter().map(|w| w["covered"].as_bool().unwrap()).collect();
+    assert_eq!(covered, [false, true, false, false]);
+}
+
+#[test]
+fn a_user_who_types_the_next_request_keeps_the_box() {
+    let (mut c, mut brain, h) = shared_session();
+    *h.stamp.borrow_mut() = Some(BOX.into());
+    *h.open.borrow_mut() = vec![window(BOX, "echo", true), window(MINE, "notepad", false)];
+    c.live_text("write hello").unwrap();
+    c.on_user_event(key(now())).unwrap();
+    let r = front(&mut c, &mut brain, json!({"op": "look", "fresh": true, "wait_s": 0}));
+    assert_eq!((&r["ok"], &r["why"]), (&json!(false), &json!("busy")));
+    assert!(h.brought.borrow().is_empty());
+}
+
+#[test]
+fn a_window_the_brain_picks_from_the_list_becomes_echos() {
+    let (mut c, mut brain, h) = beside_the_user();
+    *h.open.borrow_mut() = vec![window(MINE, "calc", false), window(THEIRS, "notepad", false), window(BOX, "echo", true)];
+    for other in ["5:5:5:[]", BOX] {
+        let r = front(&mut c, &mut brain, json!({"op": "show", "window": other}));
+        assert_eq!((&r["ok"], &r["why"]), (&json!(false), &json!("gone")), "{other}");
+    }
+    let r = front(&mut c, &mut brain, json!({"op": "show", "window": THEIRS}));
+    assert_eq!((&r["ok"], &r["moved"]), (&json!(true), &json!(true)));
+    let r = front(&mut c, &mut brain, json!({"op": "act"}));
+    assert_eq!((&r["ok"], &r["moved"]), (&json!(true), &json!(false)));
+    assert_eq!(*h.brought.borrow(), [THEIRS]);
+}
+
+#[test]
+fn the_brain_hears_which_program_is_in_front_before_it_types() {
+    let (mut c, mut brain, h) = shared_session();
+    *h.front.borrow_mut() = Some(APP);
+    *h.touch.borrow_mut() = Some(f64::NEG_INFINITY);
+    *h.stamp.borrow_mut() = Some(MINE.into()); // the box gave the keyboard back by itself, and nothing told the brain
+    brain.say("window.front", json!({"query_id": "front_1", "op": "look", "fresh": true}));
+    c.pump(T).unwrap();
+    let kinds: Vec<String> = std::iter::from_fn(|| Some(brain.next().0)).take_while(|k| k != "window.front.result").collect();
+    assert!(kinds.iter().any(|k| k == "client.state"), "{kinds:?}");
+}
+
 #[test]
 fn nothing_is_typed_or_clicked_in_a_window_the_user_switched_to() {
     for line in [r#"type "33""#, "press enter", "click 100 100"] {

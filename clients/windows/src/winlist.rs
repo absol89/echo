@@ -6,6 +6,7 @@
 //! time (GetProcessTimes); a process counts as alive only while a zero-timeout
 //! wait on its handle times out (win/probe.rs), never from its exit time.
 
+use freefall_client_core::backend::OpenWindow;
 use freefall_client_core::privacy::{TargetBinding, WindowInfo, is_password_manager, visible_vaults};
 
 /// Which monitor streams a re-enumerated layout invalidates (#748), pure:
@@ -203,6 +204,49 @@ pub fn password_manager_rects(
         |w| w.on_screen() && !w.see_through && !w.excluded_from_capture,
         RawWindow::rect,
     )
+}
+
+/// A browser window that keeps no history. Its title is not passed on.
+fn is_private_browsing(title: &str) -> bool {
+    let low = title.to_lowercase();
+    ["inprivate", "incognito", "private browsing", "privénavigatie", "navigation privée", "privater modus", "incógnito", "privada"]
+        .iter()
+        .any(|w| low.contains(w))
+}
+
+/// Eve's branch: the windows a user would say are open, topmost first.
+/// Password managers are not among them, and `ours` marks Echo's own.
+pub fn open_windows(
+    raws: &[RawWindow],
+    exe: &dyn Fn(u32) -> Option<String>,
+    title: &dyn Fn(isize) -> String,
+    start: &dyn Fn(u32) -> Option<u64>,
+) -> Vec<OpenWindow> {
+    let mut out = Vec::new();
+    for w in raws.iter().filter(|w| w.visible && !w.cloaked && !w.tool && !w.click_through_overlay && !is_shell_window(&w.class)) {
+        let (pid, _) = owner(w);
+        let path = exe(pid).unwrap_or_default();
+        let file = path.rsplit(['\\', '/']).next().unwrap_or_default().to_lowercase();
+        let app = file.trim_end_matches(".exe").to_string();
+        let ours = app == "echo";
+        let name = title(w.hwnd);
+        let rect = w.rect();
+        let small = !w.iconic && (rect[2] < 100.0 || rect[3] < 100.0);
+        if app.is_empty() || is_password_manager(&path, &name) || !ours && (name.trim().is_empty() || small) {
+            continue;
+        }
+        let Some(started) = start(pid) else { continue };
+        let hidden = w.excluded_from_capture || is_private_browsing(&name);
+        out.push(OpenWindow {
+            stamp: format!("{}:{}:{}:{:?}", w.hwnd, pid, started, w.bounds),
+            app,
+            title: if hidden { String::new() } else { name },
+            rect,
+            minimized: w.iconic,
+            ours,
+        });
+    }
+    out
 }
 
 /// The target's windows to capture in Private mode, bottom first (paint
@@ -432,6 +476,39 @@ pub fn target_main(windows: &[(isize, WindowInfo)], binding: TargetBinding) -> O
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_open_windows_are_those_a_user_would_name() {
+        let w = |hwnd: isize, pid: u32| RawWindow { hwnd, pid, visible: true, bounds: [0, 0, 800, 600], ..Default::default() };
+        let raws = [
+            RawWindow { bounds: [0, 0, 60, 60], ..w(1, 1) },
+            w(2, 2),
+            RawWindow { iconic: true, bounds: [-32000, -32000, -31840, -31972], ..w(3, 3) },
+            w(4, 4),
+            RawWindow { class: "Shell_TrayWnd".into(), ..w(5, 2) },
+            RawWindow { cloaked: true, ..w(6, 2) },
+            RawWindow { excluded_from_capture: true, ..w(7, 5) },
+            w(8, 6),
+        ];
+        let exe = |pid: u32| {
+            let name = ["", "Echo", "Notepad", "msedge", "KeePass", "Signal", "msedge"][pid as usize];
+            Some(format!("C:\\x\\{name}.exe"))
+        };
+        let title = |h: isize| if h == 8 { "Mail - InPrivate - Edge".to_string() } else { format!("title {h}") };
+        let got = open_windows(&raws, &exe, &title, &|_| Some(9));
+        let short: Vec<_> = got.iter().map(|w| (w.app.as_str(), w.title.as_str(), w.minimized, w.ours)).collect();
+        assert_eq!(
+            short,
+            [
+                ("echo", "title 1", false, true),
+                ("notepad", "title 2", false, false),
+                ("msedge", "title 3", true, false),
+                ("signal", "", false, false),
+                ("msedge", "", false, false),
+            ]
+        );
+        assert_eq!(got[1].stamp, "2:2:9:[0, 0, 800, 600]");
+    }
 
     #[test]
     fn a_find_bar_in_front_does_not_hide_the_page_it_belongs_to() {

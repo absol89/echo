@@ -7,6 +7,8 @@
 //! they pressed something is theirs. One that comes without it, a dialog or
 //! the window of a program that is slow to start, belongs to Echo's work.
 
+use crate::protocol::DisplayInfo;
+
 /// What `Capture::window_stamp` says: window, process and place.
 pub fn same_window(a: &str, b: &str) -> bool {
     let id = |s: &str| s.split(':').next().unwrap_or("").to_string();
@@ -72,9 +74,48 @@ impl Work {
     }
 }
 
+/// Which screen a window is on, in the user's words. Empty with one screen.
+pub fn screen_name(rect: [f64; 4], displays: &[DisplayInfo]) -> String {
+    let Some(at) = crate::privacy::display_showing(rect, displays).filter(|_| displays.len() > 1) else {
+        return String::new();
+    };
+    let middle = |d: &DisplayInfo| (d.origin[0] + d.width_pt / 2.0, d.origin[1] + d.height_pt / 2.0);
+    if let [a, b] = displays {
+        let ((ax, ay), (bx, by)) = (middle(a), middle(b));
+        let first = (at == a.id) == if (ax - bx).abs() >= (ay - by).abs() { ax < bx } else { ay < by };
+        return match ((ax - bx).abs() >= (ay - by).abs(), first) {
+            (true, true) => "left screen",
+            (true, false) => "right screen",
+            (false, true) => "upper screen",
+            (false, false) => "lower screen",
+        }
+        .into();
+    }
+    let mut order: Vec<_> = displays.iter().collect();
+    order.sort_by(|a, b| middle(a).0.total_cmp(&middle(b).0));
+    let n = order.iter().position(|d| d.id == at).unwrap_or(0) + 1;
+    format!("screen {n} of {} from the left", order.len())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_screen_is_called_what_the_user_calls_it() {
+        let d = |id, x, y| DisplayInfo { id, width_pt: 1920.0, height_pt: 1080.0, scale: 1.0, origin: [x, y] };
+        let at = |x: f64, y: f64| [x + 100.0, y + 100.0, 500.0, 500.0];
+        assert_eq!(screen_name(at(0.0, 0.0), &[d(1, 0.0, 0.0)]), "");
+        let side = [d(1, 0.0, 0.0), d(2, -1920.0, 200.0)];
+        assert_eq!(screen_name(at(-1920.0, 200.0), &side), "left screen");
+        assert_eq!(screen_name(at(0.0, 0.0), &side), "right screen");
+        let over = [d(1, 0.0, 0.0), d(2, 200.0, -1080.0)];
+        assert_eq!(screen_name(at(0.0, 0.0), &over), "lower screen");
+        assert_eq!(screen_name(at(200.0, -1080.0), &over), "upper screen");
+        let three = [d(1, 0.0, 0.0), d(2, 1920.0, 0.0), d(3, -1920.0, 0.0)];
+        assert_eq!(screen_name(at(0.0, 0.0), &three), "screen 2 of 3 from the left");
+        assert_eq!(screen_name([9000.0, 9000.0, 5.0, 5.0], &three), "");
+    }
 
     #[test]
     fn a_window_the_user_brought_forward_is_not_echos() {

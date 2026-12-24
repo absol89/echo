@@ -188,6 +188,25 @@ class EvePlanner(unittest.TestCase):
                 asyncio.run(freefall_service.FreefallService._drain_brain(service, Brain))
             self.assertEqual((log.error.call_count, told.await_count), (0, 0) if esc else (1, 1))
 
+    def test_an_answer_without_its_card_is_in_the_bar(self):
+        import freefall_service
+
+        lines = [b"card: no window, at 300 x 90\n", b"card not shown (answer): no window\n", b""]
+        told = AsyncMock()
+        pipe = Mock(stderr=Mock(readline=AsyncMock(side_effect=lines)))
+        asyncio.run(freefall_service.FreefallService._drain_stderr(Mock(on_event=told), pipe))
+        told.assert_awaited_once_with({"ev": "answer.lost"})
+        hub, _sent = self.hub()
+        hub.live_working = False
+        hub.typed_done = AsyncMock()
+
+        async def events():
+            await bridge.Hub.on_ff_event(hub, {"ev": "transcript", "role": "agent", "text": "Notepad is not open."})
+            await bridge.Hub.on_ff_event(hub, {"ev": "answer.lost"})
+
+        asyncio.run(events())
+        self.assertEqual(hub.broadcast_local.await_args.args[0], {"type": "note", "text": "Notepad is not open."})
+
     def test_with_live_on_the_key_changes_nothing(self):
         hub, sent = self.hub(live=True)
         asyncio.run(hub.talk({"on": True, "hold": True}))

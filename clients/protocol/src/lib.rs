@@ -535,6 +535,8 @@ pub enum FrontOp {
     Act,
     /// The user's window: Echo only thinks now.
     Give,
+    /// `window`, one of those a look named: it is Echo's from now on.
+    Show,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
@@ -548,6 +550,9 @@ pub struct FrontQuery {
     /// How long it may wait for a pause in the user's input.
     #[serde(default)]
     pub wait_s: f64,
+    /// For `Show`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub window: Option<String>,
 }
 
 /// Echo: one word read in the picture: the word, then x, y, w, h in frame pixels.

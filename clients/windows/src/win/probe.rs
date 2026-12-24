@@ -4,6 +4,7 @@
 
 use std::ffi::c_void;
 
+use freefall_client_core::backend::OpenWindow;
 use freefall_client_core::privacy::{ProcessProbe, TargetBinding, WindowInfo};
 use windows::Win32::Foundation::{CloseHandle, FILETIME, HANDLE, HWND, LPARAM, RECT, WAIT_TIMEOUT};
 use windows::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute};
@@ -265,6 +266,13 @@ pub fn window_stamp(private: Option<TargetBinding>) -> Option<String> {
         return None;
     }
     Some(format!("{}:{}:{}:{:?}", raw.hwnd, pid, owner.start_time, raw.bounds))
+}
+
+/// Eve's branch: the windows the user has open, topmost first (winlist::open_windows).
+pub fn open_windows() -> Vec<OpenWindow> {
+    let seen = std::cell::RefCell::new(std::collections::HashMap::new());
+    let exe = |pid: u32| seen.borrow_mut().entry(pid).or_insert_with(|| image_path(pid)).clone();
+    winlist::open_windows(&raw_windows(), &exe, &title, &start_time)
 }
 
 /// Echo: where the window in front is, `[x, y, w, h]`. The desktop spans every monitor and each monitor has a taskbar:
