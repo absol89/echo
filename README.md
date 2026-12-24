@@ -19,7 +19,7 @@ Echo combines a lightweight Rust Windows desktop companion (floating top orb + c
    - **NVIDIA**: Vulkan too. llama.cpp's CUDA build is off on this `eve` branch (`ECHO_GPU_BACKEND=cuda` turns it on)
    - **Voice (CPU)**: Parakeet v3 speech recognition + Kokoro-82M voice
 3. Add the API key for your planner in the tour, or later: right-click the cloud and open **API keys**. If you ask for something before adding one, Echo tells you and opens that field. Keys are encrypted with Windows DPAPI (`%APPDATA%\Echo\keys.dpapi`) and never logged.
-4. Click the cloud or press **Ctrl+Alt+Space** and say what you need. (The tour is under **How to use Echo** in the menu too.) While Echo works, **Stop** ends the task.
+4. Click the cloud or press **AltGr+Space** (the right Alt key; **Ctrl+Alt+Space** also works unless another program uses it) and say what you need. (The tour is under **How to use Echo** in the menu too.) While Echo works, **Stop** ends the task.
 5. Updates: off on this `eve` branch. See [EVE.md](EVE.md).
 
 ### Planners

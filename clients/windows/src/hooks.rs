@@ -1,6 +1,7 @@
 //! Low-level keyboard and mouse hook data to the core's user events, pure.
 //! The real monitor (`win::monitor`) installs WH_KEYBOARD_LL and WH_MOUSE_LL
-//! on a thread of its own, never swallows an event (always CallNextHookEx),
+//! on a thread of its own, never swallows an event (always CallNextHookEx;
+//! only the bar's own hook keeps the Space of its shortcut, [`Chord`]),
 //! and feeds these to the session: Esc twice stops everything, other user
 //! input while the agent works takes over.
 //!
@@ -55,6 +56,60 @@ pub fn hooks_lost(t: f64) -> [UserEvent; 2] {
         t,
     };
     [esc(t), esc(t + 0.01)]
+}
+
+pub const VK_SPACE: u32 = 0x20;
+
+/// Echo's shortcut, right Alt + Space (AltGr + Space). Windows reports AltGr as
+/// Ctrl + Alt, so RegisterHotKey cannot tell it from Ctrl + Alt + Space, which
+/// other programs use; only a hook sees which Alt key is down.
+#[derive(Debug, Default)]
+pub struct Chord {
+    /// When the shortcut's Space last went down, while it is held.
+    held: Option<f64>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ChordKey {
+    /// Not the shortcut: goes on to the app.
+    Pass,
+    /// The shortcut, once per press.
+    Press,
+    /// The rest of that press: Space repeating, and going up.
+    Rest,
+}
+
+/// Longer than Windows' longest pause between repeats of a held key.
+const REPEAT_S: f64 = 1.2;
+
+impl Chord {
+    pub const fn new() -> Self {
+        Chord { held: None }
+    }
+
+    /// One key event. `right_alt`: that key is down now; `ours`: Echo sent it.
+    pub fn key(&mut self, vk: u32, down: bool, right_alt: bool, ours: bool, t: f64) -> ChordKey {
+        if vk != VK_SPACE || ours {
+            return ChordKey::Pass;
+        }
+        // A Space whose release was never seen (an administrator window took
+        // the keyboard) must not hold back a later one.
+        let held = self.held.is_some_and(|last| t - last <= REPEAT_S);
+        match (down, held) {
+            (true, true) => {
+                self.held = Some(t);
+                ChordKey::Rest
+            }
+            (true, false) => {
+                self.held = right_alt.then_some(t);
+                if right_alt { ChordKey::Press } else { ChordKey::Pass }
+            }
+            (false, held) => {
+                self.held = None;
+                if held { ChordKey::Rest } else { ChordKey::Pass }
+            }
+        }
+    }
 }
 
 /// Input that cuts a typed line short in drive mode: a key or button press by
@@ -172,6 +227,26 @@ mod tests {
         assert_eq!(a.observe(ours(0.0), true), Decision::Ignore);
         assert_eq!(a.observe(ours(0.1), true), Decision::Ignore);
         assert!(!a.kill.stopped());
+    }
+
+    #[test]
+    fn right_alt_and_space_is_one_press_and_other_keys_pass() {
+        use ChordKey::*;
+        let mut c = Chord::new();
+        assert_eq!(c.key(VK_SPACE, true, true, false, 1.0), Press);
+        assert_eq!(c.key(VK_SPACE, true, true, false, 1.5), Rest, "held down");
+        assert_eq!(c.key(VK_SPACE, true, false, false, 1.6), Rest, "Alt let go first");
+        assert_eq!(c.key(VK_SPACE, false, false, false, 1.7), Rest);
+        // A plain Space, the left Ctrl + Alt + Space, AltGr with another key.
+        assert_eq!(c.key(VK_SPACE, true, false, false, 2.0), Pass);
+        assert_eq!(c.key(VK_SPACE, false, false, false, 2.1), Pass);
+        assert_eq!(c.key(0x32, true, true, false, 2.2), Pass);
+        // Echo's own typing.
+        assert_eq!(c.key(VK_SPACE, true, true, true, 2.3), Pass);
+        // The release got lost: the next Space is an ordinary one.
+        assert_eq!(c.key(VK_SPACE, true, true, false, 3.0), Press);
+        assert_eq!(c.key(VK_SPACE, true, false, false, 6.0), Pass);
+        assert_eq!(c.key(VK_SPACE, false, false, false, 6.1), Pass);
     }
 
     #[test]

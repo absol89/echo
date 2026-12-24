@@ -184,7 +184,7 @@ fn label(a: Act, s: &State) -> (&'static str, Option<&'static str>) {
     match a {
         Act::Stop => ("Stop the task", None),
         Act::Live => ("Live conversation", None),
-        Act::Voice => ("Push to talk", Some("Ctrl+Alt+Space")),
+        Act::Voice => ("Push to talk", Some(if s.hotkey { "AltGr+Space" } else { "Ctrl+Alt+Space" })),
         Act::Autostart => ("Start with Windows", None),
         Act::Update => if s.update { ("Install the update", Some("New")) } else { ("Check for updates", None) },
         Act::Hide => ("Hide", None),
