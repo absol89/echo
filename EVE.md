@@ -69,6 +69,7 @@ What is different here:
     scripts that write, closing something with unsaved work, and shutting down.
 - **Files and scripts ask first.** Lines that act without a click (`file.*`, `python.run`, `blender.run`, `photoshop.run`,
   `aftereffects.run`, `premiere.timeline`) use the same question as risky clicks, whatever the menu's "Ask me before" says.
+  Every such question stays 60 seconds, longer while the mouse is on it. No answer counts as no.
   What only looks runs by itself: `file.list`, `web.read` and `pc.info`. `file.read`, `file.find` and a `python.run` that
   calls none of the helpers that write but can read files follow the answer to the question at the start. The box refuses to write a file outside those helpers. `file.read` and `web.read` give what
   they read to the chosen provider. `web.read` opens at most 8 public pages. Stopping Echo also ends a running Blender or

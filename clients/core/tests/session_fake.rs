@@ -1449,8 +1449,8 @@ fn a_confirmation_answered_on_screen_goes_to_the_brain() {
         assert_eq!(r, json!({"confirm_id": id, "approved": want}));
         assert_eq!(c.confirms.last().unwrap(), &(id.to_string(), want, by.to_string()));
     }
-    // The macOS wait: the brain's 60 s capped at 10 s.
-    assert_eq!(f.asked.borrow()[0], ("press return (Send)".to_string(), 10.0));
+    // Eve's branch: it stays the 60 s that the brain asks for.
+    assert_eq!(f.asked.borrow()[0], ("press return (Send)".to_string(), 60.0));
     assert!(c.pending_confirms().is_empty());
 }
 
@@ -1553,6 +1553,9 @@ fn esc_twice_answers_every_open_question_no() {
 #[test]
 fn confirm_wait_follows_the_macos_rule() {
     use freefall_client_core::safety::confirm_wait;
+    // Eve's branch: a question stays 60 s, what the brain asks for (dispatch.py).
+    assert_eq!(confirm_wait(60.0, freefall_client_core::safety::CONFIRM_LIMIT_S), 60.0);
+    assert_eq!(confirm_wait(600.0, freefall_client_core::safety::CONFIRM_LIMIT_S), 60.0);
     assert_eq!(confirm_wait(60.0, 10.0), 10.0);
     assert_eq!(confirm_wait(5.0, 10.0), 5.0);
     assert_eq!(confirm_wait(0.0, 10.0), 10.0);

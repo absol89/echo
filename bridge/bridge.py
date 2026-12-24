@@ -525,7 +525,9 @@ class Hub:
                 })
                 self._schedule_pause_expiry(tid)
                 self._quiet_hold()
-            elif lbl in ("Thinking", "Working"):
+            elif lbl in ("Thinking", "Working", "Waiting for you"):
+                # Waiting for an answer is work too: else the "Listening" before the question ended the request
+                # 8 s later, and a typed one's session 20 s after that, with the question still on the screen.
                 self._quiet_hold()
                 was_paused = getattr(self, "paused", False)
                 if was_paused:
