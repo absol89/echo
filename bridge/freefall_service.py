@@ -158,6 +158,7 @@ class FreefallService:
         self._restarting = asyncio.Lock()
         self.voice = False  # voice commands: off until turned on
         self.recording = False
+        self.stopped_by_esc = False  # the session that runs now ends for that
         self._token = ""
         # The user's answer to the question at start (freefall/server/session_ok.py): "yes", "no", or "" when there is none
         # yet. In memory only. Every new brain gets it, so Esc twice or a setting does not ask again.
@@ -281,6 +282,7 @@ class FreefallService:
         if os.environ.get("ECHO_RECORD") == "1":
             # Every planner step's screenshot, prompt and reply (live/recorder.py).
             env["ECHO_RECORD_DIR"] = str(ROOT / "logs" / "tasks")
+        self.stopped_by_esc = False
         self.brain = await asyncio.create_subprocess_exec(
             str(BRAIN_PY), "-I", "-B", "-c", BOOT, str(BRAIN_SRC), str(SPEECH), "serve", "--port", str(PORT),
             env=env, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
@@ -308,6 +310,9 @@ class FreefallService:
             # Which provider planned a step and how long it took (never what was asked or seen).
             log.log(logging.INFO if text.startswith("[eve-planner]") else logging.DEBUG, "brain: %s", text)
         if not self.closing and brain is self.brain and self.client and self.client.returncode is None:
+            await asyncio.sleep(0.5)  # the client's own word on why may still be on its way
+            if self.stopped_by_esc:
+                return
             log.error("the Freefall brain exited (%s)", brain.returncode)
             await self.on_event({"ev": "error", "message": "the Freefall brain stopped"})
 
@@ -352,7 +357,9 @@ class FreefallService:
                 self.recording = bool(ev.get("recording"))
             elif ev.get("ev") == "stopped":
                 self.task_running = False
-                self.live = False
+                self.live = self.recording = False
+                self.stopped_by_esc = True
+                log.info("stopped by Esc twice; Echo starts again")
             await self.on_event(ev)
         await self.client.wait()
         try:  # the helper hides the cursor while acting; if it died mid-act, bring it back

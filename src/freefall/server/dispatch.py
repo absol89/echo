@@ -745,6 +745,10 @@ class WireSink(Executor):
             # The user said yes to this line: the client types into a
             # password field only then.
             item["confirmed"] = True
+        if cmd.verb == "type" and getattr(self.pending_line, "go_on", False):
+            item["go_on"] = True  # the rest of a line that the user cut short
+        if cmd.verb == "open" and getattr(self.pending_line, "new_window", False):
+            item["new_window"] = True
         decided = s.clock.now()
         await s.label("Working")
         if problem := await self.live_problem(cmd):

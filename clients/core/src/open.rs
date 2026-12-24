@@ -26,6 +26,8 @@ pub struct OpenRequest {
     /// it is a browser; never a folder).
     pub target: Option<TargetBinding>,
     pub target_name: Option<String>,
+    /// Eve's branch: the user asked for another window of it.
+    pub new_window: bool,
 }
 
 /// What the backend opened: `observed.open` ("app", "folder", "url",
@@ -40,6 +42,9 @@ pub struct OpenResult {
 
 /// Echo: `OpenResult::note` for an address that is in front already.
 pub const ALREADY_OPEN: &str = "already open in front, not opened or loaded again";
+
+/// Eve's branch: the same for an app that this request opened before.
+pub const SAME_WINDOW: &str = "its window from before is in front again, no new one was opened";
 
 /// Echo: do two web addresses name the same page, as a browser's address bar writes them? It leaves
 /// out `https://`, `www.` and the last slash. The query and the fragment count: they are other pages.

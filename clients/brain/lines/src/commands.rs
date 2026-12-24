@@ -588,7 +588,7 @@ pub fn parse_line(
         if unterminated_quote(&rest) {
             return bad("unterminated quoted string".into());
         }
-        let t = unquote(&rest);
+        let mut t = unquote(&rest);
         if verb == "type" && t.is_empty() {
             return bad("type needs text".into());
         }
@@ -601,7 +601,9 @@ pub fn parse_line(
             ));
         }
         if verb == "open" {
-            let t = if is_printable(&t) { t.clone() } else { open_path(&rest).unwrap_or_else(|| t.clone()) };
+            if !is_printable(&t) {
+                t = open_path(&rest).unwrap_or(t);
+            }
             if !(!strip(&t).is_empty() && len(&t) <= MAX_OPEN_CHARS && is_printable(&t)) {
                 return bad(format!(
                     "open needs an app, folder or link (1-{MAX_OPEN_CHARS} printable chars)"

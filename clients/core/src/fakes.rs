@@ -25,6 +25,9 @@ pub struct FakeCapture {
     pub changes: Rc<RefCell<std::collections::VecDeque<Vec<i64>>>>,
     /// Echo: `window_stamp`, the window in front.
     pub stamp: Rc<RefCell<Option<String>>>,
+    /// Every window `bring_front` was asked for, and whether windows come.
+    pub brought: Rc<RefCell<Vec<String>>>,
+    pub windows_stay: Rc<RefCell<bool>>,
     /// Echo: what `read_text` finds in every picture. None: not supported.
     pub words: Rc<RefCell<Option<crate::backend::ReadLines>>>,
     /// Windows the fake reports as password managers (global points).
@@ -52,6 +55,8 @@ impl FakeCapture {
             grabs: Rc::new(RefCell::new(0)),
             changes: Rc::default(),
             stamp: Rc::default(),
+            brought: Rc::default(),
+            windows_stay: Rc::default(),
             words: Rc::default(),
             password_managers: Rc::default(),
             plans: Rc::default(),
@@ -70,6 +75,17 @@ impl Default for FakeCapture {
 impl Capture for FakeCapture {
     fn window_stamp(&self) -> Option<String> {
         self.stamp.borrow().clone()
+    }
+    fn supports_front(&self) -> bool {
+        self.stamp.borrow().is_some()
+    }
+    fn bring_front(&mut self, stamp: &str) -> Result<(), String> {
+        self.brought.borrow_mut().push(stamp.to_string());
+        if *self.windows_stay.borrow() {
+            return Err("gone".into());
+        }
+        *self.stamp.borrow_mut() = Some(stamp.to_string());
+        Ok(())
     }
     fn displays(&self) -> Vec<DisplayInfo> {
         vec![self.display.clone()]
@@ -127,9 +143,24 @@ pub struct FakeAccessibility {
     /// Every tree read fails with this error while it is set (a timeout, a
     /// dead AT-SPI bus).
     pub fail: Rc<RefCell<Option<String>>>,
+    /// Eve's branch: the text in the field that has the keyboard, and what it
+    /// was when typing began.
+    pub field: Rc<RefCell<Option<String>>>,
+    before: Option<String>,
 }
 
 impl Accessibility for FakeAccessibility {
+    fn typing_begins(&mut self, _target: TargetBinding) -> bool {
+        self.before = self.field.borrow().clone();
+        self.before.is_some()
+    }
+    fn go_on_after(&mut self, typed: &str) -> Result<(), String> {
+        let now = self.field.borrow().clone();
+        match (&self.before, now) {
+            (Some(b), Some(now)) if crate::backend::left_as_typed(b, typed, &now).is_some() => Ok(()),
+            _ => Err("the text there changed".into()),
+        }
+    }
     fn focus(&mut self, _target: TargetBinding) -> Option<FocusInfo> {
         self.focus.borrow().clone()
     }
@@ -180,6 +211,10 @@ pub struct FakeInput {
     pub was_cut: Option<crate::backend::TypingCut>,
     /// Echo: the note its `open` comes back with.
     pub open_note: Rc<RefCell<Option<&'static str>>>,
+    /// Eve's branch: the windows that `open` starts, one each time, and the
+    /// window in front, which they become.
+    pub new_windows: Rc<RefCell<std::collections::VecDeque<String>>>,
+    pub stamp: Rc<RefCell<Option<String>>>,
 }
 
 impl Input for FakeInput {
@@ -253,6 +288,9 @@ impl Input for FakeInput {
             return Err("bad_command: this client cannot open apps or folders yet".into());
         }
         self.opened.borrow_mut().push(req.clone());
+        if let Some(w) = self.new_windows.borrow_mut().pop_front() {
+            *self.stamp.borrow_mut() = Some(w);
+        }
         let link = crate::open::link_url(&req.name).ok().flatten();
         Ok(crate::open::OpenResult {
             kind: match &link {
@@ -310,6 +348,8 @@ impl ProcessProbe for FakeProbe {
 /// Handles to inspect the fakes after they are boxed into `Backends`.
 pub struct FakeHandles {
     pub stamp: Rc<RefCell<Option<String>>>,
+    pub brought: Rc<RefCell<Vec<String>>>,
+    pub windows_stay: Rc<RefCell<bool>>,
     pub grabs: Rc<RefCell<u32>>,
     pub changes: Rc<RefCell<std::collections::VecDeque<Vec<i64>>>>,
     pub tree: Rc<RefCell<Vec<AxNode>>>,
@@ -335,6 +375,8 @@ pub struct FakeHandles {
     pub place: Rc<RefCell<crate::backend::TypingPlace>>,
     pub cut_after: Rc<RefCell<Option<(usize, &'static str)>>>,
     pub open_note: Rc<RefCell<Option<&'static str>>>,
+    pub new_windows: Rc<RefCell<std::collections::VecDeque<String>>>,
+    pub field: Rc<RefCell<Option<String>>>,
     /// Echo: the fake probe's front app.
     pub front: Rc<RefCell<Option<TargetBinding>>>,
     /// Echo: the words the fake reads in a picture.
@@ -360,11 +402,13 @@ pub fn backends(target: Option<TargetBinding>) -> (Backends, FakeHandles) {
         probe.alive.borrow_mut().insert(t.pid, t.start_time);
     }
     let ax = FakeAccessibility::default();
-    let input = FakeInput::default();
+    let input = FakeInput { stamp: capture.stamp.clone(), ..Default::default() };
     let handles = FakeHandles {
         grabs: capture.grabs.clone(),
         changes: capture.changes.clone(),
         stamp: capture.stamp.clone(),
+        brought: capture.brought.clone(),
+        windows_stay: capture.windows_stay.clone(),
         tree: ax.tree.clone(),
         acted: ax.acted.clone(),
         ax_reads: ax.reads.clone(),
@@ -384,6 +428,8 @@ pub fn backends(target: Option<TargetBinding>) -> (Backends, FakeHandles) {
         place: input.place.clone(),
         cut_after: input.cut_after.clone(),
         open_note: input.open_note.clone(),
+        new_windows: input.new_windows.clone(),
+        field: ax.field.clone(),
         front: probe.front.clone(),
         words: capture.words.clone(),
         password_managers: capture.password_managers.clone(),

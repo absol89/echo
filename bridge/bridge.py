@@ -302,15 +302,15 @@ def set_model(model: str) -> None:
     FREEFALL_CONFIG.write_text(_with_model(text, model), encoding="utf-8")
 
 
-def eve_blocker(live: bool) -> str | None:
-    """Why a typed task cannot start with Eve as the planner, in words for the user; None when it can."""
+NOT_READY = "Echo is still starting. Ask again in a moment."
+
+
+def eve_blocker() -> str | None:
+    """Why a task cannot start with Eve as the planner, in words for the user; None when it can."""
     if current_model() != "eve":
         return None
     if not EVE_ENV:
         return "Eve plans for Echo, but Echo was not started by Eve. Quit Echo and start it from Eve's settings."
-    if not live:
-        # Live also opens the microphone, so only the user turns it on.
-        return "Turn on Live conversation in Echo's menu first, then send this again. Live also listens to your microphone."
     return None
 
 
@@ -599,12 +599,18 @@ class Hub:
                 await self.typed_done(ok=False)
             await self.broadcast({"type": "live.state", "on": bool(ev.get("on")), "error": friendly_live_error(ev.get("error"))})
             await self.publish_status()
+        elif kind == "talk.key":  # Ctrl+Alt+Space where the bar does not have it
+            asyncio.create_task(self.talk({"on": ev.get("on") is True, "hold": True}))
         elif kind == "vision.wanted":
             asyncio.create_task(self.vision_wanted())
         elif kind == "voice.level":
             await self.broadcast_local({"type": "voice.level", "level": float(ev.get("level", 0.0))})
         elif kind == "voice":
-            if ev.get("heard") and not self.busy:
+            if ev.get("ptt"):  # it goes to Live's brain, which says itself when it works
+                if ev.get("heard"):
+                    self._typed_t = time.monotonic()
+                    self._quiet_hold()
+            elif ev.get("heard") and not self.busy:
                 # The brain turns the recording into a task; give it an id.
                 self.task_id = "pc-" + uuid.uuid4().hex[:8]
             await self.publish_status()
@@ -658,7 +664,7 @@ class Hub:
         """A task typed on the PC (tray menu); every client sees it."""
         if self.ff is None or self.busy:
             return
-        if (blocker := eve_blocker(self.ff.live)) is not None:
+        if (blocker := eve_blocker()) is not None:
             await self.broadcast_local({"type": "note", "text": blocker})
             return
 
@@ -670,6 +676,9 @@ class Hub:
             return
         tid = "pc-" + uuid.uuid4().hex[:8]
         if await self.start_typed(tid, text):
+            return
+        if current_model() == "eve":  # the way without Live plans with pixel positions, which Eve cannot
+            await self.broadcast_local({"type": "note", "text": NOT_READY})
             return
         self.task_id = tid
         await asyncio.to_thread(self.local_model.start, False)
@@ -684,28 +693,73 @@ class Hub:
     async def start_typed(self, tid: str, text: str) -> bool:
         """A typed request while Live is off: the same brain as Live, with the microphone closed.
         It goes off again by itself a little after the task. False: it could not start."""
-        ff = self.ff
-        if len(text) > 4000 or ff.quiet:
+        if len(text) > 4000 or not await self.open_quiet():
             return False
-        ff.quiet = True
+        if not await self.ff.send({"op": "live_text", "text": text}):
+            return False
+        log.info("Typed request %s started (%d chars)", tid, len(text))
+        self._typed_tid = tid
+        self._quiet_hold()
+        await self.broadcast({"type": "task.update", "id": tid, "state": "running", "label": "Thinking"})
+        return True
+
+    async def open_quiet(self) -> bool:
+        """The brain of Live without its microphone, for a typed request or one said while holding the talk key.
+        True when it is on, also when it, or Live itself, already was."""
+        ff = self.ff
+        if ff.live:
+            return True
         try:
-            await asyncio.to_thread(self.local_model.start, False)
-            if await ff.send({"op": "live", "on": True, "speak": False, "source": "phone"}):
-                for _ in range(160):
-                    if ff.live or not ff.quiet:
-                        break
-                    await asyncio.sleep(0.05)
-                if ff.live and ff.quiet and await ff.send({"op": "live_text", "text": text}):
-                    log.info("Typed request %s started (%d chars)", tid, len(text))
-                    self._typed_tid = tid
-                    self._quiet_hold()
-                    await self.broadcast({"type": "task.update", "id": tid, "state": "running", "label": "Thinking"})
-                    return True
+            if not ff.quiet:
+                ff.quiet = True
+                await asyncio.to_thread(self.local_model.start, False)
+                if not await ff.send({"op": "live", "on": True, "speak": False, "source": "phone"}):
+                    ff.quiet = False
+                    return False
+            for _ in range(160):
+                if ff.live or not ff.quiet:
+                    break
+                await asyncio.sleep(0.05)
+            if ff.live:
+                return True
         except Exception:  # noqa: BLE001
-            log.exception("typed request: Live did not start")
+            log.exception("Live did not start for a request")
         await ff.send({"op": "live", "on": False})
         ff.quiet = False
         return False
+
+    async def talk(self, msg: dict, waited: bool = False) -> None:
+        """Push to talk. `on` with `hold`: a key went down, and off when it goes up. Without `hold`: a click on the
+        microphone, which listens up to a pause. The client opens the microphone at once and closes it at the end; the
+        words wait there until the brain is ready. Live is never turned on by this."""
+        ff = self.ff
+        if msg.get("on", True) is False:
+            if not waited:
+                await ff.send({"op": "talk", "on": False, "drop": msg.get("drop") is True})
+            return
+        if (blocker := eve_blocker()) is not None:
+            await self.broadcast_local({"type": "note", "text": blocker})
+            return
+        if ff.live and not ff.quiet:
+            await self.broadcast_local({"type": "note", "text": "Live is on: just talk"})
+            return
+        if not waited:
+            await ff.send({"op": "talk", "on": True, "hold": msg.get("hold") is True})
+
+        async def go(ok: bool) -> None:
+            if ok:
+                await self.talk(msg, waited=True)
+            else:
+                await ff.send({"op": "talk", "on": False, "drop": True})
+
+        if self.when_planner_up(go):
+            return
+        self._typed_t = time.monotonic()
+        if await self.open_quiet():
+            self._quiet_hold()
+            return
+        await ff.send({"op": "talk", "on": False, "drop": True})
+        await self.broadcast_local({"type": "note", "text": NOT_READY})
 
     def _quiet_hold(self, seconds: float = 90.0) -> None:
         """Keep the typed request's session open this long after the last sign of work."""
@@ -1016,7 +1070,7 @@ class Hub:
                           .replace("an DeepSeek", "a DeepSeek")})
             await c.send({"type": "key.needed", "name": need})
             return
-        if (blocker := eve_blocker(bool(self.ff is not None and self.ff.live))) is not None:
+        if (blocker := eve_blocker()) is not None:
             await c.send({"type": "task.done", "id": tid, "ok": False, "summary": blocker})
             return
         if not c.local and self._is_duplicate_task(text):  # a client can send twice; asking again on the PC means it
@@ -1059,6 +1113,9 @@ class Hub:
             return
         if self.ff is not None:
             if await self.start_typed(tid, text):
+                return
+            if current_model() == "eve":  # the way without Live plans with pixel positions, which Eve cannot
+                await c.send({"type": "task.done", "id": tid, "ok": False, "summary": NOT_READY})
                 return
             self.task_id = tid
             await asyncio.to_thread(self.local_model.start, False)  # clicks need it, Live or not
@@ -1277,6 +1334,8 @@ class Hub:
             self.clients.discard(c)
             if c.local and not any(o.local for o in self.clients):
                 self.bar_left = time.monotonic()
+                if self.ff is not None and self.ff.recording is True:  # nobody is left to say that the key went up
+                    await self.ff.send({"op": "talk", "on": False, "drop": True})
             if c is self.live_other:  # its microphone is gone: Live ends
                 self.live_other = None
                 if self.ff is not None and self.ff.live:
@@ -1308,10 +1367,8 @@ class Hub:
             log.info("Quit from the Echo bar")
             restore_cursor()
             self.quit()
-        elif kind == "voice.talk" and self.ff is not None and (blocker := eve_blocker(self.ff.live)) is not None:
-            await c.send({"type": "note", "text": blocker})
         elif kind == "voice.talk" and self.ff is not None:
-            await self.ff.send({"op": "talk"})
+            asyncio.create_task(self.talk(msg))  # the key going up must not wait for Live to start
         elif kind == "recent.clear":
             ok = self.ff is not None and await self.ff.send({"op": "forget"})
             await c.send({"type": "note", "text": "I forgot your earlier requests" if ok else "Echo is not ready yet"})

@@ -13,7 +13,7 @@
 //! none of those patterns). One action is chosen in `uia::plan_act`; never a
 //! password field.
 
-use freefall_client_core::backend::{Accessibility, AxAction, FocusInfo};
+use freefall_client_core::backend::{Accessibility, AxAction, FocusInfo, left_as_typed};
 use freefall_client_core::open::same_address;
 use freefall_client_core::privacy::{self, AxNode, TargetBinding};
 use freefall_client_core::protocol::AxElement;
@@ -21,7 +21,8 @@ use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
 use windows::Win32::UI::Accessibility::{
     CUIAutomation, IUIAutomation, IUIAutomation2, IUIAutomationCacheRequest, IUIAutomationElement, IUIAutomationExpandCollapsePattern,
     IUIAutomationInvokePattern, IUIAutomationLegacyIAccessiblePattern, IUIAutomationRangeValuePattern,
-    IUIAutomationSelectionItemPattern, IUIAutomationTogglePattern, IUIAutomationValuePattern, TreeScope_Descendants,
+    IUIAutomationSelectionItemPattern, IUIAutomationTextPattern, IUIAutomationTextRange, IUIAutomationTogglePattern,
+    IUIAutomationValuePattern, TextPatternRangeEndpoint_End, TextPatternRangeEndpoint_Start, TreeScope_Descendants, UIA_TextPatternId,
     TreeScope_Subtree, UIA_RangeValuePatternId, UIA_AutomationIdPropertyId,
     UIA_BoundingRectanglePropertyId, UIA_ClassNamePropertyId, UIA_ControlTypePropertyId, UIA_ExpandCollapsePatternId,
     UIA_HasKeyboardFocusPropertyId, UIA_NativeWindowHandlePropertyId,
@@ -94,6 +95,8 @@ pub struct WinAx {
     last: Vec<UiaElement>,
     /// Echo: how many more nameless icons of this read are asked for a description.
     asks: usize,
+    /// Eve's branch: the field a line is typed into, and its text before.
+    typing: Option<(IUIAutomationElement, String)>,
 }
 
 /// Echo: a question to the other program each (0.1 ms, more in a slow one).
@@ -127,6 +130,7 @@ impl WinAx {
                 store: Vec::new(),
                 last: Vec::new(),
                 asks: 0,
+                typing: None,
             })
         }
     }
@@ -456,7 +460,79 @@ mod entry_tests {
 const SHELL_CLASSES: [&str; 4] = ["Shell_TrayWnd", "Shell_SecondaryTrayWnd", "Progman", "WorkerW"];
 // (winlist::SHELL_CLASSES, upstream's list, also names "#32769".)
 
+/// More text than this is not read before typing.
+const TYPING_TEXT_MAX: i32 = 60_000;
+
+/// The text of a range with plain line ends; None when it is too long.
+unsafe fn plain_text(r: &IUIAutomationTextRange) -> Option<String> {
+    // SAFETY: a read of a live text range, bounded.
+    let t = unsafe { r.GetText(TYPING_TEXT_MAX + 1) }.ok()?.to_string();
+    (t.chars().count() <= TYPING_TEXT_MAX as usize).then(|| plain(&t))
+}
+
+fn plain(t: &str) -> String {
+    t.replace("\r\n", "\n").replace('\r', "\n")
+}
+
 impl Accessibility for WinAx {
+    fn typing_begins(&mut self, target: TargetBinding) -> bool {
+        self.typing = None;
+        let Some(e) = self.focused_element(target) else { return false };
+        // SAFETY: reads of a live element of the target; what a password field holds is never read.
+        self.typing = unsafe {
+            if e.CurrentIsPassword().map(|b| b.as_bool()).unwrap_or(true) {
+                return false;
+            }
+            e.GetCurrentPatternAs::<IUIAutomationTextPattern>(UIA_TextPatternId)
+                .and_then(|p| p.DocumentRange())
+                .ok()
+                .and_then(|r| plain_text(&r))
+                .map(|t| (e, t))
+        };
+        self.typing.is_some()
+    }
+
+    fn go_on_after(&mut self, typed: &str) -> Result<(), String> {
+        let (e, before) = self.typing.as_ref().ok_or("the field is not known")?;
+        let typed = plain(typed);
+        // SAFETY: reads and a selection on the element the line was typed into; when it is gone, every call fails.
+        unsafe {
+            if e.CurrentIsPassword().map(|b| b.as_bool()).unwrap_or(true) {
+                return Err("the field is a password field now".into());
+            }
+            let text = e.GetCurrentPatternAs::<IUIAutomationTextPattern>(UIA_TextPatternId).map_err(err("the field is gone"))?;
+            let whole = text.DocumentRange().map_err(err("the field's text"))?;
+            let now = plain_text(&whole).ok_or("the field's text is not known")?;
+            let end = left_as_typed(before, &typed, &now).ok_or("the text there changed")?;
+            e.SetFocus().map_err(err("the field's focus"))?;
+            let place = whole.Clone().map_err(err("the field's text"))?;
+            if now[end..].is_empty() {
+                place
+                    .MoveEndpointByRange(TextPatternRangeEndpoint_Start, &whole, TextPatternRangeEndpoint_End)
+                    .map_err(err("the insertion point"))?;
+            } else {
+                // Behind the last line of what was typed.
+                let last = typed.rsplit('\n').next().filter(|l| !l.is_empty()).ok_or("the place is not clear")?;
+                let found = whole.FindText(&BSTR::from(last), true, false).map_err(err("the place"))?;
+                place
+                    .MoveEndpointByRange(TextPatternRangeEndpoint_Start, &found, TextPatternRangeEndpoint_End)
+                    .and_then(|_| place.MoveEndpointByRange(TextPatternRangeEndpoint_End, &found, TextPatternRangeEndpoint_End))
+                    .map_err(err("the insertion point"))?;
+            }
+            place.Select().map_err(err("the insertion point"))?;
+            // Where it really is now: what stands before it, and nothing selected.
+            let at = text.GetSelection().and_then(|s| s.GetElement(0)).map_err(err("the insertion point"))?;
+            let to = whole.Clone().map_err(err("the field's text"))?;
+            to.MoveEndpointByRange(TextPatternRangeEndpoint_End, &at, TextPatternRangeEndpoint_Start)
+                .map_err(err("the insertion point"))?;
+            let selected = plain_text(&at).ok_or("the insertion point is not known")?;
+            if plain_text(&to).as_deref() != Some(&now[..end]) || !selected.is_empty() {
+                return Err("the insertion point did not go there".into());
+            }
+        }
+        Ok(())
+    }
+
     /// Echo: the window in front (and a Store app's CoreWindow inside it)
     /// answers WM_NULL only after its thread has handled the input queued
     /// before it. Bounded so a hung app costs at most SETTLE_TIMEOUT_MS.

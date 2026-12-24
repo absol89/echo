@@ -490,6 +490,14 @@ impl Capture for WinCapture {
         Some(probe::window_stamp(self.target).unwrap_or_default())
     }
 
+    fn supports_front(&self) -> bool {
+        self.target.is_none()
+    }
+
+    fn bring_front(&mut self, stamp: &str) -> Result<(), String> {
+        super::open::bring_window(stamp)
+    }
+
     fn front_rect(&self) -> Option<[f64; 4]> {
         probe::front_rect()
     }

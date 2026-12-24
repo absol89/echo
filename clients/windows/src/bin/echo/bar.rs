@@ -54,7 +54,7 @@ pub const CLASS: PCWSTR = w!("EchoBarWindow");
 /// Show the bar: from a second launch.
 pub const WM_SHOW: u32 = WM_APP + 0x52;
 const WM_LINK: u32 = WM_APP + 0x53;
-/// Right Alt + Space was pressed (`hotkey::right_alt_space`).
+/// Right Alt + Space was pressed, or with 1 as WPARAM let go (`hotkey::right_alt_space`).
 const WM_SHORTCUT: u32 = WM_APP + 0x54;
 
 const STEP_ASIDE: u32 = freefall_windows::win::input::ECHO_BAR_STEP_ASIDE;
@@ -66,6 +66,10 @@ const T_FLASH: usize = 4;
 const T_CAPTION: usize = 5;
 const T_PAINT: usize = 6;
 const T_AWAY: usize = 7;
+/// Eve's branch: runs while the talk key is held.
+const T_TALK: usize = 8;
+/// A shorter press of the talk key is a tap: it opens the box to type in.
+const TAP: Duration = Duration::from_millis(350);
 const T_UPDCARD: usize = 41;
 const HOTKEY_ID: i32 = 7;
 const WM_MOUSELEAVE: u32 = 0x02A3;
@@ -190,6 +194,9 @@ struct Bar {
     anim: Option<u32>,
     started: Option<Instant>,
     hotkey: bool,
+    /// Eve's branch: the talk key is held, since when and with which shortcut
+    /// (true: AltGr+Space).
+    talking: Option<(Instant, bool)>,
     /// The newer version on GitHub, empty while up to date.
     update: String,
     win: (i32, i32, i32, i32), // x, y, w, h of the window
@@ -293,6 +300,13 @@ fn status(b: &Bar) -> Option<String> {
     if b.busy {
         // A small Stop pill while Echo works (typed or spoken task), like Skydive's.
         return Some("Stop".into());
+    }
+    // Eve's branch: never listening without a word about it.
+    if b.recording {
+        return Some("Listening".into());
+    }
+    if b.live {
+        return Some("Live · always listening".into());
     }
     // Replies & status belong ONLY in the cursor bubble — never show a 'Live' or
     // duplicate 'Working' label under the orb.
@@ -1286,6 +1300,34 @@ fn note_for(b: &mut Bar, text: &str, secs: f32) {
     }
 }
 
+/// The talk key was let go: the microphone closes. After a tap the box opens instead.
+fn talk_ends(b: &mut Bar) {
+    // SAFETY: our own timer.
+    unsafe {
+        let _ = KillTimer(Some(b.hwnd), T_TALK);
+    }
+    let Some((since, _)) = b.talking.take() else { return };
+    let tap = since.elapsed() < TAP;
+    send(b, json!({"type": "voice.talk", "on": false, "drop": tap}));
+    if tap {
+        open_or_close(b);
+    }
+    redraw(b);
+}
+
+/// The shortcut without push to talk: the box to type in.
+fn open_or_close(b: &mut Bar) {
+    if !b.visible {
+        show(b, true);
+        focus_input(b);
+    } else if b.focused {
+        b.expanded = false;
+        unfocus(b, true);
+    } else {
+        focus_input(b);
+    }
+}
+
 fn flash(b: &mut Bar, text: &str, secs: u32) {
     b.flash = Some(text.chars().take(200).collect());
     // SAFETY: our own timer.
@@ -2047,6 +2089,14 @@ fn handle(b: &mut Bar, hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> 
                         let _ = KillTimer(Some(hwnd), T_AWAY);
                     }
                 }
+                T_TALK => {
+                    use freefall_windows::win::hotkey::{ctrl_alt_space_down, right_alt_down};
+                    // Space of AltGr+Space never reaches Windows' key state: the hook tells when it goes up.
+                    let held = b.talking.is_some_and(|(_, altgr)| if altgr { right_alt_down() } else { ctrl_alt_space_down() });
+                    if !held {
+                        talk_ends(b);
+                    }
+                }
                 T_FLASH => {
                     // SAFETY: our own timer.
                     unsafe {
@@ -2059,19 +2109,24 @@ fn handle(b: &mut Bar, hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> 
             redraw(b);
             Some(done)
         }
+        WM_SHORTCUT if wparam.0 == 1 => {
+            talk_ends(b);
+            Some(done)
+        }
         WM_HOTKEY | WM_SHORTCUT => {
             // AltGr+Space, or Ctrl+Alt+Space where it is free: with push to talk on (and Live off)
-            // it records a command; otherwise it opens the box to type in.
+            // the microphone listens while it is held; otherwise it opens the box to type in.
             if b.voice && !b.live {
-                send(b, json!({"type": "voice.talk"}));
-            } else if !b.visible {
-                show(b, true);
-                focus_input(b);
-            } else if b.focused {
-                b.expanded = false;
-                unfocus(b, true);
+                if b.talking.is_none() {
+                    b.talking = Some((Instant::now(), msg == WM_SHORTCUT));
+                    send(b, json!({"type": "voice.talk", "on": true, "hold": true}));
+                    // SAFETY: our own timer.
+                    unsafe {
+                        SetTimer(Some(hwnd), T_TALK, 40, None);
+                    }
+                }
             } else {
-                focus_input(b);
+                open_or_close(b);
             }
             redraw(b);
             Some(done)
@@ -2294,8 +2349,8 @@ pub fn run(at_login: bool) -> Result<(), String> {
             let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
         }
         let bar = hwnd.0 as isize;
-        let altgr = freefall_windows::win::hotkey::right_alt_space(move || {
-            let _ = PostMessageW(Some(HWND(bar as *mut _)), WM_SHORTCUT, WPARAM(0), LPARAM(0));
+        let altgr = freefall_windows::win::hotkey::right_alt_space(move |down| {
+            let _ = PostMessageW(Some(HWND(bar as *mut _)), WM_SHORTCUT, WPARAM(usize::from(!down)), LPARAM(0));
         });
         // For keyboards without a right Alt key. Another program may hold it.
         let ctrl_alt = RegisterHotKey(Some(hwnd), HOTKEY_ID, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, 0x20).is_ok();
@@ -2335,7 +2390,7 @@ pub fn run(at_login: bool) -> Result<(), String> {
         // (0xc000000d in ntdll).
         menu::close();
         with(|b| {
-            for t in [T_ANIM, T_ASIDE, T_CARET, T_FLASH, T_CAPTION, T_PAINT, T_AWAY] {
+            for t in [T_ANIM, T_ASIDE, T_CARET, T_FLASH, T_CAPTION, T_PAINT, T_AWAY, T_TALK] {
                 let _ = KillTimer(Some(hwnd), t);
             }
             b.surface = None;

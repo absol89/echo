@@ -179,9 +179,9 @@ def test_only_takes_a_loopback_address_and_clears_the_environment(monkeypatch):
     assert "ECHO_EVE_URL" not in os.environ and "ECHO_EVE_TOKEN" not in os.environ
 
 
-def test_the_path_without_live_asks_for_live():
+def test_the_path_with_pixel_positions_is_refused():
     p = get_provider("eve:planner", Config())
-    with pytest.raises(PlannerStop, match="Turn Live on"):
+    with pytest.raises(PlannerStop, match="push to talk"):
         ask(p)
 
 
@@ -246,26 +246,6 @@ def test_live_says_the_reason_once_and_does_not_retry():
         b._phase["1"] = "operate"
         await b.send_tool_result("1", "operate", {"ok": False, "summary": "You have reached your limit.", "planner_stop": True})
         assert said == ["You have reached your limit."] and calls == []
-    asyncio.run(go())
-
-
-def test_stop_never_waits_for_the_planner_and_other_words_hold_the_screen():
-    async def go():
-        heard = []
-
-        async def interpreter(text, *_a):
-            heard.append(text)
-            return {"do": "continue", "goal": "", "add": "", "say": ""}
-        interpreter.hold_max_s = 480.0
-        holds = []
-        b = LocalLiveBackend(interpreter=interpreter)
-        b.host = Host()
-        b.host.hold = lambda on, max_s=None: holds.append((on, max_s))
-        b._busy = True
-        await b.understand("make it bigger")
-        assert heard == ["make it bigger"] and holds == [(True, 480.0), (False, None)]
-        await b.understand("stop")
-        assert heard == ["make it bigger"] and b._busy is False
     asyncio.run(go())
 
 

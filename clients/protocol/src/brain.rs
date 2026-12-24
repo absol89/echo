@@ -293,6 +293,24 @@ pub struct AxElements {
     pub unchanged: Option<bool>,
 }
 
+/// Eve's branch: the answer to `window.front`.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct FrontResult {
+    pub query_id: String,
+    pub ok: bool,
+    /// Echo's window was not in front and is now.
+    pub moved: bool,
+    /// The user pressed something in Echo's window since the last look.
+    pub touched: bool,
+    /// Why not: "busy" (the user goes on typing), "gone" or "stopped".
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub why: Option<String>,
+    /// The window in front now, as frames name it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub window: Option<String>,
+    pub waited_ms: u64,
+}
+
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub struct CropResult {

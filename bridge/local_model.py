@@ -93,11 +93,13 @@ PORT = 8081
 STREAM_URL = f"http://127.0.0.1:{PORT}" if STREAM else ""
 IDLE_STOP_S = 600
 DEMAND_STOP_S = 300  # beside a planner that finds most clicks itself: unloaded this long after the last one it was asked for
+# The model and the newest pictures of every slot are on the graphics card. --cache-ram is only for older ones, in normal
+# RAM: 4 GB of them grew the server to 9.4 GB in 90 minutes (2026-12-24).
 ARGS = [
     "-m", str(MODEL), "-mm", str(MMPROJ),
     "-dev", "Vulkan0", "-ngl", "99", "-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "8192", "-np", "3" if STREAM else "2",
     "-kvu", "--no-cache-idle-slots",  # one shared memory for all three: 0.6 GB less, clicks and stream together use about 4,100 of it
-    "-b", "2048", "-ub", "512", "-t", "6", "-tb", "6", "--cache-ram", "4096",
+    "-b", "2048", "-ub", "512", "-t", "6", "-tb", "6", "--cache-ram", "512",
     "--jinja", "--host", "127.0.0.1", "--port", str(PORT),
 ]
 if LORA is not None and LORA.exists():

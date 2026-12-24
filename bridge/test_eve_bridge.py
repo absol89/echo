@@ -47,40 +47,113 @@ class EvePlanner(unittest.TestCase):
             bridge.ensure_config()
             self.assertEqual(bridge.current_model(), "haiku")
             bridge.set_model("eve")
-            self.assertIn("not started by Eve", bridge.eve_blocker(True))
+            self.assertIn("not started by Eve", bridge.eve_blocker())
 
-    def run_task(self, live):
+    def hub(self, live=False, live_works=True):
+        """A hub whose client turns Live on when asked, and keeps what it was sent."""
         bridge.ensure_config()
-        hub = Mock(busy=False, planner=None, when_planner_up=Mock(return_value=False), first_run=Mock(saved_names=Mock(return_value=[]), vision_missing=Mock(return_value=False)))
-        hub.ff.live = live
-        hub.ff.send = AsyncMock(return_value=True)
-        hub.set_live = AsyncMock()
-        hub._is_duplicate_task = Mock(return_value=False)
-        client = Mock(send=AsyncMock())
-        asyncio.run(bridge.Hub.start_task(hub, client, {"text": "open Notepad", "id": "1"}))
-        hub.set_live.assert_not_called()
-        return hub.ff.send, client.send
+        hub = Mock(busy=False, planner=None, live_working=False, paused=False, _quiet_timer=None, when_planner_up=Mock(return_value=False),
+                   first_run=Mock(saved_names=Mock(return_value=[]), vision_missing=Mock(return_value=False)))
+        hub.ff = Mock(live=live, quiet=False, recording=False)
+        sent = []
 
-    def test_a_typed_task_asks_for_live_and_never_turns_it_on(self):
-        sent, told = self.run_task(live=False)
-        sent.assert_not_called()
-        self.assertIn("Turn on Live", told.await_args.args[0]["summary"])
+        async def send(op):
+            sent.append(op)
+            if op["op"] == "live":
+                hub.ff.live = op["on"] and live_works
+                hub.ff.quiet = hub.ff.quiet and (op["on"] or not live_works)
+            return True
+
+        hub.ff.send = send
+        hub.broadcast = AsyncMock()
+        hub.broadcast_local = AsyncMock()
+        hub.publish_status = AsyncMock()
+        hub._is_duplicate_task = Mock(return_value=False)
+        hub.set_live = AsyncMock()
+        for name in ("start_typed", "open_quiet", "talk", "start_task", "start_local_task"):
+            setattr(hub, name, getattr(bridge.Hub, name).__get__(hub))
+        return hub, sent
+
+    QUIET = {"op": "live", "on": True, "speak": False, "source": "phone"}  # "phone": this PC's microphone stays closed
+
+    def assert_microphone_closed(self, hub, sent):
+        hub.set_live.assert_not_called()  # the only way to Live with the PC's microphone
+        for op in sent:
+            self.assertNotEqual(op["op"], "talk")
+            if op["op"] == "live" and op["on"]:
+                self.assertEqual(op["source"], "phone")
+
+    def test_a_typed_request_works_without_live_and_never_opens_the_microphone(self):
+        hub, sent = self.hub()
+        client = Mock(send=AsyncMock())
+        asyncio.run(hub.start_task(client, {"text": "open Notepad", "id": "1"}))
+        self.assertEqual(sent, [self.QUIET, {"op": "live_text", "text": "open Notepad"}])
+        self.assert_microphone_closed(hub, sent)
+        hub, sent = self.hub()
+        asyncio.run(hub.start_local_task("open Notepad"))  # from the tray
+        self.assertEqual(sent[-1], {"op": "live_text", "text": "open Notepad"})
+        self.assert_microphone_closed(hub, sent)
 
     def test_with_live_on_it_goes_to_live(self):
-        sent, _ = self.run_task(live=True)
-        sent.assert_awaited_once_with({"op": "live_text", "text": "open Notepad"})
+        hub, sent = self.hub(live=True)
+        asyncio.run(hub.start_task(Mock(send=AsyncMock()), {"text": "open Notepad", "id": "1"}))
+        self.assertEqual(sent, [{"op": "live_text", "text": "open Notepad"}])
 
-    def test_push_to_talk_and_the_tray_ask_for_live_too(self):
-        bridge.ensure_config()
-        hub, client = Mock(busy=False), Mock(send=AsyncMock())
-        hub.ff.live = False
-        hub.ff.send = AsyncMock()
-        hub.broadcast_local = AsyncMock()
-        asyncio.run(bridge.Hub.local_request(hub, client, "voice.talk", {}))
-        self.assertIn("Turn on Live", client.send.await_args.args[0]["text"])
-        asyncio.run(bridge.Hub.start_local_task(hub, "open Notepad"))
-        self.assertIn("Turn on Live", hub.broadcast_local.await_args.args[0]["text"])
-        hub.ff.send.assert_not_called()
+    def test_eve_never_plans_with_pixel_positions(self):
+        hub, sent = self.hub(live_works=False)
+        client = Mock(send=AsyncMock())
+        with patch.object(bridge.asyncio, "sleep", AsyncMock()):
+            asyncio.run(hub.start_task(client, {"text": "open Notepad", "id": "1"}))
+            asyncio.run(hub.start_local_task("open Notepad"))
+        self.assertNotIn("task", [op["op"] for op in sent])
+        self.assertEqual(client.send.await_args.args[0]["summary"], bridge.NOT_READY)
+        self.assertEqual(hub.broadcast_local.await_args.args[0]["text"], bridge.NOT_READY)
+
+    def test_push_to_talk_works_without_live_only_while_the_key_is_held(self):
+        hub, sent = self.hub()
+
+        async def hold():
+            await bridge.Hub.local_request(hub, Mock(send=AsyncMock()), "voice.talk", {"on": True, "hold": True})
+            await bridge.Hub.local_request(hub, Mock(send=AsyncMock()), "voice.talk", {"on": False, "drop": False})
+            while len(sent) < 3:
+                await asyncio.sleep(0.01)
+
+        asyncio.run(asyncio.wait_for(hold(), 5))
+        # The microphone opens first, and the key going up does not wait for the brain.
+        self.assertEqual(sent[0], {"op": "talk", "on": True, "hold": True})
+        self.assertIn({"op": "talk", "on": False, "drop": False}, sent)
+        self.assertIn(self.QUIET, sent)
+        hub.set_live.assert_not_called()
+
+    def test_push_to_talk_closes_the_microphone_when_the_brain_does_not_start(self):
+        hub, sent = self.hub(live_works=False)
+        with patch.object(bridge.asyncio, "sleep", AsyncMock()):
+            asyncio.run(hub.talk({"on": True, "hold": True}))
+        self.assertEqual(sent[-1], {"op": "talk", "on": False, "drop": True})
+        self.assertEqual(hub.broadcast_local.await_args.args[0]["text"], bridge.NOT_READY)
+
+    def test_esc_twice_is_logged_as_that_and_not_as_an_error(self):
+        import freefall_service
+
+        class Brain:
+            returncode = None
+
+            class stdout:
+                @staticmethod
+                async def readline():
+                    return b""
+
+        for esc in (True, False):
+            told = AsyncMock()
+            service = Mock(closing=False, brain=Brain, client=Mock(returncode=None), stopped_by_esc=esc, on_event=told)
+            with patch.object(freefall_service, "log") as log, patch.object(freefall_service.asyncio, "sleep", AsyncMock()):
+                asyncio.run(freefall_service.FreefallService._drain_brain(service, Brain))
+            self.assertEqual((log.error.call_count, told.await_count), (0, 0) if esc else (1, 1))
+
+    def test_with_live_on_the_key_changes_nothing(self):
+        hub, sent = self.hub(live=True)
+        asyncio.run(hub.talk({"on": True, "hold": True}))
+        self.assertEqual(sent, [])
 
     def live_start(self, msg, model="eve"):
         """What the hub does with one live.start from the bar."""
@@ -93,7 +166,7 @@ class EvePlanner(unittest.TestCase):
             async def __aiter__(self):
                 yield json.dumps({"type": "live.start", "speak": False, **msg})
 
-        hub = Mock(clients=set(), bar_left=None, live_phone=None, set_live=AsyncMock(return_value=True))
+        hub = Mock(clients=set(), bar_left=None, ff=Mock(recording=False), live_phone=None, set_live=AsyncMock(return_value=True))
         hub.ff.live = hub.ff.quiet = False
         client = Mock(send=AsyncMock(), local=True)
         with patch.object(bridge, "Client", Mock(return_value=client)):

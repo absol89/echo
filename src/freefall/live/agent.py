@@ -42,7 +42,7 @@ from ..providers.base import PlannerStop
 from ..providers.eve import for_kind
 from ..elements import _clean_text
 from ..types import Frame, ToolSpec
-from . import address, ahead, bar, beside, blank, controls, dates, drags, folds, forms, goeson, inpicture, keysto, marks, minicpm, nextup, omnistream, pageact, panes, parts, recent, rows, screen_stream, seek, shapes, sketch, stay, steppers, strips
+from . import address, ahead, bar, beside, blank, controls, dates, drags, folds, forms, frontwin, goeson, inpicture, keysto, marks, minicpm, nextup, omnistream, pageact, panes, parts, recent, rows, screen_stream, seek, shapes, sketch, stay, steplog, steppers, strips
 from .base import PER_MINUTE, LiveBackend, LiveEvent, Usage
 from .lookahead import PlannerLookahead
 from .mentions import in_a_sentence, only_said
@@ -167,6 +167,10 @@ NUDGE_TEXT = (
 # Echo: lines that send keys to the window in front, lines that choose that
 # window, and programs Live never types into.
 KEY_VERBS = {"type", "press", "hold", "key", "hotkey"}
+_ANOTHER_WINDOW = re.compile(r"\b(?:new|another|second|two|three|separate|extra|nuev[oa]|otr[oa]|segund[oa]|dos)\b(?:\s+\w+){0,2}\s+(?:window|document|note|notepad|calculator|file|ventana|documento)s?\b", re.I)
+_ADDED = re.compile(r"\((?:The user added|Echo asked|The user answered)[^)]", re.I)
+# Lines that neither look at a window nor touch one (frontwin.py).
+_NO_WINDOW = re.compile(r"\s*(?:open|release|note\.\w+|file\.\w+|web\.read|pc\.info|media|sound|remember|plan|check|python\.run|wait\s+[\d.])", re.I)
 ARMING_VERBS = {"open", "click", "double", "triple"}
 NO_KEYS_PROGRAMS = {"claude", "echo"}
 TERMINALS = ("windowsterminal", "cmd", "powershell", "powershell_ise", "pwsh", "conhost", "openconsole", "wt", "wsl", "ubuntu", "bash", "mintty", "git-bash", "alacritty",
@@ -1017,14 +1021,20 @@ def refusal_hint(error: str) -> str:
 _TYPED_PART = re.compile(r"stale_target: typed (\d+) of (\d+) characters, then ([^()]*)\)?$")
 
 
-def typed_part(error: str) -> str | None:
+def typed_part(error: str, line: str = "", window: str = "") -> str | None:
     """What the planner reads when the user's input cut a `type` line short and the client could not
     safely finish it. The client's words are in clients/core/src/session.rs, `typed_part`."""
     if not (m := _TYPED_PART.search(error)):
         return None
     done, total, why = m.groups()
-    return (f"typed only the first {done} of {total} characters, then {why}. Look where they are now. In the right "
-            "field: click after them and type only the rest. Elsewhere: type the text in the right field. "
+    # 2026-12-24: the plan after this opened a second Notepad for the last two words.
+    where = f'The window "{window}" with it' if window else "The window with it"
+    p = parse_line(line) if line else None
+    text = p.args.get("text", "") if isinstance(p, Command) and p.verb == "type" else ""
+    rest = f"The rest is {quote(text[int(done):])}. " if len(text) == int(total) else ""
+    return (f"typed only the first {done} of {total} characters, then {why}. {where} is already open: do not open the app "
+            f"again and start no new window or document for the rest. {rest}Look where the first part is. In the right "
+            "field: click after it and type only the rest. Elsewhere: type the text in the right field. "
             "Never leave it twice or half done.")
 
 
@@ -1730,6 +1740,9 @@ class LiveAgent:
     closed = heard_stop = False
     voice_free: asyncio.Event | None = None
     _planned_on: tuple | None = None  # the window in front when a slow planner was asked
+    _typed_in = ""  # the title of the window that the last `type` line went to
+    front_fresh = False  # frontwin.py: the next question about the window is this request's first
+    steps_dropped = 0
     _planned_changes = 0  # ring.changes at that moment
     _user_quiet_at: float | None = None
     steer_notes: list[str] | None = None
@@ -1986,6 +1999,12 @@ class LiveAgent:
         """Before a planned step: wait until the user rests. A reason to look again when they left another
         window in front, or changed this one and the step starts with keys, which go wherever the cursor is
         now. Else None. From here on, using the PC is a takeover again."""
+        if frontwin.on(self):  # the client keeps the two windows apart, and waits for the pause itself
+            self._planned_on = self._user_quiet_at = None
+            first = next((v for v in map(line_verb, lines) if v in POINTER | {"press", "type", "hold"}), "")
+            if not lines or _NO_WINDOW.match(lines[0]):
+                return None
+            return await frontwin.act(self, keys=first in ("press", "type", "hold")) or None
         if self._planned_on is None:
             return None
         worked = self._user_quiet_at is not None
@@ -2126,7 +2145,7 @@ class LiveAgent:
         if getattr(self.backend, "listening", None) and self.backend.listening():
             # Echo: typed while it works or asks: understood like speech
             # ("yes, but save it in Downloads"), not a restart.
-            await self.backend.understand(text)
+            await getattr(self.backend, "typed", self.backend.understand)(text)
             return
         if steps := undo_steps(text):
             self.start_undo(steps)
@@ -2452,10 +2471,14 @@ class LiveAgent:
             self.trace.append({"t": round(self.s.clock.now(), 3), "end_to_first_ms": delta_ms, "early": True})
 
     def request_started(self) -> None:
+        self.front_fresh, self.steps_dropped = True, 0  # it starts in the window that is in front now
         self._request_from = len(self.trace)
 
     def request_end(self) -> dict:
         """Where the request ended and what ran for it (recent.py)."""
+        if frontwin.on(self):
+            over = asyncio.create_task(frontwin.over(self))
+            self._leaving = over  # kept: a task nobody holds can vanish
         ran = [str(done) for e in self.trace[self._request_from:] if isinstance(e.get("result"), dict)
                for done in e["result"].get("done") or []]
         return {"app": self._app() or "", "window": self._front_title(), "did": recent.steps(ran)}
@@ -3805,6 +3828,11 @@ class LiveAgent:
               async with owl_agent.client(self.operator) as client:
                 for step in self._plan_steps():
                     self._looked, self._pages = "", ()
+                    came, why = await frontwin.look(self)
+                    if came:
+                        plan_after = ring.seq
+                    if why:
+                        planner.history.append(why)
                     frame = ring.newest()
                     if frame is None or getattr(self.s, "frames_held", None) is not None:
                         return result("No screen available")
@@ -3815,7 +3843,8 @@ class LiveAgent:
                         # 2026-12-21: every look shows it is thinking (the cloud turns, the
                         # pill says so); a silent 2-4 s look between clicks looked frozen
                         # and the user took the mouse back.
-                        await self.s.label("Thinking", "Thinking…")
+                        await self.s.label("Thinking", frontwin.thinking(self))
+                        await frontwin.rests(self)
                     started = time.monotonic()
                     executing = None
                     try:
@@ -4133,6 +4162,8 @@ class LiveAgent:
 
                                         async def _stream_producer():
                                             try:
+                                                if slow:
+                                                    await frontwin.give(self)
                                                 got = await owl_plan.next_cloud(
                                                     planner,
                                                     cloud,
@@ -4179,6 +4210,8 @@ class LiveAgent:
                                                 lines = list(stream_ran_lines)
                                                 end = None
                                     else:
+                                        if slow:
+                                            await frontwin.give(self)
                                         lines, end, said, raw = await owl_plan.next_cloud(
                                             planner,
                                             cloud,
@@ -4434,6 +4467,8 @@ class LiveAgent:
                                     )
                             elif refused:
                                 entry["refused"] = err_text[:160]
+                                steplog.say(f"step {steplog.kind(lines[ran_count] if ran_count < len(lines) else (lines or [''])[-1])} "
+                                            f"refused: {steplog.reason(err_text)}")
                                 transient = "stale_target" in err_text or "No fresh screen after input" in err_text
                                 if ran_count:
                                     failures = 0
@@ -4466,7 +4501,7 @@ class LiveAgent:
                                         # 2026-12-21: 20 steps in one Photoshop dialog, a new name each time.
                                         hint = (f"NOT found so far: {', '.join(lost[-6:])}. Stop looking for names here: "
                                                 "use the keyboard (Tab between fields, then type), a menu, or another way.")
-                                if part := typed_part(err_text):
+                                if part := typed_part(err_text, refused_line, self._typed_in or self._front_title()):
                                     planner.note([*sent, refused_line[:120]], part)
                                 else:
                                     # What is on screen stands in full in every request: three browser tabs of it here only mislead.
@@ -4644,7 +4679,19 @@ class LiveAgent:
                             continue
                         if end == "ask":
                             return result(f"Needs you: {said or 'How should I go on?'}")
+                        if end == "done" and self.steer_notes and not self.heard_stop:
+                            continue  # the user added something while this was planned: the next look has it
+                        if end == "done" and _ADDED.search(planner.goal) and getattr(self, "_added_held_job", None) != getattr(self, "job_t", None):
+                            # 2026-12-24: the answer to a question took the place of the rest of the request.
+                            self._added_held_job = getattr(self, "job_t", None)
+                            entry["held"] = "check every part"
+                            planner.history.append(
+                                "held done: the user answered or added something during this request. Go through the request and what was added part by part. "
+                                "Do what is still missing, also what you thought was not needed; if every part is done, done again."
+                            )
+                            continue
                         if end == "done":
+                            await frontwin.look(self)  # the check below is about Echo's window
                             # The last actions said "Listening" when they ended, and the cursor leaves 1.2 s after that:
                             # the final check then ran with the Windows mouse back on screen (2026-12-22).
                             if hasattr(self.s, "label"):
@@ -5725,6 +5772,8 @@ class LiveAgent:
 
     async def _run_plan_lines(self, lines: list[str], *, prepare_next=None, local=None, source=None) -> dict:
         """The planner's lines, with fields that are clicked and typed one by one set at once where that is the same (forms.py)."""
+        if frontwin.on(self) and (why := await self._user_rests(lines)):  # what follows looks at the window in front
+            return {"ok": True, "done": [], "replan": True, "replan_note": why}
         lines = [address.as_said(ln, f"{getattr(self, '_goal_text', '') or ''} {getattr(self, 'request_text', '') or ''}") for ln in lines]
         if (k := stay.keep(getattr(self, "_goal_text", ""), lines)) < len(lines):
             out = await self._run_plan_lines(lines[:k], local=local, source=source) if k else {"ok": True, "done": []}
@@ -6206,6 +6255,11 @@ class LiveAgent:
             t_line = time.monotonic()
             verb = line_verb(line)
             self._line_targets = []
+            if verb != "release" and frontwin.on(self):
+                await self.wait_voice()
+                if verb != "open" and (why := await frontwin.act(self)):
+                    steplog.say(f"step {steplog.kind(line)} not run: Echo's window is not in front")
+                    return result(True, replan=True, replan_note=why, **self._screen())
             front = foreground(self.s)
             frame = source or self.s.ring.newest()
             if verb != "release":
@@ -6364,6 +6418,10 @@ class LiveAgent:
                 listed = getattr(getattr(self.resolver, "elements", None), "latest", None) if verb == "click" else None
                 focus_before = (getattr(self.s, "state", None) or {}).get("ax_focus")
                 page = page_name(_window_title()) if self._planned_page and verb in POINTER else ""
+                if verb == "type":
+                    self._typed_in = self._front_title()
+                pending.new_window = verb == "open" and bool(_ANOTHER_WINDOW.search(
+                    f"{getattr(self, '_goal_text', '') or ''} {getattr(self, 'request_text', '') or ''}"))
                 state_t_before = getattr(self.s, "state_t", 0.0)
                 front_before = (getattr(self.s, "state", None) or {}).get("front_program")
                 try:
@@ -6372,6 +6430,23 @@ class LiveAgent:
                     self._uncertain_input = resolved
                     self._need_frame_after = self.s.ring.seq
                     return result(False, error="Input timed out. " + STALE_STEP)
+                while (verb == "type" and out and frontwin.on(self) and (cut := _TYPED_PART.search(str(out[-1])))
+                       and "went on using" in cut[3] and job == self.job_id and not self.steer_notes):
+                    # The user works on elsewhere: the rest is typed in the same place once they pause, without a new plan.
+                    steplog.say("typing: the rest waits for the user")
+                    if await frontwin.act(self):
+                        break
+                    now, newest = foreground(self.s), self.s.ring.newest()
+                    pending = PendingLine(resolved, self, job, now, newest, [], line)
+                    pending.go_on = True
+                    if await pending.check():
+                        break
+                    try:
+                        out = await self.s.live_act(pending)
+                    except TimeoutError:
+                        self._uncertain_input = resolved
+                        self._need_frame_after = self.s.ring.seq
+                        return result(False, error="Input timed out. " + STALE_STEP)
                 late = verb == "press" and line.strip().lower() == "press alt+n"  # the Save dialog came up between the look and the key
                 if (out and "stale_target" in str(out[-1]) and (verb in {"click", "double"} and '@"' in line or late) and not grounded and source is None
                         and undo_app is None and (spec is None or spec.is_final)):
@@ -6415,6 +6490,7 @@ class LiveAgent:
             getattr(self, "trace", []).append(trace_line)
             status = out[-1] if out else "no result"
             done.append(status)
+            frontwin.dropped(self, status)
             self._opened_same = verb == "open" and already_open(status)
             act_clock = self.s.clock.now()
             self.last_act_t = act_clock
@@ -7013,6 +7089,11 @@ class LiveAgent:
             self.armed_t = None
         front = s.state.get("front_program")
         if not front:
+            return None
+        if frontwin.on(self) and front not in NO_KEYS_PROGRAMS:
+            # The client refuses every step while the user's window is in front, and it knows the window, not only
+            # its program: two windows of one browser are not the same.
+            self.work_program, self.keys_t = front, time.monotonic()
             return None
         new_request = self.user_t is not None and (self.keys_t is None or self.user_t > self.keys_t)
         if (self.work_program is None or new_request) and front not in NO_KEYS_PROGRAMS:

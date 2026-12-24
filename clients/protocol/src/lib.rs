@@ -33,7 +33,11 @@ pub mod ev {
     pub const LIVE_CANCEL_TURN: &str = "live.cancel_turn";
     pub const LIVE_UNDO: &str = "live.undo";
     pub const LIVE_TEXT: &str = "live.text";
+    /// Eve's branch: what comes in this Live session is said while holding the talk key.
+    pub const LIVE_HELD: &str = "live.held";
     pub const CROP_RESULT: &str = "capture.crop.result";
+    /// Eve's branch: the answer to `window.front`.
+    pub const FRONT_RESULT: &str = "window.front.result";
     pub const AX_RESULT: &str = "ax.result";
     pub const AX_ELEMENTS: &str = "ax.elements";
     /// macOS app companion events; this skeleton does not send them yet.
@@ -63,10 +67,12 @@ pub mod ev {
     pub const CROP_QUERY: &str = "capture.crop";
     /// Echo: a capability, not an event: `capture.crop` with `text` is answered with words.
     pub const CROP_TEXT: &str = "capture.text";
+    /// Eve's branch: bring Echo's own window forward, or give the user's back.
+    pub const FRONT_QUERY: &str = "window.front";
     pub const AX_QUERY: &str = "ax.query";
 }
 
-pub const CLIENT_TO_BRAIN: [&str; 23] = [
+pub const CLIENT_TO_BRAIN: [&str; 25] = [
     ev::SESSION_CREATE,
     ev::INPUT_TEXT_APPEND,
     ev::INPUT_AUDIO_END,
@@ -83,7 +89,9 @@ pub const CLIENT_TO_BRAIN: [&str; 23] = [
     ev::LIVE_TEXT,
     ev::LIVE_CANCEL_TURN,
     ev::LIVE_UNDO,
+    ev::LIVE_HELD,
     ev::CROP_RESULT,
+    ev::FRONT_RESULT,
     ev::AX_RESULT,
     ev::AX_ELEMENTS,
     ev::MEMORY_SET,
@@ -91,7 +99,7 @@ pub const CLIENT_TO_BRAIN: [&str; 23] = [
     ev::ANSWER_INSERT,
     ev::DRAW_EVENT,
 ];
-pub const BRAIN_TO_CLIENT: [&str; 17] = [
+pub const BRAIN_TO_CLIENT: [&str; 18] = [
     ev::SESSION_CREATED,
     ev::LABEL_UPDATED,
     ev::COMMANDS,
@@ -108,6 +116,7 @@ pub const BRAIN_TO_CLIENT: [&str; 17] = [
     ev::LIVE_TRANSCRIPT,
     ev::LIVE_ACTIVITY,
     ev::CROP_QUERY,
+    ev::FRONT_QUERY,
     ev::AX_QUERY,
 ];
 
@@ -460,6 +469,13 @@ pub struct WireCommand {
     /// types into a password field only with it (`secure_field` otherwise).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub confirmed: Option<bool>,
+    /// Eve's branch: this `type` line was cut short by the user; the rest of it
+    /// goes where it stopped.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub go_on: Option<bool>,
+    /// Eve's branch: `open` starts another window, because the user asked for one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub new_window: Option<bool>,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
@@ -509,6 +525,31 @@ pub struct CropQuery {
     pub text: bool,
 }
 
+/// Eve's branch: which window is in front while Echo works beside the user.
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
+#[serde(rename_all = "kebab-case")]
+pub enum FrontOp {
+    /// Echo's window, for a look at it.
+    Look,
+    /// Echo's window, for the next line.
+    Act,
+    /// The user's window: Echo only thinks now.
+    Give,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct FrontQuery {
+    pub query_id: String,
+    pub op: FrontOp,
+    /// A new request: the window in front is where it starts. With `Give`:
+    /// the request is over, and Echo has no window any more.
+    #[serde(default)]
+    pub fresh: bool,
+    /// How long it may wait for a pause in the user's input.
+    #[serde(default)]
+    pub wait_s: f64,
+}
+
 /// Echo: one word read in the picture: the word, then x, y, w, h in frame pixels.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct SeenWord(pub String, pub f64, pub f64, pub f64, pub f64);
@@ -544,6 +585,7 @@ pub enum BrainEvent {
     Say(Say),
     Error(ErrorEvent),
     CropQuery(CropQuery),
+    FrontQuery(FrontQuery),
     AxQuery(AxQuery),
     TaskUpdated(TaskUpdated),
     /// Echo: Live mode (the realtime model hears the mic and watches the screen).
@@ -579,6 +621,7 @@ impl BrainEvent {
             ev::SAY => BrainEvent::Say(data(&env)?),
             ev::ERROR => BrainEvent::Error(data(&env)?),
             ev::CROP_QUERY => BrainEvent::CropQuery(data(&env)?),
+            ev::FRONT_QUERY => BrainEvent::FrontQuery(data(&env)?),
             ev::AX_QUERY => BrainEvent::AxQuery(data(&env)?),
             ev::TASK_UPDATED => BrainEvent::TaskUpdated(data(&env)?),
             ev::LIVE_STATE => BrainEvent::LiveState(data(&env)?),

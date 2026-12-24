@@ -495,6 +495,31 @@ fn force_front(h: HWND) {
     }
 }
 
+/// Eve's branch: the window `probe::window_stamp` described comes to the front
+/// again. Its handle, process and start time must still be the same, so a
+/// handle that Windows gave to another program meanwhile is refused.
+pub fn bring_window(stamp: &str) -> Result<(), String> {
+    let mut parts = stamp.splitn(4, ':');
+    let mut next = || parts.next().and_then(|p| p.parse::<i64>().ok());
+    let (Some(handle), Some(pid), Some(start)) = (next(), next(), next()) else {
+        return Err("no window".into());
+    };
+    let h = probe::hwnd(handle as isize);
+    let owner = probe::owner_of(h).0;
+    if owner == 0 || i64::from(owner) != pid || probe::start_time(owner).map(|t| t as i64) != Some(start) {
+        return Err("the window is gone".into());
+    }
+    force_front(h);
+    for _ in 0..12 {
+        // SAFETY: a plain read.
+        if unsafe { GetForegroundWindow() } == h {
+            return Ok(());
+        }
+        std::thread::sleep(Duration::from_millis(25));
+    }
+    Err("Windows kept another window in front".into())
+}
+
 fn app_stem_matches(want: &str, stem: &str) -> bool {
     if stem.len() >= 3 && stem != "applicationframehost" && (want.contains(stem) || stem.contains(want)) {
         return true;
@@ -726,7 +751,14 @@ pub fn open(req: &OpenRequest) -> Result<OpenResult, String> {
             | "brave" | "brave browser"
             | "opera" | "vivaldi" | "arc"
     );
-    if is_browser_req && let Some(existing) = app_window(&req.name) {
+    // Eve's branch: the Calculator of Windows 10 starts a second window too, and the one that is there does as well.
+    // Not for programs with a text in them: that window may hold the user's own.
+    let is_calculator = !req.new_window
+        && matches!(
+            low_name.trim_end_matches(".exe"),
+            "calculator" | "calc" | "windows calculator" | "rekenmachine" | "rechner" | "calculatrice" | "calculadora" | "calcolatrice"
+        );
+    if (is_browser_req || is_calculator) && let Some(existing) = app_window(&req.name) {
         if req.activate {
             force_front(existing);
             std::thread::sleep(Duration::from_millis(80));

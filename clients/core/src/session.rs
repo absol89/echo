@@ -251,12 +251,14 @@ fn typed_part(typed: usize, total: usize, why: &str) -> String {
 /// Echo, own cursor: a `type` line the user's input cut short. The rest is
 /// typed in the next gap, if the same field still has the keyboard and the
 /// user changed nothing there.
+#[derive(Clone)]
 struct HalfTyped {
     cmd_id: String,
     /// Characters out so far, of all.
     typed: usize,
     total: usize,
-    place: TypingPlace,
+    /// None: it is not sure in which field it stopped.
+    place: Option<TypingPlace>,
     /// When the line's first character went out (`safety::clock`).
     since: f64,
 }
@@ -356,6 +358,16 @@ pub struct Client<T: Transport> {
     /// Presses up to here do not make a typed line stale: Echo has clicked
     /// since, or they answered a confirmation.
     press_floor: f64,
+    /// Eve's branch: the window Echo works in, and the question about it that
+    /// waits for a pause in the user's input.
+    work: crate::front::Work,
+    fronting: Option<(FrontQuery, Instant)>,
+    /// The field where the last `type` line began is remembered (`Accessibility::typing_begins`).
+    field_known: bool,
+    /// A `type` line that waited too long for its rest, should the brain send it again.
+    unfinished: Option<(String, HalfTyped)>,
+    /// What this request opened by name, and its window then.
+    opened: Vec<(String, String)>,
     /// Since when the front command waits for a gap in the user's input.
     gap_since: Option<Instant>,
     /// Echo, own cursor: the front line in the queue is half typed.
@@ -468,6 +480,11 @@ impl<T: Transport> Client<T> {
             last_move: f64::NEG_INFINITY,
             last_press: f64::NEG_INFINITY,
             press_floor: f64::NEG_INFINITY,
+            work: Default::default(),
+            fronting: None,
+            field_known: false,
+            unfinished: None,
+            opened: Vec::new(),
             gap_since: None,
             half: None,
             home: None,
@@ -563,6 +580,9 @@ impl<T: Transport> Client<T> {
             capabilities.push(ev::CROP_TEXT.into()); // Echo: the words in the picture
         }
         capabilities.push("settled".to_string());
+        if self.own_cursor() && self.b.capture.supports_front() {
+            capabilities.push(ev::FRONT_QUERY.into());
+        }
         // The brain uses the first display until the frame metadata arrives.
         let mut displays = self.b.capture.displays();
         if self.cfg.platform.as_deref() == Some("windows")
@@ -690,6 +710,12 @@ impl<T: Transport> Client<T> {
     pub fn live_text(&mut self, text: &str) -> Result<(), String> {
         self.request_began();
         self.send(ev::LIVE_TEXT, &json!({ "text": text }))
+    }
+
+    /// Eve's branch: the audio that follows is said while holding the talk key.
+    pub fn live_held(&mut self) -> Result<(), String> {
+        self.request_began();
+        self.send(ev::LIVE_HELD, &json!({}))
     }
 
     /// Echo: forget the user's earlier requests (an empty memory).
@@ -955,6 +981,12 @@ impl<T: Transport> Client<T> {
         // Echo: answers given on screen go out before anything else waits.
         self.poll_confirms()?;
         self.poll_reading()?;
+        self.poll_front()?;
+        let timeout = if self.fronting.is_none() && self.work.window.is_none() {
+            timeout
+        } else {
+            timeout.min(USER_GAP_POLL)
+        };
         let timeout = if self.pending.is_empty() {
             timeout
         } else {
@@ -1099,6 +1131,10 @@ impl<T: Transport> Client<T> {
                     },
                 )?;
             }
+            BrainEvent::FrontQuery(q) => {
+                self.fronting = Some((q.clone(), Instant::now()));
+                self.poll_front()?;
+            }
             BrainEvent::CropQuery(q) if q.text => self.start_reading(q)?,
             BrainEvent::CropQuery(q) => {
                 let mut answer = brain::CropResult {
@@ -1239,8 +1275,10 @@ impl<T: Transport> Client<T> {
                     self.wake = Some(now + USER_GAP_POLL);
                     break;
                 }
-                self.log.push(format!("no gap in the user's input: {} not run", c.cmd_id));
+                self.log.push(format!("step {} dropped after {} s: the user went on using the mouse or keyboard",
+                    verb_of(&c.line), self.gap_max(&c).as_secs()));
                 let half = self.half.take().filter(|h| h.cmd_id == c.cmd_id);
+                self.unfinished = half.clone().map(|h| (c.line.clone(), h));
                 CommandResult {
                     cmd_id: c.cmd_id.clone(),
                     ok: false,
@@ -1252,6 +1290,7 @@ impl<T: Transport> Client<T> {
                 }
             } else {
                 let began = *self.gap_since.get_or_insert_with(Instant::now);
+                let started = Instant::now();
                 let result = self.execute(&c);
                 if self.half.is_some() && !result.ok && result.error.as_deref() == Some("stale_target") {
                     // The user's input cut the typing short: the rest waits
@@ -1261,6 +1300,16 @@ impl<T: Transport> Client<T> {
                     break;
                 }
                 self.half = None;
+                // Eve's branch: what ran and why not, by its kind only.
+                let waited = began.elapsed().as_secs_f64() - started.elapsed().as_secs_f64();
+                let verb = verb_of(&c.line);
+                if waited > 0.1 {
+                    self.log.push(format!("step {verb} waited {waited:.1} s for the user's mouse or keyboard to rest"));
+                }
+                self.log.push(match &result.error {
+                    None => format!("step {verb} done in {} ms", started.elapsed().as_millis()),
+                    Some(e) => format!("step {verb} not done: {}", without_typed_text(e.split([':', '(']).next().unwrap_or(""))),
+                });
                 result
             };
             self.gap_since = None;
@@ -1283,11 +1332,118 @@ impl<T: Transport> Client<T> {
             return false;
         }
         let acts = lines::parse(&c.line).is_ok_and(|l| l.posts_input() && !matches!(l, Line::Release { .. }));
+        acts && self.b.input.held().is_empty() && self.user_is_at_it()
+    }
+
+    fn user_is_at_it(&self) -> bool {
         let now = safety::clock();
-        acts && self.b.input.held().is_empty()
-            && (self.b.input.user_busy()
-                || now - self.last_key < TYPING_GAP_S
-                || now - self.last_mouse < MOUSE_GAP_S)
+        self.b.input.user_busy() || now - self.last_key < TYPING_GAP_S || now - self.last_mouse < MOUSE_GAP_S
+    }
+
+    /// Eve's branch: keeps up with the window in front (`front::Work`). Only
+    /// where Echo can bring its own window back.
+    fn track_front(&mut self) -> Option<String> {
+        if !self.own_cursor() || !self.b.capture.supports_front() {
+            return None;
+        }
+        let front = self.b.capture.window_stamp()?;
+        let pressed = self.last_press;
+        let touch = self.b.input.last_touch().unwrap_or(pressed);
+        self.work.follow(&front, pressed, touch);
+        Some(front)
+    }
+
+    /// The user's window comes back, unless they went elsewhere themselves.
+    fn give_front_back(&mut self) {
+        let Some(theirs) = self.work.theirs.take() else {
+            return;
+        };
+        // A click while Echo's window was in front chose what is in front now.
+        if self.track_front().is_none() || !self.work.there || self.last_mouse > self.work.acted.max(self.work.looked) {
+            return;
+        }
+        match self.b.capture.bring_front(&theirs) {
+            Ok(()) => self.work.there = false,
+            Err(e) => self.log.push(format!("the user's window did not come back: {e}")),
+        }
+    }
+
+    /// Answers `window.front`, once the user pauses if their window is in front.
+    fn poll_front(&mut self) -> Result<(), String> {
+        let front = self.track_front();
+        // The user typed while Echo's window was in front: theirs comes back at
+        // once, and Echo looks again before it does anything.
+        if self.work.theirs.is_some() && self.work.there && self.last_key > self.work.acted && self.queue.is_empty() {
+            self.give_front_back();
+        }
+        let Some((q, since)) = self.fronting.clone() else {
+            return Ok(());
+        };
+        let waited = since.elapsed();
+        let mut answer = brain::FrontResult {
+            query_id: q.query_id.clone(),
+            ok: true,
+            moved: false,
+            touched: false,
+            why: None,
+            window: None,
+            waited_ms: waited.as_millis() as u64,
+        };
+        let no = |answer: &mut brain::FrontResult, why: &str| {
+            answer.ok = false;
+            answer.why = Some(why.to_string());
+        };
+        match front {
+            _ if self.stopped => no(&mut answer, "stopped"),
+            None => {} // nothing to keep apart here
+            Some(_) if q.op == FrontOp::Give => {
+                self.give_front_back();
+                if q.fresh {
+                    self.work = Default::default();
+                }
+            }
+            Some(front) => {
+                if q.fresh {
+                    self.work = Default::default();
+                    self.opened.clear();
+                    self.unfinished = None;
+                }
+                if self.work.window.is_none() && !front.is_empty() {
+                    self.work.begin(&front, safety::clock());
+                }
+                if let Some(mine) = self.work.window.clone()
+                    && !self.work.there
+                {
+                    if self.user_is_at_it() {
+                        if waited.as_secs_f64() < q.wait_s {
+                            return Ok(());
+                        }
+                        no(&mut answer, "busy");
+                    } else if let Err(e) = self.b.capture.bring_front(&mine) {
+                        self.log.push(format!("Echo's window did not come forward: {e}"));
+                        no(&mut answer, "gone");
+                    } else {
+                        if !front.is_empty() {
+                            self.work.theirs = Some(front);
+                        }
+                        self.work.there = true;
+                        self.work.acted = safety::clock();
+                        answer.moved = true;
+                    }
+                }
+                answer.touched = self.work.changed_by_user();
+                if q.op == FrontOp::Look && answer.ok {
+                    self.work.looked = safety::clock();
+                }
+            }
+        }
+        self.fronting = None;
+        answer.window = self.b.capture.window_stamp().filter(|w| !w.is_empty());
+        if answer.moved {
+            self.last_focus = None;
+            self.report_focus(None, true, false)?;
+        }
+        self.send(ev::FRONT_RESULT, &answer)
     }
 
     /// How long this line may wait for a gap.
@@ -1306,15 +1462,32 @@ impl<T: Transport> Client<T> {
     fn type_text(&mut self, c: &WireCommand, text: &str, target: Option<TargetBinding>) -> Result<Value, String> {
         let text = text.replace("\r\n", "\n");
         let total = text.chars().count();
-        let half = self.half.take().filter(|h| h.cmd_id == c.cmd_id);
-        if let Some(h) = &half {
-            let why = if self.b.input.last_touch().is_none_or(|t| t >= h.since) {
+        let mut half = self.half.take().filter(|h| h.cmd_id == c.cmd_id);
+        if half.is_none() {
+            self.field_known = self.own_cursor() && self.table_target().is_some_and(|t| self.b.ax.typing_begins(t));
+        }
+        if let Some(h) = &mut half {
+            self.back_to_the_typing();
+            let mut why = if self.b.input.last_touch().is_none_or(|t| t >= h.since) {
                 Some("the user clicked or typed in that window")
-            } else if self.b.input.typing_place() != Some(h.place) {
+            } else if h.place.is_none() || self.b.input.typing_place() != h.place {
                 Some("another window or field got the keyboard")
             } else {
                 None
             };
+            // Eve's branch: a click there is no reason to stop when the text is
+            // as Echo left it: the insertion point goes back behind it.
+            if why.is_some() && self.field_known {
+                let typed: String = text.chars().take(h.typed).collect();
+                match self.b.ax.go_on_after(&typed) {
+                    Ok(()) => {
+                        why = None;
+                        h.since = safety::clock();
+                        self.log.push("typing goes on where it stopped: the text there is as Echo left it".into());
+                    }
+                    Err(e) => self.log.push(format!("typing cannot go on by itself: {e}")),
+                }
+            }
             if let Some(why) = why {
                 self.log.push(format!("typing not finished: {} of {total} characters: {why}", h.typed));
                 return Err(typed_part(h.typed, total, why));
@@ -1346,11 +1519,28 @@ impl<T: Transport> Client<T> {
         if typed == 0 {
             return Err(format!("stale_target: {error}"));
         }
-        let Some(place) = cut.and_then(|cut| cut.place) else {
+        let place = cut.and_then(|cut| cut.place);
+        if place.is_none() && !self.field_known {
             return Err(typed_part(typed, total, "the user clicked or typed"));
-        };
+        }
         self.half = Some(HalfTyped { cmd_id: c.cmd_id.clone(), typed, total, place, since });
         Err("stale_target".into()) // not sent: `run_queue` keeps the line
+    }
+
+    /// Eve's branch: the window with the half typed line comes back in front.
+    fn back_to_the_typing(&mut self) {
+        let Some(front) = self.track_front() else { return };
+        let Some(mine) = self.work.window.clone().filter(|_| !self.work.there) else { return };
+        match self.b.capture.bring_front(&mine) {
+            Ok(()) => {
+                if !front.is_empty() {
+                    self.work.theirs = Some(front);
+                }
+                self.work.there = true;
+                self.work.acted = safety::clock();
+            }
+            Err(e) => self.log.push(format!("the window with the half typed text did not come back: {e}")),
+        }
     }
 
     /// Echo, own cursor: after the picture this typed line was planned on, the
@@ -1512,7 +1702,29 @@ impl<T: Transport> Client<T> {
     }
 
     fn execute(&mut self, c: &WireCommand) -> CommandResult {
+        let before = self.track_front().filter(|_| self.work.window.is_some() && !self.work.there);
         let outcome = self.run(c);
+        if outcome.is_ok() && lines::parse(&c.line).is_ok_and(|l| l.posts_input()) {
+            self.work.acted = safety::clock();
+            if matches!(lines::parse(&c.line), Ok(Line::Open { .. }))
+                && let Some(front) = self.track_front().filter(|f| !f.is_empty())
+            {
+                // What was opened is Echo's window now. The user was in another one: they get it back.
+                let now = self.work.acted;
+                self.work.begin(&front, now);
+                if let Ok(v) = &outcome
+                    && v["open"] == "app"
+                    && let Ok(Line::Open { target }) = lines::parse(&c.line)
+                {
+                    let name = target.trim().to_lowercase().trim_end_matches(".exe").to_string();
+                    self.opened.retain(|(n, _)| *n != name);
+                    self.opened.push((name, front.clone()));
+                }
+                if before.is_some() {
+                    self.work.theirs = before;
+                }
+            }
+        }
         let at = self.now();
         match outcome {
             Ok(observed) => CommandResult {
@@ -1667,6 +1879,16 @@ impl<T: Transport> Client<T> {
         }
         let target = self.binding();
         safety::check_mode(self.cfg.mode, c.mode, self.cfg.drive_consent, target.is_some())?;
+        if matches!(line, Line::Type { .. })
+            && let Some((text, mut half)) = self.unfinished.take()
+            && c.go_on == Some(true)
+            && text == c.line
+        {
+            half.cmd_id = c.cmd_id.clone();
+            self.half = Some(half);
+        } else if c.go_on == Some(true) && self.half.is_none() {
+            return Err("stale_target".into()); // never from the start again
+        }
         if let Line::Type { text } = &line
             && self.half.as_ref().is_some_and(|h| h.cmd_id == c.cmd_id)
         {
@@ -1676,6 +1898,13 @@ impl<T: Transport> Client<T> {
             && let Some(expected) = &c.window
             && (expected.is_empty() || self.b.capture.window_stamp().as_ref() != Some(expected))
         {
+            return Err("stale_target".into());
+        }
+        // Eve's branch: never in a window the user switched to.
+        let acts = line.posts_input() && !matches!(line, Line::Release { .. } | Line::Open { .. });
+        self.track_front();
+        if acts && self.own_cursor() && self.work.window.is_some() && !self.work.there && self.b.input.held().is_empty() {
+            self.log.push(format!("step {} not run: the user's window is in front", verb_of(&c.line)));
             return Err("stale_target".into());
         }
         if line.is_element() {
@@ -1690,7 +1919,7 @@ impl<T: Transport> Client<T> {
             return Ok(json!({ "via": "hid-events", "released": released }));
         }
         if let Line::Open { target } = &line {
-            return self.open(target);
+            return self.open(target, c.new_window == Some(true));
         }
         let seq = c.frame_seq.or(c.seq).ok_or("no_frame_mapping")?;
         let (_, mapping, windows) = self.frames.iter().find(|(s, ..)| *s == seq).ok_or("no_frame_mapping")?;
@@ -2072,7 +2301,7 @@ impl<T: Transport> Client<T> {
     /// browser (the backend checks that). Dry-run plans it; Guide never
     /// opens anything. Echo: the backend opens it (crate::open), like the
     /// macOS client's Executor.open; Drive brings it forward.
-    fn open(&mut self, name: &str) -> Result<Value, String> {
+    fn open(&mut self, name: &str, new_window: bool) -> Result<Value, String> {
         let app = |s: &str| s.trim().to_lowercase().trim_end_matches(".exe").to_string();
         let link = crate::open::link_url(name).map_err(str::to_string)?;
         let (target, target_name) = match &self.cfg.scope {
@@ -2091,7 +2320,17 @@ impl<T: Transport> Client<T> {
         if self.cfg.mode == Mode::Guide {
             return Err("bad_command: Guide mode never opens apps".into());
         }
+        // Eve's branch: an app such as Notepad starts another window each time.
+        // The one this request opened before holds its work.
+        if !new_window
+            && self.cfg.mode == Mode::Drive
+            && let Some((_, window)) = self.opened.iter().rev().find(|(n, _)| *n == app(name)).cloned()
+            && self.b.capture.bring_front(&window).is_ok()
+        {
+            return Ok(json!({ "via": "shell", "open": "app", "opened_app": name, "note": crate::open::SAME_WINDOW }));
+        }
         let r = self.b.input.open(&crate::open::OpenRequest {
+            new_window,
             name: name.to_string(),
             activate: self.cfg.mode == Mode::Drive,
             target,
@@ -2373,6 +2612,8 @@ impl<T: Transport> Client<T> {
         self.thinking = false;
         let released = self.release_input();
         self.go_home();
+        self.give_front_back();
+        self.work = Default::default();
         self.wake = None;
         self.gap_since = None;
         self.half = None;
@@ -2568,6 +2809,11 @@ fn without_role(name: &str) -> Option<String> {
     ];
     let name = plain_words(name);
     ROLES.iter().find_map(|r| name.strip_prefix(r)?.strip_prefix(' ').map(str::to_string))
+}
+
+/// The first word of a line, for the log: `type`, never what is typed.
+fn verb_of(line: &str) -> String {
+    line.trim_start().chars().take_while(char::is_ascii_alphabetic).take(12).collect()
 }
 
 #[cfg(test)]

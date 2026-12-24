@@ -138,7 +138,7 @@ class Controls(unittest.TestCase):
             hub.publish_status = AsyncMock()
             hub.ff = Mock(live=False, task_running=False)
             hub.ff.send = AsyncMock(return_value=True)
-            c = Mock(send=AsyncMock())
+            c = Mock(local=False, send=AsyncMock())  # asking again on the PC itself means it
 
             # First task starts normally
             await bridge.Hub.start_task(hub, c, {"id": "t1", "text": "open Gmail"})

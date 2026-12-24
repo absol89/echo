@@ -2149,7 +2149,7 @@ fn background_off_target_window_refusals_get_distinct_local_hints() {
             format!("p2: {pointer}")
         ]
     );
-    assert!(c.log.is_empty() && c.said.is_empty());
+    assert!(c.log.iter().all(|l| l.starts_with("step ")) && c.said.is_empty(), "{:?}", c.log);
     assert_eq!(h.posted.borrow().len(), 1);
     assert_eq!(h.released.borrow().len(), 4);
 }
@@ -2835,4 +2835,206 @@ fn drive_types_into_a_focused_password_field_only_with_the_users_yes() {
     *h.focus.borrow_mut() = None;
     let l = on_new_frame(&mut c, &mut brain, "c4", "type \"a\\tb\"");
     assert_eq!(command(&mut brain, &mut c, json!([l]))[0]["ok"], json!(true));
+}
+
+// ------------------------------- Eve's branch: a PC shared with its user
+const MINE: &str = "1:10:5:[0, 0, 9, 9]";
+const THEIRS: &str = "2:20:5:[0, 0, 9, 9]";
+
+/// A session whose work is in `MINE`.
+fn beside_the_user() -> (Client<MemTransport>, Brain, FakeHandles) {
+    let (mut c, mut brain, h) = shared_session();
+    *h.stamp.borrow_mut() = Some(MINE.into());
+    *h.touch.borrow_mut() = Some(f64::NEG_INFINITY);
+    let r = front(&mut c, &mut brain, json!({"op": "look", "fresh": true}));
+    assert_eq!((&r["ok"], &r["moved"]), (&json!(true), &json!(false)));
+    (c, brain, h)
+}
+
+fn front(c: &mut Client<MemTransport>, brain: &mut Brain, mut q: Value) -> Value {
+    q["query_id"] = json!("front_1");
+    brain.say("window.front", q);
+    c.pump(T).unwrap();
+    answer(brain, "window.front.result")
+}
+
+fn answer(brain: &mut Brain, kind: &str) -> Value {
+    loop {
+        let (k, d) = brain.next();
+        if k == kind {
+            return d;
+        }
+    }
+}
+
+fn now() -> f64 {
+    freefall_client_core::safety::clock()
+}
+
+fn key(t: f64) -> UserEvent {
+    UserEvent { t, ..user(UserEventKind::KeyDown { escape: false }) }
+}
+
+#[test]
+fn nothing_is_typed_or_clicked_in_a_window_the_user_switched_to() {
+    for line in [r#"type "33""#, "press enter", "click 100 100"] {
+        let (mut c, mut brain, h) = beside_the_user();
+        c.on_user_event(key(now())).unwrap();
+        *h.stamp.borrow_mut() = Some(THEIRS.into());
+        c.pump(Duration::from_millis(5)).unwrap();
+        std::thread::sleep(Duration::from_millis(2100)); // the user rests: only the window is wrong
+        brain.say("computer.commands", json!({"cmds": [cmd("c1", line)]}));
+        for _ in 0..40 {
+            c.pump(Duration::from_millis(20)).unwrap();
+        }
+        let r = answer(&mut brain, "computer.command.results");
+        assert_eq!(r["results"][0]["error"], "stale_target", "{line}");
+        assert!(h.posted.borrow().is_empty(), "{line}");
+    }
+}
+
+#[test]
+fn echos_window_comes_in_a_pause_and_the_users_comes_back() {
+    let (mut c, mut brain, h) = beside_the_user();
+    c.on_user_event(key(now())).unwrap();
+    *h.stamp.borrow_mut() = Some(THEIRS.into());
+    brain.say("window.front", json!({"query_id": "front_2", "op": "act", "wait_s": 30}));
+    c.pump(T).unwrap();
+    c.pump(Duration::from_millis(5)).unwrap();
+    assert!(h.brought.borrow().is_empty(), "the user types right now");
+    let since = std::time::Instant::now();
+    while h.brought.borrow().is_empty() && since.elapsed().as_secs() < 5 {
+        c.pump(Duration::from_millis(20)).unwrap();
+    }
+    let r = answer(&mut brain, "window.front.result");
+    assert_eq!((&r["ok"], &r["moved"], &r["touched"]), (&json!(true), &json!(true), &json!(false)));
+    assert!(r["waited_ms"].as_u64().unwrap() > 1500);
+    let r = front(&mut c, &mut brain, json!({"op": "give"}));
+    assert_eq!(r["ok"], true);
+    assert_eq!(*h.brought.borrow(), [MINE, THEIRS]);
+    // Nothing to give back twice.
+    front(&mut c, &mut brain, json!({"op": "give"}));
+    assert_eq!(h.brought.borrow().len(), 2);
+}
+
+#[test]
+fn a_key_while_echos_window_is_there_gives_the_users_back_at_once() {
+    let (mut c, mut brain, h) = beside_the_user();
+    c.on_user_event(key(now())).unwrap();
+    *h.stamp.borrow_mut() = Some(THEIRS.into());
+    c.pump(Duration::from_millis(5)).unwrap();
+    std::thread::sleep(Duration::from_millis(2100));
+    assert_eq!(front(&mut c, &mut brain, json!({"op": "act", "wait_s": 5}))["moved"], true);
+    let now = now();
+    *h.touch.borrow_mut() = Some(now);
+    c.on_user_event(key(now)).unwrap();
+    c.pump(Duration::from_millis(5)).unwrap();
+    assert_eq!(*h.brought.borrow(), [MINE, THEIRS]);
+    std::thread::sleep(Duration::from_millis(2100));
+    // That key may have landed in Echo's window: it is told to look again.
+    assert_eq!(front(&mut c, &mut brain, json!({"op": "act", "wait_s": 5}))["touched"], true);
+}
+
+#[test]
+fn a_window_that_is_gone_or_a_user_without_a_pause_is_said() {
+    let (mut c, mut brain, h) = beside_the_user();
+    c.on_user_event(key(now())).unwrap();
+    *h.stamp.borrow_mut() = Some(THEIRS.into());
+    let r = front(&mut c, &mut brain, json!({"op": "act", "wait_s": 0}));
+    assert_eq!((&r["ok"], &r["why"]), (&json!(false), &json!("busy")));
+    *h.windows_stay.borrow_mut() = true;
+    std::thread::sleep(Duration::from_millis(2100));
+    let r = front(&mut c, &mut brain, json!({"op": "act", "wait_s": 0}));
+    assert_eq!((&r["ok"], &r["why"]), (&json!(false), &json!("gone")));
+}
+
+#[test]
+fn a_dialog_of_the_program_is_still_echos_window() {
+    let (mut c, mut brain, h) = beside_the_user();
+    *h.stamp.borrow_mut() = Some("3:10:5:[2, 2, 5, 5]".into()); // nobody pressed anything
+    let r = front(&mut c, &mut brain, json!({"op": "act"}));
+    assert_eq!((&r["ok"], &r["moved"]), (&json!(true), &json!(false)));
+    assert!(h.brought.borrow().is_empty());
+}
+
+/// `line` runs and is cut short after `n` characters because the user went to their own window.
+fn leaves_while_echo_types(c: &mut Client<MemTransport>, brain: &mut Brain, h: &FakeHandles, line: Value, n: usize) {
+    h.front.borrow_mut().replace(TargetBinding { pid: 10, start_time: 5 });
+    *h.field.borrow_mut() = Some(String::new());
+    *h.place.borrow_mut() = (1, 2);
+    *h.cut_after.borrow_mut() = Some((n, "interrupted: user input while typing"));
+    brain.say("computer.commands", json!({"cmds": [line]}));
+    c.pump(T).unwrap();
+    c.on_user_event(key(now())).unwrap();
+    *h.stamp.borrow_mut() = Some(THEIRS.into());
+    *h.place.borrow_mut() = (2, 7);
+}
+
+const SENTENCE: &str = r#"type "I want to buy something next week.""#;
+
+#[test]
+fn the_rest_of_a_sentence_goes_into_the_same_window_after_the_user_was_elsewhere() {
+    let (mut c, mut brain, h) = beside_the_user();
+    let line = on_new_frame(&mut c, &mut brain, "c1", SENTENCE);
+    leaves_while_echo_types(&mut c, &mut brain, &h, line, 23);
+    *h.field.borrow_mut() = Some("I want to buy something".into());
+    // The user even clicked in Echo's window meanwhile, and typed nothing there.
+    *h.touch.borrow_mut() = Some(now());
+    finish(&mut c, 1);
+    assert!(c.results[0].ok, "{:?}", c.results);
+    assert_eq!(typed(&h), ["I want to buy something", " next week."]);
+    assert_eq!(*h.brought.borrow(), [MINE], "Echo's own window, and no other was opened");
+    assert!(h.opened.borrow().is_empty());
+    assert!(!c.log.iter().any(|l| l.contains("buy")), "no text in the log");
+}
+
+#[test]
+fn the_rest_is_not_typed_when_the_user_changed_the_text() {
+    let (mut c, mut brain, h) = beside_the_user();
+    let line = on_new_frame(&mut c, &mut brain, "c1", SENTENCE);
+    leaves_while_echo_types(&mut c, &mut brain, &h, line, 23);
+    *h.field.borrow_mut() = Some("I want to buy something else".into());
+    *h.touch.borrow_mut() = Some(now());
+    finish(&mut c, 1);
+    let why = "stale_target: typed 23 of 34 characters, then the user clicked or typed in that window";
+    assert_eq!(c.results[0].error.as_deref(), Some(why));
+    assert_eq!(typed(&h), ["I want to buy something"]);
+}
+
+#[test]
+fn an_app_that_starts_a_new_window_each_time_is_opened_once_per_request() {
+    let (mut c, mut brain, h) = beside_the_user();
+    const FIRST: &str = "5:50:5:[0, 0, 9, 9]";
+    *h.open_works.borrow_mut() = true;
+    h.new_windows.borrow_mut().extend([FIRST.to_string(), "6:60:5:[0, 0, 9, 9]".into(), "7:70:5:[0, 0, 9, 9]".into()]);
+    brain.say("computer.commands", json!({"cmds": [cmd("c1", r#"open "notepad""#)]}));
+    finish(&mut c, 1);
+    *h.stamp.borrow_mut() = Some(THEIRS.into());
+    brain.say("computer.commands", json!({"cmds": [cmd("c2", r#"open "Notepad""#)]}));
+    finish(&mut c, 2);
+    assert!(c.results[1].ok, "{:?}", c.results);
+    assert_eq!(c.results[1].observed.as_ref().unwrap()["note"], freefall_client_core::open::SAME_WINDOW);
+    assert_eq!((h.opened.borrow().len(), h.stamp.borrow().as_deref()), (1, Some(FIRST)));
+    // The user asked for another one.
+    let mut again = cmd("c3", r#"open "notepad""#);
+    again["new_window"] = json!(true);
+    brain.say("computer.commands", json!({"cmds": [again]}));
+    finish(&mut c, 3);
+    assert_eq!(h.opened.borrow().len(), 2);
+    // Another request starts with nothing opened.
+    front(&mut c, &mut brain, json!({"op": "look", "fresh": true}));
+    brain.say("computer.commands", json!({"cmds": [cmd("c4", r#"open "notepad""#)]}));
+    finish(&mut c, 4);
+    assert_eq!(h.opened.borrow().len(), 3);
+}
+
+#[test]
+fn text_is_as_echo_left_it_only_when_nothing_else_changed() {
+    use freefall_client_core::backend::left_as_typed;
+    assert_eq!(left_as_typed("", "abc", "abc"), Some(3));
+    assert_eq!(left_as_typed("one\ntwo", "é!", "one\né!two"), Some(7));
+    assert_eq!(left_as_typed("aa", "a", "aaa"), Some(3));
+    for now in ["ab", "abcd", "xbc", ""] {
+        assert_eq!(left_as_typed("", "abc", now), None, "{now}");
+    }
 }

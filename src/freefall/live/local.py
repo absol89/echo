@@ -25,7 +25,7 @@ from ..early_start import (
     final_confirms_partial,
 )
 from ..types import Frame, ToolSpec
-from . import media
+from . import media, steplog
 from .base import LiveEvent
 from .pending import InstantPlan, InstantScroll
 from .recent import asks_for_secret
@@ -61,6 +61,7 @@ _LEARNED = [(what, lang, re.compile(r"^(?:(?:hey\s+)?echo[,.]?\s+)?(?:please\s+|
     ("last", "es", r"olvida\s+(?:eso|esto|[eé]s[ae])"))]
 _YES = re.compile(r"^\W*(?:yes|yeah|yep|yes\s+please|yes,?\s+(?:do\s+it|forget\s+(?:it|everything))|do\s+it|s[ií]|s[ií],?\s+(?:por\s+favor|hazlo|b[oó]rralo|olv[ií]dalo)|claro|hazlo)\W*$", re.I)
 _ACK = re.compile(r"^\W*(?:(?:oh|ah|uh|um|hm+|mhm|yeah|yep|yup|right|okay|ok|alright|all right|cool|nice|great|i see|sure|vale|ya|bueno|s[ií]|ajá)\W*){1,3}$", re.I)
+_ASKS = re.compile(r"\?|^\W*(?:what|why|how|when|where|who|which|is|are|do|does|did|can|could|will|would|have|has|qu[eé]|c[oó]mo|cu[aá]nto|por qu[eé])\b", re.I)
 _NO = re.compile(r"^\W*(?:no|nope|no\s+(?:thanks|thank\s+you|gracias)|don'?t|cancel|stop|never\s*mind|cancela|d[eé]jalo|para)\W*$", re.I)
 
 
@@ -269,6 +270,10 @@ class LocalLiveBackend:
         self._finalizing_gen: int = -1
         self._last_voiced_t: float | None = None
         self._final_task: asyncio.Task | None = None
+        # Eve's branch: words heard during a task whose meaning a slow model has not told yet.
+        self._unclear: list[tuple[str, bool]] = []
+        self._asking: asyncio.Task | None = None
+        self._goes_on = False
         self._closed = False
         self._forget_asked: tuple[float, str] | None = None  # (when, language): "Forget everything?" waits for yes or no
 
@@ -636,9 +641,13 @@ class LocalLiveBackend:
         confirm = self.host.open_confirm() if self.host is not None else None
         return self.interpreter is not None and self.host is not None and bool(self._busy or confirm or self._question)
 
-    async def understand(self, text: str) -> None:
+    async def typed(self, text: str) -> None:
+        await self.understand(text, meant=True)
+
+    async def understand(self, text: str, *, meant: bool | None = None) -> None:
         """What the user said or typed: a new request when Echo is idle,
-        otherwise what they meant (voice.py)."""
+        otherwise what they meant (voice.py). `meant`: typed, or said while holding the key, so it is for Echo."""
+        meant = self.for_echo if meant is None else meant
         from ..audio.utterance import is_stop
         from .agent import is_cancel_phrase, is_resume_phrase
 
@@ -696,10 +705,20 @@ class LocalLiveBackend:
         if slow_s:
             # Eve's chat provider can take a minute: a plain "stop" never waits for it, and nothing
             # new happens on screen until the rest is understood.
-            if is_cancel_phrase(text):
+            if is_cancel_phrase(text) or is_stop(text):
                 await self._act_on({"do": "stop", "goal": "", "add": "", "say": ""}, text)
                 return
-            self.host.hold(True, slow_s)
+            # Eve's branch: talk nearby must not stand in the way of a task, so it goes on meanwhile.
+            self.host.hold(False)
+            if self._question and not confirm and meant:
+                await self._answer(text)
+                return
+            if self._busy and not confirm and _ACK.match(text):
+                return
+            self._unclear.append((text, meant))
+            if self._asking is None or self._asking.done():
+                self._asking = asyncio.create_task(self._make_out())
+            return
         try:
             from . import voice
 
@@ -720,11 +739,72 @@ class LocalLiveBackend:
                     "add": "", "say": ""}
         await self._act_on(move, text)
 
+    for_echo = False  # the key for push to talk is held, or was for the words that come in now
+
+    async def _make_out(self) -> None:
+        """Eve's branch: asks the slow model what was meant, while the task goes on. What is said meanwhile goes into
+        the next question together. Talk that is not for Echo, or that nobody could make out, changes nothing."""
+        from . import voice
+
+        while self._unclear and not self._closed:
+            heard, meant = " / ".join(t for t, _ in self._unclear), any(m for _, m in self._unclear)
+            self._unclear.clear()
+            goal, question = self._goal, self._question
+            confirm = self.host.open_confirm()
+            store = self._recent()
+            state = voice.state_text(goal, self._busy, question, confirm[1] if confirm else "", self.host.recent_steps(),
+                                     store.hint() if store is not None else "", meant=meant)
+            try:
+                move = await self.interpreter(heard, state, bool(confirm), bool(question))
+            except Exception as exc:  # noqa: BLE001 - a limit, a timeout: the task goes on
+                steplog.say(f"words during a task were not understood: {type(exc).__name__}")
+                move = {"do": "continue", "goal": "", "add": "", "say": ""}
+            if self._closed or goal != self._goal:
+                continue  # another request runs by now
+            now = self.host.open_confirm()
+            if move.get("do") in ("approve", "deny") and (now or [None])[0] != (confirm or [None])[0]:
+                continue  # a yes is only for the question that was open when it was said
+            move = self._for_the_task(move, heard, meant, bool(confirm))
+            steplog.say(f"words during a task: {move['do']}")
+            if question and self._question == question and not self._busy and move["do"] in ("answer", "add", "new"):
+                await self._answer(heard)
+            elif move["do"] == "add" and not self._busy:
+                # It was done before the words were understood: only what they add is left.
+                self._goes_on = True
+                await self._new_request(f"{goal}\n(That is done already. The user then added: {move['add']}. Do that now.)")
+            else:
+                await self._act_on(move, heard)
+
+    def _for_the_task(self, move: dict, heard: str, meant: bool, confirming: bool) -> dict:
+        """What the user adds is followed, not argued away. 2026-12-24: "a Notepad document is fine" was answered with "no
+        document is needed", and the task ended without it."""
+        from .agent import is_resume_phrase
+
+        do = move.get("do", "continue")
+        if do == "add":
+            add = move.get("add") or ""
+            return {**move, "add": heard if not add or add.lower() in heard.lower() else f"{heard} (that is: {add})"}
+        statement = not is_resume_phrase(heard) and not _ACK.match(heard) and not _ASKS.search(heard)
+        if statement and not confirming and (do == "reply" or do == "continue" and meant):
+            return {"do": "add", "goal": "", "add": heard, "say": ""}
+        return {"goal": "", "add": "", "say": "", **move, "do": do}
+
+    async def _answer(self, heard: str) -> None:
+        """The answer to Echo's question. The request stays word for word: a model that writes it anew loses parts of it."""
+        question, self._question = self._question, ""
+        if asks_for_secret(question):  # a password: what Echo remembers of this request leaves it out
+            self._shown_goal = self._goal
+        self._goes_on = True
+        await self._new_request(f"{self._goal}\n(Echo asked: {question[:300]} The user answered: {heard}. "
+                                "Do every part of the request; the answer only adds to it. "
+                                "If the answer is a different request of its own, do only that one.)")
+
     async def _new_request(self, text: str) -> None:
         # The user wins: a new request stops the one still running. Cancel it
         # here, before the hold lets go, so its held lines never run.
         self._question = ""
         if self._busy and self.host is not None:
+            steplog.say("request cancelled: a new request")
             self.host.stop_task()
         await self._q.put(LiveEvent("activity", active=True))
         await self._q.put(LiveEvent("transcript_in", text=text, final=True))
@@ -748,6 +828,7 @@ class LocalLiveBackend:
             await self._new_request(goal)
             return
         if do == "stop":
+            steplog.say("request cancelled: the user said stop")
             host.stop_task()
             host.hold(False)
             self._busy = False
@@ -779,6 +860,9 @@ class LocalLiveBackend:
         if (recent := self._recent()) is not None:
             recent.begin(shown)
             self.host.request_started()
+            if self._goes_on:  # an answer or an addition: the same work, in the windows it already has
+                self.host.front_fresh = False
+        self._goes_on = False
 
     def _end(self, result: str, finished: bool = True) -> None:
         if (recent := self._recent()) is not None:
@@ -1131,6 +1215,8 @@ class LocalLiveBackend:
         self._closed = True
         if self._final_task and not self._final_task.done():
             self._final_task.cancel()
+        if self._asking is not None and self._asking is not asyncio.current_task():
+            self._asking.cancel()
         if self._early is not None and not self._early.done():
             self._early.cancel()
         self._early = None

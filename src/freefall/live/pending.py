@@ -85,6 +85,9 @@ class InstantPlan(list):
 class PendingLine(list):
     """Preserve the list interface used by live_act and raw. Never serialize this context."""
 
+    go_on = False  # Eve's branch: the client types only the rest of this line
+    new_window = False  # Eve's branch: the user asked for another window of the app
+
     def __init__(self, line, agent, job_id, front, frame, targets, said=""):
         super().__init__([line])
         m = re.search(r'@"(.+?)"(?:\s|$)', said)

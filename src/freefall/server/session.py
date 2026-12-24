@@ -1134,6 +1134,8 @@ class Session:
                 if d["confirm_id"] != getattr(self, "cmd_id", None):
                     self.resolve(d["confirm_id"], d["approved"] is True)
             case "computer.input.nack":
+                from ..live import steplog
+
                 # The Windows client writes "user-input" (clients/protocol NackScope). It was compared with
                 # "user_input", so a takeover ended the task and "continue" had nothing to go on with (2026-12-22).
                 scope = str(d.get("scope") or "").replace("-", "_")
@@ -1157,6 +1159,8 @@ class Session:
                 else:
                     if self.live is not None and hasattr(self.live, "clear_paused"):
                         self.live.clear_paused()
+                    if self.live is not None and self.live.can_pause():
+                        steplog.say("request cancelled: " + ("Esc twice" if scope == "escape" else f"the client stopped it ({steplog.kind(scope)})"))
                     await self.stop()
                     if scope == "escape":
                         await self.live_stop()  # Esc twice ends the live session too
@@ -1185,10 +1189,16 @@ class Session:
                 await self.live_stop()
             case "live.cancel_turn":
                 if self.live is not None:
+                    from ..live import steplog
+
+                    steplog.say("request cancelled: stopped from the bar")
                     await self.stop()
             case "live.undo":
                 if self.live is not None:
                     self.live.start_undo(d.get("steps", 1))
+            case "live.held":
+                if self.live is not None:
+                    self.live.backend.for_echo = True
             case "live.text":
                 # Echo: a typed request goes to the same live model as speech
                 # (one brain that watches the screen, like Skydive).
@@ -1198,6 +1208,10 @@ class Session:
                 if self.live is None:
                     raise ValueError("live is off")
                 await self.live.user_text_in(text.strip())
+            case "window.front.result":
+                key = d.get("query_id")
+                if isinstance(key, str) and key.startswith("front_"):
+                    self.resolve(key, d)
             case "capture.crop.result":
                 key = d.get("query_id")
                 if isinstance(key, str) and key.startswith("crop_"):

@@ -34,7 +34,7 @@ DESCRIBE_TOKENS = 200
 _URL = re.compile(r"http://127\.0\.0\.1:\d{1,5}/v1/echo/plan")
 _LOCAL = re.compile(r"http://127\.0\.0\.1:\d{1,5}/v1/?")
 RESTART = "Quit Echo and start it again from Eve's settings."
-LIVE_FIRST = "Turn Live on first, then ask again."
+LIVE_FIRST = "Echo could not start this request that way. Ask again, typed or with push to talk."
 DESCRIBE = (
     "Describe this Windows screen for someone who cannot see it and must choose the next step. Name the app or page in "
     "front, any dialog or popup with its exact text and buttons, the focused field, the important visible text and values, "
