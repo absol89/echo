@@ -2162,6 +2162,10 @@ class LiveAgent:
 
     def feed_audio(self, pcm: bytes) -> None:
         """Client mic PCM16 24 kHz. Never blocks the receive loop."""
+        held = getattr(self.backend, "hear_held", None)
+        if held is not None and held(pcm, 24000):  # push to talk: at once, so the key going up cannot overtake it
+            self.metrics.audio_s += len(pcm) / 2 / 24000
+            return
         try:
             self.audio_q.put_nowait(pcm)
         except asyncio.QueueFull:

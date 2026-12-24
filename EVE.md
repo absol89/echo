@@ -86,7 +86,8 @@ What is different here:
   back on after a restart of Echo's brain. Both are removed, with every planner and however Echo is started: from Eve, by
   "Start with Windows", by a double-click, or after a lost connection. Live and push to talk are independent. Live listens
   all the time, and the bar says "Live · always listening". Push to talk listens only while AltGr+Space is held, for at most
-  60 seconds, and works with Live off; a short tap opens the box to type in. The microphone stays off until the user turns
+  60 seconds, and works with Live off: all that is said until the key goes up is one request. It starts the speech service on
+  this PC when that is not running, and the recording waits for it. A short tap opens the box to type in. The microphone stays off until the user turns
   one of them on or clicks the microphone button, and a typed request never opens it. If the brain restarts while Live is on (a new key, planner or model), Live
   stays off and Echo says so. The bridge also refuses a Live start marked `auto`. `ECHO_BAR_NO_AUTO_LISTEN` is no longer
   read.

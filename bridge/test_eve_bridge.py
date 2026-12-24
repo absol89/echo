@@ -124,6 +124,44 @@ class EvePlanner(unittest.TestCase):
         self.assertIn({"op": "talk", "on": False, "drop": False}, sent)
         self.assertIn(self.QUIET, sent)
         hub.set_live.assert_not_called()
+        hub.local_model.start_speech.assert_called_once_with()  # nothing else starts it while Live is off
+
+    def test_push_to_talk_starts_the_speech_service_each_time(self):
+        """It ends after 10 minutes of rest, also while the brain is still there from the last request."""
+        hub, sent = self.hub()
+        asyncio.run(hub.talk({"on": True, "hold": True}))
+        asyncio.run(hub.talk({"on": True, "hold": True}))
+        self.assertEqual(hub.local_model.start_speech.call_count, 2)
+        hub, sent = self.hub()
+        asyncio.run(hub.start_local_task("open Notepad"))
+        hub.local_model.start_speech.assert_not_called()  # typed: no need
+
+    def test_push_to_talk_says_when_speech_cannot_run(self):
+        hub, sent = self.hub()
+        hub.local_model.start_speech = Mock(return_value=False)
+        asyncio.run(hub.talk({"on": True, "hold": True}))
+        self.assertEqual(sent, [{"op": "talk", "on": True, "hold": True}, {"op": "talk", "on": False, "drop": True}])
+        self.assertEqual(hub.broadcast_local.await_args.args[0]["text"], bridge.NO_SPEECH)
+
+    def test_the_speech_service_runs_again_after_it_ended(self):
+        import local_model
+
+        model = local_model.LocalModel()
+        with tempfile.TemporaryDirectory() as d, patch.object(local_model, "ROOT", Path(d)), \
+                patch.object(local_model, "STT_PY", Path(__file__)), patch.object(local_model, "STT_SCRIPT", Path(__file__)), \
+                patch.object(local_model.subprocess, "Popen", side_effect=lambda *a, **k: Mock(poll=Mock(return_value=None))) as popen:
+            model.off_since = 1.0
+            self.assertTrue(model.start_speech() and model.start_speech())
+            self.assertEqual((popen.call_count, model.off_since), (1, None))
+            model.stop()
+            self.assertTrue(model.start_speech())
+            self.assertEqual(popen.call_count, 2)
+            model.stt.poll.return_value = 1  # it ended by itself
+            self.assertTrue(model.start_speech())
+            self.assertEqual(popen.call_count, 3)
+            popen.side_effect = OSError("blocked")
+            model.stop()
+            self.assertFalse(model.start_speech())
 
     def test_push_to_talk_closes_the_microphone_when_the_brain_does_not_start(self):
         hub, sent = self.hub(live_works=False)

@@ -303,6 +303,7 @@ def set_model(model: str) -> None:
 
 
 NOT_READY = "Echo is still starting. Ask again in a moment."
+NO_SPEECH = "Speech does not work on this PC right now. Type your request; bridge.log says why."
 
 
 def eve_blocker() -> str | None:
@@ -755,6 +756,11 @@ class Hub:
         if self.when_planner_up(go):
             return
         self._typed_t = time.monotonic()
+        # Each time: it ends with Echo's models when nothing was asked for some time. The brain waits for it with the words.
+        if not await asyncio.to_thread(self.local_model.start_speech):
+            await ff.send({"op": "talk", "on": False, "drop": True})
+            await self.broadcast_local({"type": "note", "text": NO_SPEECH})
+            return
         if await self.open_quiet():
             self._quiet_hold()
             return

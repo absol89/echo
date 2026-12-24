@@ -708,6 +708,7 @@ fn run_serve<T: Transport>(
                         t.end = true;
                         if req["drop"] == json!(true) {
                             t.dropped = true;
+                            t.waiting.clear();
                         }
                     }
                 }
@@ -902,13 +903,17 @@ fn run_serve<T: Transport>(
             if live && phone_audio && (!t.open || t.began.elapsed() >= TAP) && !t.waiting.is_empty() {
                 if !t.told {
                     t.told = true;
-                    c.live_held()?;
+                    c.live_held(true, false)?;
                 }
-                c.send_audio(&std::mem::take(&mut t.waiting))?;
+                // In pieces: all that was said while the brain started can be a minute.
+                for part in std::mem::take(&mut t.waiting).chunks(9600) {
+                    c.send_audio(part)?;
+                }
             }
             if !t.open {
                 if t.waiting.is_empty() {
                     if t.told {
+                        c.live_held(false, t.dropped)?;
                         for _ in 0..TALK_SILENCE_MS / 100 {
                             c.send_audio(&[0; 4800])?; // the end of the sentence, for whoever listens for a pause
                         }

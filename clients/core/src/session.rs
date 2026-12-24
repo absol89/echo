@@ -712,10 +712,13 @@ impl<T: Transport> Client<T> {
         self.send(ev::LIVE_TEXT, &json!({ "text": text }))
     }
 
-    /// Eve's branch: the audio that follows is said while holding the talk key.
-    pub fn live_held(&mut self) -> Result<(), String> {
-        self.request_began();
-        self.send(ev::LIVE_HELD, &json!({}))
+    /// Eve's branch: the audio that follows is said while holding the talk key
+    /// (`on`), or that was all of it. `drop`: it was no request after all.
+    pub fn live_held(&mut self, on: bool, drop: bool) -> Result<(), String> {
+        if on {
+            self.request_began();
+        }
+        self.send(ev::LIVE_HELD, &json!({ "on": on, "drop": drop }))
     }
 
     /// Echo: forget the user's earlier requests (an empty memory).
