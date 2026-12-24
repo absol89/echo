@@ -40,7 +40,7 @@ from ..providers.base import PlannerStop
 from ..providers.eve import for_kind
 from ..elements import _clean_text
 from ..types import Frame, ToolSpec
-from . import minicpm, omnistream, screen_stream
+from . import minicpm, omnistream, recent, screen_stream
 from .base import PER_MINUTE, LiveBackend, LiveEvent, Usage
 from .lookahead import PlannerLookahead
 from .resolve import STATES, Found, Resolver
@@ -856,6 +856,20 @@ def refusal_hint(error: str) -> str:
     return "Inspect the screen and try a different target or approach."
 
 
+_TYPED_PART = re.compile(r"stale_target: typed (\d+) of (\d+) characters, then ([^()]*)\)?$")
+
+
+def typed_part(error: str) -> str | None:
+    """What the planner reads when the user's input cut a `type` line short and the client could not
+    safely finish it. The client's words are in clients/core/src/session.rs, `typed_part`."""
+    if not (m := _TYPED_PART.search(error)):
+        return None
+    done, total, why = m.groups()
+    return (f"typed only the first {done} of {total} characters, then {why}. Look where they are now. In the right "
+            "field: click after them and type only the rest. Elsewhere: type the text in the right field. "
+            "Never leave it twice or half done.")
+
+
 def same_input(previous, line, frame):
     """saadkamal/opensky app/controls/guard.js: allow five grid units of click jitter."""
     if previous == line:
@@ -1269,6 +1283,7 @@ class LiveAgent:
         self.last_voice_t = -1e9
         self.last_tool_t = -1e9
         self.trace: list[dict[str, Any]] = []
+        self._request_from = 0  # where the request being worked on starts in the trace
         self._frame_sent_mono = 0.0
         self.metrics = LiveMetrics()
         self.job_id = self._ref_serial = 0
@@ -1887,6 +1902,15 @@ class LiveAgent:
             self._first_action_logged = True
             self.metrics.end_to_first_ms.append(delta_ms)
             self.trace.append({"t": round(self.s.clock.now(), 3), "end_to_first_ms": delta_ms, "early": True})
+
+    def request_started(self) -> None:
+        self._request_from = len(self.trace)
+
+    def request_end(self) -> dict:
+        """Where the request ended and what ran for it (recent.py)."""
+        ran = [str(done) for e in self.trace[self._request_from:] if isinstance(e.get("result"), dict)
+               for done in e["result"].get("done") or []]
+        return {"app": self._app() or "", "window": self._front_title(), "did": recent.steps(ran)}
 
     def recent_steps(self) -> str:
         done = [line for e in self.trace[-12:] for line in (e.get("lines") or [])]
@@ -2537,6 +2561,10 @@ class LiveAgent:
                         return result(summary, ok)
         return result("Operator reached the 20-step limit")
 
+    def _earlier_requests(self) -> str:
+        store = getattr(self.s, "recent", None)
+        return store.hint() if store is not None else ""
+
     async def _answer_question(self, goal: str, kind: str, trace: list, result) -> dict:
         """Answer a read-only question directly with Claude Haiku 5.5 (thinking off),
         attaching the current screenshot only when `kind == 'screen'` — zero clicks."""
@@ -2558,6 +2586,8 @@ class LiveAgent:
         prompt = goal
         if kind == "screen" and front_title:
             prompt = f"Active window title: {front_title}\nUser question: {goal}"
+        if earlier := self._earlier_requests():
+            prompt = f"{earlier}\n\n{prompt}"
         msgs = [
             Message(
                 "system",
@@ -2605,6 +2635,7 @@ class LiveAgent:
             if error:
                 return result(error)
             planner = owl_plan.Planner(goal, self._planner_tips(goal))
+            planner.earlier = self._earlier_requests()
             typed_before = None  # (lines, the frame they were planned on): did the typing land?
             # The plan and notes belong to the user's request, not this try: a retry
             # (or a resumed task) keeps what was already found and ticked off.
@@ -3403,7 +3434,10 @@ class LiveAgent:
                                         # 2026-12-21: 20 steps in one Photoshop dialog, a new name each time.
                                         hint = (f"NOT found so far: {', '.join(lost[-6:])}. Stop looking for names here: "
                                                 "use the keyboard (Tab between fields, then type), a menu, or another way.")
-                                planner.note_refused(sent, refused_line, f"{err_text[:160]}. {hint}")
+                                if part := typed_part(err_text):
+                                    planner.note([*sent, refused_line[:120]], part)
+                                else:
+                                    planner.note_refused(sent, refused_line, f"{err_text[:160]}. {hint}")
                                 if end == "done" and said:
                                     planner.history.append(
                                         f"held done summary: {said[:200]} "

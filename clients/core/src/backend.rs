@@ -123,6 +123,18 @@ pub struct FocusInfo {
     pub context: Option<String>,
 }
 
+/// Echo: typed text that went out only in part (`Input::typing_cut`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct TypingCut {
+    /// How many characters went out (CR LF is one).
+    pub typed: usize,
+    /// Where they went (`Input::typing_place`); None when that is not sure.
+    pub place: Option<TypingPlace>,
+}
+
+/// Echo: the window in front and its control that has the keyboard.
+pub type TypingPlace = (isize, isize);
+
 pub trait Input {
     /// `input_backend` in session.create.
     fn name(&self) -> &'static str;
@@ -158,6 +170,33 @@ pub trait Input {
     /// the backend cannot tell (the default).
     fn pointer(&self) -> Option<(f64, f64)> {
         None
+    }
+    /// Echo: whether the user is in the middle of something a posted event
+    /// would break: a mouse button down (a drag) or a modifier key held.
+    /// Keys and buttons the agent holds do not count.
+    fn user_busy(&self) -> bool {
+        false
+    }
+    /// Echo: when the user last did something that can change where typed text
+    /// goes in the window in front: a key, or a mouse press inside that window
+    /// (on `safety::clock`). A press in another window is none: it only brings
+    /// that window forward. None when the backend cannot tell.
+    fn last_touch(&self) -> Option<f64> {
+        None
+    }
+    /// Echo: where a typed character would go now.
+    fn typing_place(&self) -> Option<TypingPlace> {
+        None
+    }
+    /// Echo: how much of a lone `Unicode` event the last failed `post` typed,
+    /// once. None when the backend cannot tell.
+    fn typing_cut(&mut self) -> Option<TypingCut> {
+        None
+    }
+    /// Echo: put the system pointer at a global point, as the agent's own
+    /// (tagged) move, to give it back to the user after a click.
+    fn move_pointer(&mut self, _x: f64, _y: f64) -> Result<(), String> {
+        Err("this client cannot move the pointer back".into())
     }
     /// Echo: `open "Name"` (crate::open): an app, a folder or a link, with
     /// no input events. The session has already refused what Private mode

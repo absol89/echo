@@ -55,6 +55,7 @@ from ..elements import ElementStore
 from ..types import Frame
 from .dispatch import DryRunOnly, MissingKey, SessionBrain, WireGate, WireSink, scripted
 from . import routines
+from ..live.recent import Recent
 
 HEADER = struct.Struct(">BdI")
 OVERLAY_CHARS = 40  # the app's overlay label (CompanionNotice.limit)
@@ -394,6 +395,7 @@ class Session:
         # text), dropped when it is cleared, when the mode changes and after
         # HISTORY_TTL_S. In this session only; never in run logs.
         self._history = []  # (brain clock, mode, request, result, from_user)
+        self.recent = Recent()  # Echo: the last few Live requests, for "write this" (live/recent.py)
         self.guide_history = []  # Guide mode: (question, what was said and shown), oldest first
         self.planning = None  # the Brain of the running task, for draw.event feedback
         self.draw_notes = []  # draw.event feedback that arrived between tasks (next task's hints)
@@ -1162,6 +1164,7 @@ class Session:
                 self.memory = text.strip()
                 if not self.memory:  # Memory turned off or cleared: forget the earlier tasks too
                     self._history.clear()
+                    self.recent.clear()
             case "answer.insert":
                 await self.insert_answer(d.get("text"))
             case "draw.event":

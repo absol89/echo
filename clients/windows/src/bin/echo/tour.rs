@@ -381,7 +381,7 @@ fn scene(pen: &Pen, step: usize, t: f32, x0: f32, y0: f32, w: f32, h: f32, k: f3
                 pen.line(paint::v(sx + 5.0 * k, sy - 1.0 * k), paint::v(sx, sy - 6.5 * k), white(1.0), 2.0 * k);
             }
             // The shortcut, as a key cap.
-            let kt = paint::text("Ctrl + Alt + Space", 12.0 * k, 600, 200.0 * k, false)?;
+            let kt = paint::text("AltGr + Space", 12.0 * k, 600, 200.0 * k, false)?;
             let (kw, kh) = (kt.width + 20.0 * k, 26.0 * k);
             let (kx, ky) = (x0 + w - kw - 14.0 * k, y0 + h - kh - 12.0 * k);
             pen.round_rect(kx, ky, kw, kh, 7.0 * k, pen.solid(white(0.10)));

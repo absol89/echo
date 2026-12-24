@@ -19,7 +19,7 @@ Echo combines a lightweight Rust Windows desktop companion (floating top orb + c
    - **NVIDIA**: Vulkan too. llama.cpp's CUDA build is off on this `eve` branch (`ECHO_GPU_BACKEND=cuda` turns it on)
    - **Voice (CPU)**: Parakeet v3 speech recognition + Kokoro-82M voice
 3. Add the API key for your planner in the tour, or later: right-click the cloud and open **API keys**. If you ask for something before adding one, Echo tells you and opens that field. Keys are encrypted with Windows DPAPI (`%APPDATA%\Echo\keys.dpapi`) and never logged.
-4. Click the cloud or press **Ctrl+Alt+Space** and say what you need. (The tour is under **How to use Echo** in the menu too.) While Echo works, **Stop** ends the task.
+4. Click the cloud or press **AltGr+Space** (the right Alt key; **Ctrl+Alt+Space** also works unless another program uses it) and say what you need. (The tour is under **How to use Echo** in the menu too.) While Echo works, **Stop** ends the task.
 5. Updates: off on this `eve` branch. See [EVE.md](EVE.md).
 
 ### Planners
@@ -53,7 +53,7 @@ Thinking is kept at its lowest: off on routine steps, `low` only to recover from
 - **Knows popular apps**: shortcuts and tips for more than 30 apps (Office, Google Docs and Sheets, browsers, chat, Spotify, Figma, CapCut and more). Only the ones that fit your request are used.
 - **Click by name, and warnings**: say "click Export" or "File, then Save As" and Echo clicks straight away when that name is on screen, in any app. When a warning pops up, it reads it, fixes the cause and carries on.
 - **Menus, scrolling, switches**: goes through a whole menu path (File > Export > ...) in one step, scrolls pages and lists, and reads what a field holds and whether a switch is on. If a button ignores a click, Echo presses it another way once.
-- **Takeover = Pause & Hard Kill Switch**: Move your mouse or press a key at any moment to take back control immediately. Press **`Esc` twice** to stop everything instantly.
+- **Hard Kill Switch**: Press **`Esc` twice** to stop everything. Using your mouse or keyboard does not pause Echo: it puts the pointer back after each click.
 - **Companion Cursor & Top Orb**:
   - Minimal floating top orb with smooth mic-reactive breathing and zero screen-clutter text underneath.
   - Gradient companion cursor with a single contextual bubble or playful *Thinking* pill, automatic system-cursor hiding while driving, and multi-monitor taskbar/edge clamping.

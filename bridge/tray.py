@@ -150,12 +150,12 @@ class Tray:
         add = lambda flags, i, text: win32gui.AppendMenu(m, flags, i, text)  # noqa: E731
         add(win32con.MF_STRING | win32con.MF_GRAYED, ID_STATUS, f"Echo: {state}")
         add(win32con.MF_SEPARATOR, 0, "")
-        add(win32con.MF_STRING, ID_BAR, "Show Echo bar (Ctrl+Alt+Space)")
+        add(win32con.MF_STRING, ID_BAR, "Show Echo bar (AltGr+Space)")
         add(win32con.MF_STRING | (win32con.MF_CHECKED if live else 0), ID_LIVE,
             "Live mode (talk to it, it watches the screen)")
         voice = bool(getattr(self.hub, "ff", None) and self.hub.ff.voice)
         add(win32con.MF_STRING | (win32con.MF_CHECKED if voice else 0), ID_VOICE,
-            "Voice commands (press Ctrl+Alt+Space, then talk)")
+            "Voice commands (press AltGr+Space, then talk)")
         add(win32con.MF_STRING | (0 if busy else win32con.MF_GRAYED), ID_STOP, "Stop the task")
         add(win32con.MF_SEPARATOR, 0, "")
         add(win32con.MF_STRING | (win32con.MF_CHECKED if autostart() else 0), ID_STARTUP, "Start with Windows")

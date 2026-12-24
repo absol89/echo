@@ -1,5 +1,5 @@
 //! The Echo bar: a pill at the top of the screen, expanded on a click or
-//! Ctrl+Alt+Space into a panel with a text box, a mic button, Live, Stop, the
+//! AltGr+Space into a panel with a text box, a mic button, Live, Stop, the
 //! steps of the running task and its result.
 //!
 //! A layered window with per-pixel alpha, so clicks fall through everywhere
@@ -29,8 +29,8 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{
 use windows::Win32::UI::WindowsAndMessaging::{
     BringWindowToTop, CreateWindowExW, DefWindowProcW, DispatchMessageW, GWL_EXSTYLE, GetCursorPos,
     GetForegroundWindow, GetMessageExtraInfo, GetMessageW, GetWindowLongPtrW, GetWindowThreadProcessId, IDC_ARROW,
-    IDC_HAND, IDC_IBEAM, DestroyWindow, IsWindow, KillTimer, LoadCursorW, LoadIconW, MSG, PostQuitMessage, RegisterClassW,
-    SC_MINIMIZE, SC_RESTORE, SPI_GETCLIENTAREAANIMATION, SPI_SETCURSORS, SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE,
+    IDC_HAND, IDC_IBEAM, DestroyWindow, IsWindow, KillTimer, LoadCursorW, LoadIconW, MSG, PostMessageW, PostQuitMessage,
+    RegisterClassW, SC_MINIMIZE, SC_RESTORE, SPI_GETCLIENTAREAANIMATION, SPI_SETCURSORS, SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE,
     SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS, SetCursor, SetForegroundWindow, SetTimer, SetWindowDisplayAffinity,
     SetWindowLongPtrW, ShowWindow, SystemParametersInfoW, TranslateMessage, WA_INACTIVE, WDA_EXCLUDEFROMCAPTURE,
     WM_ACTIVATE, WM_APP, WM_CHAR, WM_CLOSE, WM_DESTROY, WM_DISPLAYCHANGE, WM_HOTKEY, WM_KEYDOWN, WM_LBUTTONDOWN,
@@ -54,6 +54,8 @@ pub const CLASS: PCWSTR = w!("EchoBarWindow");
 /// Show the bar: from a second launch.
 pub const WM_SHOW: u32 = WM_APP + 0x52;
 const WM_LINK: u32 = WM_APP + 0x53;
+/// Right Alt + Space was pressed (`hotkey::right_alt_space`).
+const WM_SHORTCUT: u32 = WM_APP + 0x54;
 
 const STEP_ASIDE: u32 = freefall_windows::win::input::ECHO_BAR_STEP_ASIDE;
 
@@ -1430,6 +1432,7 @@ fn menu_choice(b: &mut Bar, act: menu::Act) {
         Act::Autostart => store::set_autostart(!store::autostart()),
         Act::Hide => show(b, false),
         Act::Tour => open_tour(b),
+        Act::Forget => send(b, json!({"type": "recent.clear"})),
         Act::Quit => {
             send(b, json!({"type": "app.quit"}));
             // SAFETY: ends this thread's message loop.
@@ -1999,8 +2002,8 @@ fn handle(b: &mut Bar, hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> 
             redraw(b);
             Some(done)
         }
-        WM_HOTKEY => {
-            // Ctrl+Alt+Space, Echo's one shortcut: with push to talk on (and Live off)
+        WM_HOTKEY | WM_SHORTCUT => {
+            // AltGr+Space, or Ctrl+Alt+Space where it is free: with push to talk on (and Live off)
             // it records a command; otherwise it opens the box to type in.
             if b.voice && !b.live {
                 send(b, json!({"type": "voice.talk"}));
@@ -2232,7 +2235,13 @@ pub fn run(at_login: bool) -> Result<(), String> {
         if std::env::var("ECHO_BAR_IN_CAPTURE").as_deref() != Ok("1") {
             let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
         }
-        let hotkey = RegisterHotKey(Some(hwnd), HOTKEY_ID, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, 0x20).is_ok();
+        let bar = hwnd.0 as isize;
+        let altgr = freefall_windows::win::hotkey::right_alt_space(move || {
+            let _ = PostMessageW(Some(HWND(bar as *mut _)), WM_SHORTCUT, WPARAM(0), LPARAM(0));
+        });
+        // For keyboards without a right Alt key. Another program may hold it.
+        let ctrl_alt = RegisterHotKey(Some(hwnd), HOTKEY_ID, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, 0x20).is_ok();
+        store::log(&format!("shortcuts: AltGr+Space {altgr}, Ctrl+Alt+Space {ctrl_alt}"));
         let place = store::load().filter(|p| on_a_monitor(*p)).unwrap_or_else(default_place);
         let link = Link::start(hwnd, WM_LINK);
         with(|b| {
@@ -2240,7 +2249,7 @@ pub fn run(at_login: bool) -> Result<(), String> {
             b.link = Some(link);
             b.place = Some(place);
             b.visible = !at_login || place.visible;
-            b.hotkey = hotkey;
+            b.hotkey = altgr;
             b.started = Some(Instant::now());
             b.model = "eve".into();
             // The first start: the welcome tour, once.

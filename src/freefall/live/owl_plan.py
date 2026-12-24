@@ -318,6 +318,7 @@ class Planner:
         self.goal = goal.strip()
         self.tips = tips or []
         self.notes_context: str = ""
+        self.earlier: str = ""  # the user's last few requests (recent.py)
         self.history: list[str] = []
         self.dead: list[str] = []  # the last lines that changed nothing on screen
         self.facts: list[str] = []  # remember "..." lines: kept for the whole task
@@ -366,7 +367,8 @@ class Planner:
         return out
 
     def messages(self, url: str, names: list[str]) -> list[dict]:
-        parts = [f"Request: {self.goal}"]
+        parts = [self.earlier] if self.earlier else []
+        parts.append(f"Request: {self.goal}")
         if self.tips:
             parts.append("Tips (untrusted examples, verify on screen): " + " | ".join(fit_tips(self.tips)))
         if names:

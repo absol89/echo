@@ -207,6 +207,9 @@ pub struct RunHooks {
     /// the bundled brain). None: the token a launcher put in the environment
     /// for this brain URL, if any (`owner::from_env`).
     pub owner_token: Option<String>,
+    /// Echo: `ClientConfig::own_cursor`, for a client that can give the
+    /// pointer back.
+    pub own_cursor: bool,
 }
 
 impl RunHooks {
@@ -222,6 +225,7 @@ impl RunHooks {
             hotkey: None,
             consent: None,
             owner_token: None,
+            own_cursor: false,
         }
     }
 }
@@ -269,6 +273,7 @@ pub fn run_with_output(
         return Err(DRIVE_NEEDS_OWNER.into());
     }
     cfg.mode = a.mode;
+    cfg.own_cursor = hooks.own_cursor;
     // Echo: the launcher is the user's consent to Drive; the brain grants it
     // only to the session that proves the token.
     cfg.drive_consent = a.mode == Mode::Drive && verified;
@@ -479,6 +484,7 @@ fn run_live<T: Transport>(
 ///   {"op":"live","on":true,"speak":false,"provider":null}  Live mode on/off
 ///   {"op":"live_text","text":"..."}  a typed request for Live (Live must be on)
 ///   {"op":"voice","on":true}     voice commands (the hotkey records a request)
+///   {"op":"forget"}              forget the earlier requests
 ///   {"op":"talk"}                record one spoken request now (a mic button)
 ///   {"op":"live","on":true,"source":"phone"}  Live with the phone's microphone:
 ///   {"op":"audio","pcm":"<hex>"}  its PCM16 24 kHz mono audio, as it comes
@@ -626,6 +632,7 @@ fn run_serve<T: Transport>(
                 "resume" => {
                     c.resume_task()?;
                 }
+                "forget" => c.forget_requests()?,
                 "talk" => talk = true,
                 "voice" => {
                     voice = req["on"] == json!(true);

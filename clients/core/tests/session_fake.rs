@@ -1762,3 +1762,339 @@ fn off_target_window_hints_stay_gated_to_exact_windows_background_post_failures(
     assert_eq!(r[0]["error"], "no_target_app");
     assert!(c.refusal_hints().next().is_none());
 }
+
+/// Echo: Drive while the user keeps using the PC (`ClientConfig::own_cursor`).
+fn shared_session() -> (Client<MemTransport>, Brain, FakeHandles) {
+    let (mut c, mut brain, h) = drive_session();
+    c.cfg.own_cursor = true;
+    *h.pointer.borrow_mut() = Some((900.0, 700.0));
+    c.capture_once().unwrap();
+    while !brain.idle() {}
+    (c, brain, h)
+}
+
+fn user(kind: UserEventKind) -> UserEvent {
+    UserEvent {
+        kind,
+        tag: 0,
+        t: freefall_client_core::safety::clock(),
+    }
+}
+
+/// `cmd`, planned on the newest frame.
+fn on_new_frame(c: &mut Client<MemTransport>, brain: &mut Brain, id: &str, line: &str) -> Value {
+    c.capture_once().unwrap();
+    let mut seq = 0;
+    while let Some(Incoming::Text(t)) = brain.0.recv(Duration::from_millis(20)).unwrap().or(None).map(|m| match m {
+        Incoming::Binary(_) => Incoming::Text("{}".into()),
+        m => m,
+    }) {
+        let v: Value = serde_json::from_str(&t).unwrap();
+        if v["type"] == "media.frame.meta" {
+            seq = v["data"]["seq"].as_u64().unwrap();
+        }
+    }
+    json!({"cmd_id": id, "line": line, "frame_seq": seq, "mode": "drive"})
+}
+
+fn finish(c: &mut Client<MemTransport>, n: usize) {
+    let until = Instant::now() + Duration::from_secs(5);
+    while c.results.len() < n {
+        assert!(Instant::now() < until, "still waiting: {:?}", c.results);
+        c.pump(Duration::from_millis(20)).unwrap();
+    }
+}
+
+#[test]
+fn a_click_gives_the_pointer_back_where_the_user_had_it() {
+    let (mut c, mut brain, h) = shared_session();
+    let click = on_new_frame(&mut c, &mut brain, "c1", "click 100 100");
+    let r = command(&mut brain, &mut c, json!([click]));
+    assert_eq!(r[0]["ok"], json!(true));
+    assert_eq!(h.posted.borrow().len(), 3, "move, down, up");
+    assert_eq!(*h.pointer.borrow(), Some((900.0, 700.0)));
+    // The user's hand moved on meanwhile: so does the place it goes back to.
+    *h.nudge.borrow_mut() = (30.0, -10.0);
+    let click = on_new_frame(&mut c, &mut brain, "c2", "click 100 100");
+    command(&mut brain, &mut c, json!([click]));
+    assert_eq!(*h.pointer.borrow(), Some((930.0, 690.0)));
+}
+
+#[test]
+fn a_blocked_click_gives_the_pointer_back_too() {
+    let (mut c, mut brain, h) = shared_session();
+    *h.fail_after.borrow_mut() = Some(2);
+    let click = on_new_frame(&mut c, &mut brain, "c1", "click 100 100");
+    let r = command(&mut brain, &mut c, json!([click]));
+    assert_eq!(r[0]["ok"], json!(false));
+    assert_eq!(*h.pointer.borrow(), Some((900.0, 700.0)));
+}
+
+#[test]
+fn a_hover_keeps_the_pointer_until_the_next_click_or_the_end() {
+    let (mut c, mut brain, h) = shared_session();
+    let hover = on_new_frame(&mut c, &mut brain, "c1", "move 100 100");
+    command(&mut brain, &mut c, json!([hover]));
+    assert_eq!(*h.pointer.borrow(), Some((100.5, 100.5)));
+    let click = on_new_frame(&mut c, &mut brain, "c2", "click 200 200");
+    command(&mut brain, &mut c, json!([click]));
+    assert_eq!(*h.pointer.borrow(), Some((900.0, 700.0)), "back past the hover");
+    // The task ends on a hover.
+    let hover = on_new_frame(&mut c, &mut brain, "c3", "move 100 100");
+    command(&mut brain, &mut c, json!([hover]));
+    brain.say("task.updated", json!({"task_id": 1, "title": "t", "state": "done"}));
+    c.pump(T).unwrap();
+    assert_eq!(*h.pointer.borrow(), Some((900.0, 700.0)));
+}
+
+#[test]
+fn a_hover_the_user_moved_away_from_is_theirs() {
+    let (mut c, mut brain, h) = shared_session();
+    let hover = on_new_frame(&mut c, &mut brain, "c1", "move 100 100");
+    command(&mut brain, &mut c, json!([hover]));
+    *h.pointer.borrow_mut() = Some((400.0, 300.0));
+    c.on_user_event(user(UserEventKind::MouseMove)).unwrap();
+    let click = on_new_frame(&mut c, &mut brain, "c2", "click 200 200");
+    command(&mut brain, &mut c, json!([click]));
+    assert_eq!(*h.pointer.borrow(), Some((400.0, 300.0)));
+}
+
+#[test]
+fn a_held_button_keeps_the_pointer_until_it_is_released() {
+    let (mut c, mut brain, h) = shared_session();
+    for (id, line) in [("c1", "move 100 100"), ("c2", "hold mouse left"), ("c3", "move 300 300")] {
+        let l = on_new_frame(&mut c, &mut brain, id, line);
+        assert_eq!(command(&mut brain, &mut c, json!([l]))[0]["ok"], json!(true), "{line}");
+    }
+    assert_eq!(*h.pointer.borrow(), Some((300.5, 300.5)));
+    let l = on_new_frame(&mut c, &mut brain, "c4", "release mouse left");
+    command(&mut brain, &mut c, json!([l]));
+    assert_eq!(*h.pointer.borrow(), Some((900.0, 700.0)));
+}
+
+#[test]
+fn a_drop_lands_on_its_spot_whatever_the_users_hand_does() {
+    let (mut c, mut brain, h) = shared_session();
+    let drag = on_new_frame(&mut c, &mut brain, "c1", "drag 100 100 300 300");
+    command(&mut brain, &mut c, json!([drag]));
+    let posted: Vec<String> = h.posted.borrow().iter().map(|(_, e)| e.to_string()).collect();
+    assert_eq!(posted[posted.len() - 2..], ["mouse_move 300.5 300.5", "mouse_up left"]);
+}
+
+#[test]
+fn touching_the_mouse_or_keyboard_never_pauses_but_esc_twice_stops() {
+    let (mut c, mut brain, h) = shared_session();
+    brain.say("computer.label.updated", json!({"label": "Working"}));
+    c.pump(T).unwrap();
+    for _ in 0..50 {
+        assert_eq!(c.on_user_event(user(UserEventKind::MouseMove)).unwrap(), Decision::Ignore);
+    }
+    for kind in [
+        UserEventKind::MouseDown,
+        UserEventKind::MouseUp,
+        UserEventKind::Scroll,
+        UserEventKind::KeyDown { escape: false },
+        UserEventKind::KeyUp,
+        UserEventKind::KeyDown { escape: true },
+    ] {
+        assert_eq!(c.on_user_event(user(kind)).unwrap(), Decision::Ignore, "{kind:?}");
+    }
+    assert!(brain.idle(), "the brain hears nothing of it");
+    // The same Esc a second time.
+    assert_eq!(
+        c.on_user_event(user(UserEventKind::KeyDown { escape: true })).unwrap(),
+        Decision::KillAll
+    );
+    assert_eq!(brain.expect("computer.input.nack")["scope"], "escape");
+    assert!(c.stopped());
+    assert!(h.posted.borrow().is_empty());
+}
+
+#[test]
+fn a_moving_mouse_does_not_hold_a_click_up() {
+    let (mut c, mut brain, h) = shared_session();
+    c.set_user_monitor(Box::new(|| vec![user(UserEventKind::MouseMove)]));
+    let click = on_new_frame(&mut c, &mut brain, "c1", "click 100 100");
+    command(&mut brain, &mut c, json!([click]));
+    assert_eq!(h.posted.borrow().len(), 3);
+}
+
+#[test]
+fn a_click_waits_for_the_users_drag_to_end() {
+    let (mut c, mut brain, h) = shared_session();
+    *h.user_busy.borrow_mut() = true;
+    let click = on_new_frame(&mut c, &mut brain, "c1", "click 100 100");
+    brain.say("computer.commands", json!({"cmds": [click]}));
+    for _ in 0..5 {
+        c.pump(Duration::from_millis(20)).unwrap();
+    }
+    assert!(h.posted.borrow().is_empty() && c.results.is_empty());
+    *h.user_busy.borrow_mut() = false;
+    finish(&mut c, 1);
+    assert!(c.results[0].ok);
+    assert_eq!(h.posted.borrow().len(), 3);
+}
+
+#[test]
+fn a_click_waits_only_briefly_after_the_users_own_click() {
+    let (mut c, mut brain, _h) = shared_session();
+    let click = on_new_frame(&mut c, &mut brain, "c1", "click 100 100");
+    c.on_user_event(user(UserEventKind::MouseUp)).unwrap();
+    let clicked = Instant::now();
+    brain.say("computer.commands", json!({"cmds": [click]}));
+    finish(&mut c, 1);
+    let took = clicked.elapsed();
+    assert!(took >= Duration::from_millis(300) && took < Duration::from_millis(1500), "{took:?}");
+}
+
+#[test]
+fn a_click_waits_until_two_seconds_after_the_users_typing_and_esc_twice_ends_the_wait() {
+    let (mut c, mut brain, h) = shared_session();
+    let click = on_new_frame(&mut c, &mut brain, "c1", "click 100 100");
+    c.on_user_event(user(UserEventKind::KeyDown { escape: false })).unwrap();
+    let typed = Instant::now();
+    brain.say("computer.commands", json!({"cmds": [click]}));
+    finish(&mut c, 1);
+    assert!(typed.elapsed() >= Duration::from_millis(1950), "{:?}", typed.elapsed());
+    assert_eq!(h.posted.borrow().len(), 3);
+
+    *h.user_busy.borrow_mut() = true;
+    let click = on_new_frame(&mut c, &mut brain, "c2", "click 100 100");
+    brain.say("computer.commands", json!({"cmds": [click]}));
+    c.pump(T).unwrap();
+    for _ in 0..2 {
+        c.on_user_event(user(UserEventKind::KeyDown { escape: true })).unwrap();
+    }
+    assert!(c.stopped());
+    assert!(!c.results[1].ok);
+    assert_eq!(h.posted.borrow().len(), 3, "the waiting click never went out");
+}
+
+#[test]
+fn keys_planned_before_the_user_clicked_elsewhere_are_planned_again() {
+    let (mut c, mut brain, h) = shared_session();
+    let old = on_new_frame(&mut c, &mut brain, "c1", "type \"hello\"");
+    c.on_user_event(user(UserEventKind::MouseDown)).unwrap();
+    brain.say("computer.commands", json!({"cmds": [old]}));
+    finish(&mut c, 1);
+    assert_eq!(c.results[0].error.as_deref(), Some("stale_target"));
+    assert!(h.posted.borrow().is_empty());
+    // Planned on a picture taken after it: typed.
+    let new = on_new_frame(&mut c, &mut brain, "c2", "type \"hello\"");
+    brain.say("computer.commands", json!({"cmds": [new]}));
+    finish(&mut c, 2);
+    assert!(c.results[1].ok);
+    // Echo's own click in the same batch sets the focus again.
+    let click = on_new_frame(&mut c, &mut brain, "c3", "click 100 100");
+    let mut text = click.clone();
+    text["cmd_id"] = json!("c4");
+    text["line"] = json!("type \"hello\"");
+    c.on_user_event(user(UserEventKind::MouseDown)).unwrap();
+    brain.say("computer.commands", json!({"cmds": [click, text]}));
+    finish(&mut c, 4);
+    assert!(c.results[3].ok);
+}
+
+/// The texts typed so far.
+fn typed(h: &FakeHandles) -> Vec<String> {
+    let posted = h.posted.borrow();
+    let text = |e: &PlannedEvent| match e {
+        PlannedEvent::Unicode { text } => Some(text.clone()),
+        _ => None,
+    };
+    posted.iter().filter_map(|(_, e)| text(e)).collect()
+}
+
+/// `type "while dragging"`, cut short after two characters by a mouse press.
+fn cut_typing(c: &mut Client<MemTransport>, brain: &mut Brain, h: &FakeHandles) {
+    *h.touch.borrow_mut() = Some(f64::NEG_INFINITY);
+    *h.place.borrow_mut() = (1, 2);
+    *h.cut_after.borrow_mut() = Some((2, "interrupted: user input while typing"));
+    let line = on_new_frame(c, brain, "c1", "type \"while dragging\"");
+    brain.say("computer.commands", json!({"cmds": [line]}));
+    c.pump(T).unwrap();
+    assert_eq!(typed(h), ["wh"]);
+    assert!(c.results.is_empty(), "the line is not over");
+    assert!(c.log.iter().any(|l| l.starts_with("typing cut short after 2 of 14 characters: interrupted")));
+}
+
+#[test]
+fn a_line_cut_short_by_the_mouse_goes_on_after_the_drag() {
+    let (mut c, mut brain, h) = shared_session();
+    cut_typing(&mut c, &mut brain, &h);
+    c.on_user_event(user(UserEventKind::MouseDown)).unwrap();
+    *h.user_busy.borrow_mut() = true;
+    for _ in 0..5 {
+        c.pump(Duration::from_millis(20)).unwrap();
+    }
+    assert_eq!(typed(&h), ["wh"], "not during the drag");
+    *h.user_busy.borrow_mut() = false;
+    // Cut once more, then finished.
+    *h.cut_after.borrow_mut() = Some((3, "interrupted: user input while typing"));
+    finish(&mut c, 1);
+    assert!(c.results[0].ok, "{:?}", c.results);
+    assert_eq!(typed(&h), ["wh", "ile", " dragging"]);
+    assert!(!c.log.iter().any(|l| l.contains("dragging")), "no text in the log");
+}
+
+#[test]
+fn a_line_cut_short_never_goes_on_where_the_user_clicked() {
+    let (mut c, mut brain, h) = shared_session();
+    cut_typing(&mut c, &mut brain, &h);
+    *h.place.borrow_mut() = (3, 4); // another window came to the front
+    finish(&mut c, 1);
+    let why = "stale_target: typed 2 of 14 characters, then another window or field got the keyboard";
+    assert_eq!(c.results[0].error.as_deref(), Some(why));
+    assert_eq!(typed(&h), ["wh"]);
+
+    // The same window, but the press was in its text.
+    let (mut c, mut brain, h) = shared_session();
+    cut_typing(&mut c, &mut brain, &h);
+    *h.touch.borrow_mut() = Some(freefall_client_core::safety::clock());
+    finish(&mut c, 1);
+    let why = "stale_target: typed 2 of 14 characters, then the user clicked or typed in that window";
+    assert_eq!(c.results[0].error.as_deref(), Some(why));
+    assert_eq!(typed(&h), ["wh"]);
+}
+
+#[test]
+fn esc_twice_ends_a_line_cut_short() {
+    let (mut c, mut brain, h) = shared_session();
+    cut_typing(&mut c, &mut brain, &h);
+    for _ in 0..2 {
+        c.on_user_event(user(UserEventKind::KeyDown { escape: true })).unwrap();
+    }
+    assert!(c.stopped());
+    for _ in 0..5 {
+        c.pump(Duration::from_millis(20)).ok();
+    }
+    assert_eq!(typed(&h), ["wh"]);
+}
+
+#[test]
+fn a_press_in_another_window_does_not_make_typing_stale_when_the_window_is_the_same() {
+    let (mut c, mut brain, h) = shared_session();
+    *h.touch.borrow_mut() = Some(f64::NEG_INFINITY);
+    let line = on_new_frame(&mut c, &mut brain, "c1", "type \"hello\"");
+    c.on_user_event(user(UserEventKind::MouseDown)).unwrap();
+    // No window came with the line: it cannot be checked, so any press counts.
+    brain.say("computer.commands", json!({"cmds": [line]}));
+    finish(&mut c, 1);
+    assert_eq!(c.results[0].error.as_deref(), Some("stale_target"));
+    assert!(typed(&h).is_empty());
+
+    *h.stamp.borrow_mut() = Some("notepad".into());
+    let mut line = on_new_frame(&mut c, &mut brain, "c2", "type \"hello\"");
+    line["window"] = json!("notepad");
+    c.on_user_event(user(UserEventKind::MouseDown)).unwrap();
+    brain.say("computer.commands", json!({"cmds": [line.clone()]}));
+    finish(&mut c, 2);
+    assert!(c.results[1].ok, "{:?}", c.results);
+    assert_eq!(typed(&h), ["hello"]);
+    // The press was in that window.
+    *h.touch.borrow_mut() = Some(freefall_client_core::safety::clock());
+    line["cmd_id"] = json!("c3");
+    brain.say("computer.commands", json!({"cmds": [line]}));
+    finish(&mut c, 3);
+    assert_eq!(c.results[2].error.as_deref(), Some("stale_target"));
+}

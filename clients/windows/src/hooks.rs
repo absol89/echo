@@ -1,6 +1,7 @@
 //! Low-level keyboard and mouse hook data to the core's user events, pure.
 //! The real monitor (`win::monitor`) installs WH_KEYBOARD_LL and WH_MOUSE_LL
-//! on a thread of its own, never swallows an event (always CallNextHookEx),
+//! on a thread of its own, never swallows an event (always CallNextHookEx;
+//! only the bar's own hook keeps the Space of its shortcut, [`Chord`]),
 //! and feeds these to the session: Esc twice stops everything, other user
 //! input while the agent works takes over.
 //!
@@ -57,15 +58,84 @@ pub fn hooks_lost(t: f64) -> [UserEvent; 2] {
     [esc(t), esc(t + 0.01)]
 }
 
-/// Input that stops a typed line in drive mode: a key or button press or a
-/// scroll by the user, not the agent's own tagged input. Releases and plain
-/// pointer moves do not count.
+pub const VK_SPACE: u32 = 0x20;
+
+/// Echo's shortcut, right Alt + Space (AltGr + Space). Windows reports AltGr as
+/// Ctrl + Alt, so RegisterHotKey cannot tell it from Ctrl + Alt + Space, which
+/// other programs use; only a hook sees which Alt key is down.
+#[derive(Debug, Default)]
+pub struct Chord {
+    /// When the shortcut's Space last went down, while it is held.
+    held: Option<f64>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ChordKey {
+    /// Not the shortcut: goes on to the app.
+    Pass,
+    /// The shortcut, once per press.
+    Press,
+    /// The rest of that press: Space repeating, and going up.
+    Rest,
+}
+
+/// Longer than Windows' longest pause between repeats of a held key.
+const REPEAT_S: f64 = 1.2;
+
+impl Chord {
+    pub const fn new() -> Self {
+        Chord { held: None }
+    }
+
+    /// One key event. `right_alt`: that key is down now; `ours`: Echo sent it.
+    pub fn key(&mut self, vk: u32, down: bool, right_alt: bool, ours: bool, t: f64) -> ChordKey {
+        if vk != VK_SPACE || ours {
+            return ChordKey::Pass;
+        }
+        // A Space whose release was never seen (an administrator window took
+        // the keyboard) must not hold back a later one.
+        let held = self.held.is_some_and(|last| t - last <= REPEAT_S);
+        match (down, held) {
+            (true, true) => {
+                self.held = Some(t);
+                ChordKey::Rest
+            }
+            (true, false) => {
+                self.held = right_alt.then_some(t);
+                if right_alt { ChordKey::Press } else { ChordKey::Pass }
+            }
+            (false, held) => {
+                self.held = None;
+                if held { ChordKey::Rest } else { ChordKey::Pass }
+            }
+        }
+    }
+}
+
+/// Input that cuts a typed line short in drive mode: a key or button press by
+/// the user, not the agent's own tagged input: it can change the text or where
+/// it goes. Releases, pointer moves and (Echo) scrolls change neither.
 pub fn counts_as_user_input(e: &UserEvent) -> bool {
     e.tag != freefall_client_core::safety::EVENT_TAG
         && matches!(
             e.kind,
-            UserEventKind::KeyDown { .. } | UserEventKind::MouseDown | UserEventKind::Scroll
+            UserEventKind::KeyDown { .. } | UserEventKind::MouseDown
         )
+}
+
+/// Whether a user's key can change the text in front or where the next one
+/// goes: every key but Shift and Ctrl on their own (Alt opens a menu bar).
+pub fn key_touches_text(vk: u32) -> bool {
+    !matches!(vk, 0x10 | 0x11 | 0xA0..=0xA3)
+}
+
+/// Whether a mouse press can: one inside the window in front moves the caret
+/// or the focus. One on that window's frame (moving, resizing it) or in
+/// another program's window does not, though that may bring the other window
+/// forward. Another window of the same program counts: a menu or a list of
+/// suggestions is one.
+pub fn press_touches_text(front: bool, in_client: bool, same_program: bool) -> bool {
+    if front { in_client } else { same_program }
 }
 
 /// KBDLLHOOKSTRUCT fields to an event. `extra` is dwExtraInfo.
@@ -175,6 +245,36 @@ mod tests {
     }
 
     #[test]
+    fn right_alt_and_space_is_one_press_and_other_keys_pass() {
+        use ChordKey::*;
+        let mut c = Chord::new();
+        assert_eq!(c.key(VK_SPACE, true, true, false, 1.0), Press);
+        assert_eq!(c.key(VK_SPACE, true, true, false, 1.5), Rest, "held down");
+        assert_eq!(c.key(VK_SPACE, true, false, false, 1.6), Rest, "Alt let go first");
+        assert_eq!(c.key(VK_SPACE, false, false, false, 1.7), Rest);
+        // A plain Space, the left Ctrl + Alt + Space, AltGr with another key.
+        assert_eq!(c.key(VK_SPACE, true, false, false, 2.0), Pass);
+        assert_eq!(c.key(VK_SPACE, false, false, false, 2.1), Pass);
+        assert_eq!(c.key(0x32, true, true, false, 2.2), Pass);
+        // Echo's own typing.
+        assert_eq!(c.key(VK_SPACE, true, true, true, 2.3), Pass);
+        // The release got lost: the next Space is an ordinary one.
+        assert_eq!(c.key(VK_SPACE, true, true, false, 3.0), Press);
+        assert_eq!(c.key(VK_SPACE, true, false, false, 6.0), Pass);
+        assert_eq!(c.key(VK_SPACE, false, false, false, 6.1), Pass);
+    }
+
+    #[test]
+    fn only_input_in_the_window_in_front_touches_its_text() {
+        assert!(key_touches_text(0x41) && key_touches_text(0x1B) && key_touches_text(0xA4) && key_touches_text(0x5B));
+        assert!(!key_touches_text(0xA0) && !key_touches_text(0xA2));
+        assert!(press_touches_text(true, true, true), "in the text");
+        assert!(!press_touches_text(true, false, true), "the title bar: moving the window");
+        assert!(press_touches_text(false, true, true), "a menu of the same program");
+        assert!(!press_touches_text(false, true, false), "another program");
+    }
+
+    #[test]
     fn a_failed_message_loop_stops_instead_of_spinning() {
         assert_eq!(pumped(1), Pumped::Message);
         assert_eq!(pumped(0), Pumped::Quit);
@@ -205,16 +305,16 @@ mod tests {
     }
 
     #[test]
-    fn only_the_users_presses_and_scrolls_stop_a_typed_line() {
+    fn only_the_users_presses_stop_a_typed_line() {
         let user = |e: Option<UserEvent>| counts_as_user_input(&e.unwrap());
         assert!(user(keyboard(WM_KEYDOWN, VK_ESCAPE, 0, 0.0)));
         assert!(user(keyboard(WM_SYSKEYDOWN, 0x12, 0, 0.0)));
         assert!(user(mouse(WM_RBUTTONDOWN, 0, 0.0)));
-        assert!(user(mouse(WM_MOUSEWHEEL, 0, 0.0)));
         // The agent's own typing is tagged and never stops itself.
         assert!(!user(keyboard(WM_KEYDOWN, 0x41, EXTRA_INFO, 0.0)));
         assert!(!user(mouse(WM_LBUTTONDOWN, EXTRA_INFO, 0.0)));
-        // Releases and a bumped mouse do not count.
+        // Releases, scrolls and a bumped mouse do not count.
+        assert!(!user(mouse(WM_MOUSEWHEEL, 0, 0.0)));
         assert!(!user(keyboard(WM_KEYUP, 0x10, 0, 0.0)));
         assert!(!user(mouse(WM_LBUTTONUP, 0, 0.0)));
         assert!(!user(mouse(WM_MOUSEMOVE, 0, 0.0)));
