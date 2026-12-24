@@ -80,7 +80,35 @@ def test_a_request_that_was_replaced_or_overheard():
     r.begin("export the video")
     r.begin("open Spotify")
     r.drop()
-    assert "stopped before it was finished" in r.hint() and "Spotify" not in r.hint()
+    assert "result: not finished" in r.hint() and "Spotify" not in r.hint()
+
+
+def test_an_earlier_try_never_stands_in_the_way_of_the_same_request():
+    """2026-12-24: the first try failed while the screen model was loading; the next ones were
+    told that it was over and must not be done again."""
+    r = Recent(Clock())
+    r.begin("open Spotify")
+    r.end("Opened it", app="spotify")
+    r.begin("open notepad and write the answer from the calculator app of adding 11+22 together")
+    r.end("Echo Vision could not describe the screen", app="claude", window="Claude", finished=False)
+    other = r.hint()
+    assert "result: not finished" in other and "could not describe" not in other and 'window "Claude"' not in other
+    r.begin("Open Notepad and write the answer from the Calculator app of adding 11 + 22")
+    hint = r.hint()
+    assert "Spotify" in hint and "11+22" not in hint
+    assert "Always do the whole new request" in hint and "never redo" not in hint
+    # A finished one is no reason to skip it either.
+    r.end("33 is in Notepad")
+    r.begin("open notepad and write the answer from the calculator app of adding 11+22 together")
+    assert "33" not in r.hint()
+
+
+def test_a_follow_up_still_sees_the_request_before_it():
+    r = finished("open report.docx on my desktop", "Opened it", window="report.docx - Word")
+    for new in ("write this: hello", "open notes.txt on my desktop", "do that again"):
+        r.begin(new)
+        assert "report.docx - Word" in r.hint(), new
+        r.drop()
 
 
 def test_the_voice_step_reads_them_too():
