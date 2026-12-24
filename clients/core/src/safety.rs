@@ -241,8 +241,10 @@ pub fn confirm_wait(requested: f64, limit: f64) -> f64 {
     asked.min(cap)
 }
 
-/// The macOS default for [`confirm_wait`]'s limit.
-pub const CONFIRM_LIMIT_S: f64 = 10.0;
+/// [`confirm_wait`]'s limit for a question about one step. The macOS default is
+/// 10 s; here a question stays the 60 s the brain asks for (Eve's branch: 10 s
+/// ran out before the user had read it, 2026-12-24).
+pub const CONFIRM_LIMIT_S: f64 = 60.0;
 
 /// What a client without UI answers to `confirm.request`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

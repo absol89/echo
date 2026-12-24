@@ -25,6 +25,19 @@ class Controls(unittest.TestCase):
         self.assertIn("still loading", said[0])
         self.assertEqual(said[1], "Working")
 
+    def test_a_request_does_not_end_while_its_question_waits(self):
+        import bridge
+
+        async def run():
+            idle = asyncio.create_task(asyncio.sleep(60))  # from the "Listening" just before the question
+            hub = Mock(live_working=True, busy=False, paused=False, told_loading=False, ff=Mock(live=True), _live_idle=idle,
+                       broadcast=AsyncMock(), broadcast_local=AsyncMock())
+            await bridge.Hub.on_ff_event(hub, {"ev": "label", "label": "Waiting for you"})
+            await asyncio.sleep(0)
+            return idle.cancelled(), hub._live_idle, hub.live_working, hub._quiet_hold.call_count
+
+        self.assertEqual(asyncio.run(run()), (True, None, True, 1))
+
     @unittest.skipUnless(sys.platform == "win32", "Windows job objects")
     def test_client_death_kills_brain(self):
         job = BrainJob()

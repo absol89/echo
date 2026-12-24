@@ -265,6 +265,10 @@ def _risky_aim(name: str) -> bool:
 SPREADSHEET_TITLE = re.compile(r" - (?:Google Sheets|Hojas de c[aá]lculo de Google|Excel)(?:\s|$)")
 
 
+CONFIRM_S = 60  # how long a question counts down (clients/core/src/safety.rs CONFIRM_LIMIT_S)
+CONFIRM_EXTRA_S = 60  # the brain waits this much longer: the countdown stands still while the pointer is on the question
+
+
 async def ask_user(s, what: str, reason: str = "", risk=None, held: str = "") -> bool:
     """Ask the user on their PC, by click or by voice, and wait. No answer in time is a no."""
     key = uuid.uuid4().hex
@@ -282,14 +286,16 @@ async def ask_user(s, what: str, reason: str = "", risk=None, held: str = "") ->
         approved = await s.request(
             key,
             "confirm.request",
-            60,
+            CONFIRM_S + CONFIRM_EXTRA_S,
             confirm_id=key,
             cmd_id=getattr(s, "cmd_id", None) or "",
             summary=what + held,
-            countdown_s=60,
+            countdown_s=CONFIRM_S,
         )
     finally:
         s.open_confirm = None
+    if approved is None:  # it is over: a click on a question still on the screen would reach nobody
+        await s.emit("confirm.voice", confirm_id=key, approved=False)
     await s.label("Working")
     return approved is True
 

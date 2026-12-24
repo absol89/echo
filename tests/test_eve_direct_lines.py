@@ -15,6 +15,9 @@ class Session:
     async def label(self, *a):
         self.labels.append(a[0])
 
+    async def emit(self, kind, **data):
+        assert kind == "confirm.voice" and data["approved"] is False
+
     async def request(self, key, kind, timeout, **data):
         assert kind == "confirm.request" and self.open_confirm == (key, data["summary"])
         self.asked.append(data["summary"])
