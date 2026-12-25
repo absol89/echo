@@ -672,6 +672,36 @@ def classify_question(goal: str) -> str | None:
     return None
 
 
+# What people say to have something done, in the languages where Echo can tell a request from a remark by its words.
+_DOES = re.compile(
+    r"\b(?:start|launch|stop|pause|scroll|press|tap|show|draw|highlight|point|select|switch|minimi[sz]e|maximi[sz]e|drag|check|list|count|"
+    r"log|update|uninstall|zoom|resize|enable|disable|connect|mute|unmute|use|do|go|bring|get|give|let|keep|pick|try|finish|continue|"
+    r"undo|redo|find|empty|clear|hide|restart|cancel|remind|translate|summari[sz]e|"
+    r"\u00f6ppna|st\u00e4ng\w*|skriv|klicka|skapa|spara|ta|radera|s\u00f6k|leta|spela|visa|starta|k\u00f6r|skicka|byt|flytta|kopiera|klistra|ladda|g\u00e5|"
+    r"s\u00e4tt|st\u00e4ll|h\u00f6j|s\u00e4nk|skruva|l\u00e4gg|g\u00f6r|hitta|v\u00e4lj|markera|avbryt|stoppa|pausa|forts\u00e4tt|installera|boka|k\u00f6p|fyll|\u00e4ndra|"
+    r"d\u00f6p|l\u00e4s|rita|mejla|maila|ring|scrolla|zooma|t\u00f6m|rensa|h\u00e4mta|\u00e5ngra|kolla|r\u00e4kna|\u00f6vers\u00e4tt|sammanfatta|p\u00e5minn|sl\u00e5|tryck)\b", re.I)
+_LOOKED_UP = re.compile(r"\b(?:wikipedia|google|youtube|github|gmail|weather|forecast|prices?|cost|stock|today|latest|news|score|on (?:my|the|this) "
+                        r"(?:screen|desktop|pc|computer|page)|v\u00e4d(?:er|ret)|priset|idag|nyheter\w*|sk\u00e4rmen|skrivbordet|datorn)\b", re.I)
+_LOOK_FIRST = re.compile(r"\[+\s*look\s*\]+", re.I)
+
+
+def may_only_ask(goal: str) -> bool:
+    """Perhaps only a question or talk, in any language: worth asking the planner before Echo looks at the screen. A
+    request to do something, which that would only delay, says so by its words or has no question mark."""
+    s = (goal or "").strip()
+    if not s or "\n" in s or _ON_SCREEN_NOTE_RE.search(s) or _SCREEN_Q_RE.search(s) or is_resume_phrase(s) or is_cancel_phrase(s):
+        return False
+    if _ONLY_ASKS.match(s):  # "What is the longest book?": "book" asks for nothing here
+        return not _LOOKED_UP.search(s)
+    if _ACTION_OR_WEB_LOOKUP_RE.search(s) or _CHANGES.search(s) or _DOES.search(s):
+        return False
+    if s.rstrip("\"'\u00bb\u201d ").endswith(("?", "\uff1f", "\u061f", "\u037e")):
+        return True
+    from ..audio.local_voice import language
+
+    return language(s) in ("en", "sv")
+
+
 def is_resume_phrase(text: str) -> bool:
     return bool(text and _RESUME_PHRASE_RE.match(text.strip()))
 
@@ -3512,9 +3542,10 @@ class LiveAgent:
         store = getattr(self.s, "recent", None)
         return store.hint() if store is not None else ""
 
-    async def _answer_question(self, goal: str, kind: str, trace: list, result) -> dict:
+    async def _answer_question(self, goal: str, kind: str, trace: list, result) -> dict | None:
         """Answer a read-only question directly with Claude Haiku 5.5 (thinking off),
-        attaching the current screenshot only when `kind == 'screen'` — zero clicks."""
+        attaching the current screenshot only when `kind == 'screen'` — zero clicks.
+        `kind == 'talk'`: whatever is in front plays no part; None when it has to be looked at or done after all."""
         from ..providers.base import Message
         from . import owl_plan
 
@@ -3541,7 +3572,11 @@ class LiveAgent:
                 "You are Echo, a voice assistant that also does things on this Windows PC when asked (clicks, types, opens apps "
                 "and web pages, works with files and documents). Answer the user's question "
                 "directly and accurately in 1-3 short natural sentences suitable to read or speak aloud. "
-                "No markdown, no bullet lists, no command lines, no filler.",
+                "No markdown, no bullet lists, no command lines, no filler."
+                + (" Answer in the user's language; a greeting or a remark gets one short friendly sentence. You cannot see the "
+                   "screen now. If the words ask for something to be done, or if a good answer needs the screen, this PC (its "
+                   "windows, files, settings, time or date), the web or facts that may have changed, answer with exactly "
+                   "[[look]] and nothing else: Echo then looks and does it." if kind == "talk" else ""),
             ),
             Message("user", prompt),
         ]
@@ -3562,6 +3597,8 @@ class LiveAgent:
         }
         trace.append(q_entry)
         self.trace.append(q_entry)
+        if kind == "talk" and (not answer or _LOOK_FIRST.search(answer)):
+            return None
         if not answer:
             return result("Could not answer the question", False)
         if hasattr(self.s, "emit"):
@@ -3664,6 +3701,9 @@ class LiveAgent:
                 q_kind = classify_question(goal)
                 if q_kind is not None:
                     return await self._answer_question(goal, q_kind, trace, result)
+                if may_only_ask(goal) and getattr(self._plan_cloud_provider(), "vendor", "") == "eve":
+                    if (said := await self._answer_question(goal, "talk", trace, result)) is not None:
+                        return said
             try:
               # BRIEF-19 speed: speculatively open read-only web lookup URLs (Wikipedia / live
               # conversion / weather) or explicit initial app/workspace/URL targets before step 1
