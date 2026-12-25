@@ -1,5 +1,8 @@
 <p align="center"><img src="assets/banner.png" alt="Echo" width="100%"></p>
 
+> **This is a lasting fork** of [deegolol/echo](https://github.com/deegolol/echo) for ParadigmEve. The `eve` branch is what Eve installs, and this
+> repository's releases also hold model files that Eve needs. What differs is in [EVE.md](EVE.md). The download below is the original Echo.
+
 <p align="center"><b>Free and open source Skydive alternative for Windows</b><br><a href="https://github.com/deegolol/echo/releases/latest/download/EchoSetup.exe">Download</a> · <a href="https://huggingface.co/deegoo/echo-vision-1">Echo Vision 1 model</a> · <a href="https://x.com/deegolol/status/2134782265939075219">Launch post</a></p>
 
 **Say what you want, and Echo does it on your Windows PC.** It clicks, types and drags in your apps and on websites, sorts your files, fills in forms, and makes Excel, Word and PowerPoint files.
@@ -22,7 +25,7 @@
    - **Best** (12 GB+ VRAM): `Echo Vision 1 Q8_0` (`8.1 GB`, `83.3%` click accuracy) + `mmproj-F16`
    - **Light** (8 to 11 GB VRAM): `Echo Vision 1 IQ4_XS` (`4.2 GB`, `81.9%`) + `mmproj-Q8_0`
    - **NVIDIA**: Vulkan too. llama.cpp's CUDA build is off on this `eve` branch (`ECHO_GPU_BACKEND=cuda` turns it on)
-   - **Voice (CPU)**: Parakeet v3 speech recognition + Kokoro-82M voice
+   - **Speech (CPU)**: Parakeet v3 speech recognition. Echo's voice, Supertonic 3, comes with ParadigmEve ([EVE.md](EVE.md))
 3. Add the API key for your planner in the tour, or later: right-click the cloud and open **API keys**. If you ask for something before adding one, Echo tells you and opens that field. Keys are encrypted with Windows DPAPI (`%APPDATA%\Echo\keys.dpapi`) and never logged.
 4. Click the cloud or press **AltGr+Space** (the right Alt key; **Ctrl+Alt+Space** also works unless another program uses it) and say what you need. (The tour is under **How to use Echo** in the menu too.) While Echo works, **Stop** ends the task.
 5. Updates: off on this `eve` branch. See [EVE.md](EVE.md).
@@ -84,7 +87,7 @@ Under the hood, Echo is a small Rust app for Windows (the cloud at the top of th
   - Minimal floating top orb with smooth mic-reactive breathing and zero screen-clutter text underneath.
   - Gradient companion cursor with a playful *Thinking* animation, automatic system-cursor hiding while driving, and multi-monitor taskbar/edge clamping.
   - Agent-controlled **on-screen floating note cards** (`note.show` / `note.update` / `note.hide`) for checklists, reminders, and visual callouts.
-- **Natural On-Device Voice**: Local CPU speech recognition (**Parakeet v3**) with Adaptive End-of-Turn detection + local 24 kHz neural voice (**Kokoro-82M ONNX** with GPL-free `misaki[en]` dictionary G2P).
+- **Natural On-Device Voice**: Local CPU speech recognition (**Parakeet v3**) with Adaptive End-of-Turn detection + a local voice (**Supertonic 3**) that reads answers aloud in 31 languages, once its files are installed. **Speak answers** in the menu turns it off.
 - **Self-Control Commands**: Say *"hide yourself"*, *"show yourself"* (or *"unhide"*, *"come back"*), *"stop listening"*, *"be quiet"*, *"unmute"*, or *"clear notes"* (English or Spanish) to control Echo directly without touching your active app.
 - **Safety Gates Always On**: Sending messages/emails, submitting forms, deleting files, and interacting with password/credential fields are gated behind explicit on-screen confirmation pills and UIA password masking.
 
@@ -198,7 +201,7 @@ Top row: Freefall's own speed benchmark (Freefall's numbers are the ones it publ
 | **Live Voice Suite (9 tasks, Adaptive EOT)** | **8 / 9 (88.9%)**, `1,172 ms` median `end_to_first` | `0` false early cuts; `100%` UIA clicks (`61 ms` avg); `2.68×` faster than the estimated human time on passing tasks |
 | **Echo Vision 1 `Q8_0` (72 Win11 targets)** | **83.3% (60/72)** Zoom / **77.8% (56/72)** Single | `8.11 GB` GGUF, `~10.6 GB` VRAM on RX 7800 XT Vulkan; `345 ms` med single-pass, `1,142 ms` med zoom |
 | **Echo Vision 1 `Q4_K_M` (72 Win11 targets)** | **80.6% (58/72)** Zoom / **70.8% (51/72)** Single | `4.68 GB` GGUF, `~7.1 GB` VRAM; `220 ms` med single-pass, `825 ms` med zoom |
-| **Local Voice TTS (Kokoro-82M ONNX CPU)** | `~400–580 ms` synthesis, 24 kHz | `af_heart` voice, `misaki[en]` dictionary G2P (`fallback=None`), zero GPL dependencies |
+| **Local voice (Supertonic 3, CPU, 2 threads)** | `2.8–4.1 s` for a sentence of 7 to 8 s, one laptop | Two sentences, English and Swedish, voice `F1`. Echo plays the first sentence while it makes the next |
 
 See [`MODEL-CARD.md`](MODEL-CARD.md) for full **Echo Vision 1** quantization benchmarks, training mix, and dataset license notes.
 
@@ -236,7 +239,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File installer\build_installer.ps
 
 ## Privacy & Security
 
-- **What Runs Locally**: Speech-to-text (**Parakeet v3**), text-to-speech (**Kokoro-82M ONNX**), Windows UI Automation inspection, visual click grounding (**Echo Vision 1**), and Experience Replay all run locally on your machine.
+- **What Runs Locally**: Speech-to-text (**Parakeet v3**), text-to-speech (**Supertonic 3**), Windows UI Automation inspection, visual click grounding (**Echo Vision 1**), and Experience Replay all run locally on your machine.
 - **What Goes to the Cloud**: When a task needs multi-step planning, Echo sends your text/transcribed command, a downscaled screenshot (with password fields masked), and a compact UI element list to the cloud planner you choose (Anthropic, OpenAI or DeepSeek) using your own API key. Instant commands, self-control commands, and cached Experience Replay workflows make **0** cloud calls.
 - **Encrypted API Keys**: Keys entered in Echo's menu are encrypted per-user using Windows DPAPI (`%APPDATA%\Echo\keys.dpapi`) and are never logged, printed, or stored in plaintext config files.
 - **Credential Protection**: Password fields are automatically masked from UI Automation trees and screen sharing, and on-screen note/action safety gates block phishing or credential-harvesting prompts.
@@ -250,7 +253,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File installer\build_installer.ps
 ├── src/freefall/          # Python brain: streaming planner, UIA resolver, safety gate, voice & replay
 ├── clients/               # Rust workspace: Windows UIA/capture/input engine + Echo top orb & companion cursor
 ├── bridge/                # Local WebSocket bridge, Freefall service manager, local model launcher
-├── local-ai/              # Local CPU speech server (Parakeet v3 STT + Kokoro-82M ONNX TTS)
+├── local-ai/              # Local CPU speech server (Parakeet v3 listens, Supertonic 3 speaks)
 ├── installer/             # Inno Setup 6 script, DPAPI key store, model list for the first-run download
 ├── charts/                # Benchmark chart generator and release figures
 ├── tests/                 # Unit and integration test suite
@@ -266,6 +269,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File installer\build_installer.ps
 
 **Using Echo in your own project?** You're welcome to, also commercially. The MIT License asks one thing: keep the copyright lines and the license text from [`LICENSE`](LICENSE) in your copy, including Echo's. A visible "Based on [Echo](https://github.com/deegolol/echo) by deegolol" in your README is very welcome too.
 
-Echo is licensed under the **MIT License** (see [`LICENSE`](LICENSE)). It builds on **[Freefall](https://github.com/walidboulanouar/freefall)** (`MIT License`) and integrates open-source runtimes and models including **llama.cpp** (MIT), **MiniCPM-o 4.5** (Apache-2.0; **Echo Vision 1**, our fine-tune of it, is Apache-2.0 too — see [`MODEL-CARD.md`](MODEL-CARD.md)), **Qwen4-35B-A3B** by Qwen, made smaller by Ora Computing (Apache-2.0, optional), **Parakeet v3** (CC-BY-4.0), **Kokoro-82M** (Apache-2.0), and **Misaki** (Apache-2.0).
+Echo is licensed under the **MIT License** (see [`LICENSE`](LICENSE)). It builds on **[Freefall](https://github.com/walidboulanouar/freefall)** (`MIT License`) and integrates open-source runtimes and models including **llama.cpp** (MIT), **MiniCPM-o 4.5** (Apache-2.0; **Echo Vision 1**, our fine-tune of it, is Apache-2.0 too — see [`MODEL-CARD.md`](MODEL-CARD.md)), **Qwen4-35B-A3B** by Qwen, made smaller by Ora Computing (Apache-2.0, optional), **Parakeet v3** (CC-BY-4.0) and **Supertonic 3** (BigScience Open RAIL-M, with [rules for its use](licenses/Supertonic-3-NOTICE.txt)).
 
 **Zero GPL-licensed code is vendored in this repository.** Full attributions, dataset audits, and optional external fallback notices are documented in [`CREDITS.md`](CREDITS.md).

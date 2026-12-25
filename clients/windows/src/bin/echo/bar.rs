@@ -171,6 +171,8 @@ struct Bar {
     keys: u8,
     /// Ask before closing things too (the menu's "Ask me before").
     ask_more: bool,
+    /// Echo reads its answers aloud; None: no voice is installed.
+    speak: Option<bool>,
     flash: Option<String>,
     caption: Option<String>,
     /// When the caption opened, and when it started to close (it stretches open
@@ -1448,6 +1450,7 @@ fn menu_state(b: &Bar) -> menu::State {
         local: tour::has_local(),
         keys: b.keys,
         ask_more: b.ask_more,
+        speak: b.speak,
         autostart: store::autostart(),
         hotkey: b.hotkey,
         update: !b.update.is_empty(),
@@ -1463,9 +1466,13 @@ fn menu_choice(b: &mut Bar, act: menu::Act) {
             if b.live {
                 send(b, json!({"type": "live.stop"}));
             } else {
-                send(b, json!({"type": "live.start", "source": "pc", "speak": false}));
+                send(b, json!({"type": "live.start", "source": "pc"}));
                 flash(b, "Starting Live", 4);
             }
+        }
+        Act::Speak => {
+            b.speak = b.speak.map(|on| !on);
+            send(b, json!({"type": "settings.set", "speak": b.speak == Some(true)}));
         }
         Act::Voice => send(b, json!({"type": "voice.set", "on": !b.voice})),
         Act::Eve | Act::Haiku | Act::Luna | Act::Deep => {
@@ -1580,6 +1587,7 @@ fn on_message(b: &mut Bar, v: &Value) {
         "settings" => {
             b.model = s("model");
             b.ask_more = v["ask_first"] == "more";
+            b.speak = v["speak"].as_bool();
             if let Some(u) = v["update"].as_str() {
                 b.update = u.to_string();
             }
@@ -1620,6 +1628,15 @@ fn on_message(b: &mut Bar, v: &Value) {
             if let Some(k) = menu::KEYS.iter().find(|k| k.2 == env) {
                 ask_key(b, k.0);
             }
+        }
+        // Echo's answer, when its card could not be shown: here it is the only place, so a bar that
+        // was put away comes back, and the words stay as long as on the card.
+        "note" if v["answer"] == true => {
+            if !b.visible {
+                show(b, true);
+            }
+            let text = s("text");
+            note_for(b, &text, (14.0 + 0.1 * text.chars().count() as f32).min(40.0));
         }
         "note" => note(b, &s("text")),
         "update.progress" => {

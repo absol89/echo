@@ -60,6 +60,8 @@ pub enum Act {
     OpenAsk,
     AskRisky,
     AskMore,
+    /// Echo reads its answers aloud.
+    Speak,
 }
 
 /// A key typed into the menu, waiting for the bar to send it (env name, key).
@@ -117,6 +119,7 @@ impl Act {
         [
             Stop, Live, Voice, Haiku, Luna, Deep, Autostart, Update, Hide, Quit, OpenPlanner, OpenKeys,
             KeyAnthropic, KeyOpenai, KeyDeepseek, KeyGemini, KeySave, Tour, Eve, Forget, Local, OpenAsk, AskRisky, AskMore,
+            Speak,
         ]
             .into_iter()
             .find(|a| *a as usize == n)
@@ -137,6 +140,8 @@ pub struct State {
     pub keys: u8,
     /// Echo also asks before it closes a tab, a window or an app.
     pub ask_more: bool,
+    /// Echo reads its answers aloud; None: no voice is installed.
+    pub speak: Option<bool>,
     pub autostart: bool,
     pub hotkey: bool,
     /// A newer Echo is out (the bridge checks GitHub on start and every few hours).
@@ -199,6 +204,7 @@ fn label(a: Act, s: &State) -> (&'static str, Option<&'static str>) {
         Act::Stop => ("Stop the task", None),
         Act::Live => ("Live conversation", None),
         Act::Voice => ("Push to talk", Some(if s.hotkey { "AltGr+Space" } else { "Ctrl+Alt+Space" })),
+        Act::Speak => ("Speak answers", None),
         Act::Autostart => ("Start with Windows", None),
         Act::Update => if s.update { ("Install the update", Some("New")) } else { ("Check for updates", None) },
         Act::Hide => ("Hide", None),
@@ -224,6 +230,7 @@ fn is_on(a: Act, s: &State) -> bool {
     match a {
         Act::Live => s.live,
         Act::Voice => s.voice,
+        Act::Speak => s.speak == Some(true),
         Act::Autostart => s.autostart,
         _ => false,
     }
@@ -256,10 +263,11 @@ fn build(state: &State, open: Option<Act>, editing: Option<Act>) -> Vec<Row> {
     rows.extend([
         Row::Switch(Act::Live),
         Row::Switch(Act::Voice),
-        Row::Switch(Act::Autostart),
-        Row::Line,
-        Row::Expand(Act::OpenPlanner),
     ]);
+    if state.speak.is_some() {
+        rows.push(Row::Switch(Act::Speak));
+    }
+    rows.extend([Row::Switch(Act::Autostart), Row::Line, Row::Expand(Act::OpenPlanner)]);
     if open == Some(Act::OpenPlanner) {
         rows.extend([Row::Sub(Act::Eve), Row::Sub(Act::Haiku), Row::Sub(Act::Luna), Row::Sub(Act::Deep)]);
         if state.local {
@@ -644,6 +652,10 @@ fn choose(hot: Hot) {
                 m.state.voice = !m.state.voice;
                 (true, true)
             }
+            Act::Speak => {
+                m.state.speak = m.state.speak.map(|on| !on);
+                (true, true)
+            }
             Act::Autostart => {
                 m.state.autostart = !m.state.autostart;
                 (true, true)
@@ -923,7 +935,7 @@ mod tests {
     fn every_section_opens_and_shows_its_choice() {
         let _ = freefall_windows::win::init();
         for (name, open, more) in [("closed", None, false), ("ask-risky", Some(Act::OpenAsk), false), ("ask-more", Some(Act::OpenAsk), true)] {
-            let state = State { model: 0, keys: 1, ask_more: more, ..Default::default() };
+            let state = State { model: 0, keys: 1, ask_more: more, speak: more.then_some(true), ..Default::default() };
             let k = 2.0;
             let m = Menu {
                 rows: build(&state, open, None),
@@ -955,5 +967,9 @@ mod tests {
             }
         }
         assert_eq!(Act::from(Act::AskMore as usize), Some(Act::AskMore));
+        assert_eq!(Act::from(Act::Speak as usize), Some(Act::Speak));
+        let rows = |speak| build(&State { speak, ..Default::default() }, None, None);
+        assert!(!rows(None).contains(&Row::Switch(Act::Speak)), "without a voice there is nothing to switch");
+        assert!(rows(Some(false)).contains(&Row::Switch(Act::Speak)));
     }
 }

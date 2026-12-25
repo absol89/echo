@@ -28,6 +28,7 @@ pub mod glyphs;
 pub mod hooks;
 pub mod keys;
 pub mod uia;
+pub mod unhidden;
 pub mod winlist;
 
 #[cfg(windows)]

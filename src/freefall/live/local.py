@@ -224,17 +224,22 @@ async def http_stt(pcm: bytes, rate: int, url: str = "") -> str:
         return r.json().get("text", "")
 
 
-async def http_tts(text: str, url: str = "") -> bytes:
-    """Speak on this PC (local-ai/stt_server.py /speak, Piper)."""
+async def http_tts(text: str, url: str = ""):
+    """Speak on this PC (local-ai/stt_server.py /speak): PCM16 24 kHz as it is made, nothing where there is no voice."""
     import os
 
     import httpx
 
     url = url or os.environ.get("ECHO_STT_URL", "http://127.0.0.1:8793")
-    async with httpx.AsyncClient(timeout=20, trust_env=False) as c:
-        r = await c.post(f"{url}/speak", content=text.encode("utf-8")[:4000])
-        r.raise_for_status()
-        return r.content
+    async with httpx.AsyncClient(timeout=30, trust_env=False) as c:
+        async with c.stream("POST", f"{url}/speak", content=text.encode("utf-8")[:4000]) as r:
+            r.raise_for_status()
+            async for pcm in r.aiter_bytes(9600):  # 200 ms
+                yield pcm
+
+
+async def _whole(pcm: bytes):
+    yield pcm
 
 
 class LocalLiveBackend:
@@ -255,13 +260,15 @@ class LocalLiveBackend:
         # None: every utterance is a new request (the old behaviour).
         self.interpreter = interpreter
         self.pause_stt = True
+        self._muted = False
         self.early_start = early_start
         self._busy = False
         self._question = ""
         self._question_t = 0.0
         self.name = f"local:{self.model}"
         self.stt = stt  # async (pcm16 bytes, rate) -> str | None, or None
-        self.tts = tts  # async (text) -> PCM16 24 kHz, or None
+        self.tts = tts  # async (text) -> PCM16 24 kHz, whole or in parts, or None
+        self._voices: list[asyncio.Task] = []  # what is being said, then what waits for it
         self._q: asyncio.Queue[LiveEvent] = asyncio.Queue()
         self._ids = itertools.count(1)
         self._goal = ""
@@ -331,6 +338,7 @@ class LocalLiveBackend:
             self._early.cancel()
             self._early = None
         self._held = None
+        self.hush()
         if self._held_task is not None and self._held_task is not asyncio.current_task():
             self._held_task.cancel()
         self.vad = Vad()
@@ -340,6 +348,7 @@ class LocalLiveBackend:
         between, so they do not go through the pause detection of Live. `drop`: it was no request after all."""
         if on:
             self.for_echo = True
+            self.hush()
             self._held = bytearray()
             if self._busy and self.host is not None:
                 self.host.hold(True)
@@ -388,6 +397,7 @@ class LocalLiveBackend:
             if clock is not None:
                 self._last_voiced_t = clock.now()
         if self.vad.active and not was:
+            self.hush()
             self._clauses.reset()
             if self._final_task and not self._final_task.done():
                 self._final_task.cancel()
@@ -1100,11 +1110,11 @@ class LocalLiveBackend:
         self._busy = False
         s = getattr(self.host, "s", None)
         if action == "mute_voice":
-            self._muted = True
+            self._set_muted(True)
             await self._q.put(LiveEvent("turn_complete"))
             return
         if action == "unmute_voice":
-            self._muted = False
+            self._set_muted(False)
             await self._say("Voice is back on.")
             return
         if action == "forget":
@@ -1146,16 +1156,49 @@ class LocalLiveBackend:
         await self._q.put(LiveEvent("transcript_out", text=text))
         if (said := getattr(self.host, "said_on_screen", None)) is not None:
             said(text)
+        # The words are shown when the turn ends. Before the voice: it can take seconds, be missing or fail.
+        await self._q.put(LiveEvent("turn_complete"))
         # A bare "Done." is never spoken ("that's annoying", 2026-12-23): the check by the arrow is enough.
         bare = text.strip().rstrip(".!").lower() in ("done", "all done", "hecho", "listo")
-        if self.tts is not None and not bare and not getattr(self, "_muted", False):
-            try:
-                pcm = await self.tts(text)
-                for i in range(0, len(pcm), 9600):  # 200 ms chunks at 24 kHz
-                    await self._q.put(LiveEvent("audio_out", audio=pcm[i : i + 9600]))
-            except Exception as exc:
-                await self._q.put(LiveEvent("error", text=f"local voice: {type(exc).__name__}"))
-        await self._q.put(LiveEvent("turn_complete"))
+        if self.tts is not None and not bare and not self._silent():
+            # On its own: a remark while Echo works must not hold up the work.
+            self._voices = [v for v in self._voices if not v.done()]
+            self._voices.append(asyncio.create_task(self._speak(text, self._voices[-1:])))
+
+    def _silent(self) -> bool:
+        """The user asked for quiet ("be quiet", kept until "speak again"), or nobody plays the voice."""
+        s = getattr(self.host, "s", None)
+        return self._muted or getattr(s, "voice_muted", False) is True or getattr(self.host, "speak", True) is False
+
+    def _set_muted(self, on: bool) -> None:
+        self._muted = on
+        if (s := getattr(self.host, "s", None)) is not None:
+            s.voice_muted = on  # a request by push to talk has a Live of its own, which ends soon after
+        if on:
+            self.hush()
+
+    def hush(self) -> None:
+        """Say no more of what was being said."""
+        for voice in self._voices:
+            voice.cancel()
+        self._voices = []
+
+    async def _speak(self, text: str, before: list[asyncio.Task]) -> None:
+        if before:
+            await asyncio.wait(before)
+        said = self.tts(text)
+        try:
+            if not hasattr(said, "__aiter__"):
+                said = _whole(await said)
+            rest = b""
+            async for pcm in said:
+                rest += pcm
+                whole = len(rest) - len(rest) % 2
+                for i in range(0, whole, 9600):  # 200 ms chunks at 24 kHz
+                    await self._q.put(LiveEvent("audio_out", audio=rest[i : min(i + 9600, whole)]))
+                rest = rest[whole:]
+        except Exception as exc:
+            await self._q.put(LiveEvent("error", text=f"local voice: {type(exc).__name__}"))
 
     async def send_tool_result(self, call_id: str, name: str, result: dict) -> None:
         if call_id not in self._phase:
@@ -1280,6 +1323,7 @@ class LocalLiveBackend:
 
     async def close(self) -> None:
         self._closed = True
+        self.hush()
         if self._final_task and not self._final_task.done():
             self._final_task.cancel()
         if self._held_task is not None and self._held_task is not asyncio.current_task():
