@@ -262,3 +262,41 @@ def test_the_speech_service_speaks_or_stays_silent(service, engine, monkeypatch)
         assert await said("我打开了记事本。", url) == b""
 
     asyncio.run(run())
+
+
+@pytest.mark.parametrize("quiet_first", [False, True])
+def test_speak_answers_turned_on_again_is_heard_in_the_live_that_runs(quiet_first, capsys):
+    import json
+
+    from test_live_control import local_session
+
+    async def run():
+        async def tts(text):
+            asked.append(text)
+            yield b"\x01\x01"
+
+        async def switch(on):
+            await s.receive(json.dumps({"type": "live.speak", "data": {"on": on}}))
+
+        asked = []
+        s, _ = local_session()
+        await s.live_start(speak=True)
+        live, fake = s.live, s.live.backend
+        live.backend = b = LocalLiveBackend(tts=tts)
+        b.host = live
+        try:
+            if quiet_first:
+                await b._handle_self_control("mute_voice")
+            await switch(False)
+            await b._say("Nobody hears this.")
+            assert not asked and not b._voices and "voice: silent, turned off" in capsys.readouterr().err
+            await switch(True)
+            await b._say("The file is there.")
+            await asyncio.wait(b._voices)
+            assert asked == ["The file is there."] and s.live is live and live.speak
+            assert "voice: started" in capsys.readouterr().err
+        finally:
+            live.backend = fake
+            await s.close()
+
+    asyncio.run(run())

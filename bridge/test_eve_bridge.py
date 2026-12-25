@@ -165,12 +165,16 @@ class EvePlanner(unittest.TestCase):
         self.assert_microphone_closed(hub, sent)
         hub.set_speak = bridge.Hub.set_speak.__get__(hub)
         asyncio.run(hub.set_speak(False))
-        self.assertEqual(sent[-1], {"op": "hush"})
+        self.assertEqual(sent[-1], {"op": "speak", "on": False})
         self.assertFalse(bridge.speak_answers())
         self.assertIs(bridge.Hub.settings_msg(Mock(first_run=None))["speak"], False)
         self.assertEqual(bridge.ask_first(), "risky")  # the other settings are as they were
-        asyncio.run(hub.set_speak(True))
-        self.assertTrue(bridge.speak_answers())
+        for quiet, working in ((True, False), (True, True), (False, False)):  # Live itself, or a request that still runs
+            hub.ff.live, hub.ff.quiet, hub.live_working = True, quiet, working
+            del sent[:]
+            asyncio.run(hub.set_speak(True))
+            self.assertTrue(bridge.speak_answers())
+            self.assertEqual(sent, [{"op": "speak", "on": True}])  # the session that runs speaks again
 
     def test_push_to_talk_says_when_speech_cannot_run(self):
         hub, sent = self.hub()

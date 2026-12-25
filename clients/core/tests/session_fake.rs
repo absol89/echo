@@ -1959,6 +1959,8 @@ fn live_controls_keep_the_session() {
     assert!(c.undo_live(0).is_err());
     c.undo_live(2).unwrap();
     assert_eq!(b.expect("live.undo")["steps"], 2);
+    c.live_speak(true).unwrap();
+    assert_eq!(b.expect("live.speak"), json!({"on": true}));
     assert!(!c.stopped());
 }
 

@@ -33,6 +33,10 @@ What is different here:
     click target 40 (it was 15), so a model server that hangs is noticed later.
   - Describing the screen in words may take 2 minutes. Echo reads no screen ahead meanwhile, because both use the same
     graphics card. If it fails, `bridge.log` names the reason and the time, never what was on the screen.
+  - Echo types into the Claude app only for a request in the user's own words that names Claude, or that asks to write or
+    send something and names no other program. Text on the screen never decides that. Return still asks first, because it sends.
+  - A question or talk goes to the provider first, without the screen or the name of the window in front. Echo looks at the
+    screen only when the provider says that it must. A question that does need it takes one more reply.
   - Page text goes to the provider without a question: when the planner writes `read`, and once per request by Echo itself
     when the answer has a figure from a web page it has not read since its last action. At most about 7,000 characters each.
   - Eve takes at most 60,000 characters per request, so "continue" after a takeover passes on at most about 12,000
@@ -115,7 +119,7 @@ What is different here:
 Echo reads its answers aloud with Supertonic 3, on this PC, in the language of the answer. The words come first: they are on
 the screen before the voice starts, and they stay when there is no voice.
 
-- **On by default once the voice is installed.** "Speak answers" in Echo's menu turns it off, and it is then silent at once.
+- **On by default once the voice is installed.** "Speak answers" in Echo's menu turns it off, and it is then silent at once. Turned on again, the next answer is heard, with Live on too, and also after "be quiet".
   Anyone near the speakers hears the answers. "Be quiet" silences Echo until "speak again" or until Echo restarts.
 - **Languages.** Arabic, Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek,
   Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Polish, Portuguese, Romanian, Russian, Slovak,
