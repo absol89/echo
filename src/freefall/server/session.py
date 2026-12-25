@@ -1163,7 +1163,7 @@ class Session:
                         steplog.say("request cancelled: " + ("Esc twice" if scope == "escape" else f"the client stopped it ({steplog.kind(scope)})"))
                     await self.stop()
                     if scope == "escape":
-                        await self.live_stop()  # Esc twice ends the live session too
+                        await self.live_stop(why="Esc twice")  # Esc twice ends the live session too
             case "routines.set":
                 if "routines" not in self.capabilities:
                     raise ValueError("routines unavailable")
@@ -1186,7 +1186,12 @@ class Session:
                 with suppress(LiveStartError):
                     await self.live_start(d.get("provider"), speak=d.get("speak") is True)
             case "live.stop":
-                await self.live_stop()
+                from ..live import steplog
+
+                if d.get("idle") is True and self._live_works(self.live):
+                    steplog.say("Live stays open: a request is still running")
+                else:
+                    await self.live_stop(why="nothing happened for a while" if d.get("idle") is True else "turned off")
             case "live.cancel_turn":
                 if self.live is not None:
                     from ..live import steplog
@@ -1949,10 +1954,22 @@ class Session:
         if not self.turn_busy():
             await self.label("Listening")
 
-    async def live_stop(self, notify=True, *, disconnected=False):
+    @staticmethod
+    def _live_works(agent) -> bool:
+        """Does a request still run? Only for the log and an idle session, so it never stands in the way of closing."""
+        try:
+            return agent is not None and agent.working() is True
+        except Exception:
+            return False
+
+    async def live_stop(self, notify=True, *, disconnected=False, why=""):
         agent, self.live = self.live, None
         if agent is None:
             return
+        from ..live import steplog
+
+        steplog.say(f"Live closed: {'connection lost' if disconnected else why or 'the session ended'}"
+                    + ("; the request that was running is cancelled" if self._live_works(agent) else ""))
         starts = self.live_starts
         try:
             await agent.close()
@@ -2096,7 +2113,7 @@ class Session:
         """The frame guard tripped: end Live and any running task now, so no
         further model call happens in this session."""
         self.last_error = f"frame guard tripped: {self.frame_guard.tripped}"
-        await self.live_stop()
+        await self.live_stop(why="frame guard")
         await self.stop(False)
 
     @contextmanager

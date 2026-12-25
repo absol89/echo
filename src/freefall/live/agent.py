@@ -2002,6 +2002,11 @@ class LiveAgent:
         if (change := getattr(self.backend, "set_speak", None)) is not None:
             change(on)
 
+    def working(self) -> bool:
+        """Is a request still being worked on? Asked before an idle session is closed."""
+        backend = getattr(self.backend, "working", None)
+        return any(not t.done() for t in self.tasks) or (backend is not None and backend() is True)
+
     async def close(self) -> None:
         self.closed = True
         self.cancel_tools()
@@ -2716,7 +2721,7 @@ class LiveAgent:
         elif ev.kind == "turn_complete":
             if self.agent_text.strip():
                 self.trace.append({"t": round(s.clock.now(), 3), "agent": self.agent_text[-200:]})
-                await s.emit("live.transcript", role="agent", text=self.agent_text[-400:], final=True)
+                await s.emit("live.transcript", role="agent", text=self.agent_text[-400:], final=True, **({"working": True} if ev.active else {}))
             if self.agent_text.rstrip().endswith(("?", "\uff1f")) and not getattr(
                 self.backend, "keeps_working_on_questions", False
             ):

@@ -650,9 +650,11 @@ class Hub:
                 sc = classify_self_control(text)
                 if sc is not None:
                     await self._apply_self_control(sc)
-            if role == "agent" and text.strip() and self.live_working:
-                await self.end_live_task()
-            if role == "agent" and text.strip():
+            if role == "agent" and text.strip() and ev.get("working") is True:
+                self._quiet_hold()  # only a remark: the request goes on
+            elif role == "agent" and text.strip():
+                if self.live_working:
+                    await self.end_live_task()
                 self._last_task_ok = True
                 self._last_task_t = time.monotonic()
                 await self.typed_done(summary=text[:300])
@@ -808,8 +810,10 @@ class Hub:
             await asyncio.sleep(seconds)
             while self.live_working or getattr(self, "paused", False):
                 await asyncio.sleep(2.0)
-            if self.ff.quiet:
-                await self.ff.send({"op": "live", "on": False})
+            while self.ff.quiet:
+                log.info("Quiet for %.0f s: closing the session of the last request, unless Echo still works on it", seconds)
+                await self.ff.send({"op": "live", "on": False, "idle": True})
+                await asyncio.sleep(20.0)  # it stays open while Echo works
 
         self._quiet_timer = asyncio.create_task(off())
 

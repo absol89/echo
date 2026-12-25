@@ -1157,7 +1157,7 @@ class LocalLiveBackend:
         if (said := getattr(self.host, "said_on_screen", None)) is not None:
             said(text)
         # The words are shown when the turn ends. Before the voice: it can take seconds, be missing or fail.
-        await self._q.put(LiveEvent("turn_complete"))
+        await self._q.put(LiveEvent("turn_complete", active=not done and self._busy))  # active: only a remark, the work goes on
         # A bare "Done." is never spoken ("that's annoying", 2026-12-23): the check by the arrow is enough.
         bare = text.strip().rstrip(".!").lower() in ("done", "all done", "hecho", "listo")
         if self.tts is None or bare:
@@ -1183,6 +1183,11 @@ class LocalLiveBackend:
             s.voice_muted = on  # a request by push to talk has a Live of its own, which ends soon after
         if on:
             self.hush()
+
+    def working(self) -> bool:
+        """Something was asked for or said that is not finished: a step runs, or words are still being understood."""
+        return bool(self._busy and self._phase) or self._held is not None or any(
+            t is not None and not t.done() for t in (self._asking, self._held_task, self._final_task))
 
     def set_speak(self, on: bool) -> None:
         if on:

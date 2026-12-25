@@ -1961,6 +1961,11 @@ fn live_controls_keep_the_session() {
     assert_eq!(b.expect("live.undo")["steps"], 2);
     c.live_speak(true).unwrap();
     assert_eq!(b.expect("live.speak"), json!({"on": true}));
+    c.stop_idle_live().unwrap();
+    assert_eq!(b.expect("live.stop"), json!({"idle": true}));
+    b.say("live.transcript", json!({"role":"agent","text":"Okay.","final":true,"working":true}));
+    let said = c.pump(T).unwrap();
+    assert!(matches!(said, Some(BrainEvent::LiveTranscript(t)) if t.working == Some(true)));
     assert!(!c.stopped());
 }
 
