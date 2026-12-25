@@ -1188,7 +1188,7 @@ class Session:
             case "live.stop":
                 from ..live import steplog
 
-                if d.get("idle") is True and self.live is not None and self.live.working():
+                if d.get("idle") is True and self._live_works(self.live):
                     steplog.say("Live stays open: a request is still running")
                 else:
                     await self.live_stop(why="nothing happened for a while" if d.get("idle") is True else "turned off")
@@ -1954,6 +1954,14 @@ class Session:
         if not self.turn_busy():
             await self.label("Listening")
 
+    @staticmethod
+    def _live_works(agent) -> bool:
+        """Does a request still run? Only for the log and an idle session, so it never stands in the way of closing."""
+        try:
+            return agent is not None and agent.working() is True
+        except Exception:
+            return False
+
     async def live_stop(self, notify=True, *, disconnected=False, why=""):
         agent, self.live = self.live, None
         if agent is None:
@@ -1961,7 +1969,7 @@ class Session:
         from ..live import steplog
 
         steplog.say(f"Live closed: {'connection lost' if disconnected else why or 'the session ended'}"
-                    + ("; the request that was running is cancelled" if agent.working() else ""))
+                    + ("; the request that was running is cancelled" if self._live_works(agent) else ""))
         starts = self.live_starts
         try:
             await agent.close()

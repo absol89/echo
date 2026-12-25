@@ -73,3 +73,20 @@ def test_turning_it_off_still_stops_a_request_and_the_log_says_so(capsys):
         await s.close()
 
     asyncio.run(run())
+
+
+def test_nothing_that_the_log_asks_can_keep_it_from_closing():
+    async def run():
+        s, _ = local_session()
+        await s.live_start()
+        live = s.live
+
+        def broken():
+            raise RuntimeError("no")
+
+        live.working = broken
+        await s.live_stop()
+        assert s.live is None and live.closed
+        await s.close()
+
+    asyncio.run(run())
