@@ -1434,17 +1434,11 @@ class Hub:
             await self.broadcast_local(self.settings_msg())
 
     async def set_speak(self, on: bool) -> None:
-        """"Speak answers" in the menu. Off is silent at once; on counts from the next request."""
+        """"Speak answers" in the menu. Off is silent at once; on counts from the next answer."""
         await asyncio.to_thread(set_speak_answers, on)
         log.info("Speak answers: %s", "on" if on else "off")
-        if self.ff is None or not self.ff.live:
-            return
-        if not on:
-            await self.ff.send({"op": "hush"})
-        elif not self.ff.quiet:
-            await self.broadcast_local({"type": "note", "text": "Echo speaks when Live starts again"})
-        elif not (self.live_working or self.busy or getattr(self, "paused", False)):
-            await self.ff.send({"op": "live", "on": False})  # the next request opens it with its voice
+        if self.ff is not None:
+            await self.ff.send({"op": "speak", "on": on})
 
     async def end_live_task(self) -> None:
         """A spoken (Live) task finished: the bar drops its Stop pill."""

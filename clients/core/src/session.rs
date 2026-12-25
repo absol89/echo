@@ -729,6 +729,11 @@ impl<T: Transport> Client<T> {
         self.send(ev::LIVE_HELD, &json!({ "on": on, "drop": drop }))
     }
 
+    /// Eve's branch: "Speak answers" in the menu, also while Live runs.
+    pub fn live_speak(&mut self, on: bool) -> Result<(), String> {
+        self.send(ev::LIVE_SPEAK, &json!({ "on": on }))
+    }
+
     /// Echo: forget the user's earlier requests (an empty memory).
     pub fn forget_requests(&mut self) -> Result<(), String> {
         self.send(ev::MEMORY_SET, &json!({ "text": "" }))

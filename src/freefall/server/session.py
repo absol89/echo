@@ -1202,6 +1202,12 @@ class Session:
                         self.live.backend.talk_key(d.get("on", True) is not False, d.get("drop") is True)
                     else:
                         self.live.backend.for_echo = True
+            case "live.speak":  # "Speak answers" in Echo's menu
+                on = d.get("on") is True
+                if on:
+                    self.voice_muted = False  # an earlier "be quiet" too
+                if self.live is not None:
+                    self.live.set_speak(on)
             case "live.text":
                 # Echo: a typed request goes to the same live model as speech
                 # (one brain that watches the screen, like Skydive).

@@ -1941,6 +1941,12 @@ class LiveAgent:
         except Exception:
             pass
 
+    def set_speak(self, on: bool) -> None:
+        """Speak from the next answer on, or say no more, without a new session."""
+        self.speak = on
+        if (change := getattr(self.backend, "set_speak", None)) is not None:
+            change(on)
+
     async def close(self) -> None:
         self.closed = True
         self.cancel_tools()

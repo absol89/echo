@@ -35,6 +35,8 @@ pub mod ev {
     pub const LIVE_TEXT: &str = "live.text";
     /// Eve's branch: what comes in this Live session is said while holding the talk key.
     pub const LIVE_HELD: &str = "live.held";
+    /// Eve's branch: "Speak answers" was turned on or off, also for the Live session that runs.
+    pub const LIVE_SPEAK: &str = "live.speak";
     pub const CROP_RESULT: &str = "capture.crop.result";
     /// Eve's branch: the answer to `window.front`.
     pub const FRONT_RESULT: &str = "window.front.result";
@@ -72,7 +74,7 @@ pub mod ev {
     pub const AX_QUERY: &str = "ax.query";
 }
 
-pub const CLIENT_TO_BRAIN: [&str; 25] = [
+pub const CLIENT_TO_BRAIN: [&str; 26] = [
     ev::SESSION_CREATE,
     ev::INPUT_TEXT_APPEND,
     ev::INPUT_AUDIO_END,
@@ -90,6 +92,7 @@ pub const CLIENT_TO_BRAIN: [&str; 25] = [
     ev::LIVE_CANCEL_TURN,
     ev::LIVE_UNDO,
     ev::LIVE_HELD,
+    ev::LIVE_SPEAK,
     ev::CROP_RESULT,
     ev::FRONT_RESULT,
     ev::AX_RESULT,

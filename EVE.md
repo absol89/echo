@@ -115,7 +115,7 @@ What is different here:
 Echo reads its answers aloud with Supertonic 3, on this PC, in the language of the answer. The words come first: they are on
 the screen before the voice starts, and they stay when there is no voice.
 
-- **On by default once the voice is installed.** "Speak answers" in Echo's menu turns it off, and it is then silent at once.
+- **On by default once the voice is installed.** "Speak answers" in Echo's menu turns it off, and it is then silent at once. Turned on again, the next answer is heard, with Live on too, and also after "be quiet".
   Anyone near the speakers hears the answers. "Be quiet" silences Echo until "speak again" or until Echo restarts.
 - **Languages.** Arabic, Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek,
   Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Polish, Portuguese, Romanian, Russian, Slovak,

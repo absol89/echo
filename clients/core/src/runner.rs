@@ -586,7 +586,7 @@ fn hush<T: Transport>(
 ///   {"op":"live","on":true,"source":"phone"}  Live with another client's microphone:
 ///   {"op":"audio","pcm":"<hex>"}  its PCM16 24 kHz mono audio, as it comes
 ///   with "speak":true,"voice":"pc" there, this PC plays the agent's voice
-///   {"op":"hush"}                silent now, and until Live starts again
+///   {"op":"speak","on":false}    silent now; with true the next answer is heard again
 /// Live with speak on also emits {"ev":"voice_out","pcm":"<hex>"} (the agent's
 /// voice) and {"ev":"interrupted"} when the user talks over it.
 /// Events, one JSON object per stdout line, `ev` naming it: ready, task
@@ -624,6 +624,7 @@ fn run_serve<T: Transport>(
     let mut live = false;
     let mut mic_open = false;
     let mut local_voice = false;
+    let mut voice_here = false; // this Live session may use this PC's speakers
     let mut voice_until = Instant::now(); // until then the speakers play Echo's voice
     let mut phone_audio = false; // Live hears another client, not this PC's microphone
     let mut seen_confirms = c.confirms.len();
@@ -670,10 +671,16 @@ fn run_serve<T: Transport>(
                         _ => emit(json!({"ev": "error", "message": "no task running"})),
                     }
                 }
-                // "Speak answers" was turned off: silent at once.
-                "hush" => {
-                    local_voice = false;
-                    hush(c, &mut mic, &mut voice_until);
+                // "Speak answers" in the menu: it counts for the session that runs too.
+                "speak" => {
+                    let on = req["on"] == json!(true);
+                    if !live || voice_here {
+                        local_voice = on && live;
+                        c.live_speak(on)?;
+                    }
+                    if !on {
+                        hush(c, &mut mic, &mut voice_until);
+                    }
                 }
                 "confirm" => {
                     let id = req["confirm_id"].as_str().unwrap_or_default();
@@ -688,7 +695,8 @@ fn run_serve<T: Transport>(
                     idle_since = None;
                     phone_audio = req["source"] == json!("phone");
                     // "voice": "pc": this PC speaks although its microphone stays closed (push to talk, typed requests).
-                    local_voice = req["speak"] == json!(true) && (!phone_audio || req["voice"] == json!("pc"));
+                    voice_here = !phone_audio || req["voice"] == json!("pc");
+                    local_voice = req["speak"] == json!(true) && voice_here;
                     c.start_live(
                         req["provider"].as_str().or(a.live_provider.as_deref()),
                         req["speak"] == json!(true),
