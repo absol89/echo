@@ -23,6 +23,7 @@ import re
 import sys
 import threading
 import time
+from collections.abc import Sequence
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from io import BytesIO
@@ -165,7 +166,7 @@ NUDGE_TEXT = (
 )
 
 # Echo: lines that send keys to the window in front, lines that choose that
-# window, and programs Live never types into.
+# window, and programs Live never types into, or only when the user's own words ask for it (asks_for_claude).
 KEY_VERBS = {"type", "press", "hold", "key", "hotkey"}
 _ANOTHER_WINDOW = re.compile(r"\b(?:new|another|second|two|three|separate|extra|nuev[oa]|otr[oa]|segund[oa]|dos)\b(?:\s+\w+){0,2}\s+(?:window|document|note|notepad|calculator|file|ventana|documento)s?\b", re.I)
 _ADDED = re.compile(r"\((?:The user added|Echo asked|The user answered)[^)]", re.I)
@@ -685,6 +686,30 @@ _LOOKED_UP = re.compile(r"\b(?:wikipedia|google|youtube|github|gmail|weather|for
 _LOOK_FIRST = re.compile(r"\[+\s*look\s*\]+", re.I)
 
 
+_WRITES = re.compile(r"\b(?:type|write|dictate|send|reply|paste|press|enter|skriv\w*|diktera|skicka|svara|klistra|tryck|typ|schrijf|stuur|plak|"
+                     r"schreib\w*|sende|tippe|\u00e9cris|envoie|tape|colle|escrib\w*|env[i\u00ed]a|pega|scrivi|invia|incolla|escrev\w*|envia|cola)\b", re.I)
+_OTHER_APP = re.compile(r"\b(?:notepad|anteckningar|wordpad|(?:in|into|i) word|excel|powerpoint|outlook|e-?mail|mail|gmail|discord|slack|teams|whatsapp|"
+                        r"messenger|telegram|chatgpt|codex|explorer|utforskaren|edge|chrome|firefox|browser|vs\s*code|visual studio|paint|onenote|"
+                        r"terminal|powershell|search|s\u00f6k|google|(?:text\s*)?file|(?:text)?fil(?:en)?|document|dokument(?:et)?)\b", re.I)
+
+
+def asks_for_claude(request: str, others: Sequence[str] = ()) -> bool:
+    """May Echo type into Claude for this request? The user's own words decide, never what stands on the screen: they
+    name Claude, or ask to write or send something and name no other app (`others`: the programs that are open)."""
+    said = (request or "").casefold()
+    if re.search(r"\bclaudes?\b", said):
+        return True
+    return bool(_WRITES.search(said)) and not _OTHER_APP.search(said) and not any(
+        re.search(rf"(?<!\w){re.escape(app.casefold())}(?!\w)", said) for app in others if app)
+
+
+def _claude_asked_for(a, front: str) -> bool:
+    others = [str(w.get("app") or "") for w in getattr(a, "open_windows", None) or () if w.get("app") != "claude"]
+    said = getattr(a, "request_text", "") or ""
+    request, added = getattr(a, "_added", ("", ""))
+    return front == "claude" and (asks_for_claude(said, others) or request == said and asks_for_claude(added, others))
+
+
 def may_only_ask(goal: str) -> bool:
     """Perhaps only a question or talk, in any language: worth asking the planner before Echo looks at the screen. A
     request to do something, which that would only delay, says so by its words or has no question mark."""
@@ -693,7 +718,7 @@ def may_only_ask(goal: str) -> bool:
         return False
     if _ONLY_ASKS.match(s):  # "What is the longest book?": "book" asks for nothing here
         return not _LOOKED_UP.search(s)
-    if _ACTION_OR_WEB_LOOKUP_RE.search(s) or _CHANGES.search(s) or _DOES.search(s):
+    if _ACTION_OR_WEB_LOOKUP_RE.search(s) or _CHANGES.search(s) or _DOES.search(s) or asks_for_claude(s):
         return False
     if s.rstrip("\"'\u00bb\u201d ").endswith(("?", "\uff1f", "\u061f", "\u037e")):
         return True
@@ -2364,6 +2389,7 @@ class LiveAgent:
     def steer(self, text: str) -> None:
         """The user added to the running task ("and make it bigger")."""
         self.steer_notes.append(text)
+        self._added = getattr(self, "request_text", ""), text  # the user's words too, for as long as this request is the one
         self.trace.append({"t": round(self.s.clock.now(), 3), "steer": text[:200]})
 
     def extend_goal(self, text: str) -> None:
@@ -7116,7 +7142,7 @@ class LiveAgent:
         if front not in NO_KEYS_PROGRAMS:
             return None
         request = f"{getattr(self, 'request_text', '') or ''} {getattr(self, '_goal_text', '') or ''}".casefold()
-        if front in request or _ASKS_CLICK_RE.search(request):
+        if front in request or _ASKS_CLICK_RE.search(request) or _claude_asked_for(self, front):
             return None
         said = set(re.findall(r"\w{3,}", request))
         if any(said & set(re.findall(r"\w{3,}", (a or b).casefold())) for a, b, _ in REF.findall(line)):
@@ -7129,6 +7155,7 @@ class LiveAgent:
 
         Keys land in whatever window is in front. Without this, Live typed
         into the Claude chat that happened to be in front and pressed Enter.
+        Into Claude only for a request that asks for it: typing for the user is what Echo is for (Eric, 2026-12-25).
         The client names the program in front when the whole screen is
         shared; elsewhere (Private mode binds one app) this does not apply."""
         s = self.s
@@ -7145,20 +7172,22 @@ class LiveAgent:
         front = s.state.get("front_program")
         if not front:
             return None
-        if frontwin.on(self) and front not in NO_KEYS_PROGRAMS:
+        no_keys = front in NO_KEYS_PROGRAMS and not _claude_asked_for(self, front)
+        if frontwin.on(self) and not no_keys:
             # The client refuses every step while the user's window is in front, and it knows the window, not only
             # its program: two windows of one browser are not the same.
             self.work_program, self.keys_t = front, time.monotonic()
             return None
         new_request = self.user_t is not None and (self.keys_t is None or self.user_t > self.keys_t)
-        if (self.work_program is None or new_request) and front not in NO_KEYS_PROGRAMS:
+        if (self.work_program is None or new_request) and not no_keys:
             # The user's own request about the app in front ("up", "type
             # hello here"): that app. Within one request it cannot change
             # under Live without an open or a click.
             self.work_program = front
         self.keys_t = time.monotonic()
-        if front in NO_KEYS_PROGRAMS:
-            return (f"keys refused: {front} is in front (Echo never types into it). "
+        if no_keys:
+            only = "the user did not ask to type into it" if front == "claude" else "Echo never types into it"
+            return (f"keys refused: {front} is in front ({only}). "
                     'open the app you mean (open "App") or click into it first')
         if self.work_program == "applicationframehost":
             # Windows Store/UWP apps launch inside ApplicationFrameHost before
