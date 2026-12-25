@@ -760,6 +760,11 @@ impl<T: Transport> Client<T> {
         self.send(ev::LIVE_STOP, &json!({}))
     }
 
+    /// Eve's branch: end Live unless a request is still running, which the brain knows.
+    pub fn stop_idle_live(&mut self) -> Result<(), String> {
+        self.send(ev::LIVE_STOP, &json!({ "idle": true }))
+    }
+
     /// Echo: resume a task paused by user takeover (re-looks at current screen)
     /// using the standard `live.text` wire event so PROTOCOL.md stays unchanged.
     pub fn resume_task(&mut self) -> Result<(), String> {

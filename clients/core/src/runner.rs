@@ -576,6 +576,7 @@ fn hush<T: Transport>(
 ///   {"op":"stop"}                stop the task (the session stays)
 ///   {"op":"confirm","confirm_id":"...","approved":true}   an answer from elsewhere
 ///   {"op":"live","on":true,"speak":false,"provider":null}  Live mode on/off
+///   {"op":"live","on":false,"idle":true}  off, unless a request is still running
 ///   {"op":"live_text","text":"..."}  a typed request for Live (Live must be on)
 ///   {"op":"voice","on":true}     voice commands (the hotkey records a request)
 ///   {"op":"forget"}              forget the earlier requests
@@ -711,6 +712,7 @@ fn run_serve<T: Transport>(
                         }
                     }
                 }
+                "live" if req["on"] == json!(false) && live && req["idle"] == json!(true) => c.stop_idle_live()?,
                 "live" if req["on"] == json!(false) && live => {
                     local_voice = false;
                     // Without its microphone it ends by itself some time after the answer, which is heard to its end.
@@ -858,7 +860,7 @@ fn run_serve<T: Transport>(
                 } else {
                     "agent"
                 };
-                emit(json!({"ev": "transcript", "role": role, "text": t.text}));
+                emit(json!({"ev": "transcript", "role": role, "text": t.text, "working": t.working == Some(true)}));
             }
             _ => {}
         }

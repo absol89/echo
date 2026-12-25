@@ -255,6 +255,39 @@ class EvePlanner(unittest.TestCase):
         asyncio.run(events())
         self.assertEqual(hub.broadcast_local.await_args.args[0], {"type": "note", "text": "Notepad is not open.", "answer": True})
 
+    def test_a_remark_during_a_request_does_not_end_it(self):
+        async def run():
+            hub, sent = self.hub()
+            sleep, waits = asyncio.sleep, []
+
+            async def soon(seconds):
+                waits.append(seconds)
+                await sleep(0)
+                if len(waits) == 4:
+                    hub.ff.quiet = False  # the brain closed it at last
+
+            async def send(op):  # the brain is still working: it stays open
+                sent.append(op)
+                return True
+
+            hub.ff.quiet = hub.ff.live = hub.live_working = True
+            hub.ff.send, hub.end_live_task, hub.typed_done = send, AsyncMock(), AsyncMock()
+            hub._quiet_hold = bridge.Hub._quiet_hold.__get__(hub)
+            await bridge.Hub.on_ff_event(hub, {"ev": "transcript", "role": "agent", "text": "Okay, I'll add that.", "working": True})
+            hub.end_live_task.assert_not_awaited()
+            hub.typed_done.assert_not_awaited()
+            hub._quiet_timer.cancel()
+            hub.live_working = False  # the state that the timer sees after the bridge missed that work went on
+            with patch.object(bridge.asyncio, "sleep", soon):
+                hub._quiet_hold(20.0)
+                await hub._quiet_timer
+            self.assertEqual(sent, [{"op": "live", "on": False, "idle": True}] * 3)
+            self.assertEqual(waits, [20.0] * 4)
+            await bridge.Hub.on_ff_event(hub, {"ev": "transcript", "role": "agent", "text": "It's sent."})
+            hub.typed_done.assert_awaited_once()
+
+        asyncio.run(run())
+
     def test_with_live_on_the_key_changes_nothing(self):
         hub, sent = self.hub(live=True)
         asyncio.run(hub.talk({"on": True, "hold": True}))
