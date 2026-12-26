@@ -348,6 +348,33 @@ _UI_NOT_APP_RE = re.compile(
 )
 
 
+# "Öppna Spotify och ...": the same start in the other languages. Only a name with a capital letter counts, as speech is
+# written for programs, up to the next "and", so that "öppna filen jag skrev" waits for the whole request.
+# Each verb with its own language's "and": "i" is "and" in Polish and "in" in Swedish.
+_OPENS = {
+    "öppna": "och|sedan|sen", "åbn|åpne": "og|så", "avaa|ava": "ja|sitten", "atver": "un", "atidaryk": "ir",
+    "öffne": "und|dann", "ouvre": "et|puis", "abre|abra": "y|e|luego|depois", "apri": "e|ed|poi", "open": "and|then|en",
+    "otwórz": "i|a potem", "otevři|otvor": "a", "odpri": "in", "otvori": "i|pa", "отвори|открой": "и", "відкрий": "і|й|та",
+    "deschide": "și|apoi", "άνοιξε": "και", "buka": "dan|lalu", "mở": "và|rồi", "iftaħ": "u",
+}
+_OPEN_NAMED = [
+    re.compile(rf"^\s*((?i:{verb})\s+({name}))(?:\s*(?:$|[,.;!?])|\s+(?i:{ands})\s)")
+    for name in (r"[^\s,.;!?]+", r"[^\s,.;!?]+\s+[^\s,.;!?]+")
+    for verb, ands in _OPENS.items()
+]
+
+
+def open_named(text: str) -> tuple[str, str] | None:
+    """(the words so far, the program) for "öppna Spotify och spela jazz", else None."""
+    cleaned = clean_transcript(text or "")
+    if not cleaned or is_stop(cleaned) or _PIVOT_RE.search(cleaned):
+        return None
+    m = next(filter(None, (p.match(cleaned) for p in _OPEN_NAMED)), None)
+    if m is None or any(not w[:1].isupper() for w in m[2].split()) or _UI_NOT_APP_RE.search(m[2]):
+        return None
+    return m[1], m[2]
+
+
 def extract_instant_reversible(
     text: str,
     *,
@@ -772,6 +799,9 @@ def final_confirms_partial(partial: str, final: str) -> str:
         if (re.fullmatch(r"open [\w ]+", p, re.I)
                 and p.replace(" ", "").casefold() == lead.replace(" ", "").casefold()):
             return "extends"
+    named = open_named(f)
+    if named is not None and literal(named[0]) == p and f[len(named[0]):].lstrip()[:1] not in tuple(",.;!?"):
+        return "extends"
     return "diverged"
 
 

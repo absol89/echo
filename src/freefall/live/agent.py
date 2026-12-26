@@ -38,7 +38,8 @@ from ..commands import (POINTER, VERB_ALIASES, Command, Rejected, _unquote, elem
                         parse_line, quote)
 from ..decide.base import Question
 from ..decide.local import BACKS_OUT, normalize, risky, strip_marks
-from ..early_start import SpeculativeState, classify_command, final_confirms_partial, is_complete_clause
+from ..decide.words import GO_ON
+from ..early_start import SpeculativeState, classify_command, final_confirms_partial, is_complete_clause, open_named
 from ..providers.base import PlannerStop
 from ..providers.eve import for_kind
 from ..elements import _clean_text
@@ -169,6 +170,33 @@ NUDGE_TEXT = (
 # window, and programs Live never types into, or only when the user's own words ask for it (asks_for_claude).
 KEY_VERBS = {"type", "press", "hold", "key", "hotkey"}
 _ANOTHER_WINDOW = re.compile(r"\b(?:new|another|second|two|three|separate|extra|nuev[oa]|otr[oa]|segund[oa]|dos)\b(?:\s+\w+){0,2}\s+(?:window|document|note|notepad|calculator|file|ventana|documento)s?\b", re.I)
+ADDED_LAST = "\n(Where what was added differs from the request, what was added last counts. Put right what was already done the other way.)"
+
+
+def with_added(goal: str, notes) -> str:
+    """The request with what the user added while it ran."""
+    return goal.replace(ADDED_LAST, "") + "".join(f"\n(The user added: {n})" for n in notes) + ADDED_LAST
+
+
+# Planned steps that may still be done after the user added something they fit: they only open, look, point and write.
+_FINISHES = re.compile(r"\s*(?:open|click|double|move|type|scroll|select|wait|read|plan|check|remember)\b", re.I)
+
+
+def may_finish(lines) -> bool:
+    return all(_FINISHES.match(ln) and not (line_verb(ln) == "type" and re.search(r"\\n|\n", ln))
+               and (line_verb(ln) == "type" or not risky(ln)) for ln in map(str, lines))
+
+
+def steps_ahead(lines) -> str:
+    """What Echo is about to do, in a few words, for the bar: the user can stop her before it is done."""
+    if plan := next((m[1] for ln in lines if (m := re.match(r'\s*plan\s+"((?:[^"\\]|\\.)+)"', str(ln), re.I))), ""):
+        return "Plan: " + " \u00b7 ".join(p.strip() for p in plan.replace('\\"', '"').split("|") if p.strip())[:220]
+    said = [_human_step_label(str(ln)).rstrip("\u2026") for ln in lines
+            if line_verb(str(ln)) not in ("wait", "read", "check", "plan", "remember", "release")]
+    said = list(dict.fromkeys(said))
+    return "Next: " + ", then ".join(s if i == 0 else s[:1].lower() + s[1:] for i, s in enumerate(said[:4])) + ("\u2026" if len(said) > 4 else "") if said else ""
+
+
 _ADDED = re.compile(r"\((?:The user added|Echo asked|The user answered)[^)]", re.I)
 # Lines that neither look at a window nor touch one (frontwin.py).
 _NO_WINDOW = re.compile(r"\s*(?:open|release|note\.\w+|file\.\w+|web\.read|pc\.info|media|sound|remember|plan|check|python\.run|wait\s+[\d.])", re.I)
@@ -590,8 +618,9 @@ PAUSED_TASK_TTL_S = 600.0  # Paused tasks expire after 10 minutes.
 _RESUME_LEAD = r"(?:(?:ok(?:ay)?|yeah|yes|yep|alright|all\s+right|right|so|now|hey|echo|you\s+can|please|vale|s[ií]|bueno)[\s,.!]*)*"
 _RESUME_PHRASE_RE = re.compile(
     r"^\s*" + _RESUME_LEAD + r"(?:continue|resume|keep\s+going|go\s+on|go\s+ahead|carry\s+on|proceed"
-    r"|continua|contin[uú]a|continuar|sigue|reanuda|reanudar)"
-    r"(?:[\s,]+(?:please|now|it|the\s+task|with\s+(?:it|the\s+task|that)|where\s+you\s+left\s+off|echo|por\s+favor))*[\s.!?,]*$",
+    r"|continua|contin[uú]a|continuar|sigue|reanuda|reanudar"
+    rf"|{GO_ON})"
+    r"(?:[\s,]+(?:please|now|it|the\s+task|with\s+(?:it|the\s+(?:task|rest)|that)|where\s+you\s+left\s+off|echo|por\s+favor))*[\s.!?,]*$",
     re.I,
 )
 _CANCEL_PHRASE_RE = re.compile(
@@ -1801,6 +1830,11 @@ class LiveAgent:
     _planned_changes = 0  # ring.changes at that moment
     _user_quiet_at: float | None = None
     steer_notes: list[str] | None = None
+    later_notes: list[str] | tuple = ()  # added by the user, and the steps under way still fit: the next look has them
+    keep_work = False  # the next request goes on with the same work: its notes, checklist and steps stay
+    _steps_left: list[str] | tuple = ()  # planned lines that have not run yet
+    _planning: asyncio.Task | None = None  # the request to a slow planner that is under way
+    _told_ahead = ""
     _goal_extensions: list[str] | None = None
     recipe: Recipe | None = None
     work_program: str | None = None
@@ -1873,6 +1907,7 @@ class LiveAgent:
         self.voice_free.set()
         self._hold_release = None
         self.steer_notes: list[str] = []
+        self.later_notes = []
         self._goal_extensions: list[str] = []
         if hasattr(backend, "host"):
             backend.host = self
@@ -2199,7 +2234,7 @@ class LiveAgent:
             if is_resume_phrase(text):
                 await self.resume_paused("text")
                 return
-            if is_cancel_phrase(text):
+            if is_cancel_phrase(text) or is_stop(text):
                 self.clear_paused()
                 await self.s.emit("live.activity", who="agent", active=False)
                 if hasattr(self.s, "label"):
@@ -2391,9 +2426,19 @@ class LiveAgent:
                 except TimeoutError:
                     pass
 
-    def steer(self, text: str) -> None:
-        """The user added to the running task ("and make it bigger")."""
-        self.steer_notes.append(text)
+    def planned_steps(self) -> str:
+        """The lines that are planned and have not run yet, for whoever makes out what the user meant."""
+        return "; ".join(str(ln).strip()[:120] for ln in list(self._steps_left)[:8])
+
+    def steer(self, text: str, fits: bool = False) -> None:
+        """The user added to the running task ("and make it bigger"). `fits`: the planned steps are still right, so the
+        harmless ones are finished first. Otherwise they are dropped, and a plan that is still being made is not waited for."""
+        if fits and self._steps_left:
+            self.later_notes = [*self.later_notes, text]
+        else:
+            self.steer_notes.append(text)
+            if self._planning is not None and not self._planning.done():
+                self._planning.cancel()
         self._added = getattr(self, "request_text", ""), text  # the user's words too, for as long as this request is the one
         self.trace.append({"t": round(self.s.clock.now(), 3), "steer": text[:200]})
 
@@ -2856,6 +2901,7 @@ class LiveAgent:
         self.ref_targets = {}
         self._line_targets = []
         self.steer_notes = []
+        self.later_notes, self._steps_left = [], ()
 
     _then_types = False  # the line after this click types
     _only_points = False  # `move`: nothing is pressed there
@@ -4020,9 +4066,10 @@ class LiveAgent:
                             planner.goal = self._goal_extensions[-1]
                             self._goal_extensions.clear()
                             self._goal_text = planner.goal
-                        if self.steer_notes:
-                            planner.goal += "".join(f"\n(The user added: {n})" for n in self.steer_notes)
+                        if self.steer_notes or self.later_notes:
+                            planner.goal = with_added(planner.goal, [*self.later_notes, *self.steer_notes])
                             self.steer_notes.clear()
+                            self.later_notes = []
                         on_page = self._front_title()
                         if step == 1:
                             self._began_on = on_page
@@ -4269,12 +4316,19 @@ class LiveAgent:
                                         # Run SSE producer in child task and execute streamed lines
                                         # directly in this parent task, which owns Session.live_turn().
                                         producer = asyncio.create_task(_stream_producer())
+                                        self._planning = producer if slow else None
                                         try:
                                             await _stream_worker()
+                                            if slow and self.steer_notes and not s_state["started"]:
+                                                await asyncio.wait({producer})
+                                                if producer.cancelled():  # by steer(): plan again at once, with what was added
+                                                    entry["cancelled"] = "the user added something"
+                                                    continue
                                             lines, end, said, raw = await producer
                                         except BaseException:
                                             stream_abort.set()
                                             producer.cancel()
+                                            self._planning = None
                                             try:
                                                 await producer
                                             except BaseException:
@@ -4761,7 +4815,7 @@ class LiveAgent:
                             continue
                         if end == "ask":
                             return result(f"Needs you: {said or 'How should I go on?'}")
-                        if end == "done" and self.steer_notes and not self.heard_stop:
+                        if end == "done" and (self.steer_notes or self.later_notes) and not self.heard_stop:
                             continue  # the user added something while this was planned: the next look has it
                         if end == "done" and _ADDED.search(planner.goal) and getattr(self, "_added_held_job", None) != getattr(self, "job_t", None):
                             # 2026-12-24: the answer to a question took the place of the rest of the request.
@@ -4793,9 +4847,10 @@ class LiveAgent:
                                     self._goal_text = planner.goal
                                     if self._goal_extensions:
                                         self._goal_extensions.clear()
-                                    if self.steer_notes:
-                                        planner.goal += "".join(f"\n(The user added: {n})" for n in self.steer_notes)
+                                    if self.steer_notes or self.later_notes:
+                                        planner.goal = with_added(planner.goal, [*self.later_notes, *self.steer_notes])
                                         self.steer_notes.clear()
+                                        self.later_notes = []
                                     continue
                             if (self._small_planner and getattr(self, "_step_held_job", None) != getattr(self, "job_t", None)
                                     and (button := on_the_way(planner.goal, lines))):
@@ -5856,6 +5911,9 @@ class LiveAgent:
         """The planner's lines, with fields that are clicked and typed one by one set at once where that is the same (forms.py)."""
         if frontwin.on(self) and (why := await self._user_rests(lines)):  # what follows looks at the window in front
             return {"ok": True, "done": [], "replan": True, "replan_note": why}
+        if local is None and (ahead_said := steps_ahead(lines)) and ahead_said != self._told_ahead and hasattr(self.s, "label"):
+            self._told_ahead = ahead_said
+            await self.s.label("Working", ahead_said)
         lines = [address.as_said(ln, f"{getattr(self, '_goal_text', '') or ''} {getattr(self, 'request_text', '') or ''}") for ln in lines]
         if (k := stay.keep(getattr(self, "_goal_text", ""), lines)) < len(lines):
             out = await self._run_plan_lines(lines[:k], local=local, source=source) if k else {"ok": True, "done": []}
@@ -6160,6 +6218,10 @@ class LiveAgent:
             if self.steer_notes:
                 # They changed the request: these lines were planned before it.
                 return {"ok": True, "done": list(done), "replan": True}
+            if self.later_notes and not may_finish(chunk):
+                return {"ok": True, "done": list(done), "replan": True,
+                        "replan_note": "the user added something: look again before a step that sends, saves, deletes or presses a key"}
+            self._steps_left = [ln for c in chunks[i:] for ln in c]
             if chunk and line_verb(chunk[0]) not in ("open", "wait") and _window_lost(getattr(self, "_plan_on", None)):
                 if not any(_CLOSES.search(ln) for c in chunks[:i] for ln in c):
                     return {"ok": True, "done": list(done), "replan": True,
@@ -6413,7 +6475,7 @@ class LiveAgent:
                 # transcript. Only a harmless focus traversal may run then.
                 focus_only = not spec.clause and resolved.lower() == "press tab"
                 if (not safety.reversible or not self._early_enabled or spec.opened_menus
-                        or not (focus_only or is_complete_clause(spec.clause))):
+                        or not (focus_only or is_complete_clause(spec.clause) or open_named(spec.clause))):
                     spec.record_held(line)
                     getattr(self, "trace", []).append({
                         "t": round(self.s.clock.now(), 3),
@@ -7563,18 +7625,22 @@ class LiveAgent:
     def open_job(self, new_request: bool = False) -> None:
         self._cancel_nudge()
         if new_request or not self.job_open:
-            self._read_texts = []
-            self._seen_names = set()
-            self._file_texts, self._docs_read, self._tool_log, self._web_read = [], [], [], False
+            keep, self.keep_work = self.keep_work, False
+            self._told_ahead, self._steps_left = "", ()
+            if not keep:
+                self._read_texts = []
+                self._seen_names = set()
+                self._file_texts, self._docs_read, self._tool_log, self._web_read = [], [], [], False
+                self._carted.clear()
             self._read_pos = {}
-            self._carted.clear()
             self._pressed = ""  # a button of the task before opened no field for this one
             self._read_seen, self._read_last, self._read_states, self._circling = {}, {}, {}, False
             self._typed_anyway, self._style_said, self._sought = "", None, None  # told once in each task
             self._parts_told, self._parts_slow = {}, 0
             self._read_t = -1.0
             self._reread = False
-            self._task_notes, self._task_plan, self._task_history = [], [], []
+            if not keep:
+                self._task_notes, self._task_plan, self._task_history = [], [], []
         self._done_evidence_frame = None
         if new_request:
             # The last reply may still be being spoken: its words are not part of this answer.

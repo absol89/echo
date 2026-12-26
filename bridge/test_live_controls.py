@@ -25,6 +25,19 @@ class Controls(unittest.TestCase):
         self.assertIn("still loading", said[0])
         self.assertEqual(said[1], "Working")
 
+    def test_the_bar_is_told_the_next_steps(self):
+        import bridge
+
+        async def run(busy):
+            hub = Mock(bar_left=None, live_working=True, busy=busy, paused=False, told_loading=False, ff=Mock(live=True), broadcast=AsyncMock())
+            hub.broadcast_local = AsyncMock()
+            for detail in ("Next: Opening Notepad, then typing", "Opening Notepad"):
+                await bridge.Hub.on_ff_event(hub, {"ev": "label", "label": "Working", "detail": detail})
+            return [c.args[0] for c in hub.broadcast_local.await_args_list if c.args[0]["type"] == "understood"]
+
+        for busy in (False, True):
+            self.assertEqual(asyncio.run(run(busy)), [{"type": "understood", "text": "Next: Opening Notepad, then typing"}])
+
     def test_a_request_does_not_end_while_its_question_waits(self):
         import bridge
 

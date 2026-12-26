@@ -21,7 +21,17 @@ What is different here:
   - The log names the kind of each step, how long it took, why it did not run, waits for you, and why a request was
     cancelled. It never holds what was typed, said or on the screen.
   - The risk check before a click runs offline (`decider = "local"`). Whether a whole task is done is asked through Eve.
-  - Echo waits for the whole sentence before planning, and a spoken "stop" never waits for the planner.
+  - Echo waits for the whole sentence before planning, and a spoken "stop" never waits for the planner. Only what is free and
+    harmless starts while you still talk: opening a program or folder you name first, scrolling, and, for a provider that
+    takes no pictures, describing the screen ahead. The description is used only if the screen is still the same.
+  - The bar shows what Echo heard ("You: …") and then the steps it is about to do ("Next: …" or "Plan: …"), so a mistake is
+    seen, and stopped with "stop", Esc twice or the bar's button, before it is done.
+  - What you add while Echo works keeps the task: its notes, checklist and finished steps stay. Planned steps that still fit
+    are finished first, but never one that sends, saves, deletes, pays or presses a key. If your words change the plan, the
+    plan is dropped at once and made again. After "stop", "go on" picks the same request up within 30 minutes.
+  - Echo knows buttons that send, delete or pay, unsaved-changes dialogs, "stop" and "go on" in 23 more languages
+    (`decide/words.py`): Bulgarian, Croatian, Czech, Danish, Dutch, Estonian, Finnish, Greek, Hungarian, Indonesian, Italian,
+    Latvian, Lithuanian, Maltese, Norwegian, Polish, Romanian, Slovak, Slovenian, Swedish, Turkish, Ukrainian and Vietnamese.
   - Using the PC never pauses a request. If you typed or clicked in Echo's window since the picture that a typed step was
     planned on, Echo looks again and goes on.
   - A key or mouse press stops Echo's typing at once. When you rest, Echo goes back to the same field and types the rest,

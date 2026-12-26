@@ -548,6 +548,9 @@ class Hub:
                 # Waiting for an answer is work too: else the "Listening" before the question ended the request
                 # 8 s later, and a typed one's session 20 s after that, with the question still on the screen.
                 self._quiet_hold()
+                if str(detail or "").startswith(("Next: ", "Plan: ")):  # what Echo makes of the request, before she does it
+                    await self.broadcast_local({"type": "understood", "text": str(detail)[:240]})
+                    detail = None
                 was_paused = getattr(self, "paused", False)
                 if was_paused:
                     self.paused = False

@@ -1283,6 +1283,18 @@ fn note(b: &mut Bar, text: &str) {
     note_for(b, text, secs);
 }
 
+/// The words Echo heard and the steps she named belong to a request that runs: they leave with it.
+fn hide_understood(b: &mut Bar) {
+    if b.caption_out.is_none() && b.caption.as_deref().is_some_and(is_understood) {
+        b.caption_out = Some(Instant::now());
+        redraw(b);
+    }
+}
+
+fn is_understood(caption: &str) -> bool {
+    ["You: ", "Next: ", "Plan: "].iter().any(|p| caption.starts_with(p))
+}
+
 fn note_for(b: &mut Bar, text: &str, secs: f32) {
     let text: String = text.trim().chars().take(240).collect();
     if text.is_empty() {
@@ -1737,6 +1749,7 @@ fn on_message(b: &mut Bar, v: &Value) {
             b.waiting_ok = None;
             b.label.clear();
             b.result = Some((ok, summary));
+            hide_understood(b);
             // Replies show ONLY in the cursor bubble, never duplicated under the orb.
         }
         "say" => {
@@ -1776,10 +1789,24 @@ fn on_message(b: &mut Bar, v: &Value) {
             } else if agent {
                 b.thinking_until = None;
             }
+            // What Echo heard, in the user's own words, for as long as she may think about it:
+            // a mistake is seen, and stopped, before anything is done.
+            if !agent {
+                let heard = s("text");
+                if !heard.trim().is_empty() {
+                    note_for(b, &format!("You: {}", heard.trim()), 20.0);
+                }
+            }
             b.transcript.push((agent, s("text")));
             if b.transcript.len() > 8 {
                 b.transcript.remove(0);
             }
+        }
+        // The steps she is about to do ("Next: Opening Notepad, then typing").
+        "understood" => {
+            let text = s("text");
+            let secs = (6.0 + text.chars().count() as f32 * 0.06).min(15.0);
+            note_for(b, &text, secs);
         }
         "error" => note(b, &s("message")),
         "bar.show" => {

@@ -74,6 +74,18 @@ def as_text(kind: str, result: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+# The description that was started while the user still talked: the picture it is of, and the work. One at a time, since
+# both share the graphics card. `text`: Eve said that this provider gets no pictures.
+_EARLY: dict = {"text": False, "picture": None, "task": None}
+EARLY_WIDTH = 960  # the planner's picture (Config.plan_cloud_width), so that it is the same one
+
+
+def _drop_early() -> None:
+    task, _EARLY["task"], _EARLY["picture"] = _EARLY["task"], None, None
+    if task is not None and not task.done():
+        task.cancel()
+
+
 class EveProvider:
     supports_images = True
     supports_audio_in = False
@@ -140,12 +152,12 @@ class EveProvider:
             described_ms = 0
             described = None
             if frames and not self.takes_images:
-                described, described_ms = await self._describe(frames)
+                described, described_ms = await self._described(frames)
             if described is None:
                 reply = await post(text, [base64.b64encode(f.jpeg).decode("ascii") for f in frames])
                 if frames and self._code(reply) == "text_mode_required":
                     self.takes_images = False
-                    described, described_ms = await self._describe(frames)
+                    described, described_ms = await self._described(frames)
             if described is not None:
                 reply = await post(f"{text}\n\n{described}", [])
         if reply.status_code != 200:
@@ -159,6 +171,7 @@ class EveProvider:
         except (ValueError, KeyError, TypeError) as exc:
             raise PlannerStop("Eve sent an answer Echo cannot use. Update Eve and Echo.") from exc
         self.takes_images = body.get("images") is not False
+        _EARLY["text"] = not self.takes_images
         print(f"{LOG_PREFIX} {kind} by {_q(body.get('label', ''))[:80]} mode={_q(body.get('mode', ''))[:10]} "
               f"provider_ms={body.get('ms')} describe_ms={described_ms} total_ms={round((time.monotonic() - started) * 1000)}",
               file=sys.stderr, flush=True)
@@ -180,6 +193,36 @@ class EveProvider:
         except (ValueError, AttributeError):
             text = ""
         return text or "Eve could not plan this step."
+
+    def read_early(self, frame: Frame) -> None:
+        """Start describing the screen while the user still talks, when the provider gets words and no pictures."""
+        from ..live.owl_plan import shrink_cloud_frame
+
+        if not _EARLY["text"] or not self.vision:
+            return
+        small = shrink_cloud_frame(frame, max_width=EARLY_WIDTH)
+        running = _EARLY["task"] is not None and not _EARLY["task"].done()
+        if running or _EARLY["picture"] == small.jpeg:
+            return  # a screen that never rests (a video) starts one, not one for each word
+        _drop_early()
+        _EARLY["picture"], _EARLY["task"] = small.jpeg, asyncio.create_task(self._describe([small]))
+        _EARLY["task"].add_done_callback(lambda t: t.cancelled() or t.exception())
+
+    async def _described(self, frames: list[Frame]) -> tuple[str, int]:
+        """The description, from the one that was started early if the screen is still the same."""
+        _EARLY["text"] = True
+        task = _EARLY["task"]
+        if task is not None and len(frames) == 1 and frames[0].jpeg == _EARLY["picture"]:
+            started = time.monotonic()
+            _EARLY["task"] = _EARLY["picture"] = None
+            try:
+                said, _ = await task
+                print(f"{LOG_PREFIX} the screen was read while the user talked", file=sys.stderr, flush=True)
+                return said, round((time.monotonic() - started) * 1000)
+            except PlannerStop:
+                pass  # the usual way says what is wrong
+        _drop_early()
+        return await self._describe(frames)
 
     async def _describe(self, frames: list[Frame]) -> tuple[str, int]:
         from ..live import vision_ready

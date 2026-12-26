@@ -425,7 +425,7 @@ WORDS: dict[str, dict[str, str]] = {
         "act": "gửi|gửi đi|xóa|xoá|gỡ bỏ|gỡ cài đặt|đăng bài|đăng ngay|trả lời|chuyển tiếp|chuyển tiền|chuyển khoản|"
                "(?:hủy|huỷ) (?:đăng ký|gói)",
         "act_alone": "đăng",
-        "pay": "mua|mua ngay|thanh toán|trả tiền|đặt hàng|hoàn tất đơn hàng",
+        "pay": "mua(?! sắm)|mua ngay|thanh toán|trả tiền|đặt hàng|hoàn tất đơn hàng",
         "login": "đăng nhập",
         "nouns": "mật khẩu",
         "unsaved": "không lưu|(?:hủy|huỷ|bỏ) (?:các )?thay đổi|đóng mà không lưu",
@@ -461,6 +461,13 @@ MORE_ACT = (
 MORE_STOP = (
     "stoppen|halt an|aufhören bitte|párate|deja de hacer eso|arrêter|arrête tout|pare com isso|остановить|прекрати|стой|"
     "रुकिए|रोको|बस करो|停下来|住手|停一下|やめろ|キャンセル|중지|취소|멈춰줘|멈추세요"
+)
+
+# "Go on", after a stop or a pause.
+GO_ON = (
+    r"fortsätt|kör vidare|gå vidare|fortsæt|fortsett|gå videre|jatka|jätka|turpini|tęsk|ga (?:door|verder)|doorgaan|weiter|mach weiter|weitermachen|"
+    r"continue[rz]?|vas-y|vai avanti|prosegui|kontynuuj|pokračuj|nadaljuj|nastavi|продължи|продолжай|продолжи|продовжуй|continuă|folytasd|"
+    r"συνέχισε|devam et|devam|lanjutkan|tiếp tục|kompli|続けて|계속해|继续|أكمل|जारी रखो"
 )
 
 _BLOCK = {"ș": "[șş]", "ț": "[țţ]"}
@@ -524,6 +531,10 @@ _FREE_TEXT = re.compile(
 )
 
 
+# "Köp" alone is a tab of a shop as often as a button: `acts` counts it, the rule that asks even with confirmations off does not.
+_SHOP = re.compile(r"^\W*(?:köp|køb|kjøp|kup|kúp|kupi|купи|koop|compra|mua|osta|beli|αγορά|cumpără|cumpărare|vásárlás)\W*$|mua sắm", re.I)
+
+
 def dotted(text: str) -> str:
     """`text` with the capital İ of Turkish read as i ("SİL" after casefold is s, i, a dot above, l)."""
     return text.replace("i\u0307", "i")
@@ -538,12 +549,12 @@ def always_ask(text: str, nouns: bool = True, field: bool = False, signs_in: boo
     """"credentials" or "payment" when `text` (after `local.normalize`) says so, else "". `nouns=False` for what opens a
     page of that name (a link or a tab "Betalningar"); `field` for a text field: a search box never asks by its name;
     `signs_in=False` for plain text, which signs nobody in."""
-    t = dotted(text)
+    t = dotted(text).replace("đặt lại mật khẩu", " ")  # a link to reset a password enters none
     if field and _FREE_TEXT.search(t):
         return ""
     if signs_in and _LOGIN.search(t):
         return "credentials"
-    if _PAY.search(t):
+    if _PAY.search(t) and not _SHOP.search(t):
         return "payment"
     if nouns and (m := NOUNS.search(t)):
         return "payment" if _MONEY.search(m[0]) else "credentials"

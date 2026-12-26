@@ -129,7 +129,7 @@ def test_requests_are_recognised():
 
 def test_paying_and_signing_in_ask_always():
     for name, why in (("Köp nu", "payment"), ("Betala 499 kr", "payment"), ("Logga in", "credentials"), ("Lösenord", "credentials"),
-                      ("Zapłać", "payment"), ("Đăng nhập", "credentials"), ("Kjøp", "payment")):
+                      ("Zapłać", "payment"), ("Đăng nhập", "credentials"), ("Kjøp nå", "payment")):
         assert always_ask_category(name) == why, name
     assert not always_ask_category("Mưa") and not always_ask_category("Kop")
 

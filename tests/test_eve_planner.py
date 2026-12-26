@@ -265,9 +265,11 @@ def test_a_hold_can_be_extended_while_a_line_waits(monkeypatch):
     asyncio.run(go())
 
 
-def test_live_with_eve_waits_for_the_whole_sentence():
-    assert create("owl", Config(provider="eve:planner")).early_start is False
-    assert create("owl", Config(provider="fake:x")).early_start is True
+def test_live_with_eve_plans_nothing_before_the_whole_sentence():
+    eve = create("owl", Config(provider="eve:planner"))
+    assert eve.free_only is True and eve.read_early is not None
+    other = create("owl", Config(provider="fake:x"))
+    assert other.early_start is True and other.free_only is False
 
 
 def test_eve_needs_no_key():

@@ -24,6 +24,7 @@ from ..early_start import (
     adaptive_end_ms,
     extract_instant_reversible,
     final_confirms_partial,
+    open_named,
 )
 from ..types import Frame, ToolSpec
 from . import media, steplog
@@ -36,6 +37,7 @@ POPUP_RETRIES = 3  # a warning still on screen says what went wrong: worth more 
 
 
 QUESTION_S = 120.0  # how long a question Echo asked waits for its answer
+STOPPED_S = 30 * 60  # how long "go on" can pick up a request that was stopped
 NOISE = {"thank you", "thanks", "you", "bye", "okay", "ok", "hmm", "uh", "um"}
 
 
@@ -522,7 +524,13 @@ class LocalLiveBackend:
         cleaned = (text or "").strip()
         if secrets.contains_assignment(cleaned):
             return
+        if self.free_only and not self._instant_reversible_lines(cleaned):
+            self._read_screen_early(cleaned)
         clause = self._clauses.feed(cleaned, paused=paused)
+        if not clause and self.free_only and (named := open_named(cleaned)):
+            # The name may still grow ("Visual" ... "Studio Code"): only once a second look says the same, or more came after it.
+            clause = named[0] if paused or self._named_before == named or len(cleaned) > len(named[0]) + 2 else ""
+            self._named_before = named
         if not clause or (media.enabled() and media.parse(clause)):
             return  # the player and the volume wait for the whole sentence
         await self._start_speculative(clause, gen)
@@ -533,6 +541,8 @@ class LocalLiveBackend:
         if about_learning(clause) or self._forget_asked:
             return  # about Echo itself: the whole sentence decides
         prefix = self._instant_reversible_lines(clause)
+        if self.free_only and not prefix:
+            return
         if prefix:
             # Only the instant prefix ran. The rest still needs a planner,
             # even if the paused transcript already contained several clauses.
@@ -556,6 +566,19 @@ class LocalLiveBackend:
         self._spec_mode = "operate"
         self._spec_call_id = await self._call("operate", {"goal": clause})
 
+    _named_before: tuple[str, str] | None = None
+    free_only = False  # Eve: while the user talks, only open, scroll and read the screen; nothing is planned
+    read_early = None  # Eve: reads the screen in words on this PC (providers/eve.py)
+
+    def _read_screen_early(self, clause: str) -> None:
+        """A request has begun and the screen stays as it is: its description is started now instead of after the request."""
+        from ..decide.local import imperative
+
+        ring = getattr(getattr(self.host, "s", None), "ring", None)
+        frame = ring.newest() if ring is not None else None
+        if self.read_early is not None and frame is not None and (self.for_echo or imperative(clause)):
+            self.read_early(frame)
+
     def _instant_reversible_lines(self, clause: str) -> tuple[list[str], str] | None:
         """Instant reversible prefix (open app/folder, scroll, safe nav key)."""
         if _SHOW_ME.search(clause):
@@ -571,7 +594,8 @@ class LocalLiveBackend:
             app = st.get("front_program") or st.get("frontmost_app")
             hit = extract_instant_reversible(clause, app=app if isinstance(app, str) else None)
             if hit is None:
-                return None
+                named = open_named(clause) if self.free_only else None
+                return ([f'open "{named[1]}"'], named[0]) if named and '"' not in named[1] else None
             intent, lead = hit
             if intent.kind not in ("press", "open", "scroll"):
                 return None
@@ -658,7 +682,7 @@ class LocalLiveBackend:
                 self._clear_spec()
                 if mode == "instant" and ok:
                     await self._say("Done.")
-                elif mode == "instant":
+                elif mode == "instant" and not self.free_only:
                     await self._say("I couldn't confirm the first action.", failed=True)
                 elif mode == "operate" and ok:
                     self._summary = summary if summary and summary != "Done" else ""
@@ -681,10 +705,16 @@ class LocalLiveBackend:
                             await done_ev.wait()
                     except TimeoutError:
                         await self._cancel_speculative()
+                        if self.free_only:
+                            await self._new_request(text)  # what was started early is no reason to give up
+                            return
                         await self._say("I couldn't confirm the first action.", failed=True)
                         return
                 if not self._spec_ok:
                     self._clear_spec()
+                    if self.free_only:
+                        await self._call("operate", {"goal": text})
+                        return
                     await self._say("I couldn't confirm the first action.", failed=True)
                     return
                 ran = "; ".join(spec.ran_lines) if (spec and spec.ran_lines) else clause
@@ -775,6 +805,9 @@ class LocalLiveBackend:
                 self.host.hold(False)
             return
         if self.interpreter is None or self.host is None or not (self._busy or listening):
+            if self._stopped and is_resume_phrase(text) and time.monotonic() - self._stopped[1] < STOPPED_S:
+                self._goes_on = True
+                text = f"{self._stopped[0]}\n(The user stopped this and now says to go on. Go on from what is done already; do not do it again.)"
             await self._new_request(text)
             return
         await self._q.put(LiveEvent("user_said", text=text))
@@ -816,6 +849,7 @@ class LocalLiveBackend:
                     "add": "", "say": ""}
         await self._act_on(move, text)
 
+    _stopped: tuple[str, float] | None = None  # (the request that "stop" ended, when): "go on" picks it up again
     for_echo = False  # the key for push to talk is held, or was for the words that come in now
 
     async def _make_out(self) -> None:
@@ -830,7 +864,8 @@ class LocalLiveBackend:
             confirm = self.host.open_confirm()
             store = self._recent()
             state = voice.state_text(goal, self._busy, question, confirm[1] if confirm else "", self.host.recent_steps(),
-                                     store.hint() if store is not None else "", meant=meant)
+                                     store.hint() if store is not None else "", meant=meant,
+                                     steps=getattr(self.host, "planned_steps", str)())
             try:
                 move = await self.interpreter(heard, state, bool(confirm), bool(question))
             except Exception as exc:  # noqa: BLE001 - a limit, a timeout: the task goes on
@@ -879,7 +914,9 @@ class LocalLiveBackend:
     async def _new_request(self, text: str) -> None:
         # The user wins: a new request stops the one still running. Cancel it
         # here, before the hold lets go, so its held lines never run.
-        self._question = ""
+        self._question, self._stopped = "", None
+        if self.host is not None:  # an answer or an addition: what was found and done so far stays known
+            self.host.keep_work = self._goes_on
         if self._busy and self.host is not None:
             steplog.say("request cancelled: a new request")
             self.host.stop_task()
@@ -899,6 +936,7 @@ class LocalLiveBackend:
         if do == "answer":
             private = asks_for_secret(self._question)
             self._question = ""
+            self._goes_on = True
             goal = move["goal"] or f"{self._goal}\n(The user answered: {heard})"
             if private:  # a password: what Echo remembers of this request leaves it out
                 self._shown_goal = self._goal
@@ -908,14 +946,17 @@ class LocalLiveBackend:
             steplog.say("request cancelled: the user said stop")
             host.stop_task()
             host.hold(False)
-            self._busy = False
+            self._busy, self._stopped = False, (self._goal, time.monotonic())
             self._end("", finished=False)
             await self._say(move.get("say") or "Okay, stopped.", done=False)
             return
         if do in ("approve", "deny"):
             host.voice_confirm(do == "approve")
         if move.get("add") and do in ("add", "approve"):
-            host.steer(move["add"])
+            if move.get("fits"):
+                host.steer(move["add"], True)
+            else:
+                host.steer(move["add"])
         host.hold(False)
         if move.get("say") and do != "continue":
             await self._say(move["say"], done=False)
@@ -1383,8 +1424,12 @@ def create(model: str, config, **kw) -> LocalLiveBackend:
     early_start = config is None or (
         getattr(config, "early_start", "auto") != "off" and getattr(config, "stt_early", "auto") != "off"
     )
+    free_only = False
     if getattr(interpreter, "hold_max_s", None):
-        early_start = False  # planning half a sentence would use up the user's chat limits
+        free_only = True  # planning half a sentence would use up the user's chat limits
     backend = LocalLiveBackend(model, stt=http_stt, tts=http_tts, interpreter=interpreter, early_start=early_start)
+    backend.free_only = free_only
+    if free_only:
+        backend.read_early = getattr(provider, "read_early", None)
     backend.pause_stt = getattr(config, "stt_early", "auto") != "off"
     return backend
