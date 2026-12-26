@@ -81,6 +81,7 @@ from ..commands import (
 )
 from ..decide import base as q
 from ..decide.base import Answer, Decider, MalformedDecision
+from ..decide import words
 from ..decide.local import BACKS_OUT, SAVES, SORTED_ORDER, UNSAVED, LocalDecider, normalize, readings, risky
 from ..platforms import resolve_platform
 from ..types import Frame
@@ -2036,6 +2037,11 @@ def always_ask_category(text: str, *masks: re.Pattern) -> str:
             for name, pattern in ALWAYS_ASK_NAMES:
                 if pattern.search(r):
                     return name
+        # The other languages: read with their accents, since "köp" is buy and "kop" a cup.
+        # Text on the page that says "Logga in" enters nothing (_CREDENTIALS_MASK).
+        if cat := words.always_ask(normalize(t), nouns=_NAV_NOUNS not in masks, field=_PRESS_ONLY in masks,
+                                   signs_in=_CREDENTIALS_MASK not in masks):
+            return cat
     return ""
 
 

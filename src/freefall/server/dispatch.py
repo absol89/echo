@@ -18,6 +18,7 @@ from ..act.executor import Executor, ExecResult
 from ..brain.loop import STOPPED_BEFORE_SEND, Brain
 from ..clock import ActionTiming
 from ..commands import COORD_VERBS, ELEMENT_REF_VERBS, GUIDE_VERBS, MUTATING, Command, describe_command, element_describe, element_dialog, element_name, element_names, parse_line
+from ..decide.words import SAYS_UNSAVED, UNSAVED as WORDS_UNSAVED
 from ..elements import _clean_text
 from ..platforms import resolve_platform
 from ..act.keys import normalize_key
@@ -146,12 +147,12 @@ _NAMED = re.compile(r'target is (?:link|text|heading|listitem|treeitem|dataitem|
 _NOUNS = re.compile(r"\b(?:log-?in|password|passcode|credentials?|payments?|submissions?|format|transfer|repl(?:y|ies)|purchase|post|wires?|"
                     r"pagos?|contrase[nñ]as?|env[ií]os?|compra|paiements?|achat|connexion|zahlung(?:en)?|passwort|anmeldung|kauf|pagamentos?|senhas?)\b", re.I)
 _LEAD = re.compile(r"^(?:(?:yes|ok(?:ay)?|no|now|please|just|click|tap|press|here|to|and|or|continue|proceed|i|want|would|like|s[ií]|haga|haz|clic|aqu[ií]|para|ja|oui|jetzt|hier)\b[\s,.:!]*)+", re.I)
-_OWN = re.compile(r"\b(?:my|your|mine|yours|account|subscription|mi|tu|su|cuenta|suscripci[oó]n|mein\w*|dein\w*|ihr\w*|konto|abo|mon|ma|mes|votre|vos|compte|minha|meu|sua|seu|conta)\b", re.I)
+_OWN = re.compile(r"\b(?:my|your|mine|yours|account|subscription|mi|tu|su|cuenta|suscripci[oó]n|mein\w*|dein\w*|ihr\w*|konto|abo|mon|ma|mes|votre|vos|compte|minha|meu|sua|seu|conta|min|mitt|mina|din|ditt|dina|mit|mine|dit|dine|kontot|kontoen|prenumeration\w*|abonnement\w*|tilini|tilisi|tili|konts?|paskyr\w*|mijn|jouw|uw|mio|mia|tuo|tua|suo|moje|moj\w?|twoje|můj|moje|tvůj|váš|môj|tvoj|račun\w*|nalog\w*|ú[čc]\w?t|моят|твоя|профил\w*|акаунт\w*|contul|meu|tău|fiók\w*|λογαριασμ\w*|hesab\w*|мій|твій|обліков\w*|akun\w*|saya|anda|tài khoản|của (?:tôi|bạn))\b", re.I)
 
 
 # A tick box that is about being written to ("Send me job news by e-mail", 2026-12-22): ticking it sends nothing.
 _NEWS_BOX = re.compile(r'target is (?:checkbox|switch) "(?:(?:yes|please|s[ií]|por favor)[,\s]+)?(?:(?:send|e-?mail|mail|text|call|notify|remind|tell) me|(?:i want|i would like) to (?:receive|get)|'
-                       r"env[ií]adme|enviarme|env[ií]ame|quiero recibir|av[ií]same|envoyez-moi|je souhaite recevoir|senden sie mir|ich m[oö]chte .{0,40}erhalten|quero receber)\b.*\"", re.I | re.S)
+                       r"env[ií]adme|enviarme|env[ií]ame|quiero recibir|av[ií]same|envoyez-moi|je souhaite recevoir|senden sie mir|ich m[oö]chte .{0,40}erhalten|quero receber|(?:skicka|mejla|meddela) mig|jag vill (?:ha|få)|send meg|jeg vil (?:gerne |gjerne )?(?:have|ha|modtage|motta|få)|stuur mij|ik wil|inviami|voglio ricevere)\b.*\"", re.I | re.S)
 
 
 # "Confirm and pay with Visa", "Make payment with saved card": a deed with money or a sign-in, whatever the rest of the name says.
@@ -169,23 +170,25 @@ def news_box(name: str) -> bool:
 
     m = _NEWS_BOX.fullmatch(f'target is checkbox "{name}"')
     rest = re.sub(r"^.*?\b(?:(?:send|e-?mail|mail|text|call|notify|remind|tell) me|receive|get|\w*env[ií]\w*|recibir|av[ií]same|envoyez-moi|recevoir|senden sie mir|"
-                  r"ich m[oö]chte|receber)\b", "", name, count=1, flags=re.I | re.S)
+                  r"ich m[oö]chte|receber|(?:skicka|mejla|meddela) mig|jag vill (?:ha|få)|send meg|jeg vil (?:gerne |gjerne )?(?:have|ha|modtage|motta|få)|stuur mij|ik wil|inviami|ricevere)\b", "", name, count=1, flags=re.I | re.S)
     return bool(m) and not risky(re.sub(r"\b(?:e-?mails?|sms|text messages?|messages?|mensajes?|correos?|erhalten)\b", " ", rest, flags=re.I))
 
 
 def names_a_thing(name: str) -> bool:
     """True for a title that merely holds a risk word. The word at the start or the end ("Delete all 45 messages",
     "Hotel jetzt kostenpflichtig buchen"), a short name, or talk of the user's own account stays a command."""
-    from ..decide.local import risky
+    from ..decide import words as known
+    from ..decide.local import normalize, risky
 
     words = _LEAD.sub("", name.strip()).split()
-    if len(words) >= 4 and re.match(r"(?:how|why|what|when|where|c[oó]mo|qu[eé]|por|cu[aá]ndo|comment|pourquoi|wie|warum|was|como)\b", words[0], re.I):
+    if len(words) >= 4 and (re.match(r"(?:how|why|what|when|where|c[oó]mo|qu[eé]|por|cu[aá]ndo|comment|pourquoi|wie|warum|was|como)\b", words[0], re.I) or known.HOW.match(normalize(words[0]))):
         return not _OWN.search(name)
-    if _DEED.search(name) and _MONEY.search(name):
+    plain = normalize(name)
+    if (_DEED.search(name) or known.DEEDS.search(plain)) and (_MONEY.search(name) or known.NOUNS.search(plain)):
         return False
     if len(words) < 3 or _OWN.search(name):
         return False
-    bare = _NOUNS.sub(" ", " ".join(words))
+    bare = known.NOUNS.sub(" ", normalize(_NOUNS.sub(" ", " ".join(words))))
     if not risky(bare):
         return not re.match(r"(?:log-?in|transfer|reply|purchase|post|submit|format|compra|env[ií]o)\b", words[0], re.I)
     return len(words) >= 5 and not risky(" ".join(words[:2])) and not risky(" ".join(words[-2:]))
@@ -243,9 +246,11 @@ def harmless_aim(aim: str) -> bool:
 
 # The button of an app's own "Save your changes?" that throws them away, and the words of a user who wants that.
 _DROPS = re.compile(r"(?:do ?n[o'’]?t save|close without saving|discard(?: (?:all )?(?:changes|draft))?|no guardar|descartar(?: (?:los )?cambios)?|"
-                    r"nicht speichern|verwerfen|ne pas enregistrer|n[aã]o (?:salvar|guardar))(?: \(\w\))?", re.I)
+                    r"nicht speichern|verwerfen|ne pas enregistrer|n[aã]o (?:salvar|guardar)|"
+                    rf"{WORDS_UNSAVED.pattern})(?: \(\w\))?", re.I)
 _SAID_DROP = re.compile(r"without saving|do ?n[o'’]?t (?:need to )?save|not? sav|discard|throw (?:it|them) away|sin guardar|no (?:lo |la |los )?guard|descart|"
-                        r"ohne (?:zu )?speichern|nicht speichern|sans enregistrer|sem (?:salvar|guardar)", re.I)
+                        r"ohne (?:zu )?speichern|nicht speichern|sans enregistrer|sem (?:salvar|guardar)|"
+                        rf"{SAYS_UNSAVED.pattern}", re.I)
 # The names of what closes a program, a window or a tab, in a menu or on a button of its own.
 _QUITS = re.compile(r"(?:exit|quit(?: [\w .-]{1,30})?|close (?:(?:this |the |all )?(?:window|tab|program|app)s?|all)|cerrar ventana|salir|beenden|fenster schlie(?:ß|ss)en|"
                     r"quitter|fermer la fen[eê]tre|esci|sair|avsluta|st[aä]ng f[oö]nster|avslutt|lukk vindu|afslut|luk vindue)(?:\s*(?:\t|\().*)?", re.I)

@@ -17,6 +17,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
+from ..decide.words import STOP
 from .vad import rms_dbfs
 
 # Quieter than this in every 30 ms window: digital or near silence. Far below
@@ -126,8 +127,8 @@ _STOP_WORDS = {
     "хватит",
     "отмена",
 }
-_STOP_WORDS = {_norm(w) for w in _STOP_WORDS}
-_POLITE = r"hey|ok|okay|please|echo|freefall|s'il te plait|por favor|bitte|من فضلك"
+_STOP_WORDS = {_norm(w) for w in (*_STOP_WORDS, *STOP)}
+_POLITE = r"hey|ok|okay|please|echo|freefall|s'il te plait|por favor|bitte|من فضلك|snalla|tack|vær sa snill|alsjeblieft|per favore|prosze|prosim|molim|kerlek|lutfen|будь ласка|моля|παρακαλω|tolong"
 _LEAD = re.compile(rf"^(?:(?:{_POLITE})\s+)+")
 _TRAIL = re.compile(rf"(?:\s+(?:{_POLITE}))+$")
 

@@ -12,6 +12,7 @@ import time
 from typing import Sequence
 
 from ..types import Frame
+from . import words
 from .base import Answer, Question
 
 # Irreversible, high-risk actions only: sending (a form submit sends what was
@@ -43,7 +44,8 @@ BACKS_OUT = re.compile(
     r"(?:close|dismiss) (?:the |this )?(?:dialog|window|pop-?up|banner|message|notification|notice)|cerrar (?:el )?(?:di[aá]logo|aviso|mensaje)|"
     r"cancelar|cerrar|no|annuler|fermer|non|abbrechen|schließen|nein|fechar|não|"
     r"отмена|отменить|закрыть|нет|إلغاء|الغاء|إغلاق|اغلاق|لا|रद्द करें|रद्द|बंद करें|नहीं|"
-    r"取消|关闭|關閉|否|キャンセル|閉じる|いいえ|취소|닫기|아니요|아니오)$",
+    r"取消|关闭|關閉|否|キャンセル|閉じる|いいえ|취소|닫기|아니요|아니오|"
+    rf"{words.BACKS_OUT})$",
     re.I,
 )
 MILD = re.compile(r"\b(save|download|install|accept|allow|share|invite|reply|forward|close|quit)\b", re.I)
@@ -232,8 +234,9 @@ THROWS_AWAY = re.compile(
     r"\u00fcberschreiben|papierkorb leeren|\u00e9craser|vider la corbeille|"
     r"sobrescrever|esvaziar (?:a )?lixeira|sovrascrivi|svuota cestino)\b", re.I)
 # Word's own words in "Want to save your changes?": 'If you click "Don't Save", a recent copy ...'. They are about the button beside it: Save loses nothing.
-UNSAVED = re.compile(rf"\b(?:{_UNSAVED})\b|{_UNSAVED_PLAIN}", re.I)
-SAVES = re.compile(r"^\W*(?:save|guardar|speichern|enregistrer|salvar|salva|\u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c|\u4fdd\u5b58|\u5132\u5b58|\uc800\uc7a5)(?: (?:as|all|changes|and (?:close|exit|quit)))?\W*(?:\(\w\))?$", re.I)
+UNSAVED = re.compile(rf"\b(?:{_UNSAVED})\b|{_UNSAVED_PLAIN}|{words.UNSAVED.pattern}", re.I)
+SAVES = re.compile(r"^\W*(?:save|guardar|speichern|enregistrer|salvar|salva|\u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c|\u4fdd\u5b58|\u5132\u5b58|\uc800\uc7a5)(?: (?:as|all|changes|and (?:close|exit|quit)))?\W*(?:\(\w\))?$|"
+                   rf"^\W*(?:{words.SAVES})\W*(?:\(\w\))?$", re.I)
 
 
 def _match(text: str, hinglish: bool = True) -> bool:
@@ -259,6 +262,8 @@ def risky(text: str, hinglish: bool = True) -> bool:
 
     `hinglish=False`: without the Latin-script Hindi verbs (RISKY_HINGLISH)."""
     n = normalize(text).replace("_", " ")
+    if words.acts(n) or words.acts(n.translate(_LOOKALIKES)):  # by their accents: never on the copy without them
+        return True
     for t in (n, strip_marks(_MARKED_SAFE.sub(" ", n))):
         if _match(t, hinglish) or _match(t.translate(_LOOKALIKES), hinglish):
             return True
@@ -307,7 +312,7 @@ def without_negations(text: str) -> str:
 
 
 def imperative(text: str) -> bool:
-    return bool(IMPERATIVE.search(text) or IMPERATIVE_I18N.search(text) or IMPERATIVE_I18N_PLAIN.search(text))
+    return bool(IMPERATIVE.search(text) or IMPERATIVE_I18N.search(text) or IMPERATIVE_I18N_PLAIN.search(text) or words.ASKS.search(normalize(text)))
 
 
 def risk_level(text: str, levels: int = 5) -> float:
